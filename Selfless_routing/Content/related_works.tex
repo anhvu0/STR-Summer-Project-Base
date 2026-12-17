@@ -1,0 +1,41 @@
+\section{Related Work}\label{sec:related}
+
+\paragraph{Selfish routing, the price of anarchy, and selfless routing.}
+Wardrop's principles distinguish the user equilibrium from the total-cost-minimizing
+system optimum~\citep{wardrop1952}; \citet{roughgarden2002selfish} bounded how far apart they can be,
+and the Braess paradox shows the equilibrium can be counter-intuitively
+bad~\citep{braess2005paradox}. The gap is measurable in real traffic
+data~\citep{zhang2018poa}. The
+benefit of asking vehicles to sacrifice is exactly this gap, large only when the network
+forces contention onto scarce links; rather than assume it, we \emph{measure} it per
+network (Section~\ref{ssec:baselines}). \citet{dai2019str} introduced the
+selfless traffic routing model and evaluated it by network-level average travel time; we
+adopt this objective but replace their heuristic controller with a learned cooperative
+policy. The gap can also be closed by charging each driver the
+\emph{marginal} congestion cost of its route~\citep{pigou1920economics,beckmann1956studies};
+the same marginal-cost transformation lets an equilibrium solver estimate the system
+optimum, which we use in Section~\ref{sec:setup}.
+
+\paragraph{Cooperative MARL and credit assignment.}
+PPO provides a stable on-policy actor--critic update
+via a clipped surrogate~\citep{schulman2017ppo}, with GAE reducing advantage
+variance~\citep{schulman2016gae}; in the multi-agent setting the environment is
+non-stationary from any one agent's view, which CTDE addresses by giving the critic
+global information only during training~\citep{lowe2017maddpg}, and MAPPO applies PPO
+under CTDE with strong cooperative-benchmark results~\citep{yu2022mappo}. A shared team
+reward buries each agent's contribution in a large common signal; difference rewards
+credit each agent with its marginal effect on the global
+objective~\citep{wolpert2001collectives,tumer2007distributed}, and COMA estimates that
+effect with a centralized critic~\citep{foerster2018coma}. We borrow the idea rather than
+the exact estimator and compare two team terms in travel-time units
+(Section~\ref{sec:setup}). Mixed autonomy studies how a controlled fraction of vehicles
+shapes the rest~\citep{wu2021flow}; our fleet plays that role for route choice.
+\citet{psarou2025harm} test seven standard MARL algorithms on a two-route SUMO commute
+and find that most never reach the optimum and raise human drivers' travel times;
+Section~\ref{ssec:tworoute} ports their scenario as an external benchmark.
+
+\paragraph{Simulation environment.}
+We use Eclipse SUMO~\citep{lopez2018sumo,krajzewicz2012recent}: a route helps only if
+the vehicle can physically execute it through car-following, junctions, and signals;
+Dijkstra~\citep{dijkstra1959note}, static or replanned on live travel times, is the
+natural baseline family.

@@ -13,7 +13,7 @@ __pycache__/
 /main_output/
 
 # Paper working dir (has its own reproduce/ inside)
-Selfless_routing/
+#Selfless_routing/
 
 # Logs, env, OS cruft
 *.log
@@ -21,6 +21,12 @@ Selfless_routing/
 .DS_Store
 
 # Docs are untracked by default, EXCEPT the reproduce guide and archive index
-*.md
-!reproduce/*.md
-!archive/README.md
+#*.md
+#!reproduce/*.md
+#!archive/README.md
+
+# Agents
+.codex
+#/.codex
+.claude
+#/.claude

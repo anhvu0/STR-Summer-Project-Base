@@ -1,0 +1,105 @@
+% AAAI-27 submission version (anonymous). Formatted per the AAAI-27 Author Kit.
+% The IEEE draft this was reformatted from is archived in
+% useless/ieee_draft_archive_2026-07-11/.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS; remove [submission] for camera-ready
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+
+% Recommended for better-looking tables
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% Section numbers are referenced throughout (e.g., the ablation and
+% limitations subsections), so we enable numbering as the kit permits.
+\setcounter{secnumdepth}{2}
+
+\graphicspath{{Images/}}
+
+% Every reported chained-Braess number is an auto-generated macro; regenerate
+% with reproduce/braess_numbers.py so the text cannot drift from the artifacts.
+\input{numbers}
+% Two-route-yield benchmark numbers; regenerate with reproduce/two_route_numbers.py.
+\input{numbers_two_route}
+
+\title{Selfless Traffic Routing with Multi-Agent PPO in SUMO:\\When Does Sacrificing Help?}
+
+% ==== Anonymous submission author block (AAAI-27 double-blind policy) ====
+\author{Anonymous Submission}
+\affiliations{}
+% ==== Camera-ready author block: uncomment after acceptance ====
+% \author{Anh Vu}
+% \affiliations{Department of Computer Science, University of Houston\\
+% <email>}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Selfish route choice drives a road network toward an equilibrium that can be slower for
+everyone than a coordinated assignment. \emph{Selfless routing} aims to close this gap by
+having some vehicles tolerate longer personal routes for the benefit of the fleet. Whether
+a learned policy can recognize when such restraint actually helps, rather than merely
+exploiting better information than its baseline, remains unresolved. Answering this
+requires two safeguards: the equilibrium-to-optimum gap of each test network must be
+measured, not assumed, and the comparison point must be a dynamic replanner that already
+uses live congestion information. Under these safeguards we evaluate a cooperative
+multi-agent reinforcement learning (MARL) controller in the Eclipse SUMO simulator. The
+outcome depends on the network. Where no measurable gap exists, the learned gains turn out
+to be replanning information in disguise. On networks with a genuine gap, the policy
+reliably outperforms the replanner, and ablations attribute the improvement to communicated
+coordination sustained by individually costly restraint. The approach reaches its limit on an external
+benchmark where the fleet is best served by leaving one route entirely unused, a form of
+restraint the learned policy cannot sustain. Overall, learning corrects the tendency of
+selfish replanning to crowd vehicles onto the same roads, but it does not deliver sacrifice
+in every setting that requires it.
+\end{abstract}
+
+\input{Content/intro_background}
+\input{Content/related_works}
+\input{Content/architecture}
+\input{Content/discussion}
+\input{Content/conclusion}
+
+% Camera-ready: restore the public repository URL:
+% \url{https://github.com/anhvu0/STR-Summer-Project-Base/tree/revision-2026-07-braess}
+% (Selfless_routing/reproduce/: run_deterministic.sh drives attribution_eval.py
+% (Table 2) and measure_poa.py (NYC coordination gap); the Braess numbers are
+% reproduced from the repo root via eval_braess_inference.py,
+% eval_braess_baselines.py, eval_braess_ablations.py, and
+% scratch_braess/braess_sacrifice.py; the bottleneck numbers via
+% scratch_braess/eval_bottleneck_baselines.py, eval_bottleneck_so_grid.py, and
+% bottleneck_ue_from_grid.py; all write per-seed CSVs to reproduce/artifacts/;
+% reproduce/braess_numbers.py turns those artifacts into numbers.tex and
+% make_braess_figure.py into Fig. 2 (see reproduce/README.md). The two-route
+% benchmark numbers come from scratch_two_route/{two_route_references.py,
+% two_route_deviation.py, train_two_route.py, eval_two_route.py} and
+% reproduce/two_route_numbers.py -> numbers_two_route.tex.)
+
+% Camera-ready acknowledgments (omitted in anonymous submission per AAAI policy):
+% \section{Acknowledgments}
+% ... advisor/funding ...
+% Disclosure per the AAAI Appropriate Use of Generative AI policy: generative AI
+% tools were used to assist with manuscript editing/formatting and with
+% experiment-harness code; all methods, experiments, and claims were designed,
+% verified, and are fully vouched for by the authors.
+
+\bibliography{references}
+
+% The technical appendix (network schematics) ships as a separate document,
+% supplementary.tex -> supplementary.pdf.
+
+\end{document}

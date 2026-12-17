@@ -1,0 +1,9 @@
+\begin{thebibliography}{1}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Psarou et~al.(2025)Psarou, Akman, Gorczyca, Hoffmann, Varga, Jamr{\'o}z, and Kucharski}]{psarou2025harm}
+Psarou, A.; Akman, A.~O.; Gorczyca, {\L}.; Hoffmann, M.; Varga, Z.~G.; Jamr{\'o}z, G.; and Kucharski, R. 2025.
+\newblock Autonomous Vehicles Using Multi-Agent Reinforcement Learning for Routing Decisions Can Harm Urban Traffic.
+\newblock \emph{arXiv preprint arXiv:2502.13188}.
+
+\end{thebibliography}

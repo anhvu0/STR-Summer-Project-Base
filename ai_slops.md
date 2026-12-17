@@ -1,0 +1,105 @@
+# Avoiding "AI Slop" in Peer-Reviewed Academic Writing: A Research-Backed Guide
+
+## TL;DR
+- "AI slop" in academic writing is fluent-but-empty prose marked by a documented cluster of overused style words ("delve," "underscore," "showcasing," "intricate," "crucial," "meticulous"), formulaic structure, symmetrical hedging, and vague abstractions in place of specific data, and it is measurable: Kobak et al. (Science Advances, 2025) estimate "at least 13.5% of 2024 [PubMed] abstracts were processed with LLMs… reaching 40% for some subcorpora," and a top management journal found manuscripts with 70%+ AI content are desk-rejected nearly 70% of the time.
+- The single most effective cure is not word-swapping or "humanizer" tools but injecting information a model cannot invent: specific numbers, named methods, verified citations, and a stated authorial position, combined with varied structure and a mandatory human final pass. Detection tools are unreliable (Liang et al. in *Patterns* found they falsely flagged 61.3% of non-native-English TOEFL essays as AI) and should never be the arbiter.
+- Journal/publisher policy (COPE, ICMJE, Nature, Science/AAAS, Elsevier, Springer Nature, Wiley) converges on three rules: AI cannot be an author, substantive AI use must be disclosed, and human authors remain fully accountable. Editors increasingly judge manuscripts on quality and specificity, not on whether AI was used.
+
+## Key Findings
+
+1. **"AI slop" is a real, measurable stylistic signature, not just a vibe.** Kobak et al. (Science Advances, 2025) analyzed more than 15 million PubMed abstracts and found an abrupt post-ChatGPT spike in "style words" (verbs and adjectives), estimating at least 13.5% of 2024 abstracts were LLM-processed, an effect that "surpass[es] the effect of major world events such as the Covid pandemic."
+2. **The Organization Science study is the strongest evidence that AI writing lowers quality.** Submission volume rose 42% since ChatGPT's November 2022 launch (versus a 20% COVID bump), AI-heavy manuscripts scored worse on readability, used more jargon/nominalizations, and manuscripts with 70%+ AI scores were desk-rejected nearly 70% of the time.
+3. **Documented failures are concrete and embarrassing:** the retracted Frontiers "rat" figure, dozens of papers with "As an AI language model" or "Regenerate response" left in the text, and hallucinated references.
+4. **Best practice is convergent:** use AI to edit, not to draft; add specificity; verify every citation; vary structure; take a position; disclose; and never let AI do the final pass.
+5. **Detection tools are unreliable and biased**, so self-checking should focus on writing quality, not on beating a detector.
+
+## Details
+
+### 1. What "AI slop" is and how it reads
+AI slop is text that is grammatically fluent and superficially authoritative but low in information, originality, and voice. Researchers who surveyed experts (arXiv "Measuring AI 'Slop' in Text," 2509.19163) define it through co-occurring features: **lexical repetition and low vocabulary diversity, formulaic syntactic templates, predictable transitions, unnecessary jargon/rare-word overuse, filler, and structural quirks such as "lists-as-responses" where prose is expected.**
+
+The most robust empirical fingerprint is lexical. Kobak et al. (Science Advances, 2025; DOI 10.1126/sciadv.adt3813) found that in 2024 the excess vocabulary consisted almost entirely of **style words**, of 379 excess style words, 66% were verbs and 14% adjectives. Standout markers by frequency ratio: **delves (r = 28.0), underscores (r = 13.8), showcasing (r = 10.7)**; and by frequency gap, more common words: **potential (δ = 0.052), findings (δ = 0.041), crucial (δ = 0.037)**. A follow-up PubMed study (Matsui, *Perspectives on Medical Education*, 2025) found the highest-scoring terms were "delve," "underscore," "primarily," "meticulous," and "boast," with "tapestry," "intricate," "surpass," "commendable," and "showcase" also elevated. Liang et al. identified "pivotal, intricate, showcasing, and realm" as top LLM-preferred words.
+
+Beyond vocabulary, characteristic tells noted across writing experts include: **uniform sentence length (low "burstiness"), symmetrical paragraph templates (topic sentence, explanation, example, mini-summary), the "rule of three" list construction, the antithesis construction ("It's not just X, it's Y"), overuse of transitions like "furthermore/moreover," excessive hedging that never commits, heavy and uniform use of em dashes as a substitute for periods or commas, balanced "on one hand/on the other hand" framing, title-case headings, and generic conclusions that restate the obvious.**
+
+Notably, AI text is not always vague on every axis: the Organization Science team found AI text tended to be *more* specific and *less* hedging than human text on some dimensions, yet the net effect was denser, harder-to-read prose. Senior editor Claudine Gartenberg compared AI prose to the abstraction George Orwell criticized in "Politics and the English Language": "dense, vaguely impressive, hard to follow."
+
+### 2. Concerns from journals, publishers, and integrity bodies
+- **Organization Science (2026):** In "More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review" (Gartenberg, Hasan, Murray, Pierce; DOI 10.1287/orsc.2026.ed.v37.n3), editors found submissions up 42% since ChatGPT (versus a 20% COVID bump), driven almost entirely by AI-heavy manuscripts. Among manuscripts with 70%+ AI scores, nearly 70% are desk-rejected. Revise-and-resubmit rates dropped from 11.9% (0-15% AI) to 3.2% (70%+ AI). Over 30% of peer reviews showed detectable AI use, and AI-heavy reviews did not correlate with editorial decisions, i.e., they were effectively uninformative. Non-native-English and early-career authors used AI most but were not helped and were often hurt. Gartenberg's framing: "It's not AI on its own. It's AI plus publish-or-perish incentives."
+- **Documented artifacts and retractions:** The February 2024 *Frontiers in Cell and Developmental Biology* paper (Guo et al.) with a Midjourney-generated rat with anatomically impossible genitalia and gibberish labels ("testtomcels," "dissilced," "iollotte sserotgomar") was retracted three days after publication because it "does not meet [Frontiers'] standards of editorial and scientific rigor," and Frontiers later revealed a reviewer had flagged the figures but the authors ignored the request. Guillaume Cabanac and Retraction Watch documented papers containing free-floating phrases like "As an AI language model, I…" (found in nine papers as of October 2023) and "Regenerate response" (30+ papers on PubPeer). 404 Media found 115 Google Scholar articles containing "As of my last knowledge update."
+- **COPE (Committee on Publication Ethics):** Runs an "Emerging AI dilemmas" focus and multiple case studies. Editor red flags include structural inconsistencies, hallucinated/nonexistent references, keyword overuse without narrative integration, rapid reviewer turnaround, and prolific records (the ScholarOne "Unusual Activity Detector" is cited as one signal). COPE stresses there is "no single red flag" and that human expert review remains the best safeguard; editors should approach authors neutrally, quoting author guidelines.
+- **Peer review contamination:** Liang et al. (ICML 2024) estimated 6.5-16.9% of sentences in ICLR/NeurIPS/EMNLP reviews were substantially LLM-modified (highest in low-confidence, near-deadline reviews). Per Pangram Labs' ICLR 2026 analysis (cited in Nature), approximately 21% of reviews submitted for ICLR 2026 were entirely AI-generated, and more than half showed some degree of AI involvement. A Frontiers survey of about 1,600 academics across 111 countries, reported by Miryam Naddaf (Nature 649:273-274, 2026; DOI 10.1038/d41586-025-04066-5), found 53% of reviewers have incorporated AI into their workflow (87% among early-career researchers; 77% in China).
+- **SAGE, Wiley** and others publish reviewer red-flag guides: "AI writing often has a distinct texture," lacks authorial voice/critical analysis, and overuses keywords. Wiley advises verifying references, requesting raw data/methodological clarification, and asking for a detailed cover letter.
+
+### 3. Linguistic research on human vs. AI academic writing
+- **Kobak et al. (2025):** the excess-vocabulary method (inspired by "excess mortality" studies): 454 excess words in 2024 versus 190 at the COVID peak; lower-bound LLM usage estimates as high as 40% in some subcorpora (e.g., MDPI Δ≈0.21, Frontiers Δ≈0.20).
+- **Liang et al. (Nature Human Behaviour, 2025; "Quantifying LLM usage"):** across 1,121,912 papers, LLM-modified content reached up to 22% in computer science, versus roughly 9% for mathematics and the Nature portfolio.
+- **Juzek & Ward ("Why Does ChatGPT 'Delve' So Much?", 2024):** attributes lexical overrepresentation partly to RLHF encoding evaluator preferences ("If responses containing 'delve' and 'intricate' are rated more highly by evaluators, it would explain why there is overrepresentation").
+- **Matsui / Perspectives on Medical Education (2025):** 103 of 135 candidate terms showed meaningful increases in 2024; some AI-associated terms began rising before 2022, suggesting LLMs amplified existing trends rather than creating entirely new ones.
+- **Preprint study on arXiv writing style (2505.12218):** post-ChatGPT rise in word length and lexical density; accelerated decline in syntactic complexity; rising objectivity.
+
+### 4. Best practices to avoid AI slop
+The strongest peer-reviewed, named-expert source is **Zhicheng Lin, "Techniques for supercharging academic writing with generative AI," *Nature Biomedical Engineering* 9:426-431 (2025), DOI 10.1038/s41551-024-01185-8.** Lin frames a writer-AI collaborative model built on "cognitive offloading" and "imaginative stimulation," and a two-stage process (AI-inspired ideation, then AI-assisted iterative drafting/editing with the LLM as "a second set of eyes"), with a three-part routine of outlining, writing, and editing. His five levels of assistance range from basic editing (a "digital proof-reader") to evaluation/feedback (a "critical reviewer and mentor"). Key rigor safeguards (verbatim):
+- "although LLMs can produce articulate and authoritative-sounding text, their users ought to verify the accuracy of the generated content through fact-checking and cross-referencing";
+- AI assistance "should be used with a critical eye and the intent to learn via active thinking… rather than blindly accepting its output";
+- "the quintessential elements of great writing (insight, originality and creativity) cannot yet be fully replicated by LLMs";
+- "good writing cannot rescue poor scholarship"; and
+- "Great papers can emerge from messy first drafts but rarely from sloppy rewriting or editing."
+
+Lin anchors his editing prompts to recognized style authorities, Strunk & White's *The Elements of Style*, Williams & Bizup's *Style: Lessons in Clarity and Grace*, Zinsser's *On Writing Well*, and Gopen's *The Sense of Structure*, and recommends peer-review-style prompts that instruct the model to "strive for specificity."
+
+A **Nature Masterclasses expert panel** (May 2026; panelists including Sadra Bakhshandeh of *Nature Reviews Bioengineering* and Ellie Gendle, Head of Journals Policy and Research Integrity at Springer Nature) advises that "AI should supplement scientific writing, not substitute it," use AI to edit/refine text you have already written, not to draft; that AI text "often lacks a compelling narrative or analytical depth"; to "prompt with caution" because tools hallucinate references; and that it is "generally advisable to over-disclose, rather than under-disclose."
+
+**Dritjon Gruda (Nature Career Column, 2024; DOI 10.1038/d41586-024-01042-3):** "Generative AI can be a valuable aid in writing, editing and peer review, if you use it responsibly."
+
+**The convergent anti-slop revision checklist** (consistent across Lin, the Nature panel, editorial guidance, and writing experts):
+1. Replace vague attributions ("studies show," "many researchers") with specific, verifiable citations; check every reference by hand.
+2. Verify all statistics, dates, quotes, and URLs against originals (guard against hallucinated references and "vibe-writing," where fluent text is accepted without verification).
+3. Replace abstract adjectives/verbs with concrete meaning (e.g., "a robust system" becomes "a system that did not crash under load").
+4. Cut hedging and filler; take at least one clear position per section (AI defaults to symmetric both-sides framing).
+5. Vary sentence openings and paragraph length to break mechanical rhythm; avoid reflexive triplets and "It's not X, it's Y."
+6. Check internal consistency: numbers in text vs. tables/figures, abstract claims vs. body, captions vs. content.
+7. Add your own insight, interpretation, and disciplinary framing (the "why").
+8. Do a mandatory human final pass; read aloud; never let AI be the final editor.
+9. Disclose AI use per journal policy.
+10. Limit em dashes and other AI-typical punctuation quirks. Heavy, uniform em-dash use in place of commas, periods, or parentheses is itself a recognized AI stylistic tell; favor varied, standard punctuation instead.
+
+### 5. Institutional and journal policies
+- **ICMJE (Jan 2024, reinforced in the Jan 2026 update):** Authors must disclose AI use (LLMs, chatbots, image tools) at submission, in the cover letter and the appropriate manuscript section (writing assistance goes in acknowledgments; data/figures go in methods). AI cannot be an author; AI cannot be cited as a primary source; reviewers must not upload manuscripts to AI tools (confidentiality). Humans retain full responsibility for accuracy, integrity, and originality.
+- **COPE:** AI tools cannot be listed as authors (they cannot take accountability); authors must be transparent; and the peer review process "should not be delegated to AI Technology."
+- **Nature/Springer Nature:** LLMs cannot be authors; substantive use must be documented in Methods; "AI assisted copy editing" (improvements to grammar, spelling, punctuation, tone, and readability, but not generative editorial work or autonomous content creation) need not be declared; AI-generated images are banned; reviewers are forbidden from uploading manuscripts into generative AI tools.
+- **Science/AAAS:** Editor-in-Chief H. Holden Thorp initially banned AI-generated text (January 2023), declaring a violation "scientific misconduct"; the policy was revised (November 2023) to a disclosure model (disclose in cover letter, Acknowledgments, and Methods, including the exact prompt and tool version); AI-generated images still require explicit editor permission.
+- **Elsevier, Wiley, Taylor & Francis, SAGE:** disclosure required for substantive use; basic editing exempt; human accountability required. Wiley reframes the question from "was AI used here?" to "does this manuscript meet editorial policies, and are the disclosures consistent with what's presented?"
+- **The Authors Guild** goes further, setting a de minimis ceiling in its model publishing-contract clauses: authors "may not include more than [a de minimis/5%] AI-generated text" and must disclose any AI-generated text.
+
+These policies relate to quality standards indirectly but importantly: the near-universal requirement of human accountability means slop is ultimately the author's responsibility, and disclosure norms push authors toward the kind of verification that eliminates slop's worst features (hallucinated citations, unverified claims).
+
+### 6. Self-checking tools and methods
+- **AI detectors are unreliable and should not be the arbiter.** Liang et al. ("GPT detectors are biased against non-native English writers," *Patterns*/Cell, 2023) found detectors falsely flagged 61.3% of non-native (TOEFL) essays as AI while classifying native-speaker essays nearly perfectly; 97.8% of TOEFL essays were flagged by at least one of seven detectors, and 19% were flagged by all seven. A 2026 systematic review reported false-positive rates of 50.2-61.3% for non-native English writers (versus under 5% for natives). Industry accuracy averages around 60%, and detectors have flagged the US Constitution as AI-written. Turnitin disputes bias claims on longer texts, and evidence remains contested.
+- **Legitimate self-checks focus on quality:** readability metrics (Flesch Reading Ease, as used by the Organization Science team), sentence-length variance ("burstiness"), scanning for overused terms as a *diagnostic* rather than a ban list, citation verification, and internal-consistency checks. Slop-scoring tools exist but should be treated as directional signals only.
+- The field consensus is shifting "from attempting to detect AI use toward requiring authors to declare AI use," because detection is unreliable as a governance mechanism and watermarking requires provider cooperation.
+
+### 7. Writing centers and style guides
+University writing centers (e.g., the University of Arizona Global Campus) define academic voice as the ability to "present arguments clearly and support their claims with evidence and analysis," articulating original conclusions, "engaging with ideas, not just summarizing others' work." Recommended practices for preserving human voice in the AI era: insert reflective/positional statements (why a question matters, how an interpretation evolved, where uncertainty remains, moments AI struggles to reproduce), revise AI text through a disciplinary lens, and let idiosyncrasies (preferred transitions, sentence rhythms) show as an "academic fingerprint." The classic style authorities Lin cites, Strunk & White, Williams, Zinsser, Gopen, all emphasize clarity, concision, and cohesion, which are precisely the antidotes to slop's abstraction, nominalization, and filler. The Writing Center/WAC community (e.g., the WAC Clearinghouse volume *Writing Centers and AI*, 2026) is actively developing institutional policy on maintaining scholarly voice.
+
+## Recommendations
+
+**Stage 1, Before writing:** Decide AI's role. Use it for ideation, outlining, and editing, not first-draft generation of substantive content (the evidence shows 70%+ AI manuscripts fare worst, with ~70% desk-rejected). Check your target journal's specific policy and draft your disclosure statement now.
+
+**Stage 2, Drafting:** Write substantive content yourself; use AI as "a second set of eyes." When prompting, force specificity (provide your own data, context, and examples) and instruct the model to suggest rather than rewrite where you want to retain voice.
+
+**Stage 3, Revision (the anti-slop pass):** Run the ten-point checklist above. Priorities: verify every citation by hand; replace every vague abstraction with a number, name, or method; cut hedging and filler; vary rhythm and structure; take positions; trim em dashes; and read the manuscript aloud.
+
+**Stage 4, Self-check:** Use readability and slop-scoring as directional diagnostics only. Do NOT rely on AI detectors for a verdict; they are biased and unreliable, especially for non-native English authors, and a false accusation can be more damaging than the slop itself.
+
+**Stage 5, Disclosure:** Over-disclose rather than under-disclose. State the tool name, version, and how it was used, in the section your journal specifies (typically Methods for substantive use, Acknowledgments for writing assistance).
+
+**Benchmarks that change the plan:** If a section reads with uniform sentence length, symmetrical paragraphs, and no specific data, rewrite it. If you cannot verify a citation, delete it. If AI wrote more than roughly a third of the substantive text, expect quality and acceptance to suffer (the Organization Science break point was ~30% AI) and reconsider your workflow.
+
+## Caveats
+- The "banned words" approach is a moving target: newer models have shifted away from early tells like "delve," so the durable signal is structural (rhythm, templates, abstraction), not any single word.
+- Overused words are not proof of AI use; many are legitimate academic vocabulary, and corpus-level studies (Kobak, Liang) explicitly cannot identify individual papers.
+- The Organization Science figures come from one journal (management) and one detection tool (Pangram); generalization to all fields is provisional, though the pattern is corroborated by the Kobak and Liang corpus-level studies.
+- Some findings are recent and fast-moving: the ICMJE 2026 update, the Nature Masterclasses panel (2026), and the ICLR 2026 review figures reflect a system in transition, and estimates will shift as models and policies evolve.
+- AI detection false-positive statistics vary by study and tool; Turnitin contests some bias findings for longer texts.
+- Dritjon Gruda's specific "three ways" recommendations are partly drawn from the author's own summary, as the *Nature* article body is paywalled; only the opening lines were independently verified.

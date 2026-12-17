@@ -1,0 +1,254 @@
+\section{Method}
+
+\subsection{Problem Formulation}
+We control a fleet of $N$ vehicles on a fixed SUMO road network shared with uncontrolled
+background traffic. Each controlled vehicle $i$ is an agent that, at route-decision points
+along its trip, chooses a complete route to its destination. SUMO handles all low-level dynamics (car-following, lane changing,
+junctions, and signals), so the policy only sets high-level route intent. The fleet
+objective is to minimize average travel time $J(\pi) = \frac{1}{N}\sum_{i=1}^{N} T_i$,
+where $T_i$ is the realized travel time of vehicle $i$ under the shared policy $\pi$.
+This is a cooperative, partially observed problem: each agent sees only a local view yet
+its route choice affects the congestion others experience. We model it as a decentralized
+POMDP and solve it with CTDE MAPPO, so a fleet-wide signal guides learning while deployment
+stays per-vehicle.
+
+\subsection{Route-Candidate Action Space}
+Rather than picking a turn at each junction, a
+route-candidate generator proposes up to $K{=}4$ \emph{complete} routes from the vehicle's
+current edge to its destination. Index~0 is always the \emph{structural} shortest route
+with a free-flow ETA (live congestion enters through the candidate features, not through
+candidate~0's cost); indices 1--3 are diverse detours produced by density-penalized
+Dijkstra searches, so a ``selfless detour'' means choosing an index other than~0.
+Each candidate carries an 11-dimensional feature ``scorecard'': its average, worst-case,
+and first-edge congestion, the extra seconds it costs over the shortest route (the ETA
+sacrifice), and how much less congested it is (the relief). Reward, actor, and guardrails
+all read the same scorecard.
+
+\subsection{CTDE Actor and Critic}
+The \textbf{actor} is a shared per-candidate
+scorer: a small multilayer perceptron (two hidden layers of 256 and 128 units, ReLU)
+takes the vehicle's local observation concatenated with one candidate's features and
+emits a scalar score; the same sub-network scores all $K$ candidates, and invalid
+candidates are masked before a softmax over scores. The actor observation encodes the
+current and destination edges, feasibility masks, lane and commit-window state,
+route-difficulty estimates, the per-candidate features, and the communicated
+aggregates of the introduction's communication model, so the actor is decentralized
+in \emph{action selection}, not blind to fleet state.
+
+The \textbf{critic} is used only during training. It concatenates the actor observation
+with an 18-dimensional \emph{central} observation summarizing the whole fleet's state
+(aggregate densities, completion, congestion pressure) and predicts a scalar value: the
+CTDE split~\citep{lowe2017maddpg}, so the trained policy runs on communicable quantities
+alone. The critic changes learning stability, not the objective; the cooperative incentive
+must come from the reward.
+
+\subsection{Learning Algorithm}
+The policy is trained with MAPPO~\citep{yu2022mappo}: a clipped PPO surrogate for the
+actor~\citep{schulman2017ppo} and a squared-error value loss for the critic, with an
+entropy bonus and separate Adam optimizers~\citep{kingma2015adam}. Advantages are computed per vehicle trajectory with
+GAE~\citep{schulman2016gae} ($\gamma{=}0.995$, $\lambda{=}0.95$); trips span thousands of
+simulation steps, so the high discount credits congestion caused far downstream. Because episode returns swing by more
+than an order of magnitude with the demand seed, the critic regresses on \emph{normalized}
+value targets while advantages stay in real reward units; entropy is annealed from
+0.15 so the policy explores detours early and settles later, with PPO updates stopped early
+when the approximate KL exceeds 0.015. Per-network optimization settings are in
+Table~\ref{tab:hyper}.
+
+\begin{table}[!t]
+\caption{MAPPO training configuration per network.}
+\label{tab:hyper}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcc}
+\toprule
+Parameter & NYC grid & Braess/bottl. \\
+\midrule
+MLP / candidates $K$ / central obs & \multicolumn{2}{c}{$[256,128]$ ReLU / 4 / 18} \\
+$\gamma$ / GAE $\lambda$ / PPO clip $\epsilon$ & \multicolumn{2}{c}{0.995 / 0.95 / 0.05} \\
+critic LR / minibatch / target KL & \multicolumn{2}{c}{$10^{-3}$ / 512 / 0.015} \\
+value-target norm.\ / refund frac. & \multicolumn{2}{c}{on / 0.6} \\
+actor LR & $3\times10^{-4}$ & $10^{-3}$ \\
+epochs / min transitions per update & 4 / 2048 & 8 / 1024 \\
+entropy coef.\ (annealed) & $0.15\!\to\!0.10$ & $0.15\!\to\!0.05$ \\
+training episodes & 300 & 50 \\
+team term ($\alpha{=}1$) & diff.\ $\kappa{=}0.30$ & marg.\ $\eta{=}0.015$ \\
+marg.\ cap $B$ / per-step cap & -- & 30 / 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reward: Cooperation in Travel-Time Units}
+The dominant reward terms are in travel-time units, so the core trade-off of own versus
+fleet delay sits on one scale; the auxiliary shaping coefficients below are heuristic. Each simulation step charges a small base time cost (0.07 per step),
+plus explicit costs for occupying above-average-density roads; reaching the destination
+pays $+50$ and a teleport (SUMO's last resort for a stuck vehicle) costs $-40$. Because a
+detour costs extra seconds and a mean objective alone drives the policy back to the
+shortest path, the base reward also includes a small detour-shaping term \emph{gated by
+congestion}: near zero in light traffic, and in heavy traffic refunding a 60\% share of
+measured relief, so only clearly relieving detours pay. On top of these sits an
+\emph{explicit} cooperative credit-assignment term, for which we study two forms. Let $\rho_i$ be vehicle $i$'s normalized slowness (0 at free flow, 1
+at standstill), $\bar\rho$ the live-fleet mean, and $\Delta t$ an elapsed interval.
+
+\paragraph{Difference reward.} Intuitively, this form charges a vehicle only for how much
+\emph{more} congested it is than the current fleet average, so it is rewarded for doing
+better than the crowd rather than for the overall traffic level no single driver controls.
+With weight $\alpha\in[0,1]$ and scale $\kappa{=}0.30$,
+\begin{equation}
+  c^{\text{diff}}_i = \alpha\,\kappa\,(\rho_i - \bar\rho)\,\Delta t .
+  \label{eq:diff}
+\end{equation}
+This is a mean-baselined relative cost in the spirit of difference
+rewards~\citep{wolpert2001collectives,tumer2007distributed}: subtracting the live fleet
+mean removes the demand-driven congestion level no single vehicle controls, lowering the
+variance of the learning signal; because $\sum_i(\rho_i-\bar\rho){=}0$ it is zero-sum, a
+variance-reduction baseline rather than a provably aligned difference reward.
+
+\paragraph{Marginal-cost (externality) reward.} The difference reward credits a vehicle
+relative to its peers but does not charge it for the congestion it \emph{causes}. When the
+network has a real equilibrium-to-optimum gap, the quantity to charge for is the
+\emph{externality}, the delay a vehicle imposes on the drivers queued behind it on a scarce
+link but never feels itself. Let $b_i$ be the number of
+\emph{controlled} vehicles queued behind vehicle $i$ on a bottleneck edge, identified
+by a fixed topological rule (single-lane links $\ge$150\,m, long enough to queue), and
+$0$ off such edges. With scale $\eta$, cap $B$, and the per-step charge capped at 0.6,
+\begin{equation}
+  c^{\text{mc}}_i = \alpha\,\eta\,\min(b_i,B)\,\rho_i\,\Delta t .
+  \label{eq:mc}
+\end{equation}
+The charge is a marginal-cost-\emph{inspired} externality proxy in the spirit of Pigouvian
+pricing~\citep{pigou1920economics,beckmann1956studies}, not an exact marginal social cost:
+the edge set is topological rather than measured, $b_i$ counts controlled followers only,
+and the charge sits alongside the base shaping terms above. Unlike the difference reward
+it is non-negative, directly attributable, and largest exactly when the fleet herds onto
+a scarce link. We use $\alpha{=}1$ throughout, the difference reward on the grid and the
+marginal-cost reward on the constructed networks (a per-network choice revisited in
+Section~\ref{ssec:limits}); $\alpha{=}0$ removes this explicit team term but \emph{not}
+the base reward's social shaping.
+
+\subsection{Guardrails}
+Hand-written guardrails remove obviously bad options rather than teaching safety through
+reward penalties: pre-decision filters prune routes that loop, re-enter a dead end, or
+drive into a known jam, and a ``pending'' state machine distinguishes healthy queueing
+from a stall. Two coordination guardrails address heavy congestion. The \textbf{detour
+guard} (deployment only) reverts a detour whose target is near capacity and whose relief
+is within noise. The \textbf{route reservation} (training and deployment) books a
+committed route's leading edges in a decaying field, so later deciders score against
+effective (live~+~reserved) density, changing what candidates look like but never the
+reward. Both are ablated in Sections~\ref{ssec:attrib} and~\ref{ssec:abl}.
+
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Networks and Demand}
+We use three networks whose estimated equilibrium-to-optimum gaps span the
+price-of-anarchy scale; a fourth, external benchmark is ported in
+Section~\ref{ssec:tworoute}.
+
+The \textbf{NYC grid} is a corner of the New York City street network imported from
+OpenStreetMap~\citep{osm}: 132 drivable edges, 360 lanes, 90 junctions (53 signalized). To create congestion we route ranged origins to one shared
+destination edge, 450 controlled and 150 background vehicles at a 0.5\,s interval,
+concentrating flow into a corridor without permanent gridlock; its dense
+parallel streets give many near-equal routes.
+
+The \textbf{Pigou bottleneck} is the classic congestion-pricing dilemma: from
+one fork, path A is individually fastest but single-lane (half the
+demand rate in capacity), while two-lane detours B and C cost 26--32\,s more at free flow
+and carry double the flow; every merge is lane-preserving so the single lane is the only
+capacity constraint. Selfish routing herds onto A; the optimum keeps A at capacity and
+detours the rest. Demand is 300 controlled vehicles (plus up to 100 background) from three
+sources to one sink at a 1.0\,s interval.
+
+The \textbf{chained-Braess network} has a larger gap still: two Braess diamonds in
+series (12 nodes, 15 edges). In each diamond an \emph{up} and a \emph{down} route
+each use one high-capacity edge and one single-lane bottleneck edge (450\,m, long
+enough to hold a real queue), and a short cross link creates a third \emph{Braess}
+route that uses \emph{both} bottleneck edges. At low flow the Braess route is
+individually fastest, so selfish drivers herd onto it and congest both bottlenecks;
+the system optimum splits the fleet up and down and avoids the cross links (merges
+are conflict-free, so the bottlenecks are the only capacity constraints). Demand is
+240 controlled vehicles to a single sink at a 1.5\,s interval (near bottleneck
+capacity), plus up to 5 background vehicles. We refer to the free-flow-shortest
+(all-Braess) assignment as $T_{\text{static}}$.
+
+\subsection{Training and Checkpoint Selection}
+Training runs 300 episodes on the NYC grid (difference reward) and 50 on each constructed
+network (marginal-cost reward), per Table~\ref{tab:hyper}. Episode
+outcomes are demand-dominated, so we select the checkpoint by held-out greedy evaluation
+on a disjoint seed block rather than by final weights, and deploy it \emph{greedily}
+(argmax over candidate scores). Demand seeds are split three ways, never mixed:
+training seeds, a checkpoint-selection block, and a final test block (seeds 7000--7019 on
+bottleneck and Braess) untouched until the last evaluation.
+
+\subsection{Baselines and the Price of Anarchy}\label{ssec:baselines}
+The central baseline is \textbf{Dijkstra-dynamic}, our stand-in for an everyday navigation
+app: every vehicle continually reroutes onto whatever path is fastest \emph{right now} (live
+per-edge travel times, replanned at the policy's cadence). It sees at least as much live
+congestion as the policy, so beating it, rather than the static congestion-blind
+\textbf{Dijkstra} that never reroutes, separates coordination from information. It is a
+selfish baseline, not an equilibrium: the audit below shows it settles far from one. One
+asymmetry remains: the policy also reads the route-reservation field, so its edge mixes
+learning with communication. We isolate that channel with the reservation ablation
+(Section~\ref{ssec:abl}) and a non-learning \textbf{Resv-Dijkstra} arm (below).
+
+On the NYC grid we add attribution arms that insert one ingredient at a time:
+\textbf{MAPPO-index0} (the full stack but always candidate~0, the structural shortest
+route), \textbf{MAPPO-untrained} (random actor weights), and \textbf{MAPPO-off} (the
+detour guard ablated). All run at 100\% penetration on 20 held-out scenarios. On the
+Braess and bottleneck networks we add four non-learning coordination baselines through
+the identical harness to ask whether learning is \emph{necessary}. \textbf{Toll-Dijkstra}
+is the replanner with an added toll on crowded bottleneck edges, so it steers away from
+them the way a congestion charge would (a non-learning marginal-cost router).
+\textbf{Resv-Dijkstra} is the replanner that also reads the policy's reservation field, the
+shared record of routes others have already committed to, so a road many vehicles have
+booked looks more expensive. \textbf{RandomSplit} divides vehicles across the routes by a
+fixed arbitrary rule, with no tuning.
+\textbf{FixedSplit} is the best fixed division found by an offline grid
+search against the known, stationary demand. It presumes the operator has already solved
+the assignment and cannot adapt if the origin--destination pattern shifts, so it is a
+reference upper bound rather than a deployable online controller: the bar a learned policy
+must clear before learning can be called \emph{necessary} on stationary demand.
+
+We measure each network's gap rather than assume it, using three reference travel times.
+The selfish equilibrium $T_{\text{DUE}}$ is the outcome where no driver can save time by
+switching routes. The system optimum $T_{\text{SO}}$ is the least total travel time any
+assignment achieves. And $T_{\text{static}}$ is the travel time when everyone takes their
+free-flow shortest path. We audit every selfish reference with a \emph{best-response
+check}: give sampled drivers their best alternative while everyone else holds still, and
+record the \emph{regret} they could save by switching, near zero at a true equilibrium. On the NYC grid SUMO's iterative
+assignment~\citep{gawron1998due,sumodua} gives $T_{\text{DUE}}$ and marginal-cost edge
+weights give a controller-free
+$T_{\text{SO}}$~\citep{pigou1920economics,beckmann1956studies}. On Braess no single
+assignment is a clean equilibrium, since the conventional candidates all leave a large
+regret, so we report $T_{\text{DUE}}$ as a \emph{band}, a range of near-equilibrium travel
+times. Repeatedly letting the highest-regret drivers switch to their best route, from two
+opposite starting assignments, drives the fleet into the same range,
+$\BraessBRBandLow$--$\BraessBRBandHigh$\,s, where the typical driver could still save only
+about $\BraessBRMedRegret$\,s. $T_{\text{SO}}{=}\BraessTSO$\,s is the best fixed assignment
+from a grid search, which puts nothing on the Braess route. On the bottleneck the
+references run \emph{through the deployment harness}, so demand and metric match the
+controller arms exactly, giving $T_{\text{SO}}{=}\BneckTSO$\,s,
+$T_{\text{static}}{=}\BneckTSTATIC$\,s, and $T_{\text{DUE}}{=}\BneckTDUE$\,s (band
+$\BneckUEBandLow$--$\BneckUEBandHigh$\,s). Every $T_{\text{SO}}$ is an upper bound. We
+report the equilibrium-to-optimum gap $T_{\text{DUE}}/T_{\text{SO}}$, the only part
+coordination can capture, and the information gap $T_{\text{static}}/T_{\text{DUE}}$ any
+live-informed router can capture.
+
+\paragraph{Welfare metric.} On the bottleneck and Braess networks every number uses one
+metric, SUMO tripinfo travel time (trip duration plus any pre-insertion wait), averaged
+over \emph{all} road users. On Braess the references
+route the 240 controlled vehicles while the controller arms also carry the background
+traffic (about $2\%$ more demand), so controller-versus-reference comparisons are slightly
+conservative for the controllers. On the NYC grid the controller arms report mean travel
+time of \emph{controlled} vehicles only, and the references include a depart delay this
+metric excludes, so the NYC gap comparison is approximate.
+
+\subsection{Reproducibility Protocol}\label{ssec:repro}
+Near-gridlock scenarios are chaotically sensitive: a route-commit-order or floating-point
+perturbation can flip one argmax and cascade, so two runs of the \emph{same} controller on
+one seed can differ by hundreds of seconds. We fix the Python hash seed, force CPU
+inference, and pin SUMO's RNG per run (seed-pinned bottleneck and Braess runs reproduce
+byte-identically). On the NYC grid each
+(scenario, controller) cell is averaged over five SUMO-seed replications,
+identical across arms. We report means, medians, and paired Wilcoxon $p$-values (a standard
+seed-by-seed significance test) over the 20 test seeds, and every reported number
+regenerates from released per-seed artifacts.

@@ -1,0 +1,271 @@
+\section{Results and Discussion}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Images/braess_result.pdf}
+\caption{Braess controller medians over the 20 test seeds.
+Replanning does not beat static routing, the MAPPO policy is the only adaptive controller
+to reach the selfish-equilibrium band (shaded), and the tuned fixed split nearly reaches
+the optimum.}
+\label{fig:braess}
+\end{figure}
+
+\subsection{The NYC Grid: a Low Price of Anarchy}\label{ssec:attrib}
+The grid is the low-gap control. Training is demand-dominated: held-out performance
+saturates within the first thirty episodes and then only fluctuates in a flat band for the
+remaining 270 (Fig.~\ref{fig:nyc-training}), which is what a dense grid of near-equal
+parallel routes should leave for coordination to exploit. Table~\ref{tab:attrib} decomposes the deployed policy over static Dijkstra one
+ingredient at a time. \emph{Replanning does most of the work.} The replanner
+already cuts mean fleet travel time by $12.2\%$
+($p{=}0.004$), and the full stack pinned to candidate~0 is indistinguishable from it
+($p{=}0.73$). The trained actor adds a little, and random weights are worse, so the
+benefit is training rather than detouring. But the comparison that would show
+coordination fails. MAPPO does not reliably beat the replanner ($10.6$\,s, paired
+$p{=}0.08$). Its $14.0\%$ over the \emph{static} baseline (15/20, $p{<}0.001$) is real and
+reproducible, but it is the information any live-informed router captures, not sacrifice.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Images/nyc_training.pdf}
+\caption{NYC training dynamics over 300 episodes. (a)~Fleet travel time is
+demand-dominated. (b)~The per-update signal (approx.\ KL) stays well below target, so
+learning is weak. (c)~Held-out travel time against static Dijkstra saturates within the
+first thirty episodes and then only fluctuates in a flat band.}
+\label{fig:nyc-training}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{NYC attribution on 20 held-out scenarios (seeds 4010--4029), each averaged over
+five SUMO-seed replications. $\Delta$ is mean fleet travel time versus static Dijkstra and
+$p$ is a paired Wilcoxon test versus static Dijkstra. non-short.\ is the fraction of
+decisions picking a candidate other than the structural shortest route, and all arms
+complete 100\% of vehicles.}
+\label{tab:attrib}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrrrr}
+\toprule
+Controller & \shortstack[r]{Mean\\TT (s)} & \shortstack[r]{$\Delta$ vs\\static} & \shortstack[r]{non-\\short.} & \shortstack[r]{wins/\\$p$} \\
+\midrule
+Dijkstra (static)   & 601.9 & --        & --   & -- \\
+Dijkstra-dynamic    & 528.4 & $-12.2\%$ & --   & 15/.004 \\
+MAPPO-index0        & 541.3 & $-10.1\%$ & 0.00 & 19/{<}.001 \\
+MAPPO-untrained     & 589.4 & $-2.1\%$  & 0.34 & 14/.12 \\
+\textbf{MAPPO (deployed)} & \textbf{517.7} & $\mathbf{-14.0\%}$ & 0.45 & \textbf{15/{<}.001} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Why can the policy not beat the replanner? Once you replan, almost nothing is left to
+win. Measured on ten scenarios spanning a threefold congestion range, the
+equilibrium-to-optimum gap $T_{\text{DUE}}/T_{\text{SO}}$ is $1.00\pm0.03$,
+so the selfish equilibrium already sits at the system optimum,
+while the information gap $T_{\text{static}}/T_{\text{DUE}}$ (median $1.12$) matches
+the $12.2\%$ the replanner captures in microsimulation (Table~\ref{tab:attrib}). Both
+measurements agree that replanning, not coordination, explains the gain.
+
+\subsection{The Chained-Braess Network: a High Price of Anarchy}\label{ssec:braess}
+The Braess network is the positive case the evaluation was built to test. Its estimated
+equilibrium-to-optimum gap is $\BraessCoordGapBR$ (band
+$\BraessCoordGapBRLow$--$\BraessCoordGapBRHigh$) against $1.00$ on the grid,
+with a further nominal information gap of $\BraessInfoGapBR$.
+Greedy replanning captures none of that information gap. Every vehicle reacts to the same
+live signal, herds onto the momentarily fastest route, and recreates the congestion it
+tried to avoid. At the band center this reactive penalty (about
+$\BraessReactivePenaltySec$\,s per vehicle) is as large as the remaining distance to the
+optimum (about $\BraessEqToSoSec$\,s).
+
+Table~\ref{tab:braess} reports every controller through the identical deployment
+harness on the 20 test seeds. First, \emph{replanning captures nothing}:
+Dijkstra-dynamic (mean $\BraessDijDynamicMean$\,s) is indistinguishable from static
+Dijkstra ($\BraessDijStaticMean$\,s), and both, like the untuned RandomSplit, land far
+above the selfish reference band. Second, \emph{the learned policy repairs this
+failure.} The marginal-cost policy reaches mean $\BraessMappoMargMean$\,s, inside the
+$\BraessBRBandLow$--$\BraessBRBandHigh$\,s band of approximate selfish-equilibrium
+estimates, and it beats the replanner on all 20 seeds
+($\BraessMargPairedMean$\,s mean paired difference, $p{<}0.001$). Its worst seed (359\,s)
+beats the replanner's best (405\,s), the comparison the grid could not pass
+(Fig.~\ref{fig:braess}). Whether it also improves on the selfish equilibrium is
+within reference uncertainty, so we claim no captured share of the remaining distance to
+$T_{\text{SO}}$. The difference reward clears the same bar ($\BraessDiffWins$/20) and the
+two reward forms are within noise of each other ($p{=}\BraessMargVsDiffPVal$), so the
+result does not depend on which of the two reward forms we use. Completion is 100\% on
+every arm and seed.
+
+\begin{table}[!t]
+\caption{Chained-Braess deployment on the 20 test seeds (7000--7019). $p$: paired
+one-sided Wilcoxon versus Dijkstra-dynamic. Reference rows: approximate
+selfish-equilibrium band and grid-search system optimum (an upper bound).}
+\label{tab:braess}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrr}
+\toprule
+Controller & \shortstack[r]{Mean\\TT (s)} & \shortstack[r]{Median\\TT (s)} & \shortstack[r]{wins/$p$ vs\\dynamic} \\
+\midrule
+Dijkstra (static)          & \BraessDijStaticMean & \BraessDijStaticMedian & -- \\
+Dijkstra-dynamic           & \BraessDijDynamicMean & \BraessDijDynamicMedian & -- \\
+RandomSplit                & \BraessRandomSplitMean & \BraessRandomSplitMedian & \BraessRandomSplitWinsVsDyn/$\BraessRandomSplitPVal$ \\
+Toll-Dijkstra              & \BraessTollDijkstraMean & \BraessTollDijkstraMedian & \BraessTollDijkstraWinsVsDyn/$\BraessTollDijkstraPVal$ \\
+Resv-Dijkstra              & \BraessResvDijkstraMean & \BraessResvDijkstraMedian & \BraessResvDijkstraWinsVsDyn/$\BraessResvDijkstraPVal$ \\
+MAPPO (difference)         & \BraessMappoDiffMean & \BraessMappoDiffMedian & \BraessDiffWins/$\BraessDiffPVal$ \\
+\textbf{MAPPO (marginal-cost)} & \textbf{\BraessMappoMargMean} & \textbf{\BraessMappoMargMedian} & \textbf{\BraessMargWins/$\BraessMargPVal$} \\
+FixedSplit (offline-tuned) & \BraessFixedSplitMean & \BraessFixedSplitMedian & \BraessFixedSplitWinsVsDyn/$\BraessFixedSplitPVal$ \\
+\midrule
+Selfish equilibrium (band) & \multicolumn{2}{c}{$\BraessBRBandLow$--$\BraessBRBandHigh$} & -- \\
+System optimum $T_{\text{SO}}$ & \BraessTSO & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Pigou Bottleneck: the Same Pattern}\label{ssec:bneck}
+The bottleneck repeats the Braess result on a simpler dilemma. Its estimated
+equilibrium-to-optimum gap is $\BneckCoordGap$ (band
+$\BneckCoordGapLow$--$\BneckCoordGapHigh$), with information gap $\BneckInfoGap$. On its 20
+test seeds the replanner again lands far above the reference band (mean
+$\BneckDijDynamicMean$\,s), while the marginal-cost policy (mean $\BneckMappoMean$\,s) beats it on 20/20
+seeds ($\BneckMargPairedMean$\,s paired, $p{<}0.001$), beats the toll router on
+$\BneckWinsVsToll$/20, and lands inside the near-equilibrium band
+($\BneckUEBandLow$--$\BneckUEBandHigh$\,s). A capacity-proportional fixed split (40/30/30
+from lane counts, untuned) reaches $\BneckFixedSplitMean$\,s, close to
+$T_{\text{SO}}{=}\BneckTSO$\,s. Across the three networks the outcome is not a smooth trend
+but a sharp split: where the network has essentially no gap to close (the NYC grid) the
+policy cannot beat the replanner, and on the two networks with a real gap it wins by about
+80\,s per vehicle.
+
+\paragraph{Scope: learned coordination is not yet necessary on stationary demand.}\label{ssec:necessity}
+Table~\ref{tab:braess} also bounds the claim. The learned policy dominates every baseline
+that, like it, is not handed the demand in advance: it beats Toll-Dijkstra on
+$\BraessMappoWinsVsToll$/20 seeds and the untuned RandomSplit on
+$\BraessMappoWinsVsRandom$/20. The one arm that beats it is FixedSplit, which is tuned
+offline against the known demand pattern; it wins on $\BraessFixedSplitWinsVsMappo$/20
+($\BraessFixedSplitMean$ vs $\BraessMappoMargMean$\,s, $p{<}0.001$), lands closest to the
+optimum, and stays ahead across a spawn-interval sweep from 1.2\,s to 2.1\,s, but only
+because the origin--destination pattern never shifts. When the pattern is fixed and known in
+advance a precomputed split suffices, so learned coordination is not yet necessary; a
+shifting pattern, where no single fixed split is right, is the frontier this sweep does not
+reach.
+
+\subsection{A Third Regime: an External Two-Route Benchmark}\label{ssec:tworoute}
+\citet{psarou2025harm} argue, on a two-route SUMO commute of 22 vehicles (ten of them
+AVs, the short route yielding to the long one at the final merge), that MARL route choice
+can harm urban traffic. Most of their seven algorithms never find the optimum and raise
+human travel times by up to a third, and even MAPPO needs about 6{,}000 episodes. We port
+their network and demand verbatim (drawn in the appendix). Under our newer SUMO the
+dilemma is sharper. The optimum, everyone on the yielding route ($\TRDijStaticMean$\,s), is
+no longer a Nash equilibrium, because a lone defector to the priority route gains up to
+$\TRDevMaxOwnGain$\,s while costing the fleet $\TRDevMeanFleetCost$\,s per vehicle. The
+optimal route is also the shortest, so static Dijkstra realizes it on all 20 seeds and the
+full-fleet replanner never defects. At ten-AV penetration the replanning AVs do defect and
+reproduce the harm with no learning, costing the humans $\TRDijDynMixedHumanHarmPct\%$.
+
+Our cooperative policy does worse, and Table~\ref{tab:tworoute} separates two reasons why,
+both at the $6{,}000$-episode budget prior work needed. The harm here is a \emph{merge
+externality}: a vehicle that defects to the priority route forces the other route to yield
+at the merge, delaying drivers it never queues behind. Our same-edge reward
+(Eq.~\eqref{eq:mc}) counts only the vehicles directly behind a car on its own road, so it
+cannot see this cross-route cost. We then try two rewards that \emph{can} see it: a
+merge-conflict charge tuned to that delay, and a shared reward that pays every agent the
+whole fleet's delay. All three still end up in the same place: most vehicles keep defecting,
+they lose to the replanner on all 20 seeds, and the humans are left worse off. So the limit
+is only partly about what the reward can measure; even when it does see the merge,
+parameter-shared PPO stays stuck in the defect-heavy pattern it starts from.
+
+\begin{table}[!t]
+\caption{Two-route reward forms at a matched $6{,}000$-episode budget (single run each,
+greedy). Fleet TT and defection are at full control, and harm is the fixed-route humans'
+loss at ten-AV penetration versus the all-yield optimum. References: optimum / replanner
+$\TRDijStaticMean$\,s, all-defect $\TRDefectAll$\,s.}
+\label{tab:tworoute}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Reward form & \shortstack[r]{Fleet\\TT (s)} & \shortstack[r]{defect\\\%} & \shortstack[r]{human\\harm \%} & \shortstack[r]{wins vs\\dynamic} \\
+\midrule
+Same-edge marginal (Eq.~\ref{eq:mc}) & \TRMargSixMean & \TRMargSixDefect & \TRMargSixHarm & \TRMargSixWins/20 \\
+Shared team reward & \TRSharedSixMean & \TRSharedSixDefect & \TRSharedSixHarm & \TRSharedSixWins/20 \\
+Merge-conflict charge & \TRMergeSixMean & \TRMergeSixDefect & \TRMergeSixHarm & \TRMergeSixWins/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Gain Rests on Individual Sacrifice}\label{ssec:sacrifice}
+We compare each vehicle with itself under Dijkstra-dynamic on the same seed, and count a
+\emph{sacrifice} whenever a vehicle arrives later under the policy than under selfish
+replanning. $\BraessSacHarmedPct\%$ of vehicles are harmed
+($\BraessSacHarmedThirtyPct\%$ by more than 30\,s, mean sacrifice
+$\BraessSacMeanSacrifice$\,s), while
+$\BraessSacBeneficiaryPct\%$ gain a mean $\BraessSacMeanGain$\,s, for a net fleet gain
+of $\BraessSacNetGain$\,s per vehicle, and the Gini coefficient of travel times falls
+from $\BraessSacGiniDijkstra$ to $\BraessSacGiniMappo$.
+
+We then point the same best-response audit at the policy's own outcomes, freezing each
+seed's routes, giving one vehicle at a time its best fixed alternative, and replaying. The
+outcome is not an approximate equilibrium. The median vehicle gives up
+$\BraessMRMedRegret$\,s by holding its assigned route instead of switching (about twice the
+small residual regret left even at the estimated equilibrium), and
+$\BraessMRGainersPct\%$ of vehicles hold a route that switching alone would improve by
+$\BraessMRMeanOwnGain$\,s on average. A single switch's fleet-wide effect is
+chaos-dominated, so this measures forgone individual gain only: the policy holds
+equilibrium-level welfare through restraint that costs the individual driver.
+
+\subsection{What Earns the Gain? Ablations}\label{ssec:abl}
+Table~\ref{tab:abl} ablates the stack on Braess; two
+results matter. First, the engineered stack without learning is worth nothing here:
+candidate-0-only routing equals static Dijkstra, and an untrained actor matches the
+replanner. Second, the only component whose removal significantly hurts is the
+\emph{route-reservation} field, without which the policy loses $\BraessAblNoResvDelta$\,s
+(20/20 seeds, $p{<}0.001$) as simultaneous deciders pile onto the same alternative.
+Removing the explicit cooperative term ($\alpha{=}0$, base shaping kept) lands within
+$\BraessAblAlphaZeroDelta$\,s of production ($p{=}\BraessAblAlphaZeroPVal$), and a shared
+team reward is indistinguishable, so the pricing term the reward is named for is not
+detectably load-bearing. Adding that reservation field to the replanner (Resv-Dijkstra,
+Table~\ref{tab:braess}) closes $\BraessResvClosedPct\%$ of the replanner-to-policy gap
+with no learning, placing most of the gain in the communication channel rather than the
+pricing or the actor. The policy still beats Resv-Dijkstra on
+$\BraessMappoWinsVsResv$/20 seeds, so trained density-aware scoring earns the rest.
+
+\begin{table}[!t]
+\caption{Braess ablations, identical protocol. $\Delta$ is the mean paired difference
+versus the production policy (positive = worse), $p$ is a two-sided paired Wilcoxon test
+versus production, and wins are versus Dijkstra-dynamic (mean \BraessDijDynamicMean\,s).}
+\label{tab:abl}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Variant & \shortstack[r]{Mean\\TT (s)} & \shortstack[r]{$\Delta$ vs\\prod.} & \shortstack[r]{$p$ vs\\prod.} & \shortstack[r]{wins vs\\dynamic} \\
+\midrule
+MAPPO (production) & \BraessMappoMargMean & -- & -- & \BraessMargWins/20 \\
+\quad no route reservation & \BraessAblNoResvMean & $+\BraessAblNoResvDelta$ & $\BraessAblNoResvPVal$ & \BraessAblNoResvWinsVsDyn/20 \\
+\quad no explicit team term ($\alpha{=}0$) & \BraessAblAlphaZeroMean & $+\BraessAblAlphaZeroDelta$ & $\BraessAblAlphaZeroPVal$ & \BraessAblAlphaZeroWinsVsDyn/20 \\
+\quad shared team reward & \BraessAblSharedMean & $+\BraessAblSharedDelta$ & $\BraessAblSharedPVal$ & \BraessAblSharedWinsVsDyn/20 \\
+\quad no detour guard & \BraessAblNoGuardMean & $\BraessAblNoGuardDelta$ & $\BraessAblNoGuardPVal$ & \BraessAblNoGuardWinsVsDyn/20 \\
+\quad untrained actor & \BraessAblUntrainedMean & $+\BraessAblUntrainedDelta$ & $\BraessAblUntrainedPVal$ & \BraessAblUntrainedWinsVsDyn/20 \\
+\quad candidate 0 only & \BraessAblIndexZeroMean & $+\BraessAblIndexZeroDelta$ & $\BraessAblIndexZeroPVal$ & \BraessAblIndexZeroWinsVsDyn/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Learning is reliable, with all five training seeds beating the replanner on 20/20 test
+seeds (mean paired differences $\BraessRSixBestDiff$ to $\BraessRSixWorstDiff$\,s).
+
+\subsection{Limitations}\label{ssec:limits}
+Five limitations bound the claims. \emph{The references are estimates.} Every
+$T_{\text{SO}}$ is an upper bound from a finite search, no selfish reference passes a
+strict best-response check (a 5--15\,s median-regret floor persists), and the NYC
+references are unaudited and only approximately metric-matched. \emph{Some evidence is
+single-run.} The deviation audit, the reward ablations, the bottleneck policy, and each
+two-route variant are single runs, so non-significant ablations bound a term's
+contribution rather than establish equivalence. \emph{Configuration co-varies with
+network.} The grid used the difference reward and the constructed networks the
+marginal-cost reward, though the contrast survives because the difference reward also
+clears the replanner bar on Braess. \emph{Demand is stationary}, varying in level but not
+in pattern, exactly the regime in which a tuned fixed split is available. \emph{The
+policies are likely under-trained.} The per-update signal is weak, so the reported margins
+are properties of this recipe, not of the architecture.

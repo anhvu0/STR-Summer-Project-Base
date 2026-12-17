@@ -1,0 +1,124 @@
+#!/usr/bin/env python
+"""Compute every reported two-route-yield benchmark number from raw artifacts.
+
+Reads:
+  artifacts/two_route_references.csv   split enumeration (scratch_two_route/two_route_references.py)
+  artifacts/two_route_eval.csv         per-seed controller arms (scratch_two_route/eval_two_route.py)
+  artifacts/two_route_deviation.csv    unilateral-deviation audit (scratch_two_route/two_route_deviation.py)
+
+Writes ../numbers_two_route.tex with one \\newcommand per reported quantity.
+Primary metric everywhere: tripinfo duration + departDelay, all road users.
+"""
+import csv
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ART = os.path.join(HERE, "artifacts")
+
+try:
+    from scipy.stats import wilcoxon
+except ImportError:
+    wilcoxon = None
+
+
+def _mean(xs):
+    xs = list(xs)
+    return sum(xs) / len(xs)
+
+
+def _rows(name):
+    with open(os.path.join(ART, name), newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def numbers():
+    refs = _rows("two_route_references.csv")
+    ev = _rows("two_route_eval.csv")
+    out = {}
+
+    pop = {int(r["k_route1"]): float(r["mean_all"]) for r in refs if r["family"] == "pop"}
+    out["TRSo"] = pop[0]                     # all on route 0 (also min over splits)
+    out["TRAllRouteOne"] = pop[22]
+    out["TRBadEqRatio"] = pop[22] / pop[0]
+    avf = {int(r["k_route1"]): r for r in refs if r["family"] == "av"}
+    out["TRDefectAll"] = float(avf[10]["mean_all"])
+    out["TRDefectAV"] = float(avf[10]["mean_av"])
+    out["TRDefectHuman"] = float(avf[10]["mean_human"])
+    out["TRHoldAV"] = float(avf[0]["mean_av"])
+    out["TRHoldHuman"] = float(avf[0]["mean_human"])
+
+    def arm(name, col="mean_tt_all"):
+        return [float(r[col]) for r in ev if r["arm"] == name]
+
+    for tag, a in [("Mappo", "MAPPO-greedy"), ("DijStatic", "Dijkstra-static"),
+                   ("DijDynamic", "Dijkstra-dynamic")]:
+        out[f"TR{tag}Mean"] = _mean(arm(a))
+    out["TRDijStaticHuman"] = _mean(arm("Dijkstra-static", "mean_tt_human"))
+    out["TRDijStaticAV"] = _mean(arm("Dijkstra-static", "mean_tt_av"))
+    for tag, a in [("MappoMixed", "MAPPO-mixed"), ("DijDynMixed", "Dijkstra-dyn-mixed")]:
+        out[f"TR{tag}Mean"] = _mean(arm(a))
+        out[f"TR{tag}AV"] = _mean(arm(a, "mean_tt_av"))
+        out[f"TR{tag}Human"] = _mean(arm(a, "mean_tt_human"))
+
+    d_mix = [x - y for x, y in zip(arm("MAPPO-mixed"), arm("Dijkstra-dyn-mixed"))]
+    out["TRMixedPairedMean"] = _mean(d_mix)
+    if wilcoxon is not None and any(d_mix):
+        out["TRMixedPairedP"] = wilcoxon(arm("MAPPO-mixed"),
+                                         arm("Dijkstra-dyn-mixed"),
+                                         alternative="less").pvalue
+
+    dev = _rows("two_route_deviation.csv")
+    out["TRDevMaxOwnGain"] = max(float(r["own_gain"]) for r in dev)
+    out["TRDevMeanFleetCost"] = _mean(float(r["fleet_cost"]) for r in dev)
+    # Harm relative to the harness-consistent hold-everyone baseline
+    # (Dijkstra-static == the all-route-0 assignment through the same harness).
+    out["TRDijDynMixedHumanHarmPct"] = 100.0 * (
+        out["TRDijDynMixedHuman"] / out["TRDijStaticHuman"] - 1.0)
+    out["TRMappoMixedHumanHarmPct"] = 100.0 * (
+        out["TRMappoMixedHuman"] / out["TRDijStaticHuman"] - 1.0)
+
+    # Matched-budget (6000-episode) reward-form comparison (Table tab:tworoute).
+    # Each form's eval writes two_route_eval_<tag>.csv (eval_two_route.py 3rd arg).
+    # Missing files emit "--" so the paper still compiles before the runs land.
+    for prefix, tag in [("Marg", "marg6k"), ("Shared", "shared6k"), ("Merge", "merge6k")]:
+        path = os.path.join(ART, f"two_route_eval_{tag}.csv")
+        if not os.path.exists(path):
+            for k in ("Mean", "Defect", "Harm", "Wins"):
+                out[f"TR{prefix}Six{k}"] = "--"
+            continue
+        rows = _rows(f"two_route_eval_{tag}.csv")
+        greedy = [float(r["mean_tt_all"]) for r in rows if r["arm"] == "MAPPO-greedy"]
+        dyn = [float(r["mean_tt_all"]) for r in rows if r["arm"] == "Dijkstra-dynamic"]
+        defect = [float(r["nonzero_rate"]) for r in rows
+                  if r["arm"] == "MAPPO-greedy" and r["nonzero_rate"] not in ("", None)]
+        mixed_h = [float(r["mean_tt_human"]) for r in rows if r["arm"] == "MAPPO-mixed"]
+        static_h = [float(r["mean_tt_human"]) for r in rows if r["arm"] == "Dijkstra-static"]
+        out[f"TR{prefix}SixMean"] = _mean(greedy)
+        out[f"TR{prefix}SixDefect"] = 100.0 * _mean(defect) if defect else "--"
+        out[f"TR{prefix}SixHarm"] = (100.0 * (_mean(mixed_h) / _mean(static_h) - 1.0)
+                                     if mixed_h and static_h else "--")
+        out[f"TR{prefix}SixWins"] = sum(1 for g, d in zip(greedy, dyn) if g < d)
+    return out
+
+
+def main():
+    vals = numbers()
+    out = os.path.join(HERE, "..", "numbers_two_route.tex")
+    with open(out, "w") as fh:
+        fh.write("% AUTO-GENERATED by reproduce/two_route_numbers.py; do not edit.\n")
+        for name, v in vals.items():
+            if isinstance(v, float):
+                if "PairedP" in name:
+                    s = f"{v:.3g}"
+                elif "Ratio" in name:
+                    s = f"{v:.2f}"
+                else:
+                    s = f"{v:.1f}"
+            else:
+                s = str(v)
+            fh.write(f"\\newcommand{{\\{name}}}{{{s}}}\n")
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()

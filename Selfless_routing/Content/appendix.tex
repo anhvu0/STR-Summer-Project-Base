@@ -1,0 +1,111 @@
+\appendix
+\section{Network Schematics}\label{app:networks}
+The three constructed networks are drawn below. In each, single-lane
+\emph{bottleneck} edges (thick) are the only capacity constraints, and every merge is
+conflict-free except the priority merge of Fig.~\ref{fig:app-tworoute}. Edge names
+match the reproduction scripts.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  every node/.style={font=\scriptsize},
+  jn/.style={circle, draw, inner sep=1.1pt, minimum size=4pt},
+  fix/.style={->, thin},
+  var/.style={->, line width=1.3pt},
+  cross/.style={->, densely dashed},
+  lbl/.style={font=\scriptsize, inner sep=1pt}]
+  \node[jn] (nS) at (0,0) {};
+  \node[jn] (U1) at (1.7,0.6) {};
+  \node[jn] (D1) at (1.7,-0.6) {};
+  \node[jn] (nX1) at (3.4,0) {};
+  \node[jn] (U2) at (5.1,0.6) {};
+  \node[jn] (D2) at (5.1,-0.6) {};
+  \node[jn] (nOUT) at (6.8,0) {};
+  \node[left=1mm of nS] {in};
+  \node[right=1mm of nOUT] {out};
+  % diamond 1
+  \draw[var] (nS) to node[lbl, pos=0.55, above left=-2pt] {$f_{up1}$} (U1);
+  \draw[fix] (nS) to node[lbl, pos=0.55, below left=-2pt] {$f_{dn1}$} (D1);
+  \draw[fix] (U1) to node[lbl, pos=0.45, above right=-2pt] {$g_{up1}$} (nX1);
+  \draw[var] (D1) to node[lbl, pos=0.45, below right=-2pt] {$g_{dn1}$} (nX1);
+  \draw[cross] (U1) to node[lbl, right=-1pt] {$c_1$} (D1);
+  % diamond 2
+  \draw[var] (nX1) to node[lbl, pos=0.55, above left=-2pt] {$f_{up2}$} (U2);
+  \draw[fix] (nX1) to node[lbl, pos=0.55, below left=-2pt] {$f_{dn2}$} (D2);
+  \draw[fix] (U2) to node[lbl, pos=0.45, above right=-2pt] {$g_{up2}$} (nOUT);
+  \draw[var] (D2) to node[lbl, pos=0.45, below right=-2pt] {$g_{dn2}$} (nOUT);
+  \draw[cross] (U2) to node[lbl, right=-1pt] {$c_2$} (D2);
+\end{tikzpicture}
+\caption{Chained-Braess network: two diamonds in series. Thick edges are the
+single-lane bottlenecks ($f_{up}$, $g_{dn}$). Thin edges are high-capacity and
+dashed $c_i$ are the cheap cross links. Per diamond the \emph{Braess} route
+$f_{up}\!\to\!c\!\to\!g_{dn}$ uses \emph{both} bottlenecks and is fastest at low
+flow, so selfish drivers herd onto it and queue both. The optimum splits up
+($f_{up},g_{up}$) and down ($f_{dn},g_{dn}$) and never crosses.}
+\label{fig:app-braess}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  >=stealth, every node/.style={font=\footnotesize},
+  jn/.style={circle, draw, inner sep=1.1pt, minimum size=4pt},
+  fix/.style={->, thin}, var/.style={->, line width=1.3pt}]
+  \node[jn] (F) {};
+  \node[jn, right=26mm of F] (M) {};
+  \node[left=1mm of F] {\scriptsize sources};
+  \node[right=1mm of M] {\scriptsize sink};
+  \draw[var] (F) to[bend left=8] node[above] {\scriptsize A (1 lane)} (M);
+  \draw[fix] (F) to[bend left=38] node[above] {\scriptsize B (2 lanes, $+26$--$32$s)} (M);
+  \draw[fix] (F) to[bend right=38] node[below] {\scriptsize C (2 lanes, $+26$--$32$s)} (M);
+\end{tikzpicture}
+\caption{Pigou bottleneck: path A is single-lane and individually fastest, while
+detours B and C are two-lane but longer at free flow. Selfish routing herds onto
+A, and the optimum keeps A at capacity and sends the rest to B and C.}
+\label{fig:app-bottleneck}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  >=stealth, every node/.style={font=\footnotesize},
+  jn/.style={circle, draw, inner sep=1.1pt, minimum size=4pt}]
+  \node[jn] (S) {};
+  \node[jn, right=10mm of S] (F) {};
+  \node[jn, above right=5mm and 20mm of F] (P) {};
+  \node[jn, below right=5mm and 20mm of F] (Y) {};
+  \node[jn, right=44mm of F] (M) {};
+  \node[jn, right=10mm of M] (T) {};
+  \node[left=1mm of S] {\scriptsize E0};
+  \node[right=1mm of T] {\scriptsize E2};
+  \draw[->, thin] (S) -- (F);
+  \draw[->, thin] (F) to[bend left=12] node[above] {\scriptsize E3\,E4\,E5 (priority)} (P);
+  \draw[->, thin] (P) to[bend left=12] (M);
+  \draw[->, thin] (F) to[bend right=12] node[below] {\scriptsize E1\,E7 (yields)} (Y);
+  \draw[->, thin] (Y) to[bend right=12] (M);
+  \draw[->, thin] (M) -- (T);
+  \node[draw, circle, red, inner sep=1.5pt, minimum size=8pt] at (M) {};
+  \node[red, below right=0pt and 1pt of M] {\scriptsize priority merge};
+\end{tikzpicture}
+\caption{Two-route-yield benchmark of \citet{psarou2025harm}. The shorter route
+(E1\,E7) yields to the longer priority route (E3\,E4\,E5) at the final merge
+(circled). The externality is imposed \emph{across} routes at this merge, which
+same-edge pricing cannot see.}
+\label{fig:app-tworoute}
+\end{figure}
+
+\paragraph{The NYC grid.} Figure~\ref{fig:app-nyc} is the fourth network, a corner of
+the New York City street grid cut from OpenStreetMap (132 drivable edges, 90 junctions).
+Unlike the constructed networks it has no engineered bottleneck. Its dense, near-parallel
+streets give many routes of almost equal length, which is why its measured price of
+anarchy is $1.00$ and coordination has little to exploit.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\columnwidth]{Images/nyc_map.pdf}
+\caption{NYC grid, the one real network. Ranged origins are routed to a single shared
+destination edge, which concentrates flow into a congested corridor without permanent
+gridlock.}
+\label{fig:app-nyc}
+\end{figure}

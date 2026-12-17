@@ -1,0 +1,70 @@
+\section{Introduction}
+Traffic congestion is a system-level phenomenon, yet most routing systems attack it as
+independent shortest-path problems. When many vehicles make the same locally optimal
+choice, the roads they share fill up and the fast path becomes a bottleneck for
+everyone. Classical traffic theory formalizes this as the gap
+between the \emph{selfish} routing outcome (the Wardrop user equilibrium, in which no
+driver can improve their own time by switching routes~\citep{wardrop1952}) and the
+\emph{system optimum} that minimizes total travel time. The ratio between them is the
+\emph{price of anarchy}, and it can be strictly greater than
+one~\citep{koutsoupias1999worst,roughgarden2002selfish}. The Braess paradox is the extreme
+case, where adding capacity under selfish routing makes everyone
+slower~\citep{braess2005paradox}.
+
+The \emph{selfless traffic routing} (STR) model of \citet{dai2019str} proposes an
+alternative, allowing some controlled vehicles to accept a longer route when that
+reduces the fleet's average travel time. The open question is
+whether a learned policy can discover \emph{when} such sacrifices pay off in a realistic
+traffic environment. Since sacrifice can only recover the
+equilibrium-to-optimum gap the network actually has, any such claim needs a measurement
+of that gap and a strong baseline that already exploits everything \emph{replanning}
+offers, that is, continually rerouting each vehicle onto its current fastest path as
+congestion builds.
+
+This paper studies that question with a cooperative multi-agent reinforcement-learning
+(MARL) controller in the Eclipse SUMO simulator~\citep{lopez2018sumo}. We formulate
+selfless routing as a cooperative decision problem (a decentralized POMDP) in which each
+controlled vehicle, seeing only part of the network, periodically chooses among a small set
+of complete candidate routes, trained with Multi-Agent PPO (MAPPO)~\citep{yu2022mappo}
+under centralized training and decentralized execution.
+Cooperation is built into the reward, where each agent internalizes a share of the fleet's
+congestion cost in seconds, so it can trade its own delay against fleet delay on one
+scale. Each deciding vehicle also reads network-wide density summaries, live densities
+along its candidates, and a decaying reservation field of routes others have committed to,
+so deployment is decentralized \emph{action selection} over low-rate messages within
+vehicle-to-everything links~\citep{ieee80211bd,iliopoulos2025bd}.
+
+The paper asks three questions. \emph{Q1. Can a cooperative MAPPO policy that
+communicates route intents beat individually rational replanning that sees the same
+live congestion?} Only that comparison, audited against equilibrium and optimum
+estimates, can credit a win to coordination rather than to better information.
+\emph{Q2. On which networks does learned cooperation pay?}
+\emph{Q3. When the policy wins, what earns the gain, and who pays for it?}
+
+\subsection{Contributions}
+\begin{itemize}
+  \item \textbf{MARL beats every adaptive baseline where a real gap exists (Q1).} On a
+  chained-Braess network and a Pigou bottleneck, both with measured
+  equilibrium-to-optimum gaps near $1.2$, a cooperative MAPPO policy beats a dynamic
+  replanner given the same live congestion signal on every held-out scenario
+  ($p{<}0.001$) and alone reaches the band of approximate selfish-equilibrium
+  estimates. The win holds under either of the two cooperative reward forms, which is
+  what the ablation predicts.
+  \item \textbf{A two-regime answer to when cooperation pays (Q2).} On a New York City
+  grid whose measured gap is $1.00$, the same machinery does not beat the replanner, and
+  its gain over static routing is information available to any live-informed router.
+  A ported external benchmark~\citep{psarou2025harm} adds a third regime where the
+  machinery fails (Section~\ref{ssec:tworoute}).
+  \item \textbf{Mechanism and sacrifice accounting (Q3).} Ablations attribute the win
+  to communicated route reservations and trained density-aware route scoring, not to
+  the pricing term the reward was named for. A non-learning replanner that reads the
+  same reservation field closes about two-thirds of the gap to the policy, and a paired
+  per-vehicle audit shows the welfare is paid for by individually costly restraint
+  rather than by reaching an equilibrium.
+  \item \textbf{Scope and protocol.} A fixed split tuned offline to the known, stationary
+  demand still beats the learned policy, so on a pattern that never shifts learned
+  coordination is not yet \emph{necessary}. That offline split, however, presumes the
+  assignment already solved and cannot react to a changing pattern, which the online
+  policy does. A deterministic, seed-pinned protocol regenerates every reported number
+  from released artifacts.
+\end{itemize}

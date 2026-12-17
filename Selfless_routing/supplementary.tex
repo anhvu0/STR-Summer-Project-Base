@@ -1,0 +1,45 @@
+% Standalone technical appendix for the AAAI-27 submission.
+% Ships separately from main.tex (main.pdf). Compile the same way:
+%   pdflatex supplementary && bibtex supplementary && pdflatex supplementary x2
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS; remove [submission] for camera-ready
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+\graphicspath{{Images/}}
+
+\title{Technical Appendix\\Selfless Traffic Routing with Multi-Agent PPO in SUMO:\\When Does Sacrificing Help?}
+
+% ==== Anonymous submission author block (AAAI-27 double-blind policy) ====
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+
+\maketitle
+
+\noindent This document is the technical appendix to the main paper. It collects the
+network schematics referenced there. Section, figure, and citation labels are local to
+this document.
+
+\input{Content/appendix}
+
+\bibliography{references}
+
+\end{document}
