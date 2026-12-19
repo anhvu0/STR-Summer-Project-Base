@@ -1,0 +1,92 @@
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+Python 3...
+coarse pass: 66 combos x 3 seeds
+fa=0.00 fb=0.00 fc=1.00  mean_tt=396.5  <-- best
+fa=0.00 fb=0.10 fc=0.90  mean_tt=354.9  <-- best
+fa=0.00 fb=0.20 fc=0.80  mean_tt=318.6  <-- best
+fa=0.00 fb=0.30 fc=0.70  mean_tt=286.0  <-- best
+fa=0.00 fb=0.40 fc=0.60  mean_tt=250.2  <-- best
+fa=0.00 fb=0.50 fc=0.50  mean_tt=225.4  <-- best
+fa=0.00 fb=0.60 fc=0.40  mean_tt=223.9  <-- best
+fa=0.00 fb=0.70 fc=0.30  mean_tt=244.5
+fa=0.00 fb=0.80 fc=0.20  mean_tt=275.5
+fa=0.00 fb=0.90 fc=0.10  mean_tt=311.0
+fa=0.00 fb=1.00 fc=0.00  mean_tt=340.5
+fa=0.10 fb=0.00 fc=0.90  mean_tt=352.3
+fa=0.10 fb=0.10 fc=0.80  mean_tt=316.2
+fa=0.10 fb=0.20 fc=0.70  mean_tt=282.6
+fa=0.10 fb=0.30 fc=0.60  mean_tt=250.8
+fa=0.10 fb=0.40 fc=0.50  mean_tt=218.2  <-- best
+fa=0.10 fb=0.50 fc=0.40  mean_tt=211.8  <-- best
+fa=0.10 fb=0.60 fc=0.30  mean_tt=215.6
+fa=0.10 fb=0.70 fc=0.20  mean_tt=243.4
+fa=0.10 fb=0.80 fc=0.10  mean_tt=275.5
+fa=0.10 fb=0.90 fc=0.00  mean_tt=304.1
+fa=0.20 fb=0.00 fc=0.80  mean_tt=314.2
+fa=0.20 fb=0.10 fc=0.70  mean_tt=284.9
+fa=0.20 fb=0.20 fc=0.60  mean_tt=247.4
+fa=0.20 fb=0.30 fc=0.50  mean_tt=217.0
+fa=0.20 fb=0.40 fc=0.40  mean_tt=209.5  <-- best
+fa=0.20 fb=0.50 fc=0.30  mean_tt=202.3  <-- best
+fa=0.20 fb=0.60 fc=0.20  mean_tt=214.4
+fa=0.20 fb=0.70 fc=0.10  mean_tt=244.7
+fa=0.20 fb=0.80 fc=0.00  mean_tt=271.5
+fa=0.30 fb=0.00 fc=0.70  mean_tt=283.4
+fa=0.30 fb=0.10 fc=0.60  mean_tt=246.9
+fa=0.30 fb=0.20 fc=0.50  mean_tt=215.6
+fa=0.30 fb=0.30 fc=0.40  mean_tt=203.7
+fa=0.30 fb=0.40 fc=0.30  mean_tt=199.5  <-- best
+fa=0.30 fb=0.50 fc=0.20  mean_tt=197.3  <-- best
+fa=0.30 fb=0.60 fc=0.10  mean_tt=212.9
+fa=0.30 fb=0.70 fc=0.00  mean_tt=239.8
+fa=0.40 fb=0.00 fc=0.60  mean_tt=247.9
+fa=0.40 fb=0.10 fc=0.50  mean_tt=216.1
+fa=0.40 fb=0.20 fc=0.40  mean_tt=204.8
+fa=0.40 fb=0.30 fc=0.30  mean_tt=194.3  <-- best
+fa=0.40 fb=0.40 fc=0.20  mean_tt=199.9
+fa=0.40 fb=0.50 fc=0.10  mean_tt=198.0
+fa=0.40 fb=0.60 fc=0.00  mean_tt=212.2
+fa=0.50 fb=0.00 fc=0.50  mean_tt=227.6
+fa=0.50 fb=0.10 fc=0.40  mean_tt=209.8
+fa=0.50 fb=0.20 fc=0.30  mean_tt=200.4
+fa=0.50 fb=0.30 fc=0.20  mean_tt=192.4  <-- best
+fa=0.50 fb=0.40 fc=0.10  mean_tt=198.9
+fa=0.50 fb=0.50 fc=0.00  mean_tt=203.5
+fa=0.60 fb=0.00 fc=0.40  mean_tt=227.6
+fa=0.60 fb=0.10 fc=0.30  mean_tt=216.6
+fa=0.60 fb=0.20 fc=0.20  mean_tt=212.7
+fa=0.60 fb=0.30 fc=0.10  mean_tt=210.6
+fa=0.60 fb=0.40 fc=0.00  mean_tt=216.9
+fa=0.70 fb=0.00 fc=0.30  mean_tt=239.8
+fa=0.70 fb=0.10 fc=0.20  mean_tt=238.6
+fa=0.70 fb=0.20 fc=0.10  mean_tt=231.9
+fa=0.70 fb=0.30 fc=0.00  mean_tt=236.3
+fa=0.80 fb=0.00 fc=0.20  mean_tt=260.3
+fa=0.80 fb=0.10 fc=0.10  mean_tt=259.9
+fa=0.80 fb=0.20 fc=-0.00  mean_tt=254.5
+fa=0.90 fb=0.00 fc=0.10  mean_tt=286.4
+fa=0.90 fb=0.10 fc=-0.00  mean_tt=280.7
+fa=1.00 fb=0.00 fc=0.00  mean_tt=312.1
+fine pass around fa=0.50 fb=0.30: 8 combos
+fa=0.45 fb=0.25 fc=0.30  mean_tt=193.2
+fa=0.45 fb=0.30 fc=0.25  mean_tt=196.2
+fa=0.45 fb=0.35 fc=0.20  mean_tt=193.9
+fa=0.50 fb=0.25 fc=0.25  mean_tt=201.1
+fa=0.50 fb=0.35 fc=0.15  mean_tt=197.4
+fa=0.55 fb=0.25 fc=0.20  mean_tt=203.4
+fa=0.55 fb=0.30 fc=0.15  mean_tt=203.1
+fa=0.55 fb=0.35 fc=0.10  mean_tt=202.5
+
+BEST: fa=0.50 fb=0.30 fc=0.20 mean_tt=192.4
+wrote Selfless_routing/reproduce/artifacts/bottleneck_so_grid.csv

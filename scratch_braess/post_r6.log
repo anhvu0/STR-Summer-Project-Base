@@ -1,0 +1,109 @@
+=== 1. production eval rerun + determinism check + decision log Mon Jul 13 06:32:16 AM CDT 2026 ===
+DETERMINISM CHECK: FAIL (artifact differs; diff follows)
+3c3
+< 7000,MAPPO-stoch,384.893,387.812,244,0,1.0,0.0,0,844,552.2
+---
+> 7000,MAPPO-stoch,389.287,391.775,244,0,1.0,0.0,0,854,560.1
+7c7
+< 7001,MAPPO-stoch,388.245,388.775,241,0,1.0,0.0,0,839,529.1
+---
+> 7001,MAPPO-stoch,392.178,392.633,241,0,1.0,0.0,0,888,542.7
+11c11
+< 7002,MAPPO-stoch,392.017,391.204,241,0,1.0,0.0,0,878,528.1
+---
+> 7002,MAPPO-stoch,366.282,364.988,241,0,1.0,0.0,0,860,490.1
+15c15
+< 7003,MAPPO-stoch,399.236,400.367,242,0,1.0,0.0,0,872,595.1
+---
+> 7003,MAPPO-stoch,383.372,383.979,242,0,1.0,0.0,0,841,524.1
+19c19
+< 7004,MAPPO-stoch,405.653,408.833,245,0,1.0,0.0,0,931,640.9
+---
+> 7004,MAPPO-stoch,372.204,375.538,245,0,1.0,0.0,0,816,518.7
+=== 2. R3 sacrifice accounting on production Mon Jul 13 06:34:33 AM CDT 2026 ===
+pooled over 20 seeds, 4859 paired vehicle-trips  [marginal_noskip]
+  harmed (>1s slower than own Dijkstra-dynamic time) :  46.6%   (>30s: 29.7%)
+  mean sacrifice per harmed vehicle                  :   56.4s
+  p95 of the paired delta (positive = harmed)        :  119.0s
+  max sacrifice                                      :  380.0s
+  beneficiaries (>1s faster)                         :  51.5%
+  mean gain per beneficiary                          :  205.9s
+  net fleet gain per vehicle                         :   79.7s
+  altruism efficiency (gain-s per sacrificed-s)      :   4.04
+  Gini (MAPPO)    mean over seeds                    : 0.1017
+  Gini (Dij-dyn)  mean over seeds                    : 0.2188
+wrote Selfless_routing/reproduce/artifacts/braess_sacrifice_marginal_noskip.csv
+=== 3. R6 held-out evals of the 5 seed checkpoints Mon Jul 13 06:34:33 AM CDT 2026 ===
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -76.7s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -79.6s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -78.9s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -81.8s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -78.2s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -81.0s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -78.0s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -80.9s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -79.4s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -82.2s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+=== 4. R4 baselines at nominal demand (spawn 1.5) Mon Jul 13 06:45:44 AM CDT 2026 ===
+  7019         345.8          303.5          428.7          372.3          427.9          424.3
+
+wrote Selfless_routing/reproduce/artifacts/braess_baselines_spawn1.5.csv
+
+=== per-arm summary (tripinfo, all users) ===
+  MAPPO-greedy    : mean   342.2  median   340.6
+  FixedSplit      : mean   301.6  median   302.6
+  RandomSplit     : mean   419.3  median   414.9
+  TollDijkstra    : mean   386.0  median   371.3
+  Dijkstra-static : mean   419.0  median   418.0
+  Dijkstra-dynamic: mean   421.9  median   422.3
+
+=== paired one-sided Wilcoxon (MAPPO faster than arm?) ===
+  MAPPO < FixedSplit      : mean d=  +40.6s  wins 0/20  p=1
+  MAPPO < RandomSplit     : mean d=  -77.1s  wins 20/20  p=9.537e-07
+  MAPPO < TollDijkstra    : mean d=  -43.7s  wins 20/20  p=9.537e-07
+  MAPPO < Dijkstra-static : mean d=  -76.8s  wins 20/20  p=9.537e-07
+  MAPPO < Dijkstra-dynamic: mean d=  -79.7s  wins 20/20  p=9.537e-07
+=== 5. R4 demand sweep Mon Jul 13 06:47:29 AM CDT 2026 ===
+--- spawn 1.2:
+  MAPPO-greedy    : mean   378.2  median   369.3
+  FixedSplit      : mean   320.5  median   321.3
+  RandomSplit     : mean   446.4  median   445.4
+  TollDijkstra    : mean   417.1  median   419.4
+  Dijkstra-static : mean   451.0  median   451.3
+  Dijkstra-dynamic: mean   454.8  median   456.3
+
+--- spawn 1.35:
+  MAPPO-greedy    : mean   365.7  median   356.1
+  FixedSplit      : mean   309.8  median   311.1
+  RandomSplit     : mean   437.8  median   436.4
+  TollDijkstra    : mean   408.5  median   410.5
+  Dijkstra-static : mean   436.1  median   436.1
+  Dijkstra-dynamic: mean   434.5  median   434.9
+
+--- spawn 1.8:
+  MAPPO-greedy    : mean   310.7  median   309.2
+  FixedSplit      : mean   290.8  median   289.6
+  RandomSplit     : mean   393.1  median   389.0
+  TollDijkstra    : mean   347.4  median   343.8
+  Dijkstra-static : mean   387.8  median   387.3
+  Dijkstra-dynamic: mean   388.9  median   387.8
+
+--- spawn 2.1:
+  MAPPO-greedy    : mean   296.3  median   296.6
+  FixedSplit      : mean   284.0  median   282.8
+  RandomSplit     : mean   364.9  median   362.1
+  TollDijkstra    : mean   325.7  median   325.0
+  Dijkstra-static : mean   356.6  median   357.9
+  Dijkstra-dynamic: mean   357.0  median   357.2
+
+post_r6 all done Mon Jul 13 06:54:22 AM CDT 2026

@@ -1,0 +1,570 @@
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '000/iteration_000_trips_s4016.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '000/iteration_000.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (33ms).
+Loading additional-files from '000/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '000/trips_s4016_000.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 616.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.98s
+ Real time factor: 311.583
+ UPS: 64637.329287
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '001/iteration_001_trips_s4016_000.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '001/iteration_001.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (72ms).
+Loading additional-files from '001/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '001/trips_s4016_001.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 652.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.36s
+ Real time factor: 479.06
+ UPS: 97919.177076
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '002/iteration_002_trips_s4016_001.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '002/iteration_002.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (65ms).
+Loading additional-files from '002/../edgedata.add.xml' ... done (4ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '002/trips_s4016_002.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 662.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 2.57s
+ Real time factor: 257.487
+ UPS: 51061.065733
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '003/iteration_003_trips_s4016_002.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '003/iteration_003.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (77ms).
+Loading additional-files from '003/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '003/trips_s4016_003.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 639.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.20s
+ Real time factor: 530.731
+ UPS: 103244.186047
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '004/iteration_004_trips_s4016_003.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '004/iteration_004.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (68ms).
+Loading additional-files from '004/../edgedata.add.xml' ... done (4ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '004/trips_s4016_004.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 656.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.51s
+ Real time factor: 435.591
+ UPS: 88541.168659
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '005/iteration_005_trips_s4016_004.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '005/iteration_005.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (124ms).
+Loading additional-files from '005/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '005/trips_s4016_005.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 638.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 2.34s
+ Real time factor: 272.766
+ UPS: 56957.246687
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '006/iteration_006_trips_s4016_005.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '006/iteration_006.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (34ms).
+Loading additional-files from '006/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '006/trips_s4016_006.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 631.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.30s
+ Real time factor: 485.758
+ UPS: 100170.130870
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '007/iteration_007_trips_s4016_006.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '007/iteration_007.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (80ms).
+Loading additional-files from '007/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '007/trips_s4016_007.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 598.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 3.38s
+ Real time factor: 176.766
+ UPS: 40063.257464
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '008/iteration_008_trips_s4016_007.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '008/iteration_008.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (54ms).
+Loading additional-files from '008/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '008/trips_s4016_008.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 640.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.93s
+ Real time factor: 686.695
+ UPS: 142393.776824
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '009/iteration_009_trips_s4016_008.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '009/iteration_009.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (86ms).
+Loading additional-files from '009/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '009/trips_s4016_009.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 643.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 2.85s
+ Real time factor: 225.852
+ UPS: 48646.645592
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '010/iteration_010_trips_s4016_009.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '010/iteration_010.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (73ms).
+Loading additional-files from '010/../edgedata.add.xml' ... done (4ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '010/trips_s4016_010.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 630.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.90s
+ Real time factor: 332.278
+ UPS: 72658.227848
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '011/iteration_011_trips_s4016_010.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '011/iteration_011.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (69ms).
+Loading additional-files from '011/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '011/trips_s4016_011.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 642.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.70s
+ Real time factor: 378.761
+ UPS: 77192.330383
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '012/iteration_012_trips_s4016_011.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '012/iteration_012.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (39ms).
+Loading additional-files from '012/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '012/trips_s4016_012.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 626.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.81s
+ Real time factor: 770.936
+ UPS: 159828.817734
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '013/iteration_013_trips_s4016_012.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '013/iteration_013.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (73ms).
+Loading additional-files from '013/../edgedata.add.xml' ... done (4ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '013/trips_s4016_013.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 624.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.90s
+ Real time factor: 696.429
+ UPS: 140931.919643
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '014/iteration_014_trips_s4016_013.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '014/iteration_014.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (102ms).
+Loading additional-files from '014/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '014/trips_s4016_014.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Simulation ended at time: 673.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 1.82s
+ Real time factor: 370.391
+ UPS: 75999.449642
+Vehicles:
+ Inserted: 588
+ Running: 0
+ Waiting: 0

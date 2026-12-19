@@ -1,0 +1,120 @@
+seed 7000: frozen base mean 358.05s (live 337.61s, replay delta +20.45s), unfinished=0
+  seed 7000: 500/2160 deviations
+  seed 7000: 1000/2160 deviations
+  seed 7000: 1500/2160 deviations
+  seed 7000: 2000/2160 deviations
+seed 7000: median regret 31.0s | frac>5s 89%
+seed 7001: frozen base mean 357.68s (live 358.53s, replay delta -0.85s), unfinished=0
+  seed 7001: 500/2160 deviations
+  seed 7001: 1000/2160 deviations
+  seed 7001: 1500/2160 deviations
+  seed 7001: 2000/2160 deviations
+seed 7001: median regret 27.0s | frac>5s 80%
+seed 7002: frozen base mean 344.36s (live 337.71s, replay delta +6.65s), unfinished=0
+  seed 7002: 500/2160 deviations
+  seed 7002: 1000/2160 deviations
+  seed 7002: 1500/2160 deviations
+  seed 7002: 2000/2160 deviations
+seed 7002: median regret 32.0s | frac>5s 77%
+seed 7003: frozen base mean 353.34s (live 343.53s, replay delta +9.81s), unfinished=0
+  seed 7003: 500/2160 deviations
+  seed 7003: 1000/2160 deviations
+  seed 7003: 1500/2160 deviations
+  seed 7003: 2000/2160 deviations
+seed 7003: median regret 34.0s | frac>5s 85%
+seed 7004: frozen base mean 340.78s (live 340.44s, replay delta +0.35s), unfinished=0
+  seed 7004: 500/2160 deviations
+  seed 7004: 1000/2160 deviations
+  seed 7004: 1500/2160 deviations
+  seed 7004: 2000/2160 deviations
+seed 7004: median regret 21.0s | frac>5s 78%
+seed 7005: frozen base mean 341.27s (live 338.51s, replay delta +2.77s), unfinished=0
+  seed 7005: 500/2160 deviations
+  seed 7005: 1000/2160 deviations
+  seed 7005: 1500/2160 deviations
+  seed 7005: 2000/2160 deviations
+seed 7005: median regret 23.0s | frac>5s 81%
+seed 7006: frozen base mean 352.43s (live 340.56s, replay delta +11.87s), unfinished=0
+  seed 7006: 500/2160 deviations
+  seed 7006: 1000/2160 deviations
+  seed 7006: 1500/2160 deviations
+  seed 7006: 2000/2160 deviations
+seed 7006: median regret 29.0s | frac>5s 81%
+seed 7007: frozen base mean 357.76s (live 357.16s, replay delta +0.61s), unfinished=0
+  seed 7007: 500/2160 deviations
+  seed 7007: 1000/2160 deviations
+  seed 7007: 1500/2160 deviations
+  seed 7007: 2000/2160 deviations
+seed 7007: median regret 24.0s | frac>5s 77%
+seed 7008: frozen base mean 356.48s (live 336.79s, replay delta +19.69s), unfinished=0
+  seed 7008: 500/2160 deviations
+  seed 7008: 1000/2160 deviations
+  seed 7008: 1500/2160 deviations
+  seed 7008: 2000/2160 deviations
+seed 7008: median regret 28.0s | frac>5s 81%
+seed 7009: frozen base mean 342.87s (live 342.72s, replay delta +0.15s), unfinished=0
+  seed 7009: 500/2160 deviations
+  seed 7009: 1000/2160 deviations
+  seed 7009: 1500/2160 deviations
+  seed 7009: 2000/2160 deviations
+seed 7009: median regret 22.0s | frac>5s 78%
+seed 7010: frozen base mean 361.94s (live 335.91s, replay delta +26.02s), unfinished=0
+  seed 7010: 500/2160 deviations
+  seed 7010: 1000/2160 deviations
+  seed 7010: 1500/2160 deviations
+  seed 7010: 2000/2160 deviations
+seed 7010: median regret 29.0s | frac>5s 81%
+seed 7011: frozen base mean 351.00s (live 342.06s, replay delta +8.94s), unfinished=0
+  seed 7011: 500/2160 deviations
+  seed 7011: 1000/2160 deviations
+  seed 7011: 1500/2160 deviations
+  seed 7011: 2000/2160 deviations
+seed 7011: median regret 24.0s | frac>5s 79%
+seed 7012: frozen base mean 347.89s (live 338.13s, replay delta +9.76s), unfinished=0
+  seed 7012: 500/2160 deviations
+  seed 7012: 1000/2160 deviations
+  seed 7012: 1500/2160 deviations
+  seed 7012: 2000/2160 deviations
+seed 7012: median regret 28.0s | frac>5s 86%
+seed 7013: frozen base mean 340.35s (live 340.54s, replay delta -0.20s), unfinished=0
+  seed 7013: 500/2160 deviations
+  seed 7013: 1000/2160 deviations
+  seed 7013: 1500/2160 deviations
+  seed 7013: 2000/2160 deviations
+seed 7013: median regret 29.0s | frac>5s 75%
+seed 7014: frozen base mean 364.87s (live 352.17s, replay delta +12.70s), unfinished=0
+  seed 7014: 500/2160 deviations
+  seed 7014: 1000/2160 deviations
+  seed 7014: 1500/2160 deviations
+  seed 7014: 2000/2160 deviations
+seed 7014: median regret 25.0s | frac>5s 80%
+seed 7015: frozen base mean 354.01s (live 356.27s, replay delta -2.26s), unfinished=0
+  seed 7015: 500/2160 deviations
+  seed 7015: 1000/2160 deviations
+  seed 7015: 1500/2160 deviations
+  seed 7015: 2000/2160 deviations
+seed 7015: median regret 22.0s | frac>5s 82%
+seed 7016: frozen base mean 342.18s (live 346.23s, replay delta -4.05s), unfinished=0
+  seed 7016: 500/2160 deviations
+  seed 7016: 1000/2160 deviations
+  seed 7016: 1500/2160 deviations
+  seed 7016: 2000/2160 deviations
+seed 7016: median regret 22.0s | frac>5s 77%
+seed 7017: frozen base mean 363.64s (live 325.60s, replay delta +38.04s), unfinished=0
+  seed 7017: 500/2160 deviations
+  seed 7017: 1000/2160 deviations
+  seed 7017: 1500/2160 deviations
+  seed 7017: 2000/2160 deviations
+seed 7017: median regret 37.0s | frac>5s 86%
+seed 7018: frozen base mean 359.39s (live 328.22s, replay delta +31.16s), unfinished=0
+  seed 7018: 500/2160 deviations
+  seed 7018: 1000/2160 deviations
+  seed 7018: 1500/2160 deviations
+  seed 7018: 2000/2160 deviations
+seed 7018: median regret 27.0s | frac>5s 85%
+seed 7019: frozen base mean 343.54s (live 345.84s, replay delta -2.30s), unfinished=0
+  seed 7019: 500/2160 deviations
+  seed 7019: 1000/2160 deviations
+  seed 7019: 1500/2160 deviations
+  seed 7019: 2000/2160 deviations
+seed 7019: median regret 27.0s | frac>5s 81%

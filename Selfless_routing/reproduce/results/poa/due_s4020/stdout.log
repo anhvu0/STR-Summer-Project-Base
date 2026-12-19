@@ -1,0 +1,169 @@
+> Executing step 0
+>> Running router on /home/anh/Code/STR/STR-Summer-Project-Base/Selfless_routing/reproduce/results/poa/trips_s4020.trips.xml
+>>> Begin time: 2026-07-12 18:53:40.696516
+>>> End time: 2026-07-12 18:53:41.121969
+>>> Duration: 0:00:00.425453
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:41.122004
+>>> End time: 2026-07-12 18:53:42.810974
+>>> Duration: 0:00:01.688970
+<<
+< Step 0 ended (duration: 0:00:02.114517)
+------------------
+
+> Executing step 1
+>> Running router on 000/trips_s4020_000.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:53:42.814136
+>>> End time: 2026-07-12 18:53:43.353109
+>>> Duration: 0:00:00.538973
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:43.353148
+>>> End time: 2026-07-12 18:53:47.091978
+>>> Duration: 0:00:03.738830
+<<
+< Step 1 ended (duration: 0:00:04.277913)
+------------------
+
+> Executing step 2
+>> Running router on 001/trips_s4020_001.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:53:47.094093
+>>> End time: 2026-07-12 18:53:47.465835
+>>> Duration: 0:00:00.371742
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:47.465868
+>>> End time: 2026-07-12 18:53:50.630957
+>>> Duration: 0:00:03.165089
+<<
+< Step 2 ended (duration: 0:00:03.536924)
+------------------
+
+> Executing step 3
+>> Running router on 002/trips_s4020_002.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:53:50.636119
+>>> End time: 2026-07-12 18:53:51.036275
+>>> Duration: 0:00:00.400156
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:51.036316
+>>> End time: 2026-07-12 18:53:53.586990
+>>> Duration: 0:00:02.550674
+<<
+< Step 3 ended (duration: 0:00:02.950936)
+------------------
+
+> Executing step 4
+>> Running router on 003/trips_s4020_003.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:53:53.589133
+>>> End time: 2026-07-12 18:53:54.032936
+>>> Duration: 0:00:00.443803
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:54.032975
+>>> End time: 2026-07-12 18:53:57.174987
+>>> Duration: 0:00:03.142012
+<<
+< Step 4 ended (duration: 0:00:03.585912)
+------------------
+
+> Executing step 5
+>> Running router on 004/trips_s4020_004.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:53:57.180088
+>>> End time: 2026-07-12 18:53:57.633508
+>>> Duration: 0:00:00.453420
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:53:57.633545
+>>> End time: 2026-07-12 18:54:00.575540
+>>> Duration: 0:00:02.941995
+<<
+< Step 5 ended (duration: 0:00:03.395515)
+------------------
+
+> Executing step 6
+>> Running router on 005/trips_s4020_005.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:00.578542
+>>> End time: 2026-07-12 18:54:01.217060
+>>> Duration: 0:00:00.638518
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:01.217096
+>>> End time: 2026-07-12 18:54:04.708863
+>>> Duration: 0:00:03.491767
+<<
+< Step 6 ended (duration: 0:00:04.130411)
+------------------
+
+> Executing step 7
+>> Running router on 006/trips_s4020_006.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:04.712100
+>>> End time: 2026-07-12 18:54:05.304096
+>>> Duration: 0:00:00.591996
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:05.304129
+>>> End time: 2026-07-12 18:54:07.496248
+>>> Duration: 0:00:02.192119
+<<
+< Step 7 ended (duration: 0:00:02.784211)
+------------------
+
+> Executing step 8
+>> Running router on 007/trips_s4020_007.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:07.498142
+>>> End time: 2026-07-12 18:54:07.992035
+>>> Duration: 0:00:00.493893
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:07.992070
+>>> End time: 2026-07-12 18:54:09.767485
+>>> Duration: 0:00:01.775415
+<<
+< Step 8 ended (duration: 0:00:02.269397)
+------------------
+
+> Executing step 9
+>> Running router on 008/trips_s4020_008.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:09.769385
+>>> End time: 2026-07-12 18:54:10.256387
+>>> Duration: 0:00:00.487002
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:10.256425
+>>> End time: 2026-07-12 18:54:12.932068
+>>> Duration: 0:00:02.675643
+<<
+< Step 9 ended (duration: 0:00:03.162746)
+------------------
+
+> Executing step 10
+>> Running router on 009/trips_s4020_009.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:12.940564
+>>> End time: 2026-07-12 18:54:13.205037
+>>> Duration: 0:00:00.264473
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:13.205071
+>>> End time: 2026-07-12 18:54:14.792774
+>>> Duration: 0:00:01.587703
+<<
+< Step 10 ended (duration: 0:00:01.852274)
+------------------
+
+> Executing step 11
+>> Running router on 010/trips_s4020_010.rou.alt.xml.gz
+>>> Begin time: 2026-07-12 18:54:14.800088
+>>> End time: 2026-07-12 18:54:15.350060
+>>> Duration: 0:00:00.549972
+<<
+>> Running simulation
+>>> Begin time: 2026-07-12 18:54:15.350094
+>>> End time: 2026-07-12 18:54:19.792993
+>>> Duration: 0:00:04.442899
+<<
+< Step 11 ended (duration: 0:00:04.992971)
+------------------
+
+dua-iterate ended (duration: 0:00:39.101703)

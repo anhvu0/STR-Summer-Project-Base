@@ -1,0 +1,1181 @@
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '000/iteration_000_trips_s4011.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '000/iteration_000.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (107ms).
+Loading additional-files from '000/../edgedata.add.xml' ... done (7ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '000/trips_s4011_000.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '151'; waited too long (jam), lane='420598339#0_3', time=423.00.
+Warning: Vehicle '151' ends teleporting on edge '420598366#0', time=423.00.
+Warning: Teleporting vehicle '263'; waited too long (yield), lane='396444294#3_0', time=428.00.
+Warning: Vehicle '263' ends teleporting on edge '420598366#4', time=428.00.
+Warning: Teleporting vehicle '349'; waited too long (yield), lane='420598332#0_3', time=430.00.
+Warning: Vehicle '349' ends teleporting on edge '630828583#0', time=430.00.
+Warning: Teleporting vehicle '239'; waited too long (yield), lane='963567033#0_0', time=441.00.
+Warning: Teleporting vehicle '152'; waited too long (yield), lane='420598366#0_3', time=443.00.
+Warning: Vehicle '152' ends teleporting on edge '420598366#4', time=443.00.
+Warning: Teleporting vehicle '78'; waited too long (jam), lane='465098290#0_2', time=445.00.
+Warning: Vehicle '78' ends teleporting on edge '420598339#0', time=445.00.
+Warning: Teleporting vehicle '290'; waited too long (yield), lane='156994969#0_2', time=447.00.
+Warning: Teleporting vehicle '295'; waited too long (yield), lane='156994961#4_0', time=489.00.
+Warning: Vehicle '239' ends teleporting on edge '420598366#0', time=492.00.
+Warning: Teleporting vehicle '401'; waited too long (yield), lane='963575585#0_0', time=498.00.
+Warning: Vehicle '290' ends teleporting on edge '420598366#0', time=498.00.
+Warning: Vehicle '295' ends teleporting on edge '156994969#0', time=511.00.
+Warning: Teleporting vehicle '407'; waited too long (jam), lane='420598333#0_2', time=528.00.
+Warning: Vehicle '401' ends teleporting on edge '420598333#0', time=528.00.
+Warning: Vehicle '407' ends teleporting on edge '156994969#0', time=532.00.
+Warning: Teleporting vehicle '341'; waited too long (jam), lane='194923795#0_0', time=544.00.
+Warning: Teleporting vehicle '328'; waited too long (yield), lane='420598349#0_2', time=545.00.
+Warning: Teleporting vehicle '377'; waited too long (jam), lane='420598335#0_2', time=552.00.
+Warning: Vehicle '377' ends teleporting on edge '420598349#0', time=554.00.
+Warning: Teleporting vehicle '567'; waited too long (yield), lane='420598356#0_2', time=564.00.
+Warning: Teleporting vehicle '129'; waited too long (yield), lane='420598335#0_0', time=575.00.
+Warning: Vehicle '341' ends teleporting on edge '420598335#0', time=575.00.
+Warning: Teleporting vehicle '106'; waited too long (jam), lane=':4205565518_0_0', time=584.00.
+Warning: Teleporting vehicle '590'; waited too long (yield), lane='420598356#0_0', time=587.00.
+Warning: Vehicle '129' ends teleporting on edge '420598349#0', time=591.00.
+Warning: Teleporting vehicle '411'; waited too long (jam), lane='420598335#0_0', time=596.00.
+Warning: Vehicle '411' ends teleporting on edge '420598349#0', time=596.00.
+Warning: Vehicle '328' ends teleporting on edge '465098290#0', time=597.00.
+Warning: Vehicle '106' ends teleporting on edge '420598335#0', time=597.00.
+Warning: Vehicle '567' ends teleporting on edge '420598349#0', time=599.00.
+Warning: Vehicle '590' ends teleporting on edge '465098271#0', time=604.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='5672450#6_0', time=611.00.
+Warning: Vehicle '93' ends teleporting on edge '420598349#0', time=625.00.
+Warning: Teleporting vehicle '270'; waited too long (yield), lane='396444294#3_0', time=747.00.
+Warning: Vehicle '270' ends teleporting on edge '420598366#4', time=747.00.
+Warning: Teleporting vehicle '25'; waited too long (jam), lane='420598339#0_3', time=1027.00.
+Warning: Vehicle '25' ends teleporting on edge '420598366#0', time=1029.00.
+Warning: Teleporting vehicle '109'; waited too long (wrong lane), lane='420598339#0_2', time=1050.00.
+Warning: Vehicle '109' ends teleporting on edge '384178812#0', time=1050.00.
+Warning: Teleporting vehicle '374'; waited too long (yield), lane='396444294#3_0', time=1104.00.
+Warning: Vehicle '374' ends teleporting on edge '420598366#4', time=1104.00.
+Warning: Teleporting vehicle '177'; waited too long (yield), lane='420598366#0_3', time=1228.00.
+Warning: Vehicle '177' ends teleporting on edge '420598366#4', time=1228.00.
+Warning: Teleporting vehicle '231'; waited too long (jam), lane='420598332#0_3', time=1234.00.
+Warning: Vehicle '231' ends teleporting on edge '630828583#0', time=1234.00.
+Warning: Teleporting vehicle '460'; waited too long (jam), lane='420598339#0_3', time=1272.00.
+Warning: Vehicle '460' ends teleporting on edge '420598366#0', time=1272.00.
+Simulation ended at time: 1666.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 12.61s
+ Real time factor: 132.17
+ UPS: 30882.824276
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 26 (Jam: 10, Yield: 15, Wrong Lane: 1)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '001/iteration_001_trips_s4011_000.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '001/iteration_001.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (107ms).
+Loading additional-files from '001/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '001/trips_s4011_001.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '185'; waited too long (yield), lane='420598366#0_3', time=446.00.
+Warning: Vehicle '185' ends teleporting on edge '420598366#4', time=446.00.
+Warning: Teleporting vehicle '78'; waited too long (jam), lane='420598339#0_3', time=469.00.
+Warning: Vehicle '78' ends teleporting on edge '420598366#0', time=469.00.
+Warning: Teleporting vehicle '374'; waited too long (jam), lane='396444294#3_0', time=479.00.
+Warning: Vehicle '374' ends teleporting on edge '420598366#4', time=479.00.
+Warning: Teleporting vehicle '184'; waited too long (yield), lane='1312939984#3_0', time=492.00.
+Warning: Vehicle '184' ends teleporting on edge '127693383#0', time=492.00.
+Warning: Teleporting vehicle '81'; waited too long (yield), lane='156994969#0_2', time=560.00.
+Warning: Vehicle '81' ends teleporting on edge '465098290#0', time=560.00.
+Warning: Teleporting vehicle '353'; waited too long (yield), lane='420598366#0_3', time=750.00.
+Warning: Vehicle '353' ends teleporting on edge '420598366#4', time=750.00.
+Warning: Teleporting vehicle '176'; waited too long (jam), lane=':42435624_6_3', time=766.00.
+Warning: Vehicle '176' ends teleporting on edge '420598366#0', time=766.00.
+Warning: Teleporting vehicle '321'; waited too long (yield), lane='420598339#0_3', time=780.00.
+Warning: Vehicle '321' ends teleporting on edge '420598366#0', time=780.00.
+Warning: Teleporting vehicle '431'; waited too long (yield), lane='1312939984#3_0', time=797.00.
+Warning: Vehicle '431' ends teleporting on edge '127693383#0', time=797.00.
+Warning: Teleporting vehicle '267'; waited too long (yield), lane='630828583#0_3', time=824.00.
+Warning: Vehicle '267' ends teleporting on edge '127693383#0', time=824.00.
+Warning: Teleporting vehicle '508'; waited too long (jam), lane=':42435629_3_3', time=841.00.
+Warning: Vehicle '508' ends teleporting on edge '630828583#0', time=841.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='156994969#0_2', time=865.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=865.00.
+Warning: Teleporting vehicle '30'; waited too long (jam), lane=':42427427_5_0', time=895.00.
+Warning: Vehicle '30' ends teleporting on edge '396444294#15', time=895.00.
+Warning: Teleporting vehicle '565'; waited too long (jam), lane='420598366#0_3', time=1010.00.
+Warning: Vehicle '565' ends teleporting on edge '420598366#4', time=1010.00.
+Warning: Teleporting vehicle '456'; waited too long (jam), lane='630828583#0_3', time=1048.00.
+Warning: Vehicle '456' ends teleporting on edge '127693383#0', time=1048.00.
+Simulation ended at time: 1589.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 11.86s
+ Real time factor: 134.025
+ UPS: 29260.880567
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 15 (Jam: 7, Yield: 8)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '002/iteration_002_trips_s4011_001.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '002/iteration_002.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (33ms).
+Loading additional-files from '002/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '002/trips_s4011_002.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '223'; waited too long (yield), lane='1312939984#3_0', time=402.00.
+Warning: Vehicle '223' ends teleporting on edge '127693383#0', time=402.00.
+Warning: Teleporting vehicle '285'; waited too long (jam), lane='420598339#0_3', time=455.00.
+Warning: Vehicle '285' ends teleporting on edge '420598366#0', time=455.00.
+Warning: Teleporting vehicle '154'; waited too long (yield), lane='420598366#0_3', time=478.00.
+Warning: Vehicle '154' ends teleporting on edge '420598366#4', time=478.00.
+Warning: Teleporting vehicle '273'; waited too long (yield), lane='156994969#0_2', time=480.00.
+Warning: Teleporting vehicle '303'; waited too long (jam), lane='396444294#3_0', time=494.00.
+Warning: Vehicle '303' ends teleporting on edge '420598366#4', time=494.00.
+Warning: Vehicle '273' ends teleporting on edge '420598339#0', time=506.00.
+Warning: Teleporting vehicle '399'; waited too long (yield), lane='630828583#0_3', time=524.00.
+Warning: Vehicle '399' ends teleporting on edge '127693383#0', time=524.00.
+Warning: Teleporting vehicle '207'; waited too long (jam), lane='420598332#0_3', time=540.00.
+Warning: Vehicle '207' ends teleporting on edge '630828583#0', time=540.00.
+Warning: Teleporting vehicle '238'; waited too long (jam), lane='630828583#0_3', time=561.00.
+Warning: Vehicle '238' ends teleporting on edge '127693383#0', time=561.00.
+Warning: Teleporting vehicle '390'; waited too long (jam), lane='420598339#0_3', time=566.00.
+Warning: Vehicle '390' ends teleporting on edge '420598366#0', time=566.00.
+Warning: Teleporting vehicle '254'; waited too long (jam), lane='1312939984#3_0', time=770.00.
+Warning: Vehicle '254' ends teleporting on edge '127693383#0', time=770.00.
+Warning: Teleporting vehicle '81'; waited too long (wrong lane), lane='420598339#0_2', time=852.00.
+Warning: Vehicle '81' ends teleporting on edge '384178812#0', time=852.00.
+Warning: Teleporting vehicle '270'; waited too long (jam), lane='396444294#3_0', time=859.00.
+Warning: Vehicle '270' ends teleporting on edge '420598366#4', time=859.00.
+Warning: Teleporting vehicle '267'; waited too long (yield), lane='630828583#0_3', time=873.00.
+Warning: Vehicle '267' ends teleporting on edge '127693383#0', time=873.00.
+Warning: Teleporting vehicle '113'; waited too long (jam), lane=':42435624_11_1', time=881.00.
+Warning: Teleporting vehicle '593'; waited too long (jam), lane=':42435624_11_0', time=881.00.
+Warning: Teleporting vehicle '165'; waited too long (jam), lane='420598332#0_3', time=881.00.
+Warning: Vehicle '165' ends teleporting on edge '630828583#0', time=881.00.
+Warning: Vehicle '113' ends teleporting on edge '420598407#0', time=881.00.
+Warning: Vehicle '593' ends teleporting on edge '420598407#0', time=881.00.
+Warning: Teleporting vehicle '283'; waited too long (jam), lane='420598366#0_3', time=897.00.
+Warning: Vehicle '283' ends teleporting on edge '420598366#4', time=897.00.
+Warning: Teleporting vehicle '597'; waited too long (jam), lane=':42434271_5_0', time=914.00.
+Warning: Vehicle '597' ends teleporting on edge '465098290#0', time=914.00.
+Warning: Teleporting vehicle '240'; waited too long (yield), lane='420598339#0_3', time=931.00.
+Warning: Vehicle '240' ends teleporting on edge '420598366#0', time=931.00.
+Warning: Teleporting vehicle '206'; waited too long (jam), lane='127693383#0_3', time=950.00.
+Warning: Vehicle '206' ends teleporting on edge '127693383#3', time=950.00.
+Warning: Teleporting vehicle '212'; waited too long (jam), lane='127693383#0_3', time=966.00.
+Warning: Vehicle '212' ends teleporting on edge '127693383#3', time=966.00.
+Warning: Teleporting vehicle '109'; waited too long (yield), lane='156994969#0_2', time=1036.00.
+Warning: Vehicle '109' ends teleporting on edge '465098290#0', time=1036.00.
+Warning: Teleporting vehicle '388'; waited too long (jam), lane='630828583#0_3', time=1065.00.
+Warning: Vehicle '388' ends teleporting on edge '127693383#0', time=1065.00.
+Warning: Teleporting vehicle '170'; waited too long (yield), lane='1312939984#3_0', time=1075.00.
+Warning: Vehicle '170' ends teleporting on edge '127693383#0', time=1075.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=1165.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=1165.00.
+Simulation ended at time: 1611.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 10.98s
+ Real time factor: 146.668
+ UPS: 32770.211216
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 25 (Jam: 15, Yield: 9, Wrong Lane: 1)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '003/iteration_003_trips_s4011_002.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '003/iteration_003.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (141ms).
+Loading additional-files from '003/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '003/trips_s4011_003.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '374'; waited too long (yield), lane='396444294#3_0', time=449.00.
+Warning: Vehicle '374' ends teleporting on edge '420598366#4', time=449.00.
+Warning: Teleporting vehicle '301'; waited too long (jam), lane='420598366#0_3', time=485.00.
+Warning: Vehicle '301' ends teleporting on edge '420598366#4', time=485.00.
+Warning: Teleporting vehicle '56'; waited too long (yield), lane='156994969#0_2', time=486.00.
+Warning: Teleporting vehicle '200'; waited too long (jam), lane='420598339#0_3', time=496.00.
+Warning: Vehicle '200' ends teleporting on edge '420598366#0', time=496.00.
+Warning: Teleporting vehicle '215'; waited too long (jam), lane='465098290#0_2', time=507.00.
+Warning: Teleporting vehicle '168'; waited too long (jam), lane='465098290#0_2', time=512.00.
+Warning: Vehicle '168' ends teleporting on edge '420598339#0', time=514.00.
+Warning: Vehicle '215' ends teleporting on edge '420598339#0', time=529.00.
+Warning: Vehicle '56' ends teleporting on edge '420598339#0', time=536.00.
+Warning: Teleporting vehicle '184'; waited too long (yield), lane='1312939984#3_0', time=538.00.
+Warning: Vehicle '184' ends teleporting on edge '127693383#0', time=538.00.
+Warning: Teleporting vehicle '267'; waited too long (jam), lane='420598332#0_3', time=563.00.
+Warning: Vehicle '267' ends teleporting on edge '630828583#0', time=563.00.
+Warning: Teleporting vehicle '136'; waited too long (jam), lane=':42435624_2_0', time=638.00.
+Warning: Vehicle '136' ends teleporting on edge '384178812#0', time=638.00.
+Warning: Teleporting vehicle '337'; waited too long (jam), lane='420598366#0_3', time=790.00.
+Warning: Vehicle '337' ends teleporting on edge '420598366#4', time=790.00.
+Warning: Teleporting vehicle '436'; waited too long (jam), lane='156994969#0_2', time=791.00.
+Warning: Vehicle '436' ends teleporting on edge '465098290#0', time=795.00.
+Warning: Teleporting vehicle '274'; waited too long (jam), lane='420598339#0_3', time=801.00.
+Warning: Vehicle '274' ends teleporting on edge '420598366#0', time=801.00.
+Simulation ended at time: 1579.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 11.84s
+ Real time factor: 133.316
+ UPS: 29933.721716
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 12 (Jam: 9, Yield: 3)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '004/iteration_004_trips_s4011_003.duarcfg']
+Warning: No interval matches passed time=206.58 in edge '813970417#0'.
+ Using edge's length / max speed.
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '004/iteration_004.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (106ms).
+Loading additional-files from '004/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '004/trips_s4011_004.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '208'; waited too long (jam), lane='396444294#3_0', time=407.00.
+Warning: Vehicle '208' ends teleporting on edge '420598366#4', time=407.00.
+Warning: Teleporting vehicle '229'; waited too long (jam), lane='420598366#0_3', time=444.00.
+Warning: Vehicle '229' ends teleporting on edge '420598366#4', time=444.00.
+Warning: Teleporting vehicle '274'; waited too long (yield), lane='420598339#0_3', time=448.00.
+Warning: Vehicle '274' ends teleporting on edge '420598366#0', time=448.00.
+Warning: Teleporting vehicle '273'; waited too long (yield), lane='156994969#0_2', time=465.00.
+Warning: Vehicle '273' ends teleporting on edge '420598366#0', time=516.00.
+Warning: Teleporting vehicle '420'; waited too long (jam), lane=':42435624_11_0', time=520.00.
+Warning: Vehicle '420' ends teleporting on edge '420598407#0', time=520.00.
+Warning: Teleporting vehicle '89'; waited too long (jam), lane=':42435624_11_1', time=525.00.
+Warning: Vehicle '89' ends teleporting on edge '420598407#0', time=525.00.
+Warning: Teleporting vehicle '143'; waited too long (jam), lane=':42435624_2_1', time=544.00.
+Warning: Vehicle '143' ends teleporting on edge '384178812#0', time=544.00.
+Warning: Teleporting vehicle '423'; waited too long (yield), lane='156994969#0_1', time=581.00.
+Warning: Teleporting vehicle '563'; waited too long (yield), lane='156994961#4_0', time=583.00.
+Warning: Teleporting vehicle '373'; waited too long (jam), lane='156994969#0_1', time=587.00.
+Warning: Vehicle '373' ends teleporting on edge '465098290#0', time=587.00.
+Warning: Vehicle '563' ends teleporting on edge '156994969#0', time=588.00.
+Warning: Teleporting vehicle '449'; waited too long (yield), lane='420598333#0_1', time=594.00.
+Warning: Vehicle '449' ends teleporting on edge '156994969#0', time=596.00.
+Warning: Teleporting vehicle '344'; waited too long (yield), lane='630828583#0_3', time=597.00.
+Warning: Vehicle '344' ends teleporting on edge '127693383#0', time=597.00.
+Warning: Teleporting vehicle '224'; waited too long (yield), lane='420598332#0_3', time=608.00.
+Warning: Vehicle '224' ends teleporting on edge '630828583#0', time=608.00.
+Warning: Vehicle '423' ends teleporting on edge '420598339#0', time=620.00.
+Warning: Teleporting vehicle '582'; waited too long (yield), lane='420598349#0_0', time=669.00.
+Warning: Vehicle '582' ends teleporting on edge '156994969#0', time=708.00.
+Warning: Teleporting vehicle '343'; waited too long (jam), lane='156994969#0_2', time=771.00.
+Warning: Vehicle '343' ends teleporting on edge '465098290#0', time=771.00.
+Warning: Teleporting vehicle '306'; waited too long (yield), lane='396444294#3_0', time=913.00.
+Warning: Vehicle '306' ends teleporting on edge '420598366#4', time=913.00.
+Warning: Teleporting vehicle '175'; waited too long (jam), lane='420598366#0_3', time=929.00.
+Warning: Vehicle '175' ends teleporting on edge '420598366#4', time=929.00.
+Warning: Teleporting vehicle '553'; waited too long (yield), lane='1312939984#3_0', time=950.00.
+Warning: Vehicle '553' ends teleporting on edge '127693383#0', time=950.00.
+Warning: Teleporting vehicle '292'; waited too long (jam), lane='420598339#0_3', time=1010.00.
+Warning: Vehicle '292' ends teleporting on edge '420598366#0', time=1010.00.
+Warning: Teleporting vehicle '407'; waited too long (jam), lane='630828583#0_3', time=1014.00.
+Warning: Vehicle '407' ends teleporting on edge '127693383#0', time=1014.00.
+Warning: Teleporting vehicle '185'; waited too long (yield), lane='420598332#0_3', time=1024.00.
+Warning: Vehicle '185' ends teleporting on edge '630828583#0', time=1024.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='156994969#0_2', time=1134.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=1134.00.
+Simulation ended at time: 1656.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 12.27s
+ Real time factor: 135.007
+ UPS: 28236.344367
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 22 (Jam: 10, Yield: 12)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '005/iteration_005_trips_s4011_004.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '005/iteration_005.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (130ms).
+Loading additional-files from '005/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '005/trips_s4011_005.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=458.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=458.00.
+Warning: Teleporting vehicle '78'; waited too long (jam), lane='420598339#0_3', time=470.00.
+Warning: Vehicle '78' ends teleporting on edge '420598366#0', time=470.00.
+Warning: Teleporting vehicle '364'; waited too long (jam), lane='420598366#0_3', time=476.00.
+Warning: Vehicle '364' ends teleporting on edge '420598366#4', time=476.00.
+Warning: Teleporting vehicle '360'; waited too long (yield), lane='1312939984#3_0', time=495.00.
+Warning: Vehicle '360' ends teleporting on edge '127693383#0', time=495.00.
+Warning: Teleporting vehicle '176'; waited too long (jam), lane='630828583#0_3', time=539.00.
+Warning: Vehicle '176' ends teleporting on edge '127693383#0', time=539.00.
+Warning: Teleporting vehicle '459'; waited too long (jam), lane='420598332#0_3', time=549.00.
+Warning: Vehicle '459' ends teleporting on edge '630828583#0', time=549.00.
+Warning: Teleporting vehicle '214'; waited too long (yield), lane='226041041#0_0', time=630.00.
+Warning: Vehicle '214' ends teleporting on edge '226041042#0', time=630.00.
+Warning: Teleporting vehicle '120'; waited too long (yield), lane='156994955#0_0', time=646.00.
+Warning: Vehicle '120' ends teleporting on edge '226041042#0', time=646.00.
+Warning: Teleporting vehicle '498'; waited too long (yield), lane='939613200#0_0', time=726.00.
+Warning: Vehicle '498' ends teleporting on edge '939613202#0', time=726.00.
+Warning: Teleporting vehicle '435'; waited too long (jam), lane=':42434285_1_0', time=737.00.
+Warning: Vehicle '435' ends teleporting on edge '46490540#0', time=737.00.
+Warning: Teleporting vehicle '109'; waited too long (yield), lane='156994969#0_2', time=740.00.
+Warning: Vehicle '109' ends teleporting on edge '465098290#0', time=740.00.
+Warning: Teleporting vehicle '399'; waited too long (jam), lane='630828583#0_3', time=750.00.
+Warning: Vehicle '399' ends teleporting on edge '127693383#0', time=750.00.
+Warning: Teleporting vehicle '554'; waited too long (yield), lane='396444294#3_0', time=765.00.
+Warning: Vehicle '554' ends teleporting on edge '420598366#4', time=765.00.
+Warning: Teleporting vehicle '388'; waited too long (yield), lane='420598339#0_3', time=774.00.
+Warning: Vehicle '388' ends teleporting on edge '420598366#0', time=774.00.
+Warning: Teleporting vehicle '516'; waited too long (yield), lane='939613200#0_0', time=1033.00.
+Warning: Vehicle '516' ends teleporting on edge '939613202#0', time=1033.00.
+Simulation ended at time: 1576.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 9.46s
+ Real time factor: 166.526
+ UPS: 37647.295013
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 15 (Jam: 6, Yield: 9)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '006/iteration_006_trips_s4011_005.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '006/iteration_006.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (83ms).
+Loading additional-files from '006/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '006/trips_s4011_006.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '335'; waited too long (yield), lane='420598339#0_3', time=436.00.
+Warning: Vehicle '335' ends teleporting on edge '420598366#0', time=436.00.
+Warning: Teleporting vehicle '45'; waited too long (yield), lane='420598366#0_3', time=448.00.
+Warning: Vehicle '45' ends teleporting on edge '420598366#4', time=448.00.
+Warning: Teleporting vehicle '217'; waited too long (jam), lane=':42435624_6_3', time=475.00.
+Warning: Vehicle '217' ends teleporting on edge '420598366#0', time=475.00.
+Warning: Teleporting vehicle '30'; waited too long (jam), lane=':42435624_11_0', time=494.00.
+Warning: Vehicle '30' ends teleporting on edge '420598407#0', time=494.00.
+Warning: Teleporting vehicle '360'; waited too long (jam), lane=':42435624_11_1', time=497.00.
+Warning: Vehicle '360' ends teleporting on edge '420598407#0', time=497.00.
+Warning: Teleporting vehicle '355'; waited too long (yield), lane='156994969#0_2', time=534.00.
+Warning: Vehicle '355' ends teleporting on edge '420598339#0', time=560.00.
+Warning: Teleporting vehicle '356'; waited too long (yield), lane='156994961#4_0', time=571.00.
+Warning: Teleporting vehicle '277'; waited too long (jam), lane=':42435624_6_1', time=573.00.
+Warning: Vehicle '277' ends teleporting on edge '420598366#0', time=573.00.
+Warning: Teleporting vehicle '280'; waited too long (jam), lane='420598339#0_1', time=575.00.
+Warning: Vehicle '280' ends teleporting on edge '420598366#0', time=575.00.
+Warning: Teleporting vehicle '247'; waited too long (jam), lane='420598339#0_1', time=576.00.
+Warning: Vehicle '247' ends teleporting on edge '420598366#0', time=576.00.
+Warning: Teleporting vehicle '406'; waited too long (jam), lane=':42435624_6_0', time=577.00.
+Warning: Vehicle '406' ends teleporting on edge '420598366#0', time=577.00.
+Warning: Teleporting vehicle '415'; waited too long (jam), lane='156994969#0_1', time=578.00.
+Warning: Teleporting vehicle '597'; waited too long (jam), lane=':4205565533_0_1', time=581.00.
+Warning: Teleporting vehicle '598'; waited too long (yield), lane='963567033#0_0', time=581.00.
+Warning: Teleporting vehicle '165'; waited too long (jam), lane='420598366#0_3', time=582.00.
+Warning: Vehicle '165' ends teleporting on edge '420598366#4', time=582.00.
+Warning: Teleporting vehicle '333'; waited too long (yield), lane='156994969#0_1', time=585.00.
+Warning: Vehicle '333' ends teleporting on edge '465098290#0', time=585.00.
+Warning: Vehicle '356' ends teleporting on edge '156994969#0', time=586.00.
+Warning: Vehicle '597' ends teleporting on edge '420598339#0', time=586.00.
+Warning: Teleporting vehicle '472'; waited too long (yield), lane='420598333#0_1', time=588.00.
+Warning: Vehicle '415' ends teleporting on edge '465098290#0', time=591.00.
+Warning: Vehicle '598' ends teleporting on edge '465098290#0', time=592.00.
+Warning: Teleporting vehicle '366'; waited too long (jam), lane='420598333#0_0', time=593.00.
+Warning: Vehicle '366' ends teleporting on edge '156994969#0', time=600.00.
+Warning: Vehicle '472' ends teleporting on edge '156994969#0', time=600.00.
+Warning: Teleporting vehicle '463'; waited too long (jam), lane='420598349#0_1', time=638.00.
+Warning: Vehicle '463' ends teleporting on edge '465098290#0', time=696.00.
+Warning: Teleporting vehicle '286'; waited too long (yield), lane='420598339#0_3', time=923.00.
+Warning: Vehicle '286' ends teleporting on edge '420598366#0', time=923.00.
+Warning: Teleporting vehicle '205'; waited too long (yield), lane='420598332#0_3', time=950.00.
+Warning: Vehicle '205' ends teleporting on edge '630828583#0', time=950.00.
+Warning: Teleporting vehicle '401'; waited too long (yield), lane='420598366#0_3', time=961.00.
+Warning: Vehicle '401' ends teleporting on edge '420598366#4', time=961.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='156994969#0_2', time=1092.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=1092.00.
+Simulation ended at time: 1598.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 8.55s
+ Real time factor: 186.813
+ UPS: 41644.727613
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 23 (Jam: 12, Yield: 11)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '007/iteration_007_trips_s4011_006.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '007/iteration_007.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (124ms).
+Loading additional-files from '007/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '007/trips_s4011_007.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '220'; waited too long (yield), lane='156994969#0_2', time=447.00.
+Warning: Teleporting vehicle '185'; waited too long (yield), lane='420598366#0_3', time=449.00.
+Warning: Vehicle '185' ends teleporting on edge '420598366#4', time=449.00.
+Warning: Teleporting vehicle '78'; waited too long (yield), lane='420598339#0_3', time=468.00.
+Warning: Vehicle '78' ends teleporting on edge '420598366#0', time=468.00.
+Warning: Teleporting vehicle '267'; waited too long (yield), lane='420598332#0_3', time=469.00.
+Warning: Vehicle '267' ends teleporting on edge '630828583#0', time=469.00.
+Warning: Vehicle '220' ends teleporting on edge '420598339#0', time=473.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=481.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=481.00.
+Warning: Teleporting vehicle '274'; waited too long (jam), lane=':4205565533_0_3', time=514.00.
+Warning: Vehicle '274' ends teleporting on edge '420598339#0', time=514.00.
+Warning: Teleporting vehicle '271'; waited too long (yield), lane='1312939984#3_0', time=528.00.
+Warning: Vehicle '271' ends teleporting on edge '127693383#0', time=528.00.
+Warning: Teleporting vehicle '231'; waited too long (yield), lane='630828583#0_3', time=572.00.
+Warning: Vehicle '231' ends teleporting on edge '127693383#0', time=572.00.
+Warning: Teleporting vehicle '472'; waited too long (yield), lane='156994961#4_0', time=592.00.
+Warning: Vehicle '472' ends teleporting on edge '156994969#0', time=596.00.
+Warning: Teleporting vehicle '55'; waited too long (yield), lane='156994969#0_2', time=753.00.
+Warning: Teleporting vehicle '353'; waited too long (jam), lane='420598366#0_3', time=753.00.
+Warning: Vehicle '55' ends teleporting on edge '465098290#0', time=753.00.
+Warning: Vehicle '353' ends teleporting on edge '420598366#4', time=753.00.
+Warning: Teleporting vehicle '284'; waited too long (yield), lane='420598339#0_3', time=768.00.
+Warning: Vehicle '284' ends teleporting on edge '420598366#0', time=768.00.
+Warning: Teleporting vehicle '209'; waited too long (jam), lane=':42435624_6_3', time=769.00.
+Warning: Vehicle '209' ends teleporting on edge '420598366#0', time=769.00.
+Warning: Teleporting vehicle '186'; waited too long (yield), lane='420598332#0_3', time=774.00.
+Warning: Vehicle '186' ends teleporting on edge '630828583#0', time=774.00.
+Warning: Teleporting vehicle '163'; waited too long (jam), lane=':9754548550_0_3', time=781.00.
+Warning: Vehicle '163' ends teleporting on edge '420598332#0', time=781.00.
+Warning: Teleporting vehicle '212'; waited too long (jam), lane='420598366#4_3', time=783.00.
+Warning: Vehicle '212' ends teleporting on edge '420598332#0', time=783.00.
+Warning: Teleporting vehicle '25'; waited too long (jam), lane='420598366#4_3', time=784.00.
+Warning: Vehicle '25' ends teleporting on edge '420598332#0', time=784.00.
+Warning: Teleporting vehicle '420'; waited too long (yield), lane='396444294#3_0', time=785.00.
+Warning: Vehicle '420' ends teleporting on edge '420598366#4', time=785.00.
+Warning: Teleporting vehicle '234'; waited too long (jam), lane=':4205565533_0_3', time=820.00.
+Warning: Vehicle '234' ends teleporting on edge '420598339#0', time=820.00.
+Warning: Teleporting vehicle '389'; waited too long (yield), lane='1312939984#3_0', time=832.00.
+Warning: Vehicle '389' ends teleporting on edge '127693383#0', time=832.00.
+Warning: Teleporting vehicle '303'; waited too long (yield), lane='630828583#0_3', time=867.00.
+Warning: Vehicle '303' ends teleporting on edge '127693383#0', time=867.00.
+Warning: Teleporting vehicle '460'; waited too long (yield), lane='420598332#0_3', time=1053.00.
+Warning: Vehicle '460' ends teleporting on edge '630828583#0', time=1053.00.
+Warning: Teleporting vehicle '93'; waited too long (jam), lane='156994969#0_2', time=1058.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=1058.00.
+Warning: Teleporting vehicle '202'; waited too long (yield), lane='420598366#0_3', time=1061.00.
+Warning: Vehicle '202' ends teleporting on edge '420598366#4', time=1061.00.
+Warning: Teleporting vehicle '578'; waited too long (jam), lane='420598339#0_3', time=1064.00.
+Warning: Vehicle '578' ends teleporting on edge '420598366#0', time=1064.00.
+Warning: Teleporting vehicle '532'; waited too long (yield), lane='1312939984#3_0', time=1136.00.
+Warning: Vehicle '532' ends teleporting on edge '127693383#0', time=1136.00.
+Simulation ended at time: 1592.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 11.60s
+ Real time factor: 137.277
+ UPS: 30662.326464
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 26 (Jam: 9, Yield: 17)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '008/iteration_008_trips_s4011_007.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '008/iteration_008.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (66ms).
+Loading additional-files from '008/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '008/trips_s4011_008.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '263'; waited too long (yield), lane='396444294#3_0', time=423.00.
+Warning: Vehicle '263' ends teleporting on edge '420598366#4', time=435.00.
+Warning: Teleporting vehicle '165'; waited too long (yield), lane='420598366#0_3', time=442.00.
+Warning: Vehicle '165' ends teleporting on edge '420598366#4', time=442.00.
+Warning: Teleporting vehicle '154'; waited too long (yield), lane='420598339#0_3', time=449.00.
+Warning: Vehicle '154' ends teleporting on edge '420598366#0', time=470.00.
+Warning: Teleporting vehicle '231'; waited too long (jam), lane='420598332#0_3', time=504.00.
+Warning: Vehicle '231' ends teleporting on edge '630828583#0', time=504.00.
+Warning: Teleporting vehicle '262'; waited too long (jam), lane='420598339#0_3', time=708.00.
+Warning: Vehicle '262' ends teleporting on edge '420598366#0', time=708.00.
+Warning: Teleporting vehicle '388'; waited too long (jam), lane=':4205565533_0_3', time=716.00.
+Warning: Vehicle '388' ends teleporting on edge '420598339#0', time=716.00.
+Warning: Teleporting vehicle '267'; waited too long (yield), lane='420598332#0_3', time=816.00.
+Warning: Vehicle '267' ends teleporting on edge '630828583#0', time=816.00.
+Warning: Teleporting vehicle '593'; waited too long (jam), lane=':42435624_11_0', time=818.00.
+Warning: Vehicle '593' ends teleporting on edge '420598407#0', time=818.00.
+Warning: Teleporting vehicle '393'; waited too long (jam), lane=':9754548550_0_3', time=823.00.
+Warning: Teleporting vehicle '413'; waited too long (jam), lane='420598366#4_3', time=824.00.
+Warning: Teleporting vehicle '421'; waited too long (jam), lane='396444294#3_0', time=824.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=824.00.
+Warning: Vehicle '393' ends teleporting on edge '420598332#0', time=825.00.
+Warning: Teleporting vehicle '471'; waited too long (jam), lane='630828583#0_3', time=827.00.
+Warning: Vehicle '471' ends teleporting on edge '127693383#0', time=827.00.
+Warning: Teleporting vehicle '252'; waited too long (yield), lane='420598366#0_3', time=828.00.
+Warning: Vehicle '252' ends teleporting on edge '420598366#4', time=828.00.
+Warning: Teleporting vehicle '257'; waited too long (jam), lane=':42427427_1_3', time=830.00.
+Warning: Vehicle '257' ends teleporting on edge '420598366#4', time=830.00.
+Warning: Vehicle '413' ends teleporting on edge '420598332#0', time=831.00.
+Warning: Teleporting vehicle '359'; waited too long (jam), lane=':42435624_6_3', time=840.00.
+Warning: Vehicle '359' ends teleporting on edge '420598366#0', time=840.00.
+Warning: Teleporting vehicle '527'; waited too long (jam), lane=':42435632_1_3', time=866.00.
+Warning: Vehicle '527' ends teleporting on edge '127693383#0', time=869.00.
+Warning: Teleporting vehicle '300'; waited too long (jam), lane='127693383#0_3', time=873.00.
+Warning: Vehicle '300' ends teleporting on edge '127693383#3', time=873.00.
+Warning: Teleporting vehicle '93'; waited too long (jam), lane='156994969#0_2', time=977.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=977.00.
+Warning: Teleporting vehicle '199'; waited too long (yield), lane='420598339#0_3', time=1000.00.
+Warning: Vehicle '199' ends teleporting on edge '420598366#0', time=1000.00.
+Warning: Teleporting vehicle '598'; waited too long (jam), lane=':9754548550_0_3', time=1047.00.
+Warning: Vehicle '598' ends teleporting on edge '420598332#0', time=1047.00.
+Warning: Teleporting vehicle '487'; waited too long (yield), lane='420598332#0_3', time=1059.00.
+Warning: Vehicle '487' ends teleporting on edge '630828583#0', time=1059.00.
+Warning: Teleporting vehicle '278'; waited too long (yield), lane='420598366#0_3', time=1120.00.
+Warning: Vehicle '278' ends teleporting on edge '420598366#4', time=1120.00.
+Warning: Teleporting vehicle '507'; waited too long (yield), lane='630828583#0_3', time=1172.00.
+Warning: Vehicle '507' ends teleporting on edge '127693383#0', time=1172.00.
+Warning: Teleporting vehicle '272'; waited too long (yield), lane='127693383#0_3', time=1179.00.
+Warning: Vehicle '272' ends teleporting on edge '127693383#3', time=1179.00.
+Warning: Teleporting vehicle '584'; waited too long (yield), lane='396444294#3_0', time=1361.00.
+Warning: Vehicle '584' ends teleporting on edge '420598366#4', time=1361.00.
+Simulation ended at time: 1630.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 7.79s
+ Real time factor: 209.243
+ UPS: 43867.265725
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 25 (Jam: 14, Yield: 11)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '009/iteration_009_trips_s4011_008.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '009/iteration_009.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (126ms).
+Loading additional-files from '009/../edgedata.add.xml' ... done (12ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '009/trips_s4011_009.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '270'; waited too long (yield), lane='396444294#3_0', time=432.00.
+Warning: Teleporting vehicle '154'; waited too long (jam), lane='420598366#0_3', time=448.00.
+Warning: Teleporting vehicle '240'; waited too long (jam), lane='420598339#0_3', time=457.00.
+Warning: Teleporting vehicle '354'; waited too long (jam), lane=':4205565533_0_3', time=465.00.
+Warning: Vehicle '270' ends teleporting on edge '420598332#0', time=467.00.
+Warning: Vehicle '154' ends teleporting on edge '420598366#4', time=473.00.
+Warning: Vehicle '240' ends teleporting on edge '420598366#0', time=486.00.
+Warning: Teleporting vehicle '527'; waited too long (yield), lane='156994969#0_2', time=498.00.
+Warning: Vehicle '354' ends teleporting on edge '420598366#0', time=504.00.
+Warning: Vehicle '527' ends teleporting on edge '465098290#0', time=516.00.
+Warning: Teleporting vehicle '352'; waited too long (yield), lane='420598366#0_2', time=575.00.
+Warning: Vehicle '352' ends teleporting on edge '420598366#4', time=575.00.
+Warning: Teleporting vehicle '263'; waited too long (jam), lane='420598366#0_3', time=622.00.
+Warning: Vehicle '263' ends teleporting on edge '420598366#4', time=622.00.
+Warning: Teleporting vehicle '434'; waited too long (yield), lane='420598339#0_3', time=692.00.
+Warning: Vehicle '434' ends teleporting on edge '420598366#0', time=692.00.
+Warning: Teleporting vehicle '470'; waited too long (jam), lane=':4205565533_0_3', time=770.00.
+Warning: Vehicle '470' ends teleporting on edge '420598339#0', time=770.00.
+Warning: Teleporting vehicle '257'; waited too long (yield), lane='420598332#0_3', time=782.00.
+Warning: Vehicle '257' ends teleporting on edge '630828583#0', time=782.00.
+Warning: Teleporting vehicle '552'; waited too long (yield), lane='1312939984#3_0', time=807.00.
+Warning: Vehicle '552' ends teleporting on edge '127693383#0', time=807.00.
+Warning: Teleporting vehicle '265'; waited too long (jam), lane='127693383#0_3', time=811.00.
+Warning: Vehicle '265' ends teleporting on edge '127693383#3', time=811.00.
+Warning: Teleporting vehicle '202'; waited too long (jam), lane=':42435632_1_3', time=829.00.
+Warning: Vehicle '202' ends teleporting on edge '127693383#0', time=829.00.
+Warning: Teleporting vehicle '459'; waited too long (jam), lane='630828583#0_3', time=833.00.
+Warning: Vehicle '459' ends teleporting on edge '127693383#0', time=833.00.
+Warning: Teleporting vehicle '1'; waited too long (jam), lane='420598366#0_3', time=927.00.
+Warning: Vehicle '1' ends teleporting on edge '420598366#4', time=927.00.
+Warning: Teleporting vehicle '323'; waited too long (jam), lane='420598339#0_3', time=972.00.
+Warning: Vehicle '323' ends teleporting on edge '420598366#0', time=972.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='156994969#0_2', time=1020.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=1020.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=1106.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=1106.00.
+Warning: Teleporting vehicle '598'; waited too long (jam), lane='1312939984#3_0', time=1113.00.
+Warning: Vehicle '598' ends teleporting on edge '127693383#0', time=1113.00.
+Warning: Teleporting vehicle '471'; waited too long (yield), lane='630828583#0_3', time=1142.00.
+Warning: Vehicle '471' ends teleporting on edge '127693383#0', time=1142.00.
+Warning: Teleporting vehicle '440'; waited too long (yield), lane='597821266#6_0', time=1154.00.
+Warning: Teleporting vehicle '151'; waited too long (yield), lane='420598332#0_3', time=1184.00.
+Warning: Vehicle '151' ends teleporting on edge '630828583#0', time=1184.00.
+Warning: Vehicle '440' ends teleporting on edge '1312939984#3', time=1189.00.
+Simulation ended at time: 1624.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 9.98s
+ Real time factor: 162.709
+ UPS: 34950.706342
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 22 (Jam: 11, Yield: 11)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '010/iteration_010_trips_s4011_009.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '010/iteration_010.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (140ms).
+Loading additional-files from '010/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '010/trips_s4011_010.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '299'; waited too long (yield), lane='156994969#0_2', time=485.00.
+Warning: Teleporting vehicle '335'; waited too long (jam), lane='420598366#0_3', time=485.00.
+Warning: Vehicle '335' ends teleporting on edge '420598366#4', time=485.00.
+Warning: Teleporting vehicle '1'; waited too long (yield), lane='420598339#0_3', time=504.00.
+Warning: Vehicle '1' ends teleporting on edge '420598366#0', time=504.00.
+Warning: Vehicle '299' ends teleporting on edge '420598339#0', time=521.00.
+Warning: Teleporting vehicle '166'; waited too long (jam), lane=':4205565533_0_3', time=529.00.
+Warning: Vehicle '166' ends teleporting on edge '420598339#0', time=529.00.
+Warning: Teleporting vehicle '89'; waited too long (yield), lane='963567033#0_0', time=533.00.
+Warning: Vehicle '89' ends teleporting on edge '465098290#0', time=533.00.
+Warning: Teleporting vehicle '447'; waited too long (yield), lane='420598333#0_2', time=545.00.
+Warning: Teleporting vehicle '356'; waited too long (jam), lane='156994969#0_2', time=584.00.
+Warning: Vehicle '356' ends teleporting on edge '465098290#0', time=584.00.
+Warning: Vehicle '447' ends teleporting on edge '156994969#0', time=591.00.
+Warning: Teleporting vehicle '115'; waited too long (jam), lane=':4205565523_0_2', time=622.00.
+Warning: Vehicle '115' ends teleporting on edge '420598333#0', time=622.00.
+Warning: Teleporting vehicle '546'; waited too long (jam), lane='420598333#0_2', time=627.00.
+Warning: Vehicle '546' ends teleporting on edge '156994969#0', time=627.00.
+Warning: Teleporting vehicle '325'; waited too long (yield), lane='420598339#0_3', time=899.00.
+Warning: Vehicle '325' ends teleporting on edge '420598366#0', time=899.00.
+Warning: Teleporting vehicle '193'; waited too long (jam), lane='420598366#0_3', time=937.00.
+Warning: Vehicle '193' ends teleporting on edge '420598366#4', time=937.00.
+Warning: Teleporting vehicle '421'; waited too long (jam), lane='630828583#0_3', time=980.00.
+Warning: Vehicle '421' ends teleporting on edge '127693383#0', time=980.00.
+Warning: Teleporting vehicle '410'; waited too long (jam), lane='420598332#0_3', time=986.00.
+Warning: Vehicle '410' ends teleporting on edge '630828583#0', time=986.00.
+Simulation ended at time: 1600.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 11.74s
+ Real time factor: 136.263
+ UPS: 30503.065917
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 13 (Jam: 8, Yield: 5)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '011/iteration_011_trips_s4011_010.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '011/iteration_011.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (76ms).
+Loading additional-files from '011/../edgedata.add.xml' ... done (5ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '011/trips_s4011_011.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '186'; waited too long (yield), lane='420598366#0_3', time=451.00.
+Warning: Teleporting vehicle '353'; waited too long (yield), lane='420598339#0_3', time=463.00.
+Warning: Vehicle '353' ends teleporting on edge '420598366#0', time=463.00.
+Warning: Vehicle '186' ends teleporting on edge '420598366#4', time=464.00.
+Warning: Teleporting vehicle '55'; waited too long (yield), lane='156994969#0_2', time=471.00.
+Warning: Vehicle '55' ends teleporting on edge '465098290#0', time=471.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=474.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=474.00.
+Warning: Teleporting vehicle '184'; waited too long (yield), lane='420598339#0_3', time=771.00.
+Warning: Vehicle '184' ends teleporting on edge '420598366#0', time=771.00.
+Warning: Teleporting vehicle '479'; waited too long (jam), lane='420598332#0_3', time=792.00.
+Warning: Vehicle '479' ends teleporting on edge '630828583#0', time=792.00.
+Warning: Teleporting vehicle '290'; waited too long (jam), lane=':9754548550_0_3', time=798.00.
+Warning: Vehicle '290' ends teleporting on edge '420598332#0', time=798.00.
+Warning: Teleporting vehicle '185'; waited too long (yield), lane='420598366#0_3', time=799.00.
+Warning: Vehicle '185' ends teleporting on edge '420598366#4', time=799.00.
+Warning: Teleporting vehicle '392'; waited too long (jam), lane='1312939984#3_0', time=817.00.
+Warning: Vehicle '392' ends teleporting on edge '127693383#0', time=817.00.
+Warning: Teleporting vehicle '398'; waited too long (yield), lane='597821266#6_0', time=831.00.
+Warning: Teleporting vehicle '315'; waited too long (jam), lane='630828583#0_3', time=833.00.
+Warning: Vehicle '315' ends teleporting on edge '127693383#0', time=833.00.
+Warning: Vehicle '398' ends teleporting on edge '1312939984#3', time=865.00.
+Warning: Teleporting vehicle '55'; waited too long (wrong lane), lane='420598332#0_2', time=926.00.
+Warning: Vehicle '55' ends teleporting on edge '846127260#0', time=926.00.
+Warning: Teleporting vehicle '93'; waited too long (yield), lane='156994969#0_2', time=949.00.
+Warning: Vehicle '93' ends teleporting on edge '465098290#0', time=949.00.
+Warning: Teleporting vehicle '402'; waited too long (yield), lane='420598332#0_3', time=1070.00.
+Warning: Vehicle '402' ends teleporting on edge '630828583#0', time=1070.00.
+Warning: Teleporting vehicle '158'; waited too long (yield), lane='420598339#0_3', time=1077.00.
+Warning: Vehicle '158' ends teleporting on edge '420598366#0', time=1077.00.
+Simulation ended at time: 1584.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 2.30s
+ Real time factor: 687.5
+ UPS: 146615.885417
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 15 (Jam: 4, Yield: 10, Wrong Lane: 1)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '012/iteration_012_trips_s4011_011.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '012/iteration_012.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (136ms).
+Loading additional-files from '012/../edgedata.add.xml' ... done (1ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '012/trips_s4011_012.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '374'; waited too long (jam), lane='396444294#3_0', time=452.00.
+Warning: Vehicle '374' ends teleporting on edge '420598366#4', time=452.00.
+Warning: Teleporting vehicle '45'; waited too long (yield), lane='420598339#0_3', time=462.00.
+Warning: Vehicle '45' ends teleporting on edge '420598366#0', time=462.00.
+Warning: Teleporting vehicle '399'; waited too long (jam), lane='630828583#0_3', time=470.00.
+Warning: Vehicle '399' ends teleporting on edge '127693383#0', time=470.00.
+Warning: Teleporting vehicle '268'; waited too long (jam), lane='156994969#0_2', time=472.00.
+Warning: Teleporting vehicle '215'; waited too long (jam), lane='420598332#0_3', time=482.00.
+Warning: Vehicle '215' ends teleporting on edge '630828583#0', time=482.00.
+Warning: Teleporting vehicle '300'; waited too long (jam), lane='465098290#0_2', time=495.00.
+Warning: Teleporting vehicle '353'; waited too long (yield), lane='420598366#0_3', time=496.00.
+Warning: Vehicle '353' ends teleporting on edge '420598366#4', time=496.00.
+Warning: Teleporting vehicle '316'; waited too long (yield), lane='1312939984#3_0', time=502.00.
+Warning: Vehicle '268' ends teleporting on edge '420598339#0', time=502.00.
+Warning: Vehicle '316' ends teleporting on edge '127693383#0', time=502.00.
+Warning: Vehicle '300' ends teleporting on edge '420598366#0', time=534.00.
+Warning: Teleporting vehicle '93'; waited too long (jam), lane='420598333#0_2', time=560.00.
+Warning: Vehicle '93' ends teleporting on edge '156994969#0', time=569.00.
+Warning: Teleporting vehicle '396'; waited too long (jam), lane=':42435632_1_3', time=641.00.
+Warning: Vehicle '396' ends teleporting on edge '127693383#0', time=641.00.
+Warning: Teleporting vehicle '159'; waited too long (jam), lane='127693383#0_3', time=735.00.
+Warning: Vehicle '159' ends teleporting on edge '127693383#3', time=735.00.
+Warning: Teleporting vehicle '177'; waited too long (yield), lane='420598339#0_3', time=766.00.
+Warning: Vehicle '177' ends teleporting on edge '420598366#0', time=766.00.
+Warning: Teleporting vehicle '35'; waited too long (yield), lane='156994969#0_2', time=778.00.
+Warning: Vehicle '35' ends teleporting on edge '465098290#0', time=778.00.
+Warning: Teleporting vehicle '413'; waited too long (jam), lane='420598332#0_3', time=788.00.
+Warning: Vehicle '413' ends teleporting on edge '630828583#0', time=788.00.
+Warning: Teleporting vehicle '195'; waited too long (jam), lane=':9754548550_0_3', time=795.00.
+Warning: Teleporting vehicle '163'; waited too long (jam), lane='420598366#4_3', time=796.00.
+Warning: Vehicle '163' ends teleporting on edge '420598332#0', time=796.00.
+Warning: Vehicle '195' ends teleporting on edge '420598332#0', time=796.00.
+Warning: Teleporting vehicle '154'; waited too long (jam), lane='420598366#0_3', time=800.00.
+Warning: Vehicle '154' ends teleporting on edge '420598366#4', time=801.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=804.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=804.00.
+Warning: Teleporting vehicle '532'; waited too long (jam), lane='1312939984#3_0', time=808.00.
+Warning: Vehicle '532' ends teleporting on edge '127693383#0', time=808.00.
+Warning: Teleporting vehicle '450'; waited too long (jam), lane=':42435624_6_3', time=815.00.
+Warning: Vehicle '450' ends teleporting on edge '420598366#0', time=815.00.
+Warning: Teleporting vehicle '301'; waited too long (jam), lane='630828583#0_3', time=946.00.
+Warning: Vehicle '301' ends teleporting on edge '127693383#0', time=946.00.
+Warning: Teleporting vehicle '237'; waited too long (jam), lane=':42435632_1_3', time=947.00.
+Warning: Vehicle '237' ends teleporting on edge '127693383#0', time=947.00.
+Warning: Teleporting vehicle '205'; waited too long (yield), lane='420598332#0_3', time=1261.00.
+Warning: Vehicle '205' ends teleporting on edge '630828583#0', time=1261.00.
+Simulation ended at time: 1639.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 9.20s
+ Real time factor: 178.152
+ UPS: 37717.065217
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 23 (Jam: 16, Yield: 7)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '013/iteration_013_trips_s4011_012.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '013/iteration_013.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (148ms).
+Loading additional-files from '013/../edgedata.add.xml' ... done (0ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '013/trips_s4011_013.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '196'; waited too long (yield), lane='630828583#0_3', time=472.00.
+Warning: Vehicle '196' ends teleporting on edge '127693383#0', time=472.00.
+Warning: Teleporting vehicle '175'; waited too long (yield), lane='420598332#0_3', time=482.00.
+Warning: Vehicle '175' ends teleporting on edge '630828583#0', time=482.00.
+Warning: Teleporting vehicle '159'; waited too long (yield), lane='1312939984#3_0', time=490.00.
+Warning: Vehicle '159' ends teleporting on edge '127693383#0', time=490.00.
+Warning: Teleporting vehicle '393'; waited too long (yield), lane='420598366#0_3', time=495.00.
+Warning: Vehicle '393' ends teleporting on edge '420598366#4', time=495.00.
+Warning: Teleporting vehicle '89'; waited too long (jam), lane=':42427427_6_0', time=512.00.
+Warning: Teleporting vehicle '239'; waited too long (yield), lane='156994969#0_2', time=512.00.
+Warning: Vehicle '89' ends teleporting on edge '420598366#4', time=512.00.
+Warning: Teleporting vehicle '170'; waited too long (jam), lane='420598339#0_3', time=515.00.
+Warning: Vehicle '170' ends teleporting on edge '420598366#0', time=515.00.
+Warning: Teleporting vehicle '359'; waited too long (yield), lane='156994961#4_0', time=535.00.
+Warning: Vehicle '239' ends teleporting on edge '465098290#0', time=536.00.
+Warning: Vehicle '359' ends teleporting on edge '156994969#0', time=544.00.
+Warning: Teleporting vehicle '120'; waited too long (yield), lane='963567033#0_0', time=581.00.
+Warning: Vehicle '120' ends teleporting on edge '465098290#0', time=581.00.
+Warning: Teleporting vehicle '185'; waited too long (jam), lane='420598366#0_3', time=799.00.
+Warning: Vehicle '185' ends teleporting on edge '420598366#4', time=799.00.
+Warning: Teleporting vehicle '45'; waited too long (yield), lane='420598339#0_3', time=825.00.
+Warning: Vehicle '45' ends teleporting on edge '420598366#0', time=825.00.
+Warning: Teleporting vehicle '240'; waited too long (yield), lane='1312939984#3_0', time=893.00.
+Warning: Vehicle '240' ends teleporting on edge '127693383#0', time=893.00.
+Warning: Teleporting vehicle '310'; waited too long (yield), lane='127693383#0_3', time=944.00.
+Warning: Vehicle '310' ends teleporting on edge '127693383#3', time=944.00.
+Warning: Teleporting vehicle '415'; waited too long (jam), lane='630828583#0_3', time=954.00.
+Warning: Vehicle '415' ends teleporting on edge '127693383#0', time=954.00.
+Warning: Teleporting vehicle '390'; waited too long (yield), lane='420598332#0_3', time=967.00.
+Warning: Vehicle '390' ends teleporting on edge '630828583#0', time=967.00.
+Warning: Teleporting vehicle '78'; waited too long (yield), lane='420598339#0_3', time=1129.00.
+Warning: Vehicle '78' ends teleporting on edge '420598366#0', time=1129.00.
+Warning: Teleporting vehicle '93'; waited too long (wrong lane), lane='420598339#0_2', time=1131.00.
+Warning: Vehicle '93' ends teleporting on edge '384178812#0', time=1131.00.
+Simulation ended at time: 1591.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 12.99s
+ Real time factor: 122.46
+ UPS: 26166.948892
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 17 (Jam: 4, Yield: 12, Wrong Lane: 1)
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter', '-c', '014/iteration_014_trips_s4011_013.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['/home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/sumo', '-c', '014/iteration_014.sumocfg']
+Loading net-file from '/home/anh/Code/STR/STR-Summer-Project-Base/configurations/maps/simple_nyc.net.xml' ... done (133ms).
+Loading additional-files from '014/../edgedata.add.xml' ... done (14ms).
+Warning: Unused states in tlLogic '42427483', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic '42427483', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '42427812', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic '42430263', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic '42434285', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42434807', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic '42434807', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42434821', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic '42437914', program '0' in phase 0 after tl-index 10
+Warning: Unused states in tlLogic '42438674', program '0' in phase 0 after tl-index 0
+Warning: At actuated tlLogic '42438674', actuated phase 2 has no controlling detector.
+Warning: Unused states in tlLogic '42439826', program '0' in phase 0 after tl-index 0
+Warning: Unused states in tlLogic '42439830', program '0' in phase 0 after tl-index 4
+Warning: Unused states in tlLogic '42453630', program '0' in phase 0 after tl-index 7
+Warning: Unused states in tlLogic 'GS_42443676', program '0' in phase 0 after tl-index 4
+Warning: At actuated tlLogic 'GS_42443676', actuated phase 0 has no controlling detector.
+Warning: Unused states in tlLogic 'GS_42445310', program '0' in phase 0 after tl-index 5
+Warning: At actuated tlLogic 'GS_42445310', actuated phase 2 has no controlling detector.
+Loading route-files incrementally from '014/trips_s4011_014.rou.xml.gz'
+Loading done.
+Simulation version 1.27.0 started with time: 0.00.
+Warning: Teleporting vehicle '421'; waited too long (yield), lane='396444294#3_0', time=461.00.
+Warning: Vehicle '421' ends teleporting on edge '420598366#4', time=461.00.
+Warning: Teleporting vehicle '257'; waited too long (yield), lane='420598339#0_3', time=501.00.
+Warning: Vehicle '257' ends teleporting on edge '420598366#0', time=501.00.
+Warning: Teleporting vehicle '231'; waited too long (jam), lane='630828583#0_3', time=507.00.
+Warning: Vehicle '231' ends teleporting on edge '127693383#0', time=507.00.
+Warning: Teleporting vehicle '163'; waited too long (yield), lane='420598332#0_3', time=515.00.
+Warning: Vehicle '163' ends teleporting on edge '630828583#0', time=515.00.
+Warning: Teleporting vehicle '234'; waited too long (yield), lane='1312939984#3_0', time=516.00.
+Warning: Vehicle '234' ends teleporting on edge '127693383#0', time=516.00.
+Warning: Teleporting vehicle '187'; waited too long (yield), lane='156994969#0_2', time=520.00.
+Warning: Vehicle '187' ends teleporting on edge '465098290#0', time=520.00.
+Warning: Teleporting vehicle '295'; waited too long (jam), lane='420598366#0_3', time=523.00.
+Warning: Vehicle '295' ends teleporting on edge '420598366#4', time=523.00.
+Warning: Teleporting vehicle '264'; waited too long (jam), lane=':42435624_6_3', time=530.00.
+Warning: Vehicle '264' ends teleporting on edge '420598366#0', time=530.00.
+Warning: Teleporting vehicle '79'; waited too long (jam), lane=':42435624_11_0', time=623.00.
+Warning: Vehicle '79' ends teleporting on edge '420598407#0', time=623.00.
+Warning: Teleporting vehicle '495'; waited too long (yield), lane='396444294#3_0', time=765.00.
+Warning: Vehicle '495' ends teleporting on edge '420598366#4', time=765.00.
+Warning: Teleporting vehicle '581'; waited too long (yield), lane='46490540#0_0', time=768.00.
+Warning: Vehicle '581' ends teleporting on edge '939613202#0', time=768.00.
+Warning: Teleporting vehicle '488'; waited too long (yield), lane='226041041#0_0', time=789.00.
+Warning: Vehicle '488' ends teleporting on edge '226041042#0', time=789.00.
+Warning: Teleporting vehicle '469'; waited too long (yield), lane='420598366#0_3', time=819.00.
+Warning: Vehicle '469' ends teleporting on edge '420598366#4', time=819.00.
+Warning: Teleporting vehicle '240'; waited too long (yield), lane='1312939984#3_0', time=821.00.
+Warning: Vehicle '240' ends teleporting on edge '127693383#0', time=821.00.
+Warning: Teleporting vehicle '178'; waited too long (yield), lane='420598339#0_3', time=835.00.
+Warning: Vehicle '178' ends teleporting on edge '420598366#0', time=835.00.
+Warning: Teleporting vehicle '393'; waited too long (yield), lane='420598332#0_3', time=875.00.
+Warning: Vehicle '393' ends teleporting on edge '630828583#0', time=875.00.
+Warning: Teleporting vehicle '563'; waited too long (yield), lane='127693383#0_3', time=906.00.
+Warning: Vehicle '563' ends teleporting on edge '127693383#3', time=906.00.
+Warning: Teleporting vehicle '266'; waited too long (jam), lane='630828583#0_3', time=919.00.
+Warning: Vehicle '266' ends teleporting on edge '127693383#0', time=919.00.
+Simulation ended at time: 1622.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 11.21s
+ Real time factor: 144.654
+ UPS: 32375.902970
+Vehicles:
+ Inserted: 597
+ Running: 0
+ Waiting: 0
+ Teleports: 18 (Jam: 5, Yield: 13)

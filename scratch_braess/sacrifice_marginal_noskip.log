@@ -1,0 +1,12 @@
+pooled over 20 seeds, 4859 paired vehicle-trips  [marginal_noskip]
+  harmed (>1s slower than own Dijkstra-dynamic time) :  46.6%   (>30s: 29.7%)
+  mean sacrifice per harmed vehicle                  :   56.4s
+  p95 of the paired delta (positive = harmed)        :  119.0s
+  max sacrifice                                      :  380.0s
+  beneficiaries (>1s faster)                         :  51.5%
+  mean gain per beneficiary                          :  205.9s
+  net fleet gain per vehicle                         :   79.7s
+  altruism efficiency (gain-s per sacrificed-s)      :   4.04
+  Gini (MAPPO)    mean over seeds                    : 0.1017
+  Gini (Dij-dyn)  mean over seeds                    : 0.2188
+wrote Selfless_routing/reproduce/artifacts/braess_sacrifice_marginal_noskip.csv

@@ -1,0 +1,32 @@
+round 0: mean 353.9s | med regret 25.0 | p90 214.0 | max 519.0 | frac>5s 68% | switching 12
+round 1: mean 397.8s | med regret 21.5 | p90 360.0 | max 572.0 | frac>5s 65% | switching 12
+round 2: mean 377.1s | med regret 23.0 | p90 277.0 | max 543.0 | frac>5s 67% | switching 12
+round 3: mean 374.6s | med regret 12.0 | p90 295.0 | max 494.0 | frac>5s 57% | switching 12
+round 4: mean 380.4s | med regret 30.5 | p90 279.0 | max 421.0 | frac>5s 63% | switching 12
+round 5: mean 372.4s | med regret 9.0 | p90 195.0 | max 502.0 | frac>5s 55% | switching 12
+round 6: mean 363.0s | med regret 17.0 | p90 133.0 | max 336.0 | frac>5s 66% | switching 12
+round 7: mean 351.2s | med regret 13.0 | p90 150.0 | max 423.0 | frac>5s 69% | switching 12
+round 8: mean 364.9s | med regret 26.0 | p90 113.0 | max 443.0 | frac>5s 71% | switching 12
+round 9: mean 355.0s | med regret 22.0 | p90 90.0 | max 472.0 | frac>5s 69% | switching 12
+round 10: mean 364.0s | med regret 15.0 | p90 118.0 | max 406.0 | frac>5s 64% | switching 12
+round 11: mean 347.4s | med regret 16.0 | p90 85.0 | max 148.0 | frac>5s 71% | switching 12
+round 12: mean 356.3s | med regret 26.0 | p90 87.0 | max 270.0 | frac>5s 69% | switching 12
+round 13: mean 346.7s | med regret 14.0 | p90 91.0 | max 443.0 | frac>5s 65% | switching 12
+round 14: mean 333.1s | med regret 11.0 | p90 75.0 | max 130.0 | frac>5s 61% | switching 12
+round 15: mean 344.5s | med regret 11.0 | p90 103.0 | max 203.0 | frac>5s 59% | switching 12
+round 16: mean 345.2s | med regret 16.5 | p90 89.0 | max 229.0 | frac>5s 65% | switching 12
+round 17: mean 348.7s | med regret 13.0 | p90 88.0 | max 241.0 | frac>5s 62% | switching 12
+round 18: mean 343.9s | med regret 10.0 | p90 103.0 | max 308.0 | frac>5s 58% | switching 12
+round 19: mean 348.3s | med regret 11.0 | p90 87.0 | max 253.0 | frac>5s 62% | switching 12
+round 20: mean 358.2s | med regret 10.0 | p90 113.0 | max 240.0 | frac>5s 58% | switching 12
+round 21: mean 357.5s | med regret 9.0 | p90 82.0 | max 350.0 | frac>5s 57% | switching 12
+round 22: mean 350.5s | med regret 11.0 | p90 94.0 | max 294.0 | frac>5s 60% | switching 12
+round 23: mean 363.0s | med regret 6.0 | p90 138.0 | max 374.0 | frac>5s 52% | switching 12
+round 24: mean 353.0s | med regret 10.0 | p90 85.0 | max 256.0 | frac>5s 58% | switching 12
+round 25: mean 357.8s | med regret 11.0 | p90 126.0 | max 359.0 | frac>5s 62% | switching 12
+round 26: mean 359.9s | med regret 10.0 | p90 105.0 | max 266.0 | frac>5s 60% | switching 12
+round 27: mean 361.5s | med regret 12.0 | p90 103.0 | max 303.0 | frac>5s 64% | switching 12
+round 28: mean 352.0s | med regret 13.0 | p90 108.0 | max 267.0 | frac>5s 62% | switching 12
+round 29: mean 356.7s | med regret 10.0 | p90 96.0 | max 321.0 | frac>5s 60% | switching 12
+BEST assignment: fleet mean 363.00s | med regret 6.0 | p90 138.0 | max 374.0 | frac>5s 52%
+wrote braess_br_due_rounds.csv, braess_br_due_regret.csv, braess_br_due_final.rou.xml

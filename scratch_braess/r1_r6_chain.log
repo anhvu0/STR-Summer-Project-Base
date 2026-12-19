@@ -1,0 +1,14 @@
+=== R1 marginal(noskip, production) eval start Mon Jul 13 05:19:57 AM CDT 2026 ===
+=== R1 difference-model eval start Mon Jul 13 05:22:14 AM CDT 2026 ===
+=== R1 evals done Mon Jul 13 05:24:38 AM CDT 2026 ===
+=== R6 torch-seed 101 start Mon Jul 13 05:24:38 AM CDT 2026 ===
+=== R6 torch-seed 101 done Mon Jul 13 05:38:33 AM CDT 2026 ===
+=== R6 torch-seed 102 start Mon Jul 13 05:38:33 AM CDT 2026 ===
+=== R6 torch-seed 102 done Mon Jul 13 05:51:46 AM CDT 2026 ===
+=== R6 torch-seed 103 start Mon Jul 13 05:51:46 AM CDT 2026 ===
+=== R6 torch-seed 103 done Mon Jul 13 06:05:04 AM CDT 2026 ===
+=== R6 torch-seed 104 start Mon Jul 13 06:05:04 AM CDT 2026 ===
+=== R6 torch-seed 104 done Mon Jul 13 06:18:30 AM CDT 2026 ===
+=== R6 torch-seed 105 start Mon Jul 13 06:18:30 AM CDT 2026 ===
+=== R6 torch-seed 105 done Mon Jul 13 06:31:54 AM CDT 2026 ===
+R6 all seeds done Mon Jul 13 06:31:54 AM CDT 2026

@@ -1,0 +1,134 @@
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+Python 3...
+model=configurations/model/r6/mappo_braess_marginal_ts104.best.pt  seeds=7000..7019 (n=20)  spawn=1.5  (240 veh, pattern 4)
+primary metric: tripinfo duration+departDelay over ALL road users (matches DUE/SO refs)
+
+  seed  MAPPO-grd  MAPPO-sto  Dij-static  Dij-dynamic  nonzero%
+  7000      334.0      354.6       414.9        416.6     46.4%
+  7001      337.3      361.8       420.9        425.7     42.6%
+  7002      343.9      363.7       416.0        408.4     43.6%
+  7003      351.1      380.4       415.6        426.1     45.8%
+  7004      348.1      377.1       429.3        439.7     46.7%
+  7005      319.6      346.1       417.0        406.4     46.1%
+  7006      336.7      373.1       412.9        415.5     44.1%
+  7007      344.9      392.3       429.5        445.8     45.0%
+  7008      340.8      374.2       416.9        426.6     47.2%
+  7009      350.7      363.3       429.1        428.3     46.4%
+  7010      344.2      357.9       413.0        412.7     48.2%
+  7011      329.0      360.6       422.6        451.8     43.1%
+  7012      352.7      354.8       429.9        429.4     45.3%
+  7013      341.1      372.7       405.7        408.9     46.4%
+  7014      343.6      368.7       422.4        413.1     42.6%
+  7015      344.5      397.2       428.5        420.4     42.4%
+  7016      334.3      366.1       419.1        427.3     44.7%
+  7017      340.8      348.9       405.1        404.9     44.9%
+  7018      333.6      384.1       404.2        406.2     47.4%
+  7019      348.7      452.6       427.9        424.3     41.7%
+
+wrote per-seed artifact: Selfless_routing/reproduce/artifacts/braess_eval_mappo_braess_marginal_ts104.best.csv
+
+=== per-arm summary, PRIMARY metric (tripinfo duration+departDelay, all users) ===
+  arm                 mean            95% CI  median     p90 gridlock
+  MAPPO-greedy       341.0 [  337.4,  344.4]   342.3   350.7     0/20
+  MAPPO-stoch        372.5 [  363.9,  383.5]   367.4   392.8     0/20
+  Dijkstra-static    419.0 [  415.4,  422.6]   418.0   429.3     0/20
+  Dijkstra-dynamic   421.9 [  416.5,  427.8]   422.3   440.3     0/20
+  secondary (harness release->arrival, controlled only):
+  MAPPO-greedy       342.7  median   344.1
+  MAPPO-stoch        374.8  median   369.4
+  Dijkstra-static    421.8  median   421.1
+  Dijkstra-dynamic   424.6  median   423.2
+
+References (measured, duration+departDelay): T_static 409 | T_DUE 406 (selfish eq) | T_SO 303 (optimum)
+
+=== paired significance, PRIMARY metric (per-seed, same demand) ===
+  MAPPO-greedy vs Dijkstra-static : mean d=  -78.0s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -80.9s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  secondary metric (harness):
+  MAPPO-greedy vs Dijkstra-dynamic: mean d=  -82.0s  MAPPO faster on 20/20 seeds  | Wilcoxon p=9.537e-07
+  (Dijkstra-dynamic == the congestion-aware selfish equilibrium / paper's dijkstra_dynamic arm. Beating it is the coordination-gap claim; beating only static is the weaker info-gap claim.)
+
+MAPPO-greedy mean 341s / median 342s vs harness selfish-eq (Dijkstra-dynamic) 422s and optimum T_SO 303s.
+  Coordination gap captured (fixed T_DUE ref, mean)  : 63%
+  Coordination gap captured (fixed T_DUE ref, median): 62%
+  Coordination gap captured (harness DUE floor, mean): 68%
+  T_SO is a grid-search upper bound, so these fractions are upper bounds.

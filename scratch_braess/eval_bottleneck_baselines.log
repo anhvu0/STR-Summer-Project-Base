@@ -1,0 +1,118 @@
+Python 3...
+spawn=1.0  seeds=7000..7019 (n=20)  model=configurations/model/mappo_bottleneck_marginal.best.pt
+primary metric: tripinfo duration+departDelay over ALL road users
+
+  seed    MAPPO-greedy       FixedSplit     TollDijkstra  Dijkstra-static  Dijkstra-dynamic
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7000           217.9            193.9            230.1            317.2            286.3
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7001           219.9            201.9            243.8            317.5            295.9
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7002           211.5            194.2            226.7            317.7            308.4
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7003           213.4            185.9            226.0            305.0            305.0
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7004           240.3            193.5            224.7            323.5            294.2
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7005           214.8            196.7            230.2            309.2            305.7
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7006           219.7            204.3            226.2            314.0            301.8
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7007           226.7            201.1            242.4            319.0            297.8
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7008           206.5            200.1            243.5            315.5            313.7
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7009           211.9            198.1            224.4            312.3            272.6
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7010           220.2            204.3            245.4            314.4            303.5
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7011           215.0            200.6            236.4            317.9            290.7
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7012           221.8            199.7            234.0            318.5            274.8
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7013           207.0            188.5            242.3            307.7            295.3
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7014           216.4            193.8            233.7            306.3            299.8
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7015           232.6            198.1            253.2            316.0            297.1
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7016           204.6            186.4            209.0            300.2            294.0
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7017           219.7            188.8            232.4            298.2            295.5
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7018           214.9            195.5            230.0            307.8            307.8
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_bottleneck.rou.xml
+Success.
+calling /home/anh/Code/STR/STR-Summer-Project-Base/.venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/bottleneck.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 300.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+  7019           231.2            209.5            244.0            323.6            306.6
+
+            arm      mean    median
+   MAPPO-greedy     218.3     217.1
+     FixedSplit     196.7     197.4
+   TollDijkstra     233.9     233.0
+Dijkstra-static     313.1     314.9
+Dijkstra-dynamic     297.3     297.5
+MAPPO vs      FixedSplit: mean diff    +21.6s  wins 0/20  p(one-sided)=1
+MAPPO vs    TollDijkstra: mean diff    -15.6s  wins 19/20  p(one-sided)=6.676e-05
+MAPPO vs Dijkstra-static: mean diff    -94.8s  wins 20/20  p(one-sided)=9.537e-07
+MAPPO vs Dijkstra-dynamic: mean diff    -79.0s  wins 20/20  p(one-sided)=9.537e-07
+
+wrote Selfless_routing/reproduce/artifacts/bottleneck_baselines_spawn1.csv

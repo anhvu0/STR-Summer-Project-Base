@@ -1,0 +1,6 @@
+coarse best: (0.0, 0.4, 0.0, 0.4) avg 294.0s  (441 runs)
+fine best  : (0.0, 0.45, 0.0, 0.45) avg 289.4s  (476 runs total)
+wrote Selfless_routing/reproduce/artifacts/braess_so_grid.csv
+
+T_SO (tightened upper bound) = 289.4s at pb1=0.0 up-share1=0.45 pb2=0.0 up-share2=0.45  (round-1 ref: 303)
+with T_DUE=406: coordination gap = 1.403 (round-1: 1.34)

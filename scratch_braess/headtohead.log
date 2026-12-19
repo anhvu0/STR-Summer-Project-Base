@@ -1,0 +1,117 @@
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o ./configurations/./rou/str_sumo_braess.rou.xml
+Success.
+calling .venv/lib/python3.14/site-packages/sumo/bin/duarouter -n ./configurations/./maps/braess.net.xml -r trips.trips.xml --ignore-errors --begin 0 --end 360.0 --no-step-log --no-warnings -o trips.trips.xml.tmp --write-trips
+Success.
+Python 3...
+seeds 7000..7019 (n=20), spawn 1.5
+
+  seed  MARGINAL  DIFFERENCE  Dij-static  Dij-dyn
+  7000     331.6       343.8       414.3    417.9
+  7001     334.0       352.2       403.7    406.6
+  7002     341.8       342.6       411.4    413.6
+  7003     344.9       356.1       416.0    423.8
+  7004     330.2       335.5       415.3    433.3
+  7005     332.4       354.4       414.2    414.4
+  7006     340.7       346.1       410.8    411.8
+  7007     345.1       343.2       419.2    435.9
+  7008     353.8       346.6       410.4    420.6
+  7009     337.0       335.2       412.1    421.4
+  7010     319.2       351.2       410.7    420.3
+  7011     341.3       491.1       416.5    413.8
+  7012     336.2       352.2       413.8    414.4
+  7013     343.4       349.8       412.9    409.1
+  7014     327.5       346.4       410.8    409.9
+  7015     350.4       349.5       409.6    410.2
+  7016     333.9       333.1       411.3    404.5
+  7017     345.2       351.4       411.9    415.3
+  7018     338.9       326.1       413.8    413.7
+  7019     337.2       501.9       412.5    418.5
+
+=== means ===
+  MARGINAL    :   338.2s   gap-capture +66% (vs T_DUE 406/T_SO 303)
+  DIFFERENCE  :   360.4s   gap-capture +44% (vs T_DUE 406/T_SO 303)
+  Dij-static  :   412.6s   gap-capture -6% (vs T_DUE 406/T_SO 303)
+  Dij-dynamic :   416.4s   gap-capture -10% (vs T_DUE 406/T_SO 303)
+
+=== paired one-sided Wilcoxon (row arm < col arm) ===
+  MARGINAL   < Dij-dynamic (DUE)      : mean d= -78.2s  faster 20/20  Wilcoxon p=9.537e-07
+  MARGINAL   < Dij-static             : mean d= -74.3s  faster 20/20  Wilcoxon p=9.537e-07
+  DIFFERENCE < Dij-dynamic (DUE)      : mean d= -56.0s  faster 18/20  Wilcoxon p=0.00211
+  MARGINAL   < DIFFERENCE             : mean d= -22.2s  faster 14/20  Wilcoxon p=0.004154
+  DIFFERENCE < MARGINAL               : mean d= +22.2s  faster 6/20  Wilcoxon p=0.9964

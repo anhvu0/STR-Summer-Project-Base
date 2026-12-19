@@ -1,0 +1,20 @@
+=== R5 train alpha0 start Mon Jul 13 06:57:50 AM CDT 2026 ===
+=== R5 train alpha0 done Mon Jul 13 07:11:00 AM CDT 2026 ===
+=== R5 train shared start Mon Jul 13 07:11:00 AM CDT 2026 ===
+=== R5 train shared done Mon Jul 13 07:24:13 AM CDT 2026 ===
+=== R5 ablation eval start Mon Jul 13 07:24:13 AM CDT 2026 ===
+  7018     328.2      404.2      442.6      344.0      313.0      351.0      326.8      406.2
+  7019     345.8      427.9      437.6      372.0      324.3      336.4      337.2      424.3
+
+wrote Selfless_routing/reproduce/artifacts/braess_ablations.csv
+
+=== per-arm summary (tripinfo, all users) ===
+  MAPPO             : mean   342.2  median   340.6  vs dyn   -79.7s wins 20/20  p=9.537e-07
+  MAPPO-index0      : mean   419.0  median   418.0  vs dyn    -2.9s wins 11/20  p=0.1305
+  MAPPO-untrained   : mean   412.0  median   418.3  vs dyn    -9.9s wins 11/20  p=0.1559
+  MAPPO-noresv      : mean   378.6  median   371.4  vs dyn   -43.3s wins 17/20  p=3.147e-05
+  MAPPO-noguard     : mean   336.2  median   329.5  vs dyn   -85.7s wins 20/20  p=9.537e-07
+  MAPPO-alpha0      : mean   345.8  median   343.8  vs dyn   -76.1s wins 20/20  p=9.537e-07
+  MAPPO-shared      : mean   354.2  median   340.0  vs dyn   -67.7s wins 19/20  p=0.0003538
+  Dijkstra-dynamic  : mean   421.9  median   422.3  vs dyn    +0.0s wins 0/20
+r5 all done Mon Jul 13 07:30:37 AM CDT 2026

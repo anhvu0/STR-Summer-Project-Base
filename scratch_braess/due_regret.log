@@ -1,0 +1,3 @@
+DUE fleet mean 406.3s (reference T_DUE)
+sampled 40 vehicles: median regret 130.5s | p90 222.0s | max 280.0s | frac>5s 85%
+wrote Selfless_routing/reproduce/artifacts/braess_due_regret.csv

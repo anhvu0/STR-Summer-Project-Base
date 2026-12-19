@@ -16,7 +16,7 @@ __pycache__/
 #Selfless_routing/
 
 # Logs, env, OS cruft
-*.log
+#*.log
 *.env
 .DS_Store
 
