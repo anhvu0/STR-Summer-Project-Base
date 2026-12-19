@@ -34,15 +34,17 @@ DEST = "E2"
 
 
 def write_training_routes(path, controlled_ids):
-    """Controlled vehicles get a start-edge-only route (the controller assigns
-    the real route live); any others get a fixed route 0."""
+    """Every vehicle is inserted on route 0 (the length-shortest route); the controller
+    replaces the route of controlled vehicles live. Before 2026-12-19 controlled vehicles
+    got the start-edge stub "E0", which put them in a different lane from the humans and
+    caused the human harm attributed to "defection" (plan.md P1, docs/fix_design_2026-12.md F1)."""
     with open(path, "w") as f:
         f.write('<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
                 'xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">\n')
         for vid, dep in sorted(DEPARTS, key=lambda x: x[1]):
             if vid in controlled_ids:
                 f.write(f'\t<vehicle depart="{dep:.1f}" id="{vid}">\n'
-                        f'\t\t<route edges="E0"/>\n\t</vehicle>\n')
+                        f'\t\t<route edges="{ROUTE0}"/>\n\t</vehicle>\n')
             else:
                 f.write(f'\t<vehicle depart="{dep:.1f}" id="{vid}">\n'
                         f'\t\t<route edges="{ROUTE0}"/>\n\t</vehicle>\n')

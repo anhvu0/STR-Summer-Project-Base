@@ -1,0 +1,420 @@
+# Fix design for plan.md step 2 (routing and MAPPO code fixes)
+
+Date: 2026-12-19. Branch `revision-2026-07-braess`, base commit `6fd185c`.
+Scope: the code fixes in "Next steps 2" of the plan.md hand-off, plus guards that protect the NYC retrain
+(R7, R8, R9, R3, run isolation). Not in scope: the release system (plan.md Phase 1), paper edits, reruns.
+Evidence archived first: `old_runs/2026-12-19_pre_fix_snapshot/` (manifest of 7,460 files verified, read-only).
+
+Status: **design v3 (final)**, after review rounds 1 and 2 (advisor + Codex). Section "v3 amendments" overrides
+anything above it that it contradicts. Review log and probe results at the end.
+
+Guiding rule (from both reviewers): these are **isolation and accounting fixes**. They must not change the
+learning algorithm, reward semantics or authority rules of the policy, except where a change is unavoidable
+and then it is named here. Legacy behaviour that is questionable but not a bug is kept, recorded and disclosed.
+
+## F1. Insertion protocol: full initial route for every controlled vehicle (P1, P12)
+
+Change (unchanged from v1):
+- `target_vehicles_generation_protocols.generate_vehicles` (all maps that build demand through
+  `RLTrainingPipeline.generate_episode_vehicles`: NYC training, frozen selection, Braess, bottleneck):
+  controlled `<route edges>` = sumolib length-shortest path `net.getShortestPath(start, dest)`; fail loudly if none.
+  IDs, departures, O/D and RNG call order unchanged, so a seed yields the same demand.
+- `penetration_sweep._patch_routes_for_seed`: controlled subset also gets `shortest_edges(start, dest)`.
+  Base files and scenario JSON untouched (carried demand); abort if a base file is missing.
+- Two-route `write_training_routes`: AVs get `ROUTE0` (`E0 E1 E7 E2`), identical to humans.
+- departLane / departSpeed unchanged (unset).
+
+Authority, stated explicitly (Codex R1 #5). Legacy rules are **kept** for comparability and recorded:
+- First actor epoch: the epoch counter counts first sight as edge 1 (`MAPPOController.py:1236-1240`,
+  pipeline `:3333-3355`), so the actor first acts on the `reroute_epoch_edges`-th observed edge
+  (NYC: 5th edge; bottleneck: 2nd; Braess and two-route: 1st). Before that, the junction decision engine
+  routes forced/open decisions exactly as before; the only difference is that a vehicle the engine does not
+  route now continues on its shortest path instead of ending at the stub. `train_rl.py:238-241` help text is corrected.
+- No explicit keep-route candidate; the initial route is not passed as `previous_actor_route` and seeds no
+  reservation (same as the stub, which seeded none).
+- New per-vehicle records: `first_actor_edge_index`, `pre_actor_junction_applications`,
+  `completed_without_actor_decision`, insertion lane.
+
+Probe (round 1, Braess frozen checkpoint, seeds 7000-7002, stub -> full): MAPPO 344.6 -> 339.0 s, replanner
+416.9 -> 411.3 s, gap 72.3 -> 72.3 s; mean valid candidates 2.81 -> 2.78, non-shortest share 43.6% -> 42.9%;
+insertion lane changes (on `in2` all 122 vehicles start in lane 1 instead of mostly lane 0). Choices do not
+collapse, so the "plan beyond the current lane" alternative is not needed on Braess. Stub runs reproduce the
+published values (337.6, 358.5 s). The two-route MAPPO checkpoints were trained on the stub and are retrained
+per plan.md, so they were not probed.
+
+## F2. Per-vehicle outcome contract and arrival evidence (P12, P4, R3)
+
+One contract for every consumer, in a new module `core/vehicle_outcomes.py`. Every **intended** controlled
+vehicle (from the demand, not the live list) gets exactly one final state, assigned once at run end:
+- `arrived`: arrival evidence below holds;
+- `arrived_via_teleport`: SUMO arrival while the vehicle was in a teleport (route ended during the jump);
+  counted as arrived **and** reported separately;
+- `ended_elsewhere`: SUMO arrival without destination evidence;
+- `capped`: not arrived when the run stops (still driving, still teleporting, or never inserted;
+  `never_inserted` is reported as a sub-count);
+- `vanished`: left the simulation without an arrival and not teleporting. With the shipped configurations
+  this cannot happen; it is an integrity failure (F4), not a result.
+
+Removal guard: SUMO 1.27 emits ARRIVED for removals too (Codex R1 #1). No shipped sumocfg sets
+`time-to-teleport.remove` or a removing `collision.action` (defaults: collisions teleport, jams never remove);
+both run paths assert this at start-up (config + command line) and refuse to run otherwise.
+
+In-loop arrival evidence (StrSumo and the libsumo training loop, one shared helper `RouteEndTracker`):
+- subscribe `tc.VAR_ROUTE_ID`; on first sight and whenever the route ID changes, read `getRoute(vid)` and
+  cache `(route_end, route_penultimate)`. Probe A (traci and libsumo): a different `setRoute` and any
+  `changeTarget` create a new ID (`!a!var#1`, `#2`), an identical `setRoute` keeps it.
+- refresh is also forced for every vehicle that received a decision, after decisions are applied and before
+  `simulationStep` (advisor R1: the subscription result is read before the controller acts);
+- track the last observed **normal** edge per vehicle (internal `:` edges ignored) and a persistent
+  `teleporting` set (added on starting teleport, removed on ending teleport or arrival);
+- `arrived` iff the vehicle is in `getArrivedIDList`, `route_end == destination`, and the last observed normal
+  edge is `route_end` or `route_penultimate` (a short final edge crossed within one step). If it was in
+  `teleporting`: `arrived_via_teleport` when `route_end == destination`. Anything else: `ended_elsewhere`.
+- every arrival is processed from the arrived list directly (not via a live-set difference), so a vehicle that
+  arrives while off-road is not missed (Codex R1 #2).
+
+Tripinfo evidence (post-hoc consumers): `arrival >= 0`, `vaporized` empty, `arrivalLane` edge == destination.
+Reconcile tripinfo IDs against the intended IDs: missing or duplicate controlled IDs fail the run.
+
+Sites:
+- `core/STR_SUMO.py:StrSumo.run`: uses the tracker; travel times only from `arrived` (+ via teleport);
+  returns `final_state_by_vehicle` and counts; `completion_rate = arrived / intended`. The `except ValueError`
+  swallow (`:261`) is replaced by: record `aborted=True`, re-raise. Callers never score an aborted run.
+- Training loop (`rl_training_pipeline.py`): `_classify_terminal_outcome` uses the tracker; new outcome
+  `ended_elsewhere` (penalty = `stale_disappeared_penalty`, counter `fail_ended_elsewhere`).
+- Tripinfo consumers: `penetration_sweep._metrics_from_tripinfo` (and `attribution_eval.py`),
+  `eval_braess_inference.py` / `_baselines` / `_ablations`, `scratch_two_route/eval_two_route.py` call
+  `vehicle_outcomes.from_tripinfo(path, intended={id: dest}, cap_step=...)`.
+- Reported per arm: completion and state counts; main comparison on **common completers** (vehicles `arrived`
+  in every compared arm); secondary comparison charging each non-completed trip a penalty fixed in advance
+  (capped: time to cap as a lower bound; ended_elsewhere: the cap time, never its short elapsed time).
+  Existing fleet metrics (e.g. Braess all-road-user mean) are kept as additional columns, with the counts.
+
+## F3. Training buffer keyed by episode and vehicle (R10)
+
+- Stamp `episode_id` into `metadata` at the single choke point `_record_immediate_mappo_transition`
+  (all 17 recording sites go through it). An unstamped transition in a training update raises.
+- Two position maps, both `{vid: (buf_idx, generation, episode_id)}`: last entry of any kind (existing patch
+  target) and last policy entry (for the invariant check only). Both cleared at episode start; the patch checks
+  generation, episode and `buffer[buf_idx].metadata["vehicle_id"] == vid`.
+- GAE groups by `(episode_id, vehicle_id)` (`mappo.py:462-487`).
+- **Terminal credit semantics unchanged** (advisor and Codex R1 #3): the terminal reward still goes to the
+  vehicle's last buffer entry of the same episode, whatever its kind; a policy trajectory whose last step has
+  `done=False` keeps bootstrapping from its own next value. The v1 proposal to patch the last policy step is
+  withdrawn: it would turn a failed-apply transition (`:4066-4082`, reward -6) into a positive one, drop
+  rewards between epoch close and arrival, and change credit relative to every checkpoint.
+  Known legacy inconsistencies kept and disclosed, not changed: the patch path clips the combined reward to
+  ±20 (`:1795-1801`) while trace finalisation does not; terminal paths with a pending forced decision or an
+  open decision with `selection=None` (`:1916-1932`, `:4237-4250`) close only critic-only targets.
+- Teleport is not an end state (advisor R1): a vehicle becomes terminal only when it is in the arrived list or
+  the run ends; leaving the live list while in `teleporting` keeps all state. Pending decisions of a
+  teleporting vehicle are not aged or timed out while it is off-road; on reinsertion the normal edge-change
+  path resolves them (route mismatch if the reinsertion edge differs). At the run end every intended vehicle not
+  finalized gets `capped` and the timeout penalty, including teleporting and never-inserted ones (the current
+  cap loop sees only live vehicles, `:4405-4409`).
+- Outcome bookkeeping (`final_outcome_by_vehicle`) counts each intended vehicle once, independently of
+  terminal transitions.
+- Pre-update invariant check: every transition has an episode stamp; no patch crossed an episode; each
+  `(episode, vehicle)` policy group is contiguous in time order.
+- Tests (plan.md R10): two consecutive episodes with reused IDs and a retained buffer, containing a route
+  decision followed by a critic-only decision, and an arrival with no decision; perturbing episode-2 rewards
+  must leave episode-1 **raw** advantages (before batch normalisation) unchanged; the patch never targets
+  an episode-1 entry from episode 2.
+
+## F4. Controller integrity: hard failures and a degraded flag (Phase 2 subset)
+
+Both reviewers showed the v1 ratio checks pass a do-nothing controller. v2 separates exact invariants
+(hard failure) from coverage shares (reported, with a degraded flag), and counts executed routes, not
+invocations.
+
+Counters (StrSumo, arm-independent, per vehicle and total): `decision_requests` (vehicle passed to
+`make_decisions`), `decisions_returned`, `apply_attempts`, `apply_success`, `apply_failures` for StrSumo's
+own `setRoute`/`setVia`/`changeTarget`, `route_replacements` (route-ID changes after first sight), the driven
+edge sequence (from last-observed normal edges), and `kept_initial_route` = driven edges equal the initial
+route (route-ID changes are not used for this: Dijkstra reapplies the same path in pieces).
+Independent eligible-fork marker: a visit to an edge with at least two outgoing edges from which the
+destination is reachable (reverse reachability per destination, cached).
+
+MAPPO counters (controller and training route actor): per decision the raw actor choice (filtered and
+original index), overrides (`force_index0`, Layer A), valid-candidate count, distinct first edges, requested
+route, apply result, confirmation (`route_replacements` changed, or route already identical = reaffirm),
+and the reason when an epoch boundary at an eligible fork produced no applied route
+(`no_feasible_candidates`, `apply_failure`, `ownership`). Junction-engine applications get their own
+attempt/failure counters (failures are currently hidden in `distance_overrides`, `MAPPOController.py:1172-1181`).
+Dijkstra: count decisions and sensor fallbacks to length (`DijkstraController.py:26-32`).
+
+Hard failures (raise; the run is not scored, cached or ranked):
+- simulator abort; `vanished` vehicles; missing or duplicate intended IDs;
+- any arm: `decision_requests > 0` and `decisions_returned == 0`; `apply_failures / apply_attempts > 2%`;
+- dynamic and static Dijkstra arms (both actively apply paths): `decisions_returned / decision_requests < 0.99`;
+  dynamic arm: sensor fallbacks `> 1%` of reads;
+- MAPPO arms: an epoch boundary at an eligible fork with no applied route and no recorded reason (must be 0);
+  `actor_applied_epochs == 0`; `multi_candidate_applied_epochs == 0` on a map that has eligible forks.
+Degraded flag (reported in every artifact row; selection ranks degraded candidates after clean ones;
+evaluation keeps the row): MAPPO share of eligible-fork epoch boundaries with an applied actor route, share
+with at least two valid candidates, share overridden. Floors per map from a calibration run of the frozen
+production checkpoint under F1 (stored in one config file with the calibration run ID), not a fixed 50%.
+A true no-control arm (fixed initial routes) is labelled as such and exempt.
+
+Where checked: every evaluation episode, frozen checkpoint selection (before baseline caching and ranking),
+and training rollouts (logged per episode, never raised there).
+
+Negative tests, all with full initial routes in place so the run completes:
+1. MAPPO `make_decisions` returns `{}` -> hard failure; 2. `setRoute` raises for controlled vehicles -> hard
+failure; 3. candidate generator returns `[]` -> hard failure (reason recorded but zero applied epochs);
+4. actor runs but the generator returns one candidate only -> hard failure (`multi_candidate_applied_epochs == 0`);
+5. Dijkstra controller returns `{}` -> hard failure; 6. eligible fork skipped without reason -> hard failure.
+Positive tests: vehicles that end elsewhere or reach the cap are kept and accounted for; a map where most
+vehicles never reach an eligible fork is not failed.
+
+## F5. Reservation setting through to selection and deployment (P17)
+
+The pipeline keeps the constructor flag as `self.route_reservations` (today it lives only in
+`_reservation_field.enabled`). Frozen selection passes `route_reservations=self.route_reservations` to both the
+greedy and the stochastic policy. `detour_throttle` is **not** touched (the stochastic diagnostic turns it off on
+purpose; greedy stays on). The flag goes into the checkpoint `.meta.json`; evaluation scripts read it from the
+meta when present and print it. Test: with reservations off, zero bookings in training, selection and deployment.
+
+## F6. Record what was chosen and what executed (P19)
+
+Each candidate carries `orig_index` and `is_structural_shortest` (equals the generator's structural shortest
+path for that call). Per decision: raw choice, override, requested route, apply result, confirmed route,
+observed next edge; metrics `route_choice_structural_shortest`, `route_structural_shortest_infeasible`, and
+executed-route attribution only from confirmed commitments. `force_index0` is labelled "first feasible candidate".
+Legacy baselines kept and disclosed (Codex R1 #9): ETA deltas and relief are computed against the unfiltered
+structural shortest (`route_candidate_generator.py:163-178`, `:523-538`), the congestion gate in the reward against
+`feasible_candidates[0]` (`rl_training_pipeline.py:542-570`), and Layer A exempts filtered index 0
+(`coordination_throttle.py:101-113`). Changing these would change training; the new counters measure how often
+the structural shortest is infeasible, which sizes the issue. Regression test: structural shortest filtered out.
+
+## F7. Guards and isolation for the NYC retrain (R3, R7, R8, R9, D1, D4)
+
+- R9: `episode_completed_normally` flag at the end of the try body. Step-cap finalisation stays on the normal
+  path. On an abnormal end the `finally` block only cleans up, truncates the buffer to its length at episode
+  start, skips update / metrics row / selection / save, and re-raises.
+- R7: frozen selection passes `--seed <eval_seed>`; Python, NumPy and Torch RNG states are saved before
+  selection and restored after (policy construction draws from the training RNG, `mappo.py:683-695`).
+- R8: `attribution_eval.py` and `penetration_sweep.py` exit non-zero on any worker error and print missing cells.
+- Run isolation: `train_rl.py --run-dir` (default `configurations/model/runs/<timestamp>_<tag>/`) derives the
+  model, best model, frozen candidate, metrics CSVs and logs from it; explicit paths still override. Every
+  evaluated candidate is kept (`candidates/ep<N>.pt`) with its per-seed scores, ranking key and the ranking order
+  actually used (p90 before mean, `rl_training_pipeline.py:2366-2388`). The checkpoint meta stores the full
+  invocation and effective settings (reward mode and scale, epoch edges, episodes, seeds, spawn, reservations,
+  device, hash seed, torch seed, git commit). Atomic writes (temp file + `os.replace`) for checkpoints and meta.
+
+## NYC retrain protocol (after the fixes land)
+
+- Recipe recovered from the r3 checkpoint config and the paper table (`architecture.tex:60-80`, `:174`):
+  `train_rl.py` defaults (actor lr 3e-4, critic lr 1e-3, gamma 0.995, lambda 0.95, clip 0.05, entropy 0.15 -> 0.05,
+  4 epochs, minibatch 512, min transitions 2048, target KL 0.015, hidden (256,128), difference reward kappa 0.30,
+  5-edge epochs, reservations on), 300 episodes, spawn 0.5, 450 controlled + 150 background, pattern 2.
+  The paper table's NYC entropy "0.15 -> 0.10" is wrong for r3 (P6); 0.05 is used.
+- Selection: eval every 10 episodes (the training figure has 30 evenly spaced points), seeds 6000-6008 even,
+  spawn 0.5, `--eval-stochastic-samples 0` (r3 meta records 0), greedy, p90-before-mean ranking (as r3).
+- Determinism: `PYTHONHASHSEED=0`, CPU (`CUDA_VISIBLE_DEVICES=""`, as `run_deterministic.sh`), recorded
+  `--torch-seed`, training episode SUMO seeds recorded per episode.
+- Note for the paper: r3 shows `update_steps = 219` at episode 259; one update per call with the buffer cleared
+  (`mappo.py:645-647`), so about 40 of 260 episodes carried their buffer into the next. r3 was R10-exposed.
+- Evaluation of the new checkpoint: `attribution_eval.py` on the carried 20 scenarios x 5 repeats, all arms,
+  F2 outcome contract, **one-sided** paired Wilcoxon (author decision 2026-12-19, Q4), direction fixed in
+  advance per comparison (the named controller has the lower travel time), with effect size and CI.
+
+## v3 amendments (after round 2; these override F1-F7 above where they differ)
+
+**A1. Arrival rule simplified (advisor R2 #2, Codex R2 #3, #4, #10).** With the removal guard asserted, every
+entry in SUMO's arrived list reached the end of its route (normally, or by a teleport arrival). So:
+`arrived` iff arrived-list member and tracked `route_end == destination`; teleport arrival (in `teleporting`,
+or tripinfo `vaporized="teleport"`) -> `arrived_via_teleport`, counted as arrived and flagged. The last-normal-edge
+test becomes a reported cross-check only. `route_end` is seeded from the demand roster so a vehicle that is never
+observed still classifies. Any other `vaporized` value is an integrity failure. Every harness writes
+`--tripinfo-output.write-unfinished` **and** `--tripinfo-output.write-undeparted`; an intended ID absent from
+tripinfo is `never_inserted` only if its scheduled departure is after the last simulated step, otherwise the
+run fails. Clocks: scheduled departure is immutable (`scheduled_depart` kept separately; StrSumo's legacy overwrite
+of `start_time` on first sight stays for the actor's observation, disclosed); the primary outcome time is
+scheduled departure -> arrival (`duration + departDelay`, as Braess and two-route already use), duration alone is
+reported too; the cap instant is the last simulated step and is recorded (StrSumo runs to step 4001, training to
+4000: disclosed). Gate before the retrain: on one NYC cell and one Braess seed with tripinfo on, the live tracker
+and tripinfo agree per vehicle on both backends; forced teleports (low `--time-to-teleport`, real SUMO) cover
+reinsertion, arrival while off-road, and open at the cap.
+
+**A2. Integrity (advisor R2 #3, Codex R2 #1, #7, #8).** MAPPO applies routes itself and returns `{}`; StrSumo's
+returned/applied counts are not used for MAPPO. Only zero-count invariants raise:
+simulator abort; `vanished`; missing or duplicate intended IDs; any non-teleport `vaporized`;
+MAPPO: `epoch_boundaries > 0` and (`candidate_epochs == 0` or `multi_candidate_epochs == 0` or
+`actor_applied_epochs == 0`); Dijkstra (both weight modes): `decision_requests > 0` and `decisions_returned == 0`;
+Dijkstra travel-time mode: zero successful dynamic weight reads. The 2% / 0.99 / 1% ratio limits of v2 are dropped
+until a calibration run measures them. Everything else is reported per run (degraded flag included) and is **not**
+a selection rule (r3 had none). "Opportunity" is counted on the same visits as the decision (epoch boundary reached,
+number of lane-feasible non-cycling first edges, number of valid candidates, distinct first edges, applied or not
+and why), including the branches that `continue` before the epoch block (pending, observe, missing snapshot).
+Negative tests updated: (1) actor never applies -> fail; (2) setRoute raises -> fail (zero applied);
+(3) generator returns `[]` -> fail; (4) generator returns one candidate -> fail; (5) Dijkstra returns `{}` -> fail;
+(6) Dijkstra replaced by "return the destination" (no weight reads) in travel-time mode -> fail.
+Positive tests with the real MAPPO and Dijkstra interfaces must pass.
+
+**A3. Execution evidence (Codex R2 #9).** Subscribe `tc.VAR_ROUTE_INDEX`; with the cached route tuple, the
+traversed edges are reconstructed exactly (every index between two observations on the same route), including
+short edges and the destination edge. Executed-route attribution compares a commitment with the edges traversed
+until it is replaced, the vehicle arrives, or it teleports; superseded suffixes are recorded separately.
+Report-only.
+
+**A4. Terminal credit (Codex R2 #5).** Unchanged semantics, plus one eligibility rule: a buffer entry flagged
+`apply_failed` (`rl_training_pipeline.py:4066-4082`) never receives a terminal reward; if it is the vehicle's last
+entry the terminal reward is not assigned and `terminal_credit_unassigned` is counted (with the stub, such a vehicle
+would have ended at the stub and been credited, i.e. P12 inside training). The record of where each terminal reward
+went is kept per vehicle. Correction to v2: an open decision with `selection=None` records no transition at all.
+
+**A5. Teleports (advisor R2 #1, Codex R2 #6). Named reward change.** A teleport start is a non-terminal event:
+the vehicle's open pending decision and open actor trace are closed at that moment through the existing
+non-terminal recording path with reward = accumulated + `teleport_penalty` (counter `fail_teleport` kept), `done=False`,
+next state from the last snapshot, discount by elapsed steps; they are removed from `pending_decisions`, so no
+off-road commitment enters coordination. The penalty is applied once per teleport start (legacy applied it once as a
+terminal). On reinsertion the vehicle starts a fresh epoch as at first sight. An arrival while off-road or after a
+teleport goes through A1 and keeps the legacy -8 teleport-assisted penalty. Open at the cap -> `capped`, timeout penalty.
+
+**A6. Separate commits with exact targets (advisor R2 #4).**
+1. Instrumentation and outcome contract only (A1 report path, A2, A3, F6 records, removal guard, ValueError re-raise):
+   stub-protocol Braess trip files for 7000-7002 identical to the probe-B stub files (337.6, 358.5, 337.7 for MAPPO)
+   apart from the added undeparted entries.
+2. F3 keying + R9 + F5 + run isolation: a short training run whose buffer empties every episode gives identical
+   metrics and weights before and after.
+3. F1: probe-B full-route values reproduce (MAPPO 329.6, 344.3, 343.0).
+4. Expected behaviour changes, each in its own commit: training arrival rule + A4; A5 teleports; RNG save/restore
+   and per-episode training SUMO seed.
+R10 acceptance: rerun the run 13 and run 14 scripts on the fixed code; expect 0 cross-episode patches and 0 chained groups.
+
+**A7. Evaluation isolation and statistics (Codex R2 #2, #13).** `attribution_eval.py` requires an explicit
+`--model` and a fresh `--out-dir` (refuses a non-empty one); every row and trip file records the checkpoint SHA-256,
+demand hashes and a protocol version, and resume accepts only rows matching all of them. Per-vehicle outcomes are
+written per (scenario, repeat, arm). A new analysis script averages repeats within a scenario, builds the common-
+completer set per contrast, and runs the pre-specified **one-sided** paired Wilcoxon over the 20 scenarios for the
+primary contrasts (MAPPO < replanner, MAPPO < static, replanner < static) and secondary ones (MAPPO < untrained,
+MAPPO < first-feasible), reporting raw and Holm-adjusted p, effect size and a scenario-bootstrap 95% CI. Missing
+scipy is an error. Whether the paper uses raw or Holm-adjusted p is left to the author (not covered by the Q4 answer).
+F5 precedence: explicit ablation flag > checkpoint meta > default, printed.
+
+**A8. Training randomness and isolation (Codex R2 #11, #12; advisor R2).** Each training episode passes an explicit
+SUMO `--seed` derived from its demand seed; both are recorded. Torch seed 0 and `torch.set_num_threads(1)` are
+recorded for the NYC run. `randomTrips.py` checks the duarouter exit codes. The retrain runs from its own `git
+worktree` checkout (route files, trips and runtime sumocfg are still shared paths within one checkout), and nothing
+else runs in that checkout meanwhile.
+
+**A9. Recipe status (advisor R2).** No launch line for r3 exists (bulk commit `9185f64`, no script, no log). Known
+from the checkpoint and its meta: learner settings, entropy 0.15 -> 0.05, selection seeds 6000-6008 even, spawn 0.5,
+stochastic samples 0 (non-default, so the launch was not all defaults). Assumed defaults, marked unknown in the
+paper: reward mode (difference, as the paper states), kappa 0.30, epoch edges 5, route balance on, skip-forced off,
+eval cadence (10, from the figure). The final r3 checkpoint has 254 updates over 300 episodes.
+
+**Declined, with reason.** Codex R2 #10 asked to make the actor's elapsed-time observation use scheduled
+departure in deployment: that changes the inputs of the frozen Braess and bottleneck checkpoints; kept and disclosed.
+Codex R2 #8's waypoint verification for Dijkstra is reduced to reporting the computed path, local target and fallback
+reason, plus the zero-read hard failure; full waypoint checking is deferred to the release work (Phase 1/2).
+
+**Gates that block only the two-route retrain (advisor R2):** an AV inserted on `ROUTE0` must be able to execute
+`ROUTE1` (pin a controller to it and count driven routes).
+
+## Review log
+
+| Round | Reviewer | Findings | Changes |
+|---|---|---|---|
+| 1 | Advisor | F1 changes lane/action set (probe it); F4 passes do-nothing controllers; F3 keep bootstrap, teleport terminal only on arrival/run end, add R10 tests; F2 needs shared helper, post-decision refresh, probe route-ID semantics, ValueError swallow; F5 only reservations; R9 cap finalisation and buffer truncation; r3 update count; ask test convention | All accepted. Probes A and B run. Test convention asked: one-sided |
+| 1 | Codex | 1 critical, 12 high, 1 medium: removals reported as arrivals; off-road arrivals missed; policy-step patch corrupts credit; terminal paths bypass patch; initial authority unspecified; MAPPO and Dijkstra integrity pass do-nothing; executed route not proven; F6 mixed baselines; destination filter missing in Braess/two-route consumers; F5 attributes do not exist; partial sims scored; eval RNG coupled to training; run isolation incomplete | All 14 checked against code and accepted; #3 and #4 resolved by keeping legacy credit semantics; #9 by keeping and disclosing legacy baselines |
+
+## Probe results (round 1, throwaway copy of `6fd185c`)
+
+- A. Route ID (traci and libsumo, SUMO 1.27): identical `setRoute` keeps `!a`; a different `setRoute` gives
+  `!a!var#1`; `changeTarget` to the same destination gives `!a!var#2`; `changeTarget` on a stub builds the full route.
+- B. Braess, see F1.
+| 2 | Advisor | teleport penalty silently dropped; last-edge test rejects real arrivals; F4 limits uncalibrated and MAPPO returns `{}`; no enforcement of "no algorithm change"; recipe partly assumed; worktree isolation; record test convention; two-route ROUTE1 executability | All accepted (A1, A2, A5, A6, A8, A9); test convention recorded in plan.md Q4 and memory |
+| 2 | Codex | 2 critical, 11 high: MAPPO fails F4; NYC eval reuses 500 old rows; tripinfo vs live disagree on teleport arrivals; never-inserted vs missing IDs; failed apply can still earn arrival credit; frozen teleport pending leaks into coordination; fork marker; Dijkstra substitutes; execution not proven; mixed clocks; training SUMO RNG; shared demand files; statistics not reproducible | 11 accepted (A1-A8), 2 partly declined (see Declined). Loop ends at its 2-round cap |
+
+## Implementation log (2026-12-19)
+
+Code bundle for the NYC retrain: `tmp_review_2026-12/stages/bundle_2026-12-19/` (tracked patch
+against `6fd185c` plus a tar of the new files; `SHA256SUMS`). The retrain worktree
+`../STR-nyc-retrain-2026-12-19` was built from that bundle and compared byte for byte with the
+main tree before launch. `.pyc` files are excluded (they are tracked but are build output).
+
+Stage targets and what was run (all in throwaway copies, never in the main tree):
+
+| Stage | Target | Result |
+|---|---|---|
+| 1 instrumentation | Braess stub-protocol tripinfo identical to pre-change | identical (all `<tripinfo>` lines) |
+| 2 F3 keying, R9, F5, run dir | short Braess training with the buffer emptied every episode: identical metrics and weights | episode CSV, frozen CSV and weights identical (3 episodes, torch seed 0) |
+| 3 F1 | Braess MAPPO 329.6 / 344.3 / 343.0 with generator-built full routes | identical tripinfo to probe B full-route files, both arms, 3 seeds |
+| 3 F1 two-route gate | AV inserted on ROUTE0 can execute ROUTE1 | 10/10 switched, route 311 m, no teleport |
+| 4 behaviour | training loop with tracker, A4, A5, cap loop, seeds | Braess and NYC smoke runs complete; see forced-branch run |
+| R10 retained buffer | buffer kept across episodes, no cross-episode patch | Braess, min transitions 5000: update over 3 buffered episodes, 240 IDs repeated, invariant and patch-target checks passed |
+| R9 | crash mid-episode in an eval-due episode changes nothing | run folder, weights, `update_steps` unchanged; buffer back to the episode-start length (1863) |
+| forced branches | cap with open teleport and never-inserted, ended elsewhere, apply failure | 232 capped (4 teleporting, 67 never inserted), 1 ended elsewhere, A4 credit withheld once after 194 injected failures, 0 vanished |
+| F1 demand | every training and selection seed of the retrain gives valid routes | seeds 0-299 and 6000-6008 at the retrain configuration (pattern 2, 450 + 150): all routes end at the destination, connected, passenger-allowed, load in SUMO |
+| Stage 5 eval guard | guarded Braess eval path unchanged | seed 7000, both arms: identical tripinfo |
+
+Tests: 76 pass; the 2 failures are the known baseline failures
+(`test_coordination_throttle::test_saturated_alt_vetoed_when_network_saturated`,
+`test_mappo::test_route_epoch_step_reward_accumulates_elapsed_time`). New:
+`test/test_fix_design_2026_12.py` (R10 GAE keying fails on the old code, integrity negatives, Holm,
+test direction) and `test/test_controller_integrity_real_sumo.py` (a real do-nothing controller
+completes 100% on full routes and fails the integrity check; real Dijkstra passes; a forced
+teleport is accounted for).
+
+Notes from implementation:
+- `terminal_credit_no_entry` counts arrivals with no open trace, no pending decision and no
+  buffered transition: vehicles too short to reach an actor epoch. Not an error.
+- `teleport_penalty_unassigned` counts off-road teleports before a vehicle's first transition.
+- The selection score key orders p90 before mean (as the code always did); AGENTS.md lists mean
+  first and is out of date.
+- Real SUMO teleport semantics (probe C, traci and libsumo identical): a vehicle off-road in a
+  teleport is not in `getIDList`; start and end in the same step is an on-road jump; an arrival
+  while off-road is reported in the arrived list and tripinfo marks `vaporized="teleport"` only
+  for arrivals that happen at the end of a teleport.
+- Undeparted vehicles in tripinfo (`write-undeparted`) have duration 0 and departDelay equal to
+  the wait until the end, so duration + departDelay charges them scheduled departure to cap.
+- `scratch_two_route/train_two_route.py` replaces `traci` with libsumo at import; tests must not
+  import it.
+- Implementation review by Codex did not run (workspace out of credits); both design rounds did.
+  The advisor reviewed the implementation and its blocking items were closed as listed above.
+
+## NYC retrain and evaluation (2026-12-19)
+
+Run folder: `/home/anh/Code/STR/STR-nyc-retrain-2026-12-19/runs/nyc_retrain_2026-12-19/`
+(worktree at 6fd185c plus bundle 1 for training; eval-side files synced from the main tree
+afterwards, hashes in `PROVENANCE_eval.json`, code archived in
+`tmp_review_2026-12/stages/bundle2_2026-12-19_eval/`).
+
+Training (300 episodes, PYTHONHASHSEED=0, CPU, torch seed 0, 1 thread):
+- 100% completion every episode; ended_elsewhere 0; arrival cross-check mismatches 0;
+  terminal_credit_unassigned 0; 58 episodes kept a buffer across an update, handled by the
+  R10 keying.
+- Selection: every 10 episodes on seeds 6000-6008 (even), 0.5 s. Greedy mean wanders
+  336-356 s around static Dijkstra 354.9 s with no trend; median approx. KL 0.0022.
+  Selected episode 289 (score_key p90 633.6, mean 336.3).
+- terminal_credit_no_entry: median 10 per episode (vehicles that arrive before any decision),
+  but 213-252 in episodes 88, 159, 204, 212. All four drew destination 36806659 under
+  pattern 2; probe (scratch copy, seed 88) shows 252 controlled vehicles start ON the
+  destination edge (one-edge route) and 198 on the edge just upstream (one forced decision),
+  so no route decision exists. Degenerate demand from the generator, not an accounting bug.
+  None of the 20 test scenarios uses that destination; every test scenario has >1000 actor
+  epochs per run.
+
+Evaluation (attribution_eval.py, 20 scenarios x 5 repeats x 6 arms, 600/600 cells, reservations
+on from checkpoint meta). analyze_attribution.py, penalized version (identical to
+common-completers except for the untrained arm), one-sided Wilcoxon, Holm over 6:
+
+| comparison | mean diff (s) | 95% CI | named faster | p_holm |
+|---|---|---|---|---|
+| MAPPO vs static | -67.1 | [-118.6, -25.9] | 14/20 | 0.018 |
+| MAPPO vs replanner | +27.2 | [-13.4, +83.9] | 10/20 | 0.985 |
+| replanner vs static | -94.3 | [-191.4, -27.0] | 15/20 | 0.018 |
+| MAPPO vs first feasible | -68.8 | [-122.3, -24.7] | 14/20 | 0.018 |
+| MAPPO vs untrained | -67.8 | [-118.4, -28.3] | 16/20 | 0.006 |
+| Layer A on vs off | +17.7 | [+3.6, +38.0] | 4/20 | 0.988 |
+
+Per-arm penalized means: static 605.9, replanner 511.6, index0 607.6, untrained 606.6
+(24 of 45,000 trips capped), MAPPO-off 521.1, MAPPO 538.8. Untested follow-up: MAPPO-off vs
+replanner +9.5 s (10/20).
+
+Notes: `route_choice_nonzero_rate` counts filtered index != 0, not "not structural
+shortest"; the paper no longer reports it. `make_nyc_training_figure.py` now takes
+`--run-dir` and refuses to overwrite without `--force`; the paper dropped the NYC training
+figure (Images/nyc_training.pdf is left as it was, unused).

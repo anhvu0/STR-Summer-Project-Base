@@ -636,7 +636,17 @@ class target_vehicles_generator:
             temp_v.setAttribute('depart', str(release_time))
             temp_v.setAttribute('id', str(id_now))
             temp_r = doc.createElement('route')
-            temp_r.setAttribute('edges', r[1][0].getID()) #set the start edge as the route
+            # Full initial route: the length-shortest path start -> destination (plan.md P1, P12;
+            # docs/fix_design_2026-12.md F1). Before 2026-12-19 this was the start edge only, so
+            # a vehicle the controller never rerouted ended on its start edge and SUMO reported
+            # an arrival there. The controller still replaces this route at runtime; demand
+            # (IDs, departures, O/D, RNG calls) is unchanged.
+            initial_path, _initial_cost = self.net.getShortestPath(r[1][0], r[1][1])
+            if not initial_path:
+                print("ERROR: no path from {} to {} for controlled vehicle {}.".format(
+                    r[1][0].getID(), r[1][1].getID(), id_now))
+                return None
+            temp_r.setAttribute('edges', " ".join(edge.getID() for edge in initial_path))
             temp_v.appendChild(temp_r)
             if index >= len(vs) - 1:
                 # append when at/past the last background vehicle (also covers an EMPTY

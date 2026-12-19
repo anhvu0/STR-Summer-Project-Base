@@ -33,3 +33,6 @@ __pycache__/
 
 # Review run outputs (plan.md section 8), local only
 /tmp_review_2026-12/
+
+# Archived evidence snapshots (old_runs/README.md), local only
+/old_runs/*/

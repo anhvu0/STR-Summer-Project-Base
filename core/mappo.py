@@ -253,6 +253,8 @@ class MAPPOTrainer:
 
         self.buffer: List[MAPPOTransition] = []
         self.buffer_generation: int = 0
+        # Set by the training pipeline: every policy transition must carry an episode stamp.
+        self.require_episode_stamp: bool = False
         self.update_steps = 0
         self.transitions_collected = 0
         self.epsilon = 0.0
@@ -464,14 +466,20 @@ class MAPPOTrainer:
         # them out of the route trajectory prevents macro-route advantages from being
         # chained through overlapping micro decisions.
         from collections import defaultdict
-        traj_indices: Dict[str, List[int]] = defaultdict(list)
+        # Trajectories are keyed by (episode, vehicle): a retained buffer can hold two episodes
+        # that reuse the same vehicle IDs (plan.md R10, docs/fix_design_2026-12.md F3).
+        traj_indices: Dict[object, List[int]] = defaultdict(list)
         solo_indices: List[int] = []
         for i, t in enumerate(self.buffer):
-            vid = t.metadata.get("vehicle_id") if isinstance(t.metadata, dict) else None
+            meta = t.metadata if isinstance(t.metadata, dict) else {}
+            vid = meta.get("vehicle_id")
             if bool(getattr(t, "critic_only", False)):
                 solo_indices.append(i)
             elif vid:
-                traj_indices[vid].append(i)
+                episode_id = meta.get("episode_id")
+                if episode_id is None and self.require_episode_stamp:
+                    raise RuntimeError(f"policy transition {i} for vehicle {vid} has no episode_id stamp")
+                traj_indices[(episode_id, vid)].append(i)
             else:
                 solo_indices.append(i)
 
@@ -665,7 +673,12 @@ class MAPPOTrainer:
                 self.value_normalizer.state_dict() if self.value_normalizer is not None else None
             ),
         }
-        torch.save(checkpoint, path)
+        # Atomic write (plan.md D5): a crash never leaves a truncated checkpoint at `path`.
+        tmp_path = path + ".tmp"
+        torch.save(checkpoint, tmp_path)
+        with open(tmp_path, "rb") as fh:
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, path)
 
 
 def load_mappo_checkpoint(path: str, device: Optional[torch.device] = None):

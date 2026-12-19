@@ -12,7 +12,10 @@ import numpy as np
 class RouteCandidate:
     route_edges: List[str]
     features: np.ndarray
-    route_index: int
+    route_index: int  # index in the unfiltered candidate list of this call (plan.md P19)
+    # True when the route equals the structural (length) shortest path of this call. After the
+    # first-edge filter, filtered index 0 need not be this route (plan.md P19).
+    is_structural_shortest: bool = False
 
 
 _MAX_ROUTE_LEN = 40.0    # normalizer for junction count feature
@@ -162,6 +165,7 @@ class RouteCandidateGenerator:
 
         prev_set: Set[str] = set(prev_route_edges) if prev_route_edges else set()
         baseline_metrics = self._route_metrics(candidate_paths[0], edge_density_fn)
+        structural_shortest = list(structural_paths[0]) if structural_paths else None
         candidates = []
         for i, route_edges in enumerate(candidate_paths[: self.k_routes]):
             metrics = self._route_metrics(route_edges, edge_density_fn)
@@ -176,6 +180,7 @@ class RouteCandidateGenerator:
                 route_edges=route_edges,
                 features=features,
                 route_index=i,
+                is_structural_shortest=(structural_shortest is not None and list(route_edges) == structural_shortest),
             ))
 
         return candidates

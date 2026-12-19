@@ -188,9 +188,11 @@ def generate_scenarios(seeds, levels):
 
 
 def _patch_routes_for_seed(seed, levels, meta, net):
-    """Write per-level route files: static corridor vehicles get a fixed
-    free-flow shortest path; controlled-subset vehicles keep the start-edge
-    stub that the controller replaces at runtime."""
+    """Write per-level route files. Every corridor vehicle, static or controlled, gets the
+    free-flow shortest path as its initial route; the controller replaces it at runtime for
+    the controlled subset. (Before 2026-12-19 controlled vehicles kept a one-edge stub, so a
+    vehicle the controller never rerouted ended on its start edge and was counted as
+    arrived: plan.md P12, docs/fix_design_2026-12.md F1.)"""
     _, base_path = scenario_paths(seed)
     dest_by_id = {v["id"]: v["destination"] for v in meta["vehicles"]}
     sp_cache = {}
@@ -212,7 +214,7 @@ def _patch_routes_for_seed(seed, levels, meta, net):
         tree = ET.parse(base_path)
         for veh in tree.getroot().iter("vehicle"):
             vid = veh.get("id")
-            if vid in dest_by_id and vid not in subset:
+            if vid in dest_by_id:
                 route = veh.find("route")
                 start_edge_id = route.get("edges").split()[0]
                 route.set("edges", shortest_edges(start_edge_id, dest_by_id[vid]))
@@ -278,6 +280,7 @@ def run_one(task):
         "--no-step-log", "--no-warnings",
         "--tripinfo-output", trip_path,
         "--tripinfo-output.write-unfinished",
+        "--tripinfo-output.write-undeparted",
     ])
     try:
         _total, end_number, deadlines_missed, stats = simulation.run(
@@ -288,7 +291,7 @@ def run_one(task):
         except Exception:
             pass
 
-    row = _metrics_from_tripinfo(trip_path, meta, subset)
+    row = _metrics_from_tripinfo(trip_path, meta, subset, end_time=float(stats.get("max_step", 0)))
     row.update({
         "seed": seed, "level_pct": level, "arm": arm,
         "n_subset": len(subset), "n_static": len(by_id) - len(subset),
@@ -307,25 +310,29 @@ def run_one(task):
     return row
 
 
-def _metrics_from_tripinfo(trip_path, meta, subset):
+def _metrics_from_tripinfo(trip_path, meta, subset, end_time=None):
+    """Fleet metrics under the per-vehicle outcome contract (core/vehicle_outcomes.py): only
+    trips that arrive on their destination edge count as completed (plan.md P12). Durations
+    stay SUMO ``duration`` for continuity; the contract's scheduled-departure times are
+    reported by attribution_eval.py."""
+    from core.vehicle_outcomes import from_tripinfo
     dead_by_id = {v["id"]: v["deadline"] for v in meta["vehicles"]}
     fleet_ids = set(dead_by_id)
+    outcomes = from_tripinfo(
+        trip_path,
+        intended={v["id"]: v["destination"] for v in meta["vehicles"]},
+        scheduled_depart={v["id"]: v["start_time"] for v in meta["vehicles"]},
+        end_time=end_time,
+    )
     durations, misses, unfinished = {}, 0, 0
-    for _event, elem in ET.iterparse(trip_path):
-        if elem.tag != "tripinfo":
-            continue
-        vid = elem.get("id")
-        if vid not in fleet_ids:
-            elem.clear()
-            continue
-        arrival = float(elem.get("arrival", "-1"))
-        if arrival < 0:
-            unfinished += 1
+    for vid, outcome in outcomes.items():
+        if outcome.completed:
+            durations[vid] = float(outcome.duration)
+            if outcome.scheduled_depart is not None and outcome.time_primary is not None:
+                if outcome.scheduled_depart + outcome.time_primary > dead_by_id[vid]:
+                    misses += 1
         else:
-            durations[vid] = float(elem.get("duration"))
-            if arrival > dead_by_id[vid]:
-                misses += 1
-        elem.clear()
+            unfinished += 1
 
     def group(ids):
         vals = sorted(durations[v] for v in ids if v in durations)
@@ -380,6 +387,7 @@ def run_sweep(seeds, levels, arms, workers, model_path):
 
     write_header = not os.path.exists(CSV_PATH)
     t0 = time.time()
+    failures = []
     with open(CSV_PATH, "a", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         if write_header:
@@ -393,6 +401,7 @@ def run_sweep(seeds, levels, arms, workers, model_path):
                     row = fut.result()
                 except Exception as exc:
                     print("[run] FAILED %s: %r" % (task, exc))
+                    failures.append(task)
                     continue
                 writer.writerow(row)
                 f.flush()
@@ -400,6 +409,9 @@ def run_sweep(seeds, levels, arms, workers, model_path):
                       % (i, len(tasks), row["seed"], row["level_pct"], row["arm"],
                          row["fleet_mean_tt"], row["subset_mean_tt"],
                          row["wall_seconds"], time.time() - t0))
+    if failures:
+        # plan.md R8: a failed cell fails the sweep.
+        raise SystemExit("[run] %d cells FAILED, sweep incomplete: %s" % (len(failures), sorted(f[:3] for f in failures)))
     print("[run] sweep complete -> %s" % CSV_PATH)
 
 

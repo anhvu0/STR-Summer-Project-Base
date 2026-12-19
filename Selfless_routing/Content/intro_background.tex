@@ -39,32 +39,33 @@ communicates route intents beat individually rational replanning that sees the s
 live congestion?} Only that comparison, audited against equilibrium and optimum
 estimates, can credit a win to coordination rather than to better information.
 \emph{Q2. On which networks does learned cooperation pay?}
-\emph{Q3. When the policy wins, what earns the gain, and who pays for it?}
+\emph{Q3. When the policy wins, what earns the gain?}
 
 \subsection{Contributions}
 \begin{itemize}
-  \item \textbf{MARL beats every adaptive baseline where a real gap exists (Q1).} On a
-  chained-Braess network and a Pigou bottleneck, both with measured
-  equilibrium-to-optimum gaps near $1.2$, a cooperative MAPPO policy beats a dynamic
-  replanner given the same live congestion signal on every held-out scenario
-  ($p{<}0.001$) and alone reaches the band of approximate selfish-equilibrium
-  estimates. The win holds under either of the two cooperative reward forms, which is
-  what the ablation predicts.
-  \item \textbf{A two-regime answer to when cooperation pays (Q2).} On a New York City
-  grid whose measured gap is $1.00$, the same machinery does not beat the replanner, and
-  its gain over static routing is information available to any live-informed router.
-  A ported external benchmark~\citep{psarou2025harm} adds a third regime where the
+  \item \textbf{MARL beats every adaptive baseline on the constructed networks (Q1).} On a
+  chained-Braess network with a measured equilibrium-to-optimum gap near $1.2$, and on a
+  Pigou bottleneck, a cooperative MAPPO policy beats a dynamic replanner given the same
+  live congestion signal on every held-out scenario ($p{<}0.001$). On Braess it is the
+  only adaptive controller inside the band of approximate selfish-equilibrium estimates,
+  and a second, differently trained policy with the other cooperative reward form also
+  beats the replanner.
+  \item \textbf{A network-dependent answer to when cooperation pays (Q2).} On a New York
+  City street grid the same machinery does not beat the replanner: its gain over static
+  routing ($11\%$) is smaller than the replanner's ($16\%$) and comes from trained route
+  scoring.
+  A ported external benchmark~\citep{psarou2025harm} adds a third case where the
   machinery fails (Section~\ref{ssec:tworoute}).
-  \item \textbf{Mechanism and sacrifice accounting (Q3).} Ablations attribute the win
-  to communicated route reservations and trained density-aware route scoring, not to
-  the pricing term the reward was named for. A non-learning replanner that reads the
-  same reservation field closes about two-thirds of the gap to the policy, and a paired
-  per-vehicle audit shows the welfare is paid for by individually costly restraint
-  rather than by reaching an equilibrium.
+  \item \textbf{Mechanism (Q3).} Switching off route reservations at deployment costs
+  the policy nearly half its margin over the replanner and an untrained actor loses all
+  of it, while removing the pricing term the reward was named for does not detectably
+  hurt. A non-learning replanner that reads
+  the same reservation field closes about two-thirds of the gap to the policy. The
+  policy's frozen route assignment is not an approximate equilibrium.
   \item \textbf{Scope and protocol.} A fixed split tuned offline to the known, stationary
   demand still beats the learned policy, so on a pattern that never shifts learned
   coordination is not yet \emph{necessary}. That offline split, however, presumes the
   assignment already solved and cannot react to a changing pattern, which the online
-  policy does. A deterministic, seed-pinned protocol regenerates every reported number
-  from released artifacts.
+  policy does. A seed-pinned protocol regenerates the controller results from released
+  per-seed artifacts.
 \end{itemize}

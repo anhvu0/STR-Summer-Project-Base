@@ -501,6 +501,7 @@ Answers from the author, 2026-12-19:
 - Q2. Not submitted yet, so P1 to P4 are fixed by editing the paper.
 - Q3. No other copy of the NYC training log exists, so D1 stands: the NYC training figure must be regenerated or removed.
 - Q4. Not decided yet. Fix one convention (one- or two-sided, with its reason) before any rerun is analysed (P3).
+  Decided 2026-12-19: **one-sided** paired Wilcoxon for every primary comparison. The direction is fixed before any rerun is analysed and stated per comparison: the named controller has the lower travel time (MAPPO vs replanner, MAPPO vs static, replanner vs static, MAPPO vs untrained/first-feasible). Captions say "one-sided", and each comparison also reports its effect size with a confidence interval. Where the paper argues for no effect (NYC), a one-sided non-significant result does not show equivalence, so the text rests on the effect size and its interval.
 - Q5. Retrain NYC with the corrected arrival rule: a full initial route for controlled vehicles (P12), the arrival check against the destination, and the R10 fix, then rerun the NYC evaluation.
 - Q6. Keep "sacrifice" in the title for now; the sacrifice reading in the body is still withdrawn (P13).
 

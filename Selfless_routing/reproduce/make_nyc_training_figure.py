@@ -1,10 +1,13 @@
 #!/usr/bin/env python
 """NYC training-dynamics figure (replaces the dense Section 5.1 prose).
 
-Reads the live logs of the 300-episode NYC retrain:
-  configurations/rl_episode_metrics.csv        (per episode)
-  configurations/rl_frozen_eval_metrics.csv    (per held-out checkpoint)
-and writes ../Images/nyc_training.pdf.
+Reads the logs of a 300-episode NYC training run:
+  <run>/rl_episode_metrics.csv        (per episode)
+  <run>/rl_frozen_eval_metrics.csv    (per held-out checkpoint)
+  <run>/model.best.pt.meta.json       (the episode the selection rule chose)
+and writes --out (default ../Images/nyc_training.pdf; it refuses to overwrite without --force).
+
+Usage: make_nyc_training_figure.py --run-dir <run>/train [--out file.pdf] [--force]
 
 Two panels (the per-episode fleet-travel-time panel was dropped 2026-07-15: with
 each training seed drawing different demand, the training-time trace is
@@ -12,7 +15,9 @@ demand noise, not a meaningful learning curve):
   (a) approx. KL vs target           -- the per-update learning signal is weak
   (b) held-out checkpoint travel time vs static Dijkstra -- gain saturates early, then drifts
 """
+import argparse
 import csv
+import json
 import os
 
 import matplotlib
@@ -21,9 +26,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-EP_CSV = os.path.join(REPO, "configurations", "rl_episode_metrics.csv")
-FZ_CSV = os.path.join(REPO, "configurations", "rl_frozen_eval_metrics.csv")
-OUT_PATH = os.path.join(HERE, "..", "Images", "nyc_training.pdf")
+DEFAULT_OUT = os.path.join(HERE, "..", "Images", "nyc_training.pdf")
 TARGET_KL = 0.015
 
 ORANGE = "#E8720C"
@@ -42,6 +45,18 @@ def col(path, name, xkey="episode"):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", required=True, help="training run folder holding the two CSVs")
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--force", action="store_true", help="overwrite an existing --out")
+    args = ap.parse_args()
+    EP_CSV = os.path.join(args.run_dir, "rl_episode_metrics.csv")
+    FZ_CSV = os.path.join(args.run_dir, "rl_frozen_eval_metrics.csv")
+    OUT_PATH = args.out
+    if os.path.exists(OUT_PATH) and not args.force:
+        raise SystemExit("%s exists; pass --force to overwrite" % OUT_PATH)
+    meta_path = os.path.join(args.run_dir, "model.best.pt.meta.json")
+    selected = json.load(open(meta_path))["episode"] if os.path.exists(meta_path) else None
     ep_tt = col(EP_CSV, "avg_travel_time")
     ep_kl = col(EP_CSV, "approx_kl")
     fz_tt = col(FZ_CSV, "avg_travel_time_mean")
@@ -76,9 +91,11 @@ def main():
         if fz_base:
             _, tb = zip(*fz_base)
             ax_c.plot(ec, tb, color="0.45", linestyle="--", label="static Dijkstra")
-        imn = tc.index(min(tc))
-        ax_c.annotate("best ep%d" % ec[imn], xy=(0.35, 0.15), xycoords="axes fraction",
-                      fontsize=6, color=INK)
+        if selected is not None and selected in ec:
+            # The selection rule ranks completion, timeouts, then p90 before the mean,
+            # so the selected episode need not be the lowest point of this panel.
+            ax_c.annotate("selected ep%d" % selected, xy=(0.35, 0.15), xycoords="axes fraction",
+                          fontsize=6, color=INK)
     ax_c.set_title("(b) Held-out travel time", loc="left")
     ax_c.set_xlabel("episode")
     ax_c.set_ylabel("held-out mean TT (s)")

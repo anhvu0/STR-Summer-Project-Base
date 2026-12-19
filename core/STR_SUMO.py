@@ -17,6 +17,14 @@ from traci import constants as tc
 import sumolib
 import numpy as np
 from controller.RouteController import *
+from core.vehicle_outcomes import (
+    COMPLETED_STATES,
+    OUTCOME_PROTOCOL_VERSION,
+    IntegrityError,
+    RouteEndTracker,
+    assert_no_vehicle_removal,
+    executed_prefix_report,
+)
 
 """
 SUMO Selfless Traffic Routing (STR) Testbed
@@ -60,6 +68,8 @@ class StrSumo:
         self._vehicle_subscription_vars = (
             tc.VAR_ROAD_ID,
             tc.VAR_SPEED,
+            tc.VAR_ROUTE_ID,
+            tc.VAR_ROUTE_INDEX,
         )
         self._edge_subscription_vars = (tc.LAST_STEP_VEHICLE_NUMBER,)
         self._active_vehicle_subscriptions = set()
@@ -85,6 +95,12 @@ class StrSumo:
 
         At each time-step, cars that have moved edges make a decision based on the user-supplied scheduler algorithm.
 
+        Outcome accounting follows core/vehicle_outcomes.py (docs/fix_design_2026-12.md, F2/A1):
+        a controlled vehicle counts as arrived only when SUMO arrives it at the end of a route
+        whose last edge is its destination. A SUMO arrival anywhere else is ``ended_elsewhere``
+        and is never counted as completed or given a travel time (plan.md P12). A simulator
+        error is re-raised (plan.md R3); callers never score an aborted run.
+
         Args:
             verbose: If False, suppress per-vehicle arrival and timeout prints.
             return_stats: If True, append a stats dictionary to the return tuple.
@@ -98,14 +114,28 @@ class StrSumo:
         end_number = 0
         deadlines_missed = []
         completed_travel_times = []
+        completed_travel_times_scheduled = []
         arrived_controlled_ids = set()
+        ended_elsewhere_ids = set()
         alive_at_step_cap_ids = set()
         step_limit_reached = False
+        decision_counters = {
+            "decision_requests": 0,
+            "decisions_returned": 0,
+            "apply_attempts": 0,
+            "apply_success": 0,
+            "apply_failures": 0,
+        }
 
         step = 0
         vehicles_to_direct = [] #  the batch of controlled vehicles passed to make_decisions()
         vehicle_IDs_in_simulation = set()
         controlled_vehicle_ids = set(self.controlled_vehicles.keys())
+        # Scheduled departures are captured before start_time is overwritten on first sight
+        # (legacy behaviour kept for the controllers' elapsed-time observation, design A1).
+        scheduled_depart = {
+            vid: float(getattr(v, "start_time", 0.0) or 0.0) for vid, v in self.controlled_vehicles.items()
+        }
 
         simulation_get_min_expected = traci.simulation.getMinExpectedNumber
         simulation_get_arrived_ids = traci.simulation.getArrivedIDList
@@ -119,13 +149,26 @@ class StrSumo:
         vehicle_change_target = traci.vehicle.changeTarget
         vehicle_get_all_subscription_results = traci.vehicle.getAllSubscriptionResults
         edge_get_all_subscription_results = traci.edge.getAllSubscriptionResults
+        get_starting_teleports = getattr(traci.simulation, "getStartingTeleportIDList", lambda: ())
+        get_ending_teleports = getattr(traci.simulation, "getEndingTeleportIDList", lambda: ())
         self._active_vehicle_subscriptions = set()
         self._initialize_edge_subscriptions()
+
+        assert_no_vehicle_removal(traci)
+        tracker = RouteEndTracker(
+            {vid: (v.destination, scheduled_depart[vid]) for vid, v in self.controlled_vehicles.items()},
+            get_route=traci.vehicle.getRoute,
+            get_route_id=traci.vehicle.getRouteID,
+            get_route_index=traci.vehicle.getRouteIndex,
+        )
+        self.outcome_tracker = tracker
+        aborted = False
 
         try:
             while simulation_get_min_expected() > 0:
                 vehicle_ids = set(vehicle_get_ids())
-                self._ensure_vehicle_subscriptions(vehicle_ids & controlled_vehicle_ids)
+                live_controlled = vehicle_ids & controlled_vehicle_ids
+                self._ensure_vehicle_subscriptions(live_controlled)
                 vehicle_results = vehicle_get_all_subscription_results() or {}
                 edge_results = edge_get_all_subscription_results() or {}
 
@@ -134,6 +177,27 @@ class StrSumo:
                 #initialize vehicles to be directed
                 vehicles_to_direct = []
                 queued_ids = set()
+
+                # Route and progress tracking for every live controlled vehicle (also on
+                # internal or destination edges), before any control filtering.
+                for vehicle_id in live_controlled:
+                    result = vehicle_results.get(vehicle_id) or {}
+                    try:
+                        route_id = result.get(tc.VAR_ROUTE_ID)
+                        if route_id is None:
+                            route_id = traci.vehicle.getRouteID(vehicle_id)
+                        route_index = result.get(tc.VAR_ROUTE_INDEX)
+                        if route_index is None:
+                            route_index = traci.vehicle.getRouteIndex(vehicle_id)
+                        road_id = result.get(tc.VAR_ROAD_ID)
+                        if road_id is None:
+                            road_id = vehicle_get_road(vehicle_id)
+                        lane_id = None
+                        if not tracker.tracks[vehicle_id].seen:
+                            lane_id = traci.vehicle.getLaneID(vehicle_id)
+                    except traci.TraCIException:
+                        continue
+                    tracker.observe(vehicle_id, route_id, route_index, road_id, step, lane_id=lane_id)
 
                 # iterate through vehicles currently in simulation
                 for vehicle_id in vehicle_ids:
@@ -190,10 +254,13 @@ class StrSumo:
                             vehicles_to_direct.append(self.controlled_vehicles[vehicle_id])
                             queued_ids.add(vehicle_id)
                 #print(len(vehicles_to_direct))
+                decision_counters["decision_requests"] += len(vehicles_to_direct)
                 vehicle_decisions_by_id = self.route_controller.make_decisions(vehicles_to_direct, self.connection_info)
+                decision_counters["decisions_returned"] += len(vehicle_decisions_by_id or {})
                 live_vehicle_ids = vehicle_ids
                 for vehicle_id, route_decision in vehicle_decisions_by_id.items():
                     if vehicle_id in live_vehicle_ids:
+                        decision_counters["apply_attempts"] += 1
                         try:
                             if isinstance(route_decision, (list, tuple)) and len(route_decision) >= 2:
                                 # Preferred path: apply one contiguous explicit route.
@@ -209,26 +276,50 @@ class StrSumo:
                                     vehicle_set_via(vehicle_id, [])
                                 vehicle_change_target(vehicle_id, destination)
                                 self.controlled_vehicles[vehicle_id].local_destination = local_target_edge
+                            decision_counters["apply_success"] += 1
                         except traci.exceptions.TraCIException:
                             # If SUMO cannot build a route to this local target from
                             # current lane/route context, keep the previous target and
                             # retry on the next control step.
+                            decision_counters["apply_failures"] += 1
                             continue
+
+                # Controllers may set routes themselves (MAPPO does): re-read the route of every
+                # vehicle that was offered a decision, before the simulation moves.
+                for vehicle_id in queued_ids:
+                    tracker.refresh(vehicle_id, step)
+                for vehicle_id in (vehicle_decisions_by_id or {}):
+                    if vehicle_id not in queued_ids:
+                        tracker.refresh(vehicle_id, step)
 
                 simulation_step()
                 step += 1
 
+                tracker.teleport_start(get_starting_teleports())
+                tracker.teleport_end(get_ending_teleports())
                 arrived_at_destination = simulation_get_arrived_ids()
 
                 for vehicle_id in arrived_at_destination:
                     if vehicle_id not in controlled_vehicle_ids:
                         continue
-                    if vehicle_id in arrived_controlled_ids:
+                    if vehicle_id in arrived_controlled_ids or vehicle_id in ended_elsewhere_ids:
+                        continue
+                    outcome_state = tracker.arrive(vehicle_id, step)
+                    if hasattr(self.route_controller, "cleanup_vehicle_state"):
+                        try:
+                            self.route_controller.cleanup_vehicle_state(vehicle_id)
+                        except Exception:
+                            pass
+                    if outcome_state not in COMPLETED_STATES:
+                        ended_elsewhere_ids.add(vehicle_id)
+                        if verbose:
+                            print("Vehicle {} ended its route away from its destination at step {}".format(vehicle_id, step))
                         continue
                     end_number += 1
                     arrived_controlled_ids.add(vehicle_id)
                     time_span = step - self.controlled_vehicles[vehicle_id].start_time
                     completed_travel_times.append(float(time_span))
+                    completed_travel_times_scheduled.append(float(step) - scheduled_depart[vehicle_id])
                     total_time += time_span
                     miss = False
                     if step > self.controlled_vehicles[vehicle_id].deadline:
@@ -236,11 +327,13 @@ class StrSumo:
                         miss = True
                     if verbose:
                         print("Vehicle {} reaches the destination: {}, timespan: {}, deadline missed: {}"                                .format(vehicle_id, True, time_span, miss))
-                    if hasattr(self.route_controller, "cleanup_vehicle_state"):
-                        try:
-                            self.route_controller.cleanup_vehicle_state(vehicle_id)
-                        except Exception:
-                            pass
+
+                live_after_step = set(vehicle_get_ids())
+                vanished = tracker.check_vanished(
+                    live_controlled, live_after_step, arrived_at_destination, step)
+                if vanished:
+                    raise IntegrityError(
+                        "controlled vehicles left the simulation without arriving: {}".format(sorted(vanished)[:5]))
 
                 if step > MAX_SIMULATION_STEPS:
                     step_limit_reached = True
@@ -259,9 +352,13 @@ class StrSumo:
                     break
 
         except ValueError as err:
-            if verbose:
-                print('Exception caught.')
-                print(err)
+            # Legacy code swallowed this and returned partial statistics (plan.md R3).
+            aborted = True
+            self.aborted = True
+            raise
+
+        final_states = tracker.finalize(step)
+        outcome_summary = tracker.summary()
 
         num_deadlines_missed = len(deadlines_missed)
         total_controlled = max(len(self.controlled_vehicles), 1)
@@ -306,7 +403,20 @@ class StrSumo:
             'tail_completion_gap_steps': tail_completion_gap_steps,
             'p95_to_p50_travel_ratio': p95_to_p50_travel_ratio,
             'max_step': int(step),
+            # Outcome contract (docs/fix_design_2026-12.md A1).
+            'aborted': bool(aborted),
+            'outcome_protocol': OUTCOME_PROTOCOL_VERSION,
+            'final_state_by_vehicle': final_states,
+            'ended_elsewhere': int(len(ended_elsewhere_ids)),
+            'avg_travel_time_scheduled': (
+                float(np.mean(completed_travel_times_scheduled)) if completed_travel_times_scheduled else float('inf')),
+            'completed_travel_times_scheduled': completed_travel_times_scheduled,
         }
+        stats.update(outcome_summary)
+        stats.update(decision_counters)
+        commit_log = getattr(self.route_controller, "actor_commit_log", None)
+        if commit_log is not None:
+            stats.update({"exec_" + k: v for k, v in executed_prefix_report(tracker, commit_log).items()})
 
         if hasattr(self.route_controller, 'get_runtime_metrics'):
             try:

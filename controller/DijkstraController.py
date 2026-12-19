@@ -16,6 +16,15 @@ class DijkstraPolicy(RouteController):
         # sees exactly the congestion information the MAPPO controller does
         # (information-parity dynamic baseline, an instantaneous DUE proxy).
         self.weight_mode = weight_mode
+        # Integrity counters (docs/fix_design_2026-12.md A2): a travel-time arm that never
+        # reads a live weight is not the intended baseline.
+        self._metrics = {
+            "weight_mode": weight_mode,
+            "dijkstra_searches": 0,
+            "dynamic_weight_reads": 0,
+            "dynamic_weight_fallbacks": 0,
+            "local_targets_returned": 0,
+        }
 
     def _edge_weight(self, edge_id):
         length = self.connection_info.edge_length_dict[edge_id]
@@ -27,9 +36,14 @@ class DijkstraPolicy(RouteController):
             tt = float(traci.edge.getTraveltime(edge_id))
             if not math.isfinite(tt) or tt <= 0.0:
                 raise ValueError
+            self._metrics["dynamic_weight_reads"] += 1
             return tt
         except Exception:
+            self._metrics["dynamic_weight_fallbacks"] += 1
             return length
+
+    def get_runtime_metrics(self):
+        return dict(self._metrics)
 
     def make_decisions(self, vehicles, connection_info):
         """
@@ -41,6 +55,7 @@ class DijkstraPolicy(RouteController):
         for vehicle in vehicles:
             #print("{}: current - {}, destination - {}".format(vehicle.vehicle_id, vehicle.current_edge, vehicle.destination))
             decision_list = []
+            self._metrics["dijkstra_searches"] += 1
             unvisited = {edge: 1000000000 for edge in self.connection_info.edge_list} # map of unvisited edges
             visited = {} # map of visited edges
             current_edge = vehicle.current_edge
@@ -79,5 +94,6 @@ class DijkstraPolicy(RouteController):
                 decision_list.append(direction)
 
             local_targets[vehicle.vehicle_id] = self.compute_local_target(decision_list, vehicle)
+            self._metrics["local_targets_returned"] += 1
         return local_targets
     

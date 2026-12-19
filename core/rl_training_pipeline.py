@@ -10,6 +10,8 @@ from xml.dom.minidom import parse
 from collections import Counter, defaultdict, deque
 from dataclasses import replace
 import random
+import shutil
+import torch
 from controller.DijkstraController import DijkstraPolicy
 from controller.RouteController import RouteController
 from controller.MAPPOController import MAPPOPolicy
@@ -27,6 +29,13 @@ from core.route_candidate_generator import (
     pack_route_candidate_features,
 )
 from core.coordination_throttle import ReservationField, ReservationFieldConfig
+from core.vehicle_outcomes import (
+    COMPLETED_STATES,
+    IntegrityError,
+    RouteEndTracker,
+    assert_no_vehicle_removal,
+    check_controller_integrity,
+)
 
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
@@ -114,6 +123,9 @@ class RLTrainingPipeline:
         route_reservations=True,
         eval_stochastic_samples=3,
         reroute_epoch_edges=5,
+        metrics_dir=None,
+        candidates_dir=None,
+        run_settings=None,
     ):
         """
         Args:
@@ -395,8 +407,14 @@ class RLTrainingPipeline:
             lru_maxsize=2048,
         )
         self._episode_route_obs: dict = {}         # vehicle_id -> route obs array, reset each episode
-        self.metrics_csv_path = os.path.join(self.sumocfg_dir, "rl_episode_metrics.csv")
-        self.frozen_eval_metrics_csv_path = os.path.join(self.sumocfg_dir, "rl_frozen_eval_metrics.csv")
+        # plan.md D1: a run with its own metrics_dir never truncates the shared logs.
+        _metrics_dir = metrics_dir or self.sumocfg_dir
+        os.makedirs(_metrics_dir, exist_ok=True)
+        self.metrics_csv_path = os.path.join(_metrics_dir, "rl_episode_metrics.csv")
+        self.frozen_eval_metrics_csv_path = os.path.join(_metrics_dir, "rl_frozen_eval_metrics.csv")
+        # R7: keep every evaluated candidate so discarded checkpoints can be re-scored.
+        self.candidates_dir = candidates_dir
+        self.run_settings = dict(run_settings or {})
         self.best_model_metadata_path = self.best_model_output_path + ".meta.json"
         self._frozen_eval_model_path = self._default_best_model_output_path(self.model_output_path).replace(".best", ".frozen_eval_current")
         self._frozen_eval_baseline_cache = {}
@@ -412,12 +430,15 @@ class RLTrainingPipeline:
         # reservation) density; rewards and base/central observations keep true density.
         # The Layer A veto is a deployment-time guardrail (controller only) and is not
         # applied during training to keep the on-policy action/log-prob consistent.
+        self.route_reservations = bool(route_reservations)
         self._reservation_field = ReservationField(
             ReservationFieldConfig(enabled=bool(route_reservations))
         )
         self._lane_length_cache = {}
         self._passenger_edge_set = set(self.connection_info.edge_list)
         self._vehicle_subscription_vars = (
+            tc.VAR_ROUTE_ID,
+            tc.VAR_ROUTE_INDEX,
             tc.VAR_ROAD_ID,
             tc.VAR_LANE_ID,
             tc.VAR_LANE_INDEX,
@@ -441,7 +462,10 @@ class RLTrainingPipeline:
             self.action_size,
             config=self.mappo_config,
         )
-        # Maps vehicle_id -> (buffer_index, buffer_generation) for terminal credit patching.
+        self.trainer.require_episode_stamp = True
+        self._current_episode_id = -1
+        # Maps vehicle_id -> (buffer_index, buffer_generation, episode_id) for terminal credit
+        # patching; cleared at every episode start (plan.md R10).
         self._vehicle_last_buffer_pos: dict = {}
         self._decision_debug_fields = [
             "episode", "step", "vehicle_id", "decision_edge", "action", "action_source", "available_actions",
@@ -802,6 +826,9 @@ class RLTrainingPipeline:
         vid = trace.get("vehicle_id")
         if vid is not None:
             stored_metadata["vehicle_id"] = vid
+        # R10 (docs/fix_design_2026-12.md F3): every transition carries its training episode so
+        # GAE trajectories and terminal patches never cross an episode boundary.
+        stored_metadata["episode_id"] = int(getattr(self, "_current_episode_id", -1))
         self.trainer.record_transition(
             observation=trace["mappo_initial_state"],
             central_observation=trace["mappo_initial_central_observation"],
@@ -818,7 +845,11 @@ class RLTrainingPipeline:
             critic_only=bool(trace.get("mappo_critic_only", False)),
         )
         if vid is not None:
-            self._vehicle_last_buffer_pos[vid] = (len(self.trainer.buffer) - 1, self.trainer.buffer_generation)
+            self._vehicle_last_buffer_pos[vid] = (
+                len(self.trainer.buffer) - 1,
+                self.trainer.buffer_generation,
+                int(getattr(self, "_current_episode_id", -1)),
+            )
         trace["mappo_transition_recorded"] = True
         return True
 
@@ -1635,6 +1666,109 @@ class RLTrainingPipeline:
         state_cache[key] = state
         return state
 
+    def _check_buffer_episode_invariants(self, episode):
+        """Pre-update R10 check (docs/fix_design_2026-12.md F3).
+
+        Every policy transition carries an episode stamp no later than the current episode, and
+        stamps never decrease along the buffer. Returns diagnostics: how many vehicle IDs occur
+        in more than one buffered episode (the trajectories the old per-ID grouping chained).
+        """
+        last_episode = None
+        episodes_by_vid = defaultdict(set)
+        for idx, t in enumerate(self.trainer.buffer):
+            if bool(getattr(t, "critic_only", False)):
+                continue
+            meta = t.metadata if isinstance(t.metadata, dict) else {}
+            vid = meta.get("vehicle_id")
+            if not vid:
+                continue
+            ep = meta.get("episode_id")
+            if not isinstance(ep, int) or ep < 0 or ep > int(episode):
+                raise RuntimeError(f"buffer transition {idx} for {vid} has bad episode stamp {ep!r} (episode {episode})")
+            if last_episode is not None and ep < last_episode:
+                raise RuntimeError(f"buffer episode stamps decrease at transition {idx}: {ep} after {last_episode}")
+            last_episode = ep
+            episodes_by_vid[vid].add(ep)
+        return {
+            "buffer_episodes": len({e for eps in episodes_by_vid.values() for e in eps}),
+            "vids_in_multiple_buffered_episodes": sum(1 for eps in episodes_by_vid.values() if len(eps) > 1),
+        }
+
+    def _handle_offroad_teleport_start(
+        self,
+        vehicle_id,
+        vehicle,
+        step,
+        pending_decisions,
+        vehicle_route_trace,
+        vehicle_actor_owned_route,
+        vehicle_edges_since_reroute,
+        prev_edge_by_vehicle,
+        recent_edge_history,
+        last_snapshot_by_vehicle,
+        decision_metrics,
+        central_observation,
+    ):
+        """A controlled vehicle left the network in a teleport (design A5, a named reward change).
+
+        Legacy code treated this as a terminal outcome. Now it is a non-terminal event: the open
+        pending decision and the open actor trace are closed here with the teleport penalty
+        (applied once), ``done=False``, and the vehicle keeps its identity; on reinsertion it starts
+        a fresh epoch as at first sight. Its arrival, or the cap, finalizes it later.
+        Returns the reward added to the episode return.
+        """
+        penalty = self._clip_reward(self.teleport_penalty)
+        snapshot = last_snapshot_by_vehicle.get(vehicle_id)
+        next_state = self.make_terminal_next_state_from_snapshot(
+            snapshot, vehicle.destination, vehicle=vehicle, step=step)
+        central = self._zero_central_observation() if central_observation is None else central_observation
+        assigned = False
+        pending = pending_decisions.pop(vehicle_id, None)
+        if pending is not None:
+            assigned = bool(self._record_pending_mappo_transition(
+                pending,
+                reward=penalty,
+                next_state=next_state,
+                next_central_observation=central,
+                done=False,
+                discount_steps=max(int(step) - int(getattr(pending, "last_credit_step", step)), 1),
+                metadata={"teleport_interrupted": True},
+            ))
+        trace = vehicle_route_trace.pop(vehicle_id, None)
+        if trace is not None:
+            assigned = bool(self._record_immediate_mappo_transition(
+                trace,
+                action=int(trace.get("route_action", 0)),
+                reward=(0.0 if assigned else penalty),
+                next_state=next_state,
+                next_central_observation=central,
+                done=False,
+                discount_steps=max(int(trace.get(
+                    "route_elapsed_steps", vehicle_edges_since_reroute.get(vehicle_id, 1))), 1),
+                metadata={"teleport_interrupted": True},
+            )) or assigned
+        if not assigned:
+            entry = self._vehicle_last_buffer_pos.get(vehicle_id)
+            if entry is not None:
+                buf_idx, gen, entry_episode = entry
+                if (gen == self.trainer.buffer_generation and buf_idx < len(self.trainer.buffer)
+                        and entry_episode == int(self._current_episode_id)):
+                    t = self.trainer.buffer[buf_idx]
+                    t_meta = t.metadata if isinstance(t.metadata, dict) else {}
+                    if not t_meta.get("route_apply_failed") and not bool(t.done):
+                        t.reward = self._clip_reward(t.reward + penalty)
+                        assigned = True
+        if not assigned:
+            decision_metrics["teleport_penalty_unassigned"] += 1
+        decision_metrics["fail_teleport"] += 1
+        decision_metrics["offroad_teleports"] += 1
+        vehicle_actor_owned_route.pop(vehicle_id, None)
+        vehicle_edges_since_reroute.pop(vehicle_id, None)
+        prev_edge_by_vehicle.pop(vehicle_id, None)
+        recent_edge_history.pop(vehicle_id, None)
+        self._episode_route_obs.pop(vehicle_id, None)
+        return float(penalty)
+
     def cleanup_vehicle_state(
         self,
         vehicle_id,
@@ -1735,6 +1869,7 @@ class RLTrainingPipeline:
         in_arrived_ids=False,
         in_teleport_ids=False,
         ever_teleported=False,
+        has_open_trace=False,
         next_central_observation=None,
     ):
         if vehicle_id in terminal_recorded_ids:
@@ -1780,11 +1915,12 @@ class RLTrainingPipeline:
                 done = True
                 next_state = base_state
                 decision_metrics["fail_timeout"] += 1
-            elif outcome == "removed_nonarrival":
+            elif outcome in ("removed_nonarrival", "ended_elsewhere"):
                 reward = self._clip_reward(self.stale_disappeared_penalty)
                 done = True
                 next_state = base_state
-                decision_metrics["fail_removed_non_destination"] += 1
+                decision_metrics["fail_removed_non_destination" if outcome == "removed_nonarrival"
+                                 else "fail_ended_elsewhere"] += 1
             else:
                 raise ValueError(f"Unknown terminal outcome: {outcome}")
             decision_metrics["synthetic_terminal_finalizations"] += 1
@@ -1793,12 +1929,29 @@ class RLTrainingPipeline:
             # after its last pending decision was already finalized, so the arrival signal
             # would otherwise be lost from the policy's learning buffer.
             entry = self._vehicle_last_buffer_pos.pop(vehicle_id, None)
+            patched = False
             if entry is not None:
-                buf_idx, gen = entry
-                if gen == self.trainer.buffer_generation and buf_idx < len(self.trainer.buffer):
+                buf_idx, gen, entry_episode = entry
+                current_episode = int(getattr(self, "_current_episode_id", -1))
+                if (gen == self.trainer.buffer_generation and buf_idx < len(self.trainer.buffer)
+                        and entry_episode == current_episode):
                     t = self.trainer.buffer[buf_idx]
-                    t.reward = self._clip_reward(t.reward + reward)
-                    t.done = True
+                    t_meta = t.metadata if isinstance(t.metadata, dict) else {}
+                    if (str(t_meta.get("vehicle_id")) != str(vehicle_id)
+                            or int(t_meta.get("episode_id", -2)) != current_episode):
+                        raise RuntimeError(
+                            f"terminal patch target mismatch for {vehicle_id}: buffer entry belongs to "
+                            f"{t_meta.get('vehicle_id')} episode {t_meta.get('episode_id')}")
+                    if t_meta.get("route_apply_failed"):
+                        # A4: a failed route application never earns the passive arrival that follows.
+                        decision_metrics["terminal_credit_unassigned"] += 1
+                    else:
+                        t.reward = self._clip_reward(t.reward + reward)
+                        t.done = True
+                        patched = True
+            if not patched and entry is None and not has_open_trace:
+                # Neither an open route trace nor an earlier transition can carry the outcome.
+                decision_metrics["terminal_credit_no_entry"] += 1
             decision_debug_rows.append({
                 "episode": episode,
                 "step": step,
@@ -1894,7 +2047,7 @@ class RLTrainingPipeline:
                 step=step,
             )
             decision_metrics["fail_timeout"] += 1
-        elif outcome == "removed_nonarrival":
+        elif outcome in ("removed_nonarrival", "ended_elsewhere"):
             reward = self._clip_reward(self.stale_disappeared_penalty)
             done = True
             next_state = self.make_terminal_next_state_from_snapshot(
@@ -1903,7 +2056,8 @@ class RLTrainingPipeline:
                 vehicle=vehicle,
                 step=step,
             )
-            decision_metrics["fail_removed_non_destination"] += 1
+            decision_metrics["fail_removed_non_destination" if outcome == "removed_nonarrival"
+                             else "fail_ended_elsewhere"] += 1
         else:
             raise ValueError(f"Unknown terminal outcome: {outcome}")
 
@@ -2406,14 +2560,53 @@ class RLTrainingPipeline:
         metadata = {
             "episode": int(episode),
             "score_key": list(score_key),
+            "score_key_order": [
+                "1 - completion_rate", "timeout_rate", "p90_travel_time", "avg_travel_time",
+                "tail_completion_gap_steps", "p95_to_p50_travel_ratio", "deadlines_missed",
+            ],
             "aggregate": aggregate_summary,
             "per_seed": per_seed_rows,
+            "effective_settings": self._effective_settings(),
+            "run_settings": self.run_settings,
         }
-        with open(self.best_model_metadata_path, "w") as f:
-            json.dump(metadata, f, indent=2)
+        tmp_meta = self.best_model_metadata_path + ".tmp"
+        with open(tmp_meta, "w") as f:
+            json.dump(metadata, f, indent=2, default=str)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_meta, self.best_model_metadata_path)
         self._best_frozen_eval_key = score_key
         self._best_frozen_eval_summary = metadata
         return True, score_key
+
+    def _effective_settings(self):
+        """Settings that the checkpoint config does not hold (plan.md P6, P17)."""
+        return {
+            "route_reservations": bool(self.route_reservations),
+            "team_reward_mode": getattr(self, "team_reward_mode", None),
+            "team_reward_alpha": getattr(self, "team_reward_alpha", None),
+            "team_reward_scale": getattr(self, "team_reward_scale", None),
+            "marginal_cost_scale": getattr(self, "marginal_cost_scale", None),
+            "skip_forced_route_epochs": getattr(self, "skip_forced_route_epochs", None),
+            "reroute_epoch_edges": getattr(self, "reroute_epoch_edges", None),
+            "route_balance_reward_scale": getattr(self, "route_balance_reward_scale", None),
+            "tail_delay_linear_penalty": getattr(self, "tail_delay_linear_penalty", None),
+            "episodes": int(self.episodes),
+            "spawn_interval": float(self.spawn_interval),
+            "num_target_vehicles": getattr(self, "num_target_vehicles", None),
+            "num_random_vehicles": getattr(self, "num_random_vehicles", None),
+            "target_pattern": getattr(self, "target_pattern", None),
+            "eval_every": int(self.eval_every),
+            "frozen_eval_seeds": list(self.frozen_eval_seeds),
+            "eval_spawn_interval": float(self.eval_spawn_interval),
+            "eval_stochastic_samples": getattr(self, "eval_stochastic_samples", None),
+            "eval_deterministic": getattr(self, "eval_deterministic", None),
+            "insertion_protocol": "full-initial-route-v1",
+            "teleport_protocol": "offroad-teleport-nonterminal-v1",
+            "training_sumo_seed": "episode seed (demand seed) per episode",
+            "selection_sumo_seed": "eval seed",
+            "trainer_config": dict(vars(self.mappo_config)) if hasattr(self.mappo_config, "__dict__") else None,
+        }
 
     def _run_frozen_inference_eval(self, episode, sumo_binary):
         if self.eval_every <= 0:
@@ -2422,22 +2615,27 @@ class RLTrainingPipeline:
         os.makedirs(os.path.dirname(self._frozen_eval_model_path) or ".", exist_ok=True)
         self.trainer.save_checkpoint(self._frozen_eval_model_path)
 
-        def run_eval_controller(controller, vehicles):
+        def run_eval_controller(controller, vehicles, arm_kind="other", sumo_seed=None):
             simulation = StrSumo(controller, self.connection_info, vehicles)
             try:
-                traci.start([
+                command = [
                     sumo_binary,
                     "-c", self.runtime_sumocfg_path,
                     "--quit-on-end",
                     "--no-step-log",
                     "--no-warnings",
-                ])
+                ]
+                if sumo_seed is not None:
+                    command.extend(["--seed", str(int(sumo_seed))])  # plan.md R7
+                traci.start(command)
                 _, _, _, stats = simulation.run(verbose=False, return_stats=True, print_runtime_summary=False)
             finally:
                 try:
                     traci.close()
                 except Exception:
                     pass
+            # Never cache, rank or save from a run that fails integrity (design A2).
+            check_controller_integrity(stats, arm_kind, context=f"frozen selection ({arm_kind})")
             return stats
 
         per_seed_rows = []
@@ -2458,6 +2656,8 @@ class RLTrainingPipeline:
                 baseline_stats = run_eval_controller(
                     baseline_policy,
                     baseline_vehicles,
+                    arm_kind="dijkstra_distance",
+                    sumo_seed=eval_seed,
                 )
                 self._frozen_eval_baseline_cache[dijkstra_cache_key] = dict(baseline_stats)
 
@@ -2469,8 +2669,9 @@ class RLTrainingPipeline:
                 net_xml_file=os.path.join(self.sumocfg_dir, self.net_file),
                 deterministic=self.eval_deterministic,
                 reroute_epoch_edges=self.reroute_epoch_edges,
+                route_reservations=self.route_reservations,
             )
-            stats = run_eval_controller(policy, rl_vehicles)
+            stats = run_eval_controller(policy, rl_vehicles, arm_kind="mappo", sumo_seed=eval_seed)
             runtime_metrics = stats.get("controller_runtime_metrics") or {}
             rl_score = self._travel_score_tuple(stats)
 
@@ -2493,8 +2694,9 @@ class RLTrainingPipeline:
                     deterministic=False,
                     detour_throttle=False,
                     reroute_epoch_edges=self.reroute_epoch_edges,
+                    route_reservations=self.route_reservations,
                 )
-                sample_stats = run_eval_controller(sample_policy, sample_vehicles)
+                sample_stats = run_eval_controller(sample_policy, sample_vehicles, arm_kind="mappo", sumo_seed=eval_seed)
                 sample_runtime = sample_stats.get("controller_runtime_metrics") or {}
                 stoch_avg.append(float(sample_stats["avg_travel_time"]))
                 stoch_p90.append(float(sample_stats["p90_travel_time"]))
@@ -2614,6 +2816,16 @@ class RLTrainingPipeline:
         )
         aggregate_summary["best_checkpoint_updated"] = int(improved)
         aggregate_summary["score_key"] = "|".join(f"{value:.6f}" for value in score_key)
+        if self.candidates_dir:
+            os.makedirs(self.candidates_dir, exist_ok=True)
+            cand_path = os.path.join(self.candidates_dir, "ep%04d.pt" % int(episode))
+            shutil.copyfile(self._frozen_eval_model_path, cand_path + ".tmp")
+            os.replace(cand_path + ".tmp", cand_path)
+            with open(cand_path + ".json.tmp", "w") as fh:
+                json.dump({"episode": int(episode), "score_key": list(score_key),
+                           "best_checkpoint_updated": int(improved),
+                           "aggregate": aggregate_summary, "per_seed": per_seed_rows}, fh, indent=1, default=str)
+            os.replace(cand_path + ".json.tmp", cand_path + ".json")
         self._append_frozen_eval_row(aggregate_summary)
         print(
             "[EP {:03d} FROZEN_EVAL] seeds={} spawn_interval={:.2f} win_rate={:.3f} "
@@ -2720,6 +2932,12 @@ class RLTrainingPipeline:
             # mean should stay <= ~0 (don't pay the policy to detour when there's no congestion).
             "route_detour_reward_congested_mean", "route_detour_reward_light_mean",
             "route_detour_congested_count", "route_detour_light_count",
+            # Outcome contract and R10/A4/A5 bookkeeping (docs/fix_design_2026-12.md).
+            "sumo_seed", "ended_elsewhere", "capped_never_inserted", "offroad_teleports",
+            "teleport_penalty_unassigned", "terminal_credit_unassigned", "terminal_credit_no_entry",
+            "outcome_arrived", "outcome_arrived_via_teleport", "outcome_ended_elsewhere", "outcome_capped",
+            "arrival_crosscheck_mismatch", "buffer_retained_after_update",
+            "buffer_episodes_at_update", "vids_in_multiple_buffered_episodes",
         ]
         # Rewrite metrics each new training session to avoid schema drift/appending old runs.
         with open(self.metrics_csv_path, "w", newline="") as f:
@@ -2730,6 +2948,10 @@ class RLTrainingPipeline:
         # MAX_CACHE_SIZE = 5000
 
         for episode in range(self.episodes):
+            self._current_episode_id = int(episode)
+            self._vehicle_last_buffer_pos.clear()
+            buffer_len_at_episode_start = len(self.trainer.buffer)
+            buffer_generation_at_episode_start = self.trainer.buffer_generation
             episode_seed = episode if self.seed_with_episode else None
             if episode_seed is not None:
                 random.seed(episode_seed)
@@ -2740,10 +2962,14 @@ class RLTrainingPipeline:
 
             vehicles = self.generate_episode_vehicles(episode_seed=episode_seed)
 
+            # A8: every training episode runs SUMO with an explicit seed (libsumo otherwise carries
+            # RNG state over from the previous start/close cycle, including frozen selection runs).
+            episode_sumo_seed = int(episode_seed) if episode_seed is not None else 100000 + int(episode)
             traci_command = [
                 sumo_binary,
                 "-c", self.runtime_sumocfg_path,
                 "--quit-on-end",
+                "--seed", str(episode_sumo_seed),
             ]
             if self.fast_training_profile:
                 traci_command.extend(["--no-step-log", "--no-warnings"])
@@ -2752,6 +2978,14 @@ class RLTrainingPipeline:
                     "--tripinfo-output", os.path.join(self.sumocfg_dir, "trips.trips.xml"),
                 ])
             traci.start(traci_command)
+            assert_no_vehicle_removal(traci)
+            outcome_tracker = RouteEndTracker(
+                {vid: (v.destination, float(v.start_time)) for vid, v in vehicles.items()},
+                get_route=traci.vehicle.getRoute,
+                get_route_id=traci.vehicle.getRouteID,
+                get_route_index=traci.vehicle.getRouteIndex,
+            )
+            self.last_outcome_tracker = outcome_tracker
             self._active_vehicle_subscriptions = set()
             self._initialize_edge_subscriptions()
             simulation_get_min_expected = traci.simulation.getMinExpectedNumber
@@ -3206,6 +3440,19 @@ class RLTrainingPipeline:
                     self._ensure_vehicle_subscriptions(controlled_live_ids)
                     vehicle_subscription_results = traci.vehicle.getAllSubscriptionResults() or {}
                     self._step_vehicle_results = vehicle_subscription_results
+                    for _vid in controlled_live_ids:
+                        _res = vehicle_subscription_results.get(_vid) or {}
+                        try:
+                            _route_id = _res.get(tc.VAR_ROUTE_ID)
+                            if _route_id is None:
+                                _route_id = traci.vehicle.getRouteID(_vid)
+                            _route_index = _res.get(tc.VAR_ROUTE_INDEX)
+                            if _route_index is None:
+                                _route_index = traci.vehicle.getRouteIndex(_vid)
+                        except traci.TraCIException:
+                            continue
+                        outcome_tracker.observe(_vid, _route_id, _route_index, _res.get(tc.VAR_ROAD_ID), step,
+                                                lane_id=_res.get(tc.VAR_LANE_ID))
                     self._step_vehicle_wait_cache = {}
                     self._step_lane_occupancy_cache = {}
                     self._step_lane_halting_cache = {}
@@ -4258,9 +4505,24 @@ class RLTrainingPipeline:
                                     action_idx=int(effective_action),
                                 )
 
+                    # The controller sets routes itself: re-read routes before the simulation moves
+                    # so the arrival edge is known exactly (design A1).
+                    for _vid in controlled_live_ids:
+                        outcome_tracker.refresh(_vid, step)
+
                     simulation_step()
 
                     arrived_this_step = set(simulation_get_arrived_ids())
+                    outcome_tracker.teleport_start(
+                        v for v in traci.simulation.getStartingTeleportIDList() if v in vehicles)
+                    outcome_tracker.teleport_end(traci.simulation.getEndingTeleportIDList())
+                    controlled_arrivals_this_step = {
+                        vid for vid in arrived_this_step
+                        if vid in vehicles and vid not in final_outcome_by_vehicle
+                    }
+                    arrival_state_by_vehicle = {
+                        vid: outcome_tracker.arrive(vid, step) for vid in controlled_arrivals_this_step
+                    }
                     teleported_ids = self.get_teleport_ids()
                     ever_teleported_controlled_ids.update(tid for tid in teleported_ids if tid in vehicles)
                     live_after_step = set(vehicle_get_ids())
@@ -4268,6 +4530,30 @@ class RLTrainingPipeline:
                         vid for vid in controlled_live_ids
                         if vid not in live_after_step and vid in vehicles
                     }
+                    # Off-road teleports are not end states (design A5); a removal outside a
+                    # teleport cannot happen with removal disabled and fails the episode.
+                    offroad_teleport_ids = {
+                        vid for vid in removed_controlled_ids
+                        if vid not in arrived_this_step and vid in outcome_tracker.teleporting
+                    }
+                    vanished_ids = removed_controlled_ids - offroad_teleport_ids - arrived_this_step
+                    if vanished_ids:
+                        raise IntegrityError(
+                            "controlled vehicles left the simulation without arriving or teleporting: "
+                            f"{sorted(vanished_ids)[:5]}")
+                    for tele_id in sorted(offroad_teleport_ids):
+                        episode_return_total += self._handle_offroad_teleport_start(
+                            tele_id, vehicles[tele_id], step, pending_decisions, vehicle_route_trace,
+                            vehicle_actor_owned_route, vehicle_edges_since_reroute, prev_edge_by_vehicle,
+                            recent_edge_history, last_snapshot_by_vehicle, decision_metrics,
+                            step_transition_central_observation,
+                        )
+                        # A speed sample from before the jump would read as a hard brake on reinsertion.
+                        prev_speed_by_vehicle.pop(tele_id, None)
+                        emergency_brake_active_by_vehicle.pop(tele_id, None)
+                    # Terminal set: every controlled arrival this step, including vehicles that arrive
+                    # while off-road (they are not in controlled_live_ids).
+                    removed_controlled_ids = set(controlled_arrivals_this_step)
 
                     if teleported_ids:
                         episode_teleport_events += len(teleported_ids)
@@ -4291,11 +4577,10 @@ class RLTrainingPipeline:
                             continue
                         vehicle = vehicles[removed_id]
                         last_seen_edge = last_seen_edge_by_vehicle.get(removed_id, "<unknown>")
-                        outcome = self._classify_terminal_outcome(
-                            removed_id,
-                            arrived_this_step,
-                            teleported_ids,
-                            is_live=(removed_id in live_after_step),
+                        outcome = (
+                            "global_arrival"
+                            if arrival_state_by_vehicle.get(removed_id) in COMPLETED_STATES
+                            else "ended_elsewhere"
                         )
                         final_outcome_by_vehicle[removed_id] = outcome
                         ever_teleported = (removed_id in ever_teleported_controlled_ids)
@@ -4337,6 +4622,7 @@ class RLTrainingPipeline:
                             in_arrived_ids=(removed_id in arrived_this_step),
                             in_teleport_ids=(removed_id in teleported_ids),
                             ever_teleported=ever_teleported,
+                            has_open_trace=(removed_id in vehicle_route_trace),
                         )
                         episode_return_total += terminal_reward
                         # Finalize any open route-epoch trace for this vehicle.
@@ -4401,9 +4687,31 @@ class RLTrainingPipeline:
                     #         " dist_cache=", len(self._distance_cache),
                     #     )
 
-            finally:
+            except BaseException:
+                # plan.md R9: an episode that did not end normally must not update the policy,
+                # write a metrics row, run selection or save a checkpoint. Drop its transitions
+                # (the buffer may hold earlier, complete episodes) and re-raise.
+                if self.trainer.buffer_generation == buffer_generation_at_episode_start:
+                    del self.trainer.buffer[buffer_len_at_episode_start:]
+                self._vehicle_last_buffer_pos.clear()
+                try:
+                    traci.close()
+                except Exception:
+                    pass
+                raise
+            else:
                 if last_step_executed >= (MAX_SIMULATION_STEPS - 1):
                     alive_at_step_cap_ids = {vid for vid in vehicle_get_ids() if vid in vehicles}
+                    # Vehicles still off-road in a teleport are capped too (design A1/A5); vehicles
+                    # never inserted get an outcome but no transition (they have none).
+                    alive_at_step_cap_ids |= {
+                        vid for vid in outcome_tracker.teleporting
+                        if vid in vehicles and vid not in final_outcome_by_vehicle
+                    }
+                    for vid in vehicles:
+                        if vid not in final_outcome_by_vehicle and vid not in alive_at_step_cap_ids:
+                            if outcome_tracker.never_inserted(vid):
+                                final_outcome_by_vehicle[vid] = "capped_never_inserted"
                     for vid in alive_at_step_cap_ids:
                         if vid not in final_outcome_by_vehicle:
                             final_outcome_by_vehicle[vid] = "alive_at_step_cap"
@@ -4428,6 +4736,7 @@ class RLTrainingPipeline:
                             in_arrived_ids=False,
                             in_teleport_ids=False,
                             ever_teleported=(vid in ever_teleported_controlled_ids),
+                            has_open_trace=(vid in vehicle_route_trace),
                         )
                         episode_return_total += terminal_reward
                         if vid in vehicle_route_trace:
@@ -4465,6 +4774,8 @@ class RLTrainingPipeline:
                     if outcome == "global_arrival" and vid in ever_teleported_controlled_ids
                 )
                 clean_arrivals_without_teleport = max(global_arrival_count - arrived_after_teleport, 0)
+                outcome_tracker.finalize(last_step_executed + 1)
+                episode_outcome_summary = outcome_tracker.summary()
                 removed_nonarrival_count = sum(1 for outcome in final_outcome_by_vehicle.values() if outcome == "removed_nonarrival")
                 alive_at_step_cap_count = sum(1 for outcome in final_outcome_by_vehicle.values() if outcome == "alive_at_step_cap")
                 completion_rate = (
@@ -4507,7 +4818,7 @@ class RLTrainingPipeline:
                     tail_travel_times = [tt for tt in completed_travel_times if tt >= p90_travel_time]
                 else:
                     tail_travel_times = []
-                unfinished_count = int(alive_at_step_cap_count + removed_nonarrival_count)
+                unfinished_count = int(total_controlled - global_arrival_count)
                 noncompletion_rate = 1.0 - completion_rate
                 tail_vehicles_over_p90_count = int(len(tail_travel_times) + unfinished_count)
                 tail_reference = (
@@ -4719,6 +5030,7 @@ class RLTrainingPipeline:
                 roll_mismatch = sum(rolling_mismatch) / len(rolling_mismatch)
 
                 self.trainer.set_entropy_progress(episode / max(self.episodes - 1, 1))
+                buffer_check = self._check_buffer_episode_invariants(episode)
                 updated_transition_count = self.trainer.update()
                 pending_observe_abort_total = (
                     float(decision_metrics["pending_release_observe_abort_no_progress"])
@@ -5077,6 +5389,21 @@ class RLTrainingPipeline:
                         "route_detour_reward_light_mean": route_detour_reward_light_mean,
                         "route_detour_congested_count": route_detour_congested_count,
                         "route_detour_light_count": route_detour_light_count,
+                        "sumo_seed": episode_sumo_seed,
+                        "ended_elsewhere": sum(1 for o in final_outcome_by_vehicle.values() if o == "ended_elsewhere"),
+                        "capped_never_inserted": sum(1 for o in final_outcome_by_vehicle.values() if o == "capped_never_inserted"),
+                        "offroad_teleports": int(decision_metrics["offroad_teleports"]),
+                        "teleport_penalty_unassigned": int(decision_metrics["teleport_penalty_unassigned"]),
+                        "terminal_credit_unassigned": int(decision_metrics["terminal_credit_unassigned"]),
+                        "terminal_credit_no_entry": int(decision_metrics["terminal_credit_no_entry"]),
+                        "outcome_arrived": episode_outcome_summary.get("outcome_arrived", ""),
+                        "outcome_arrived_via_teleport": episode_outcome_summary.get("outcome_arrived_via_teleport", ""),
+                        "outcome_ended_elsewhere": episode_outcome_summary.get("outcome_ended_elsewhere", ""),
+                        "outcome_capped": episode_outcome_summary.get("outcome_capped", ""),
+                        "arrival_crosscheck_mismatch": episode_outcome_summary.get("arrival_crosscheck_mismatch", ""),
+                        "buffer_retained_after_update": len(self.trainer.buffer),
+                        "buffer_episodes_at_update": buffer_check["buffer_episodes"],
+                        "vids_in_multiple_buffered_episodes": buffer_check["vids_in_multiple_buffered_episodes"],
                     }
                     row = {field: row.get(field, "") for field in csv_fields}
                     if set(row.keys()) != set(csv_fields):
@@ -5091,7 +5418,15 @@ class RLTrainingPipeline:
                     )
                 )
                 if should_run_frozen_eval:
-                    self._run_frozen_inference_eval(episode, sumo_binary)
+                    # A8/R7: selection must not perturb training randomness (policy construction
+                    # draws from the Torch RNG; seeded sampling touches NumPy).
+                    _rng_state = (random.getstate(), np.random.get_state(), torch.get_rng_state())
+                    try:
+                        self._run_frozen_inference_eval(episode, sumo_binary)
+                    finally:
+                        random.setstate(_rng_state[0])
+                        np.random.set_state(_rng_state[1])
+                        torch.set_rng_state(_rng_state[2])
 
         self.trainer.save_checkpoint(self.model_output_path)
         if self._best_frozen_eval_summary is not None:

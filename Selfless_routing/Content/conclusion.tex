@@ -1,13 +1,12 @@
 \section{Conclusion and Future Work}
-Can cooperative MARL learn selfless routing? Where a measured gap exists, yes, in a
-precise sense. On the bottleneck and chained-Braess networks the policy beats the dynamic
-replanner on every held-out scenario and reaches the selfish-equilibrium band, while on
-the grid, whose gap is $1.00$, it buys nothing beyond replanning. The policy does not
-learn to beat the selfish equilibrium. It learns to stop reaching it badly, repairing
-greedy replanning's over-herding through route reservations and density-aware scoring
-rather than the pricing term the reward was named for, and it does so through individually
-costly restraint. The two-route benchmark of \citet{psarou2025harm} bounds it from the
-other side: where the optimum means leaving an empty priority route unused, same-edge
-pricing is blind to the merge externality and a shared reward that sees it still cannot
-escape it. The frontier is a real network with a nonzero gap, learning where no fixed
-assignment exists, and junction-level pricing.
+Can cooperative MARL learn selfless routing? On the constructed networks, in a precise
+sense, yes: on the bottleneck and chained-Braess networks the policy beats the dynamic
+replanner on every held-out scenario, and on Braess it reaches the band of
+selfish-equilibrium estimates. On the real street grid it does not beat the replanner. The
+policy does not learn to beat the selfish equilibrium. It learns to stop reaching it
+badly, repairing greedy replanning's over-herding through route reservations and
+density-aware scoring rather than the pricing term the reward was named for. On the
+two-route benchmark of \citet{psarou2025harm}, whose best assignment leaves a priority
+route empty, same-edge pricing misses the merge cost, and no reward form we tried found
+that assignment. Next are a real
+network with a measured gap, shifting demand, and junction-level pricing.

@@ -101,6 +101,20 @@ def build_parser():
              "before scaling by --team-reward-alpha.",
     )
     parser.add_argument(
+        "--run-dir",
+        default=None,
+        help="Write this run's metrics CSVs, kept selection candidates (candidates/ep<N>.pt), "
+             "settings.json and, unless --model-output/--best-model-output are given explicitly, "
+             "its checkpoints into this folder instead of configurations/ (plan.md D1, R7). "
+             "Refuses a non-empty folder.",
+    )
+    parser.add_argument(
+        "--torch-threads",
+        type=int,
+        default=None,
+        help="torch.set_num_threads value (A8 reproducibility: use 1 for a bit-reproducible run).",
+    )
+    parser.add_argument(
         "--torch-seed",
         type=int,
         default=None,
@@ -260,6 +274,45 @@ def main():
     """
     parser = build_parser()
     args = parser.parse_args()
+    metrics_dir = None
+    candidates_dir = None
+    if args.run_dir:
+        import json as _json
+        import os as _os
+        import subprocess as _subprocess
+        import sys as _sys
+
+        run_dir = _os.path.abspath(args.run_dir)
+        if _os.path.isdir(run_dir) and _os.listdir(run_dir):
+            parser.error(f"--run-dir {run_dir} is not empty")
+        _os.makedirs(run_dir, exist_ok=True)
+        explicit = set(a.split("=")[0] for a in _sys.argv[1:] if a.startswith("--"))
+        if "--model-output" not in explicit:
+            args.model_output = _os.path.join(run_dir, "model.pt")
+        if "--best-model-output" not in explicit:
+            args.best_model_output = _os.path.join(run_dir, "model.best.pt")
+        metrics_dir = run_dir
+        candidates_dir = _os.path.join(run_dir, "candidates")
+
+        def _git(*cmd):
+            try:
+                return _subprocess.run(["git", *cmd], capture_output=True, text=True, check=True).stdout.strip()
+            except Exception:
+                return "unknown"
+
+        with open(_os.path.join(run_dir, "settings.json"), "w") as fh:
+            _json.dump({
+                "argv": _sys.argv,
+                "args": vars(args),
+                "git_commit": _git("rev-parse", "HEAD"),
+                "git_dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
+                "PYTHONHASHSEED": _os.environ.get("PYTHONHASHSEED"),
+                "CUDA_VISIBLE_DEVICES": _os.environ.get("CUDA_VISIBLE_DEVICES"),
+            }, fh, indent=2)
+    if args.torch_threads is not None:
+        import torch as _torch_threads
+
+        _torch_threads.set_num_threads(int(args.torch_threads))
     if args.torch_seed is not None:
         import random as _random
 
@@ -308,6 +361,9 @@ def main():
         route_reservations=not args.disable_route_reservations,
         eval_stochastic_samples=args.eval_stochastic_samples,
         reroute_epoch_edges=args.reroute_epoch_edges,
+        metrics_dir=metrics_dir,
+        candidates_dir=candidates_dir,
+        run_settings={"argv": __import__("sys").argv},
     )
     if args.disable_tail_delay_penalty:
         pipeline.tail_delay_linear_penalty = 0.0

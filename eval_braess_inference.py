@@ -58,6 +58,7 @@ from sumolib import checkBinary
 from core.mappo import MAPPOConfig
 from core.rl_training_pipeline import RLTrainingPipeline
 from core.STR_SUMO import StrSumo
+from core.vehicle_outcomes import guard_fleet_eval_run
 from controller.MAPPOController import MAPPOPolicy
 from controller.DijkstraController import DijkstraPolicy
 
@@ -132,7 +133,8 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
     traci.start([SUMO, "-c", pipe.runtime_sumocfg_path, "--quit-on-end",
                  "--no-step-log", "--no-warnings", "--seed", str(int(sumo_seed)),
                  "--tripinfo-output", tripinfo_path,
-                 "--tripinfo-output.write-unfinished"])
+                 "--tripinfo-output.write-unfinished",
+                 "--tripinfo-output.write-undeparted"])
     try:
         *_, stats = sim.run(verbose=False, return_stats=True, print_runtime_summary=False)
     finally:
@@ -140,6 +142,7 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
             traci.close()
         except Exception:
             pass
+    stats.update(guard_fleet_eval_run(stats, controller, context=str(tripinfo_path)))
     stats.update(parse_tripinfo(tripinfo_path))
     return stats
 

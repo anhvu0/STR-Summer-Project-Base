@@ -58,6 +58,10 @@ class MAPPOPolicy(RouteController):
         # randomize_actor re-initializes the actor scorer to random weights,
         #   isolating training from architecture (an untrained route scorer).
         self._force_index0 = bool(force_index0)
+        # Integrity and provenance records (docs/fix_design_2026-12.md A2, A3, F6).
+        self._edges_observed = {}          # vid -> edges observed so far (first sight = 1)
+        self._first_actor_edge_index = {}  # vid -> edge count at the first applied actor route
+        self.actor_commit_log = []         # (vid, step, route tuple) for every applied actor route
         self.actor, _, self.model_checkpoint = load_mappo_checkpoint(model_file, device=self.device)
         if randomize_actor:
             torch.manual_seed(int(randomize_seed))
@@ -412,6 +416,9 @@ class MAPPOPolicy(RouteController):
         Clear per-vehicle inference state once SUMO reports a terminal outcome.
         """
         vid = str(vehicle_id)
+        if vid in self._edges_observed and vid not in self._first_actor_edge_index:
+            self._bump("ended_without_actor_decision")
+        self._edges_observed.pop(vid, None)
         self._pending_decisions.pop(vid, None)
         self._visit_count.pop(vid, None)
         self._best_dist.pop(vid, None)
@@ -691,8 +698,29 @@ class MAPPOPolicy(RouteController):
                     0.65 * float(features[9]) + 0.35 * float(features[10])
                 )
 
+    def _bump(self, key, amount=1):
+        self._metrics[key] = self._metrics.get(key, 0) + amount
+
+    def _count_junction_application(self, vid, apply_error):
+        self._bump("junction_apply_attempts")
+        if apply_error:
+            self._bump("junction_apply_failures")
+        if str(vid) not in self._first_actor_edge_index:
+            self._bump("pre_actor_junction_applications")
+
     def get_runtime_metrics(self):
         metrics = dict(self._metrics)
+        for key in ("epoch_boundaries", "candidate_epochs", "multi_candidate_epochs", "actor_applied_epochs",
+                    "epoch_no_apply_apply_failure", "epoch_no_apply_short_route", "epoch_due_blocked_pending",
+                    "epoch_due_blocked_snapshot", "actor_overridden_force_index0", "junction_apply_attempts",
+                    "junction_apply_failures", "pre_actor_junction_applications", "ended_without_actor_decision",
+                    "route_choice_structural_shortest", "route_structural_shortest_infeasible",
+                    "route_structural_shortest_absent", "route_distinct_first_edges_sum"):
+            metrics.setdefault(key, 0)
+        firsts = list(self._first_actor_edge_index.values())
+        metrics["vehicles_with_actor_route"] = len(firsts)
+        metrics["mean_first_actor_edge_index"] = (float(sum(firsts)) / len(firsts)) if firsts else float("nan")
+        metrics["force_index0_means"] = "first feasible candidate (filtered index 0), not the structural shortest"
         decisions = float(max(metrics.get("decisions", 0), 1))
         fallback_total = float(max(metrics.get("fallback_selected_total", 0), 1))
         committed_total = float(max(metrics.get("committed_cyclic_revisit_events", 0), 1))
@@ -1175,6 +1203,7 @@ class MAPPOPolicy(RouteController):
                 action_idx,
                 vehicle.destination,
             )
+            self._count_junction_application(vid, apply_error)
             if apply_error:
                 self._metrics["overrides"] += 1
                 self._metrics["distance_overrides"] += 1
@@ -1238,11 +1267,14 @@ class MAPPOPolicy(RouteController):
                 self._best_dist[vid] = min(self._best_dist[vid], self._dist_to_dest(start_edge, vehicle.destination))
                 if edge_changed_runtime:
                     self._vehicle_edges_since_reroute[vid] = self._vehicle_edges_since_reroute.get(vid, 0) + 1
+                    self._edges_observed[vid] = self._edges_observed.get(vid, 0) + 1
 
             self._last_observed_edge[vid] = start_edge
             self._finalize_commitment(vehicle)
 
             if vid in self._pending_decisions:
+                if self._vehicle_edges_since_reroute.get(vid, self.reroute_epoch_edges) >= self.reroute_epoch_edges:
+                    self._bump("epoch_due_blocked_pending")
                 pending = self._pending_decisions[vid]
                 phase = pending.metadata.get("phase", "route_pending")
                 if phase == "observe_lane_change":
@@ -1266,6 +1298,7 @@ class MAPPOPolicy(RouteController):
                         full_route, committed_next_edge, apply_error = self.decision_engine.apply_route_decision(
                             str(vid), start_edge, action_idx, vehicle.destination
                         )
+                        self._count_junction_application(vid, apply_error)
                         if apply_error:
                             self._metrics["overrides"] += 1
                             self._metrics["distance_overrides"] += 1
@@ -1319,6 +1352,7 @@ class MAPPOPolicy(RouteController):
                     full_route, committed_next_edge, apply_error = self.decision_engine.apply_route_decision(
                         str(vid), start_edge, action_idx, vehicle.destination
                     )
+                    self._count_junction_application(vid, apply_error)
                     if apply_error:
                         continue
                     self._pending_decisions[vid] = self.shared_policy.build_route_pending(
@@ -1347,12 +1381,15 @@ class MAPPOPolicy(RouteController):
 
             snapshot = self._snapshot_vehicle(vid, start_edge, step)
             if snapshot is None:
+                if self._vehicle_edges_since_reroute.get(vid, self.reroute_epoch_edges) >= self.reroute_epoch_edges:
+                    self._bump("epoch_due_blocked_snapshot")
                 continue
             context = self._get_step_context(str(vid), start_edge, vehicle.destination, step, snapshot=snapshot)
 
             # Reroute epoch: every reroute_epoch_edges completed edges, pick a new route.
             edges_done = self._vehicle_edges_since_reroute.get(vid, self.reroute_epoch_edges)
             if edges_done >= self.reroute_epoch_edges:
+                self._bump("epoch_boundaries")
                 previous_actor_route = self._vehicle_actor_owned_route.pop(vid, None)
                 allowed_first_edges = {
                     self.decision_engine.get_next_edge(start_edge, action)
@@ -1377,6 +1414,15 @@ class MAPPOPolicy(RouteController):
                 self._metrics["route_feasible_candidate_count"] += len(feasible_candidates)
                 self._vehicle_edges_since_reroute[vid] = 0
                 if feasible_candidates:
+                    self._bump("candidate_epochs")
+                    if len(feasible_candidates) >= 2:
+                        self._bump("multi_candidate_epochs")
+                    self._bump("route_distinct_first_edges_sum",
+                               len({c.route_edges[1] for c in feasible_candidates if len(c.route_edges) > 1}))
+                    if not any(getattr(c, "is_structural_shortest", False) for c in candidates):
+                        self._bump("route_structural_shortest_absent")
+                    elif not any(getattr(c, "is_structural_shortest", False) for c in feasible_candidates):
+                        self._bump("route_structural_shortest_infeasible")
                     self._vehicle_route_obs[vid] = pack_route_candidate_features(
                         feasible_candidates,
                         self.route_k,
@@ -1391,8 +1437,12 @@ class MAPPOPolicy(RouteController):
                     # Attribution baseline: pin to candidate 0 (congestion-aware
                     # shortest route) to measure the engineered stack without the
                     # learned route preference.
+                    raw_filtered_idx = int(chosen_filtered_idx)
                     if self._force_index0:
+                        # "first feasible candidate", not the structural shortest (plan.md P19)
                         chosen_filtered_idx = 0
+                        if raw_filtered_idx != 0:
+                            self._bump("actor_overridden_force_index0")
                     # Layer A: veto a detour onto a near-capacity alternative and fall
                     # back to the shortest-path baseline (candidate 0), optimal at PoA~=1.
                     if detour_should_fallback(
@@ -1404,6 +1454,10 @@ class MAPPOPolicy(RouteController):
                         self._metrics["detour_throttle_fallbacks"] += 1
                         chosen_filtered_idx = 0
                     chosen_route = feasible_candidates[chosen_filtered_idx].route_edges
+                    chosen_candidate = feasible_candidates[chosen_filtered_idx]
+                    self._bump(f"route_choice_orig_idx_{int(chosen_candidate.route_index)}")
+                    if getattr(chosen_candidate, "is_structural_shortest", False):
+                        self._bump("route_choice_structural_shortest")
                     self._record_route_actor_choice(
                         feasible_candidates,
                         chosen_filtered_idx,
@@ -1425,8 +1479,13 @@ class MAPPOPolicy(RouteController):
                             self._metrics["route_apply_failures"] += 1
                     if route_applied:
                         self._metrics["route_actor_epochs_started"] += 1
+                        self._bump("actor_applied_epochs")
+                        if vid not in self._first_actor_edge_index:
+                            self._first_actor_edge_index[vid] = int(self._edges_observed.get(vid, 1))
+                        self.actor_commit_log.append((vid, int(step), tuple(chosen_route)))
                         continue  # authority barrier: actor owns this route for the epoch
 
+                    self._bump("epoch_no_apply_short_route" if len(chosen_route) <= 1 else "epoch_no_apply_apply_failure")
                     # No feasible route applied; fall through to junction handling with fresh context.
                     self._vehicle_route_obs.pop(vid, None)
                     self._step_context_cache.pop((str(vid), start_edge, vehicle.destination, step), None)
