@@ -30,3 +30,6 @@ __pycache__/
 #/.codex
 .claude
 #/.claude
+
+# Review run outputs (plan.md section 8), local only
+/tmp_review_2026-12/
