@@ -72,11 +72,19 @@ def test_healthy_mappo_run_passes():
     check_controller_integrity(HEALTHY_MAPPO, "mappo")
 
 
-@pytest.mark.parametrize("field", ["candidate_epochs", "multi_candidate_epochs", "actor_applied_epochs"])
+@pytest.mark.parametrize("field", ["candidate_epochs", "actor_applied_epochs"])
 def test_mappo_zero_counter_fails(field):
     stats = dict(HEALTHY_MAPPO, controller_runtime_metrics=dict(HEALTHY_MAPPO["controller_runtime_metrics"], **{field: 0}))
     with pytest.raises(IntegrityError):
         check_controller_integrity(stats, "mappo")
+
+
+def test_single_candidate_epochs_are_a_note_not_a_failure():
+    # A corridor where every epoch offers one candidate is legitimate (impl review round 1).
+    stats = dict(HEALTHY_MAPPO, controller_runtime_metrics=dict(
+        HEALTHY_MAPPO["controller_runtime_metrics"], multi_candidate_epochs=0))
+    notes = check_controller_integrity(stats, "mappo")
+    assert any("two or more" in n for n in notes)
 
 
 def test_mappo_that_never_reaches_an_epoch_fails():

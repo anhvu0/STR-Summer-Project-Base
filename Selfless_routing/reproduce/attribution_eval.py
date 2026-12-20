@@ -68,7 +68,8 @@ ARM_KIND = {"dijkstra": "dijkstra_distance", "dijkstra_dynamic": "dijkstra_trave
 # analysis averages repeats within a scenario; the 20 scenarios are the statistical units.
 DEFAULT_REPS = [1, 2, 3, 4, 5]
 INSERTION_PROTOCOL = "full-initial-route-v1"
-EVAL_PROTOCOL = "attribution-eval-v2-2026-12-19"
+# v3: teleport callback in StrSumo, fork-based integrity gate, full-roster checks (impl review).
+EVAL_PROTOCOL = "attribution-eval-v3-2026-12-19"
 
 CSV_FIELDS = [
     "seed", "arm", "sumo_seed", "model_sha256",
@@ -312,9 +313,79 @@ def build_manifest(args, seeds, arms, reps, model_sha, demand):
         "demand": {str(s): demand[s] for s in seeds},
         "code_commit": commit,
         "code_dirty_at_start": dirty,
+        "code_sources_sha256": _code_sources_sha(),
         "pythonhashseed": os.environ.get("PYTHONHASHSEED"),
         "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
     }
+
+
+def _code_sources_sha():
+    """One hash over the evaluation's effective sources (a dirty tree on the same commit differs)."""
+    import glob
+    h = hashlib.sha256()
+    files = [os.path.join(HERE, "attribution_eval.py"), os.path.join(HERE, "penetration_sweep.py")]
+    for sub in ("core", "controller"):
+        files += sorted(glob.glob(os.path.join(ps.REPO, sub, "*.py")))
+    for path in files:
+        h.update(os.path.relpath(path, ps.REPO).encode())
+        with open(path, "rb") as fh:
+            h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()
+
+
+def expected_vehicle_ids(seed):
+    meta = json.load(open(scenario_files(seed)[0]))
+    dest = {str(v["id"]) for v in meta["vehicles"]}
+    return {str(v) for v in meta["subsets"][str(LEVEL)]} if str(LEVEL) in meta.get("subsets", {}) else dest
+
+
+def _reconcile_for_resume(rows_path, veh_path, model_sha, expected_ids=None):
+    """Make an interrupted folder consistent before appending (Codex impl review rounds 1-2).
+
+    A cell is kept only if it has exactly one complete summary row and exactly the expected
+    vehicle rows (each once, when ``expected_ids`` maps seed -> IDs). Everything else of that
+    cell is dropped and the cell runs again. Rows from another checkpoint stop the resume.
+    """
+    rows, vrows = [], []
+    if os.path.exists(rows_path):
+        with open(rows_path, newline="") as f:
+            rows = [r for r in csv.DictReader(f)
+                    if None not in r and all(r.get(k) is not None for k in CSV_FIELDS)]
+    for r in rows:
+        if r["model_sha256"] != model_sha:
+            raise SystemExit("--resume refused: rows.csv holds results for checkpoint %s" % r["model_sha256"])
+    if os.path.exists(veh_path):
+        with open(veh_path, newline="") as f:
+            vrows = [r for r in csv.DictReader(f)
+                     if None not in r and all(r.get(k) is not None for k in VEHICLE_FIELDS)]
+    key = lambda r: (int(r["seed"]), r["arm"], int(r["sumo_seed"]))
+    summaries = {}
+    for r in rows:
+        summaries.setdefault(key(r), []).append(r)
+    vehicles = {}
+    for r in vrows:
+        vehicles.setdefault(key(r), []).append(r["vehicle_id"])
+    keep = set()
+    for cell, rs in summaries.items():
+        ids = vehicles.get(cell, [])
+        if len(rs) != 1 or len(ids) != len(set(ids)) or not ids:
+            continue
+        if expected_ids is not None and set(ids) != set(expected_ids.get(cell[0], ())):
+            continue
+        keep.add(cell)
+    _rewrite_csv(rows_path, CSV_FIELDS, [r for r in rows if key(r) in keep])
+    _rewrite_csv(veh_path, VEHICLE_FIELDS, [r for r in vrows if key(r) in keep])
+    return keep
+
+
+def _rewrite_csv(path, fields, rows):
+    tmp = path + ".tmp"
+    with open(tmp, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+        f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 def _read_done(rows_path):
@@ -363,10 +434,18 @@ def main():
     route_reservations, reservations_source = resolve_route_reservations(os.path.abspath(args.model), args.route_reservations)
     args._route_reservations = (route_reservations, reservations_source)
     print("MAPPO route reservations: %s (%s)" % ("on" if route_reservations else "off", reservations_source))
+    if args.resume and not os.path.exists(manifest_path):
+        raise SystemExit("--resume refused: %s has no manifest.json" % out_dir)
+    if args.resume:
+        # Everything but the demand hashes is checked before any run file is rewritten.
+        old = json.load(open(manifest_path))
+        early = build_manifest(args, seeds, arms, reps, model_sha, {s: None for s in seeds})
+        diff = [k for k in early if k not in ("code_dirty_at_start", "demand") and old.get(k) != early.get(k)]
+        if diff:
+            raise SystemExit("--resume refused: manifest differs in %s" % diff)
     demand = {s: prepare_scenario(s, out_dir, net) for s in seeds}
     manifest = build_manifest(args, seeds, arms, reps, model_sha, demand)
-    if args.resume and os.path.exists(manifest_path):
-        old = json.load(open(manifest_path))
+    if args.resume:
         keys = [k for k in manifest if k not in ("code_dirty_at_start",)]
         diff = [k for k in keys if old.get(k) != manifest.get(k)]
         if diff:
@@ -376,6 +455,9 @@ def main():
 
     rows_path = os.path.join(out_dir, "rows.csv")
     veh_path = os.path.join(out_dir, "vehicles.csv")
+    if args.resume:
+        _reconcile_for_resume(rows_path, veh_path, model_sha,
+                              expected_ids={s: expected_vehicle_ids(s) for s in seeds})
     done = _read_done(rows_path)
     expected = {(s, a, r) for s in seeds for a in arms for r in reps}
     tasks = [(s, a, r, os.path.abspath(args.model), out_dir, model_sha, args._route_reservations[0])
@@ -421,6 +503,10 @@ def main():
         report = os.path.join(out_dir, "FAILED_CELLS.json")
         _atomic_write_text(report, json.dumps({"failures": failures, "missing": missing}, indent=1))
         raise SystemExit("[attr] INCOMPLETE: %d failed, %d missing cells (see %s)" % (len(failures), len(missing), report))
+    stale = os.path.join(out_dir, "FAILED_CELLS.json")
+    if os.path.exists(stale):
+        # Every expected cell is now present; keep the old report under another name.
+        os.replace(stale, os.path.join(out_dir, "FAILED_CELLS.resolved.json"))
     print("[attr] complete -> %s" % out_dir)
 
 

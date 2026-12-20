@@ -10,25 +10,25 @@ Section~\ref{ssec:baselines}), and the tuned fixed split nearly reaches the opti
 \label{fig:braess}
 \end{figure}
 
-\subsection{The NYC Grid: Replanning Explains the Gain}\label{ssec:attrib}
+\subsection{The NYC Grid: The Policy Does Not Beat Replanning}\label{ssec:attrib}
 The grid is the real-network control (Table~\ref{tab:attrib}). \emph{The policy does not
 beat the replanner.} Dijkstra-dynamic cuts mean travel time by 94\,s (95\% CI
 27--191\,s, faster on 15/20 scenarios, Holm-adjusted $p{=}0.018$), the policy by 67\,s
-(CI 26--119\,s, 14/20, $p{=}0.018$). Against the replanner the policy is 27\,s slower on
-average and faster on 10/20; the interval (13\,s faster to 84\,s slower) does not exclude
-a small advantage but shows none. \emph{The policy's gain comes from trained scoring.} The
-first feasible candidate (almost always the free-flow shortest route) and an untrained
-actor both match static Dijkstra, and the trained actor beats both by about 68\,s (Holm
-$p{\le}0.018$). The detour guard hurts here: switched off, the policy is 18\,s faster
-(CI 4--38\,s, 16/20), against the direction we fixed in advance, yet still about 10\,s behind the replanner
-(untested).
+(CI 26--119\,s, 14/20, $p{=}0.018$). Against the replanner it is 27\,s slower, faster on only
+10/20 (CI 13\,s faster to 84\,s slower). \emph{Within this stack, the gain comes from the trained
+scorer.} The first feasible candidate (almost always the free-flow shortest route) and a
+random actor initialization (one per scenario) both average within 2\,s of static
+Dijkstra, and the trained actor beats both by about 68\,s (Holm $p{\le}0.018$). The prespecified test that the detour guard
+helps fails (Holm $p{=}0.99$); descriptively the policy is 18\,s faster without it
+(unadjusted CI 4--38\,s, 16/20). A rerun after a later fix (a teleported vehicle's
+commitments are released) keeps these findings but shrinks the guard difference to
+8\,s (CI $-25$ to 40\,s) and the trained-actor margin to 56--63\,s.
 
-Learning is weak (median approximate KL 0.002, target 0.015), and checkpoint scores on the five selection seeds wander between 336 and 356\,s around
-static Dijkstra's 355\,s with no trend. The deployed checkpoint (episode 289) is the best
-of 30 such noisy evaluations, on seeds far lighter than the test scenarios (static
-Dijkstra 355 against 606\,s). The grid has no equilibrium or optimum references: both
-solvers gave unconverged estimates (in six of nine scenarios the supposed optimum was
-slower than the equilibrium), so whether coordination had anything left to win is open.
+Selection scores wander between 336 and 356\,s around static Dijkstra's 355\,s with no
+trend; the deployed checkpoint (episode 289) is the best of 30 noisy evaluations, on seeds lighter than the test scenarios (static Dijkstra 355
+against 565\,s on the same clock). The grid has no references: both solvers' estimates are of
+unestablished convergence (in six of nine scenarios the supposed optimum was slower than
+the equilibrium), so whether coordination had anything left to win is open.
 
 \begin{table}[!t]
 \caption{NYC attribution on 20 held-out scenarios (seeds 4010--4029), five SUMO-seed
@@ -197,7 +197,7 @@ a switch that the replay holds fixed.
 
 \subsection{What Earns the Gain? Ablations}\label{ssec:abl}
 Table~\ref{tab:abl} ablates the stack on Braess. First, the engineered stack without
-learning is worth nothing here, as on the grid: always taking the first feasible candidate equals static Dijkstra, and an untrained actor
+learning is worth nothing here: always taking the first feasible candidate equals static Dijkstra, and an untrained actor
 matches the replanner. Second, the only component whose removal at deployment
 significantly hurts is the \emph{route-reservation} field: switching it off for the
 trained policy costs $\BraessAblNoResvDelta$\,s (20/20 seeds, $p{<}0.001$) as simultaneous
@@ -245,12 +245,12 @@ strict best-response check (a 5--15\,s median-regret floor persists), the Braess
 depends on a burn-in chosen by inspection, and neither the bottleneck nor the NYC grid
 has audited references. \emph{Some
 evidence is single-run.} The deviation audit, the per-vehicle comparison, the reward
-ablations, the bottleneck policy, and each two-route variant are single runs, so
+ablations, the bottleneck and NYC policies, and each two-route variant are single runs, so
 non-significant ablations bound a term's contribution rather than establish
 equivalence. \emph{Configuration co-varies with
 network.} The grid used the difference reward and the constructed networks the
 marginal-cost reward, though the contrast survives because the difference reward also
 clears the replanner bar on Braess. \emph{Demand is stationary}, the regime in which a tuned fixed split is
 available. \emph{The
-policies are likely under-trained.} The per-update signal is weak, so the reported margins
-are properties of this recipe, not of the architecture.
+policies may be under-trained.} PPO updates are small and NYC selection scores show no
+trend, so the reported margins are properties of this recipe, not of the architecture.

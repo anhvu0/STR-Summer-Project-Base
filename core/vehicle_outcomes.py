@@ -26,6 +26,7 @@ an identical ``setRoute`` keeps it), so the cached route end is exact.
 from __future__ import annotations
 
 import math
+import os
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -40,7 +41,8 @@ COMPLETED_STATES = (ARRIVED, ARRIVED_VIA_TELEPORT)
 ALL_STATES = (ARRIVED, ARRIVED_VIA_TELEPORT, ENDED_ELSEWHERE, CAPPED, VANISHED)
 
 # Bump when the meaning of a state or of the outcome times changes; written next to results.
-OUTCOME_PROTOCOL_VERSION = "outcomes-v1-2026-12-19"
+# v2: fail-closed route evidence, seeded initial route ends, unobserved arrivals (impl review).
+OUTCOME_PROTOCOL_VERSION = "outcomes-v2-2026-12-19"
 
 
 class IntegrityError(RuntimeError):
@@ -88,6 +90,94 @@ def assert_no_vehicle_removal(traci_module) -> Dict[str, str]:
 
 
 # ---------------------------------------------------------------------------
+# Initial routes from the demand files of the running simulation
+# ---------------------------------------------------------------------------
+
+def initial_route_ends_from_files(paths: Iterable[str], vehicle_ids: Iterable[str]) -> Dict[str, str]:
+    """Last edge of each listed vehicle's initial route, read from SUMO route files.
+
+    Covers embedded <route edges=...>, a route="id" reference to a named route in the same files,
+    and trips (to=...). Vehicles not found are left out (the tracker then relies on what it sees).
+    """
+    wanted = set(str(v) for v in vehicle_ids)
+    named: Dict[str, str] = {}
+    pending: Dict[str, str] = {}
+    out: Dict[str, str] = {}
+    for path in paths:
+        for _event, elem in ET.iterparse(path):
+            tag = elem.tag
+            if tag == "route" and elem.get("id") and elem.get("edges"):
+                named[elem.get("id")] = elem.get("edges").split()[-1]
+            elif tag in ("vehicle", "trip") and elem.get("id") in wanted:
+                vid = elem.get("id")
+                child = elem.find("route")
+                if child is not None and child.get("edges"):
+                    out[vid] = child.get("edges").split()[-1]
+                elif elem.get("route"):
+                    pending[vid] = elem.get("route")
+                elif elem.get("to"):
+                    out[vid] = elem.get("to")
+                elem.clear()
+    for vid, rid in pending.items():
+        if rid in named:
+            out[vid] = named[rid]
+    return out
+
+
+def initial_route_ends_from_sumo(traci_module, vehicle_ids: Iterable[str]) -> Dict[str, str]:
+    """``initial_route_ends_from_files`` on the route files of the running simulation."""
+    paths = route_files_of_sumo(traci_module)
+    return initial_route_ends_from_files(paths, vehicle_ids) if paths else {}
+
+
+def demand_roster_from_files(paths: Iterable[str]) -> Tuple[Dict[str, float], bool]:
+    """Every vehicle/trip ID with its scheduled departure, and whether any <flow> is present
+    (flow-generated IDs cannot be listed in advance)."""
+    roster: Dict[str, float] = {}
+    has_flows = False
+    for path in paths:
+        for _event, elem in ET.iterparse(path):
+            if elem.tag in ("vehicle", "trip"):
+                try:
+                    roster[str(elem.get("id"))] = float(elem.get("depart", "nan"))
+                except ValueError:
+                    roster[str(elem.get("id"))] = float("nan")
+                elem.clear()
+            elif elem.tag == "flow":
+                has_flows = True
+    return roster, has_flows
+
+
+def route_files_of_sumo(traci_module) -> List[str]:
+    """Resolved paths of the running simulation's route files."""
+    try:
+        files = str(traci_module.simulation.getOption("route-files") or "")
+    except Exception:
+        return []
+    try:
+        cfg = str(traci_module.simulation.getOption("configuration-file") or "")
+    except Exception:
+        cfg = ""
+    paths = []
+    for f in (x.strip() for x in files.split(",")):
+        if not f:
+            continue
+        if os.path.isabs(f):
+            cands = [f]
+        else:
+            # SUMO resolves config entries against the config file and command-line ones against
+            # the working directory; refuse to guess when both exist and differ.
+            cands = [c for c in ((os.path.join(os.path.dirname(os.path.abspath(cfg)), f) if cfg else None),
+                                 os.path.abspath(f)) if c]
+        found = [c for c in dict.fromkeys(os.path.abspath(c) for c in cands) if os.path.exists(c)]
+        if len(found) > 1 and len({open(c, "rb").read() for c in found}) > 1:
+            raise IntegrityError(f"route file {f!r} is ambiguous: {found}")
+        if found:
+            paths.append(found[0])
+    return paths
+
+
+# ---------------------------------------------------------------------------
 # Live tracking (StrSumo and the training loop)
 # ---------------------------------------------------------------------------
 
@@ -109,6 +199,12 @@ class _VehicleTrack:
     state: Optional[str] = None
     end_step: Optional[int] = None
     crosscheck_ok: Optional[bool] = None
+    # Set when a route re-read failed: the cached route end may be stale and no longer decides
+    # the arrival state (fail closed, Codex impl review round 1).
+    route_uncertain: bool = False
+    # Normal edges the vehicle was actually seen on (live road ID), in order, no repeats.
+    observed_edges: List[str] = field(default_factory=list)
+    arrived_unobserved: bool = False
 
 
 class RouteEndTracker:
@@ -142,10 +238,13 @@ class RouteEndTracker:
             if initial_route_end and vid in initial_route_end:
                 track.route = (str(initial_route_end[vid]),)
             self.tracks[str(vid)] = track
+        self.unseeded = sum(1 for t in self.tracks.values() if not t.route)
         self.teleporting: set = set()
         self.counters: Dict[str, int] = {
             "arrival_crosscheck_mismatch": 0,
             "route_refreshes": 0,
+            "route_refresh_failures": 0,
+            "arrivals_with_uncertain_route": 0,
             "unobserved_arrivals": 0,
         }
 
@@ -153,6 +252,7 @@ class RouteEndTracker:
     def _load_route(self, track: _VehicleTrack, vid: str, route_id: Optional[str]) -> None:
         track.route = tuple(str(e) for e in self._get_route(vid))
         track.route_id = route_id
+        track.route_uncertain = False
         self.counters["route_refreshes"] += 1
 
     def observe(self, vid, route_id, route_index, road_id, step, lane_id=None) -> None:
@@ -181,6 +281,8 @@ class RouteEndTracker:
             track.route_index = max(track.route_index, idx)
         if road_id and not str(road_id).startswith(":"):
             track.last_normal_edge = str(road_id)
+            if not track.observed_edges or track.observed_edges[-1] != track.last_normal_edge:
+                track.observed_edges.append(track.last_normal_edge)
 
     @staticmethod
     def _append(track: _VehicleTrack, edges, step) -> None:
@@ -204,6 +306,7 @@ class RouteEndTracker:
         try:
             route_id = self._get_route_id(vid) if self._get_route_id else None
         except Exception:
+            self._mark_uncertain(track)
             return
         if self._get_route_id is not None and route_id == track.route_id:
             return
@@ -211,9 +314,14 @@ class RouteEndTracker:
             self._load_route(track, vid, route_id)
             idx = int(self._get_route_index(vid)) if self._get_route_index else 0
         except Exception:
+            self._mark_uncertain(track)
             return
         track.route_replacements += 1
         self._extend_traversed_on_new_route(track, idx, step)
+
+    def _mark_uncertain(self, track: _VehicleTrack) -> None:
+        track.route_uncertain = True
+        self.counters["route_refresh_failures"] += 1
 
     # -- events after simulationStep -------------------------------------------
     def teleport_start(self, ids: Iterable[str]) -> None:
@@ -236,7 +344,13 @@ class RouteEndTracker:
         route_end = track.route[-1] if track.route else None
         if not track.seen:
             self.counters["unobserved_arrivals"] += 1
-        if route_end == track.destination:
+            track.arrived_unobserved = True
+        if track.route_uncertain:
+            # The route may have changed after the last good read: only direct evidence counts.
+            self.counters["arrivals_with_uncertain_route"] += 1
+            reached = track.last_normal_edge == track.destination and vid not in self.teleporting
+            state = ARRIVED if reached else ENDED_ELSEWHERE
+        elif route_end == track.destination:
             state = ARRIVED_VIA_TELEPORT if vid in self.teleporting else ARRIVED
         else:
             state = ENDED_ELSEWHERE
@@ -288,7 +402,7 @@ class RouteEndTracker:
 
     def never_inserted(self, vid) -> bool:
         track = self.tracks.get(str(vid))
-        return track is not None and not track.seen
+        return track is not None and not track.seen and not track.arrived_unobserved
 
     def kept_initial_route(self, vid) -> Optional[bool]:
         track = self.tracks.get(str(vid))
@@ -304,7 +418,7 @@ class RouteEndTracker:
         for vid, t in self.tracks.items():
             if t.state is not None:
                 counts[t.state] += 1
-            if not t.seen:
+            if not t.seen and not t.arrived_unobserved:
                 never += 1
             if t.route_replacements > 0:
                 replaced += 1
@@ -313,12 +427,53 @@ class RouteEndTracker:
         out: Dict[str, object] = {f"outcome_{k}": v for k, v in counts.items()}
         out["outcome_never_inserted"] = never
         out["outcome_intended"] = len(self.tracks)
+        out["initial_route_unseeded"] = self.unseeded
         out["vehicles_route_replaced"] = replaced
         out["vehicles_kept_initial_route"] = sum(
             1 for t in self.tracks.values() if t.seen and t.route_replacements == 0)
         out["vehicles_teleported"] = teleported
         out.update(self.counters)
         return out
+
+    def choice_opportunities(self, successors: Mapping[str, Iterable[str]]) -> int:
+        """Vehicles that were SEEN on an edge, before their destination, with two or more distinct
+        successor edges from which the destination is still reachable (a real fork).
+
+        Independent of any controller counter (Codex impl review rounds 1-2): built from the live
+        road IDs the tracker observed and the network's edge successors. A vehicle inserted on its
+        destination, or on a corridor without forks, has none.
+        """
+        succ = {str(e): set(str(x) for x in nxt) for e, nxt in successors.items()}
+        pred: Dict[str, set] = {}
+        for e, nxt in succ.items():
+            for x in nxt:
+                pred.setdefault(x, set()).add(e)
+        reach_cache: Dict[str, set] = {}
+
+        def can_reach(dest: str) -> set:
+            if dest not in reach_cache:
+                seen = {dest}
+                stack = [dest]
+                while stack:
+                    for p in pred.get(stack.pop(), ()):
+                        if p not in seen:
+                            seen.add(p)
+                            stack.append(p)
+                reach_cache[dest] = seen
+            return reach_cache[dest]
+
+        count = 0
+        for t in self.tracks.values():
+            if not t.seen:
+                continue
+            reach = can_reach(t.destination)
+            for edge in t.observed_edges:
+                if edge == t.destination:
+                    break
+                if len(succ.get(edge, set()) & reach) >= 2:
+                    count += 1
+                    break
+        return count
 
 
 def executed_prefix_report(tracker: RouteEndTracker, commit_log: Sequence[Tuple[str, int, Tuple[str, ...]]]) -> Dict[str, int]:
@@ -495,7 +650,8 @@ def penalized_time(outcome: TripOutcome, penalty_time: float) -> float:
 def check_controller_integrity(stats: Mapping[str, object], arm_kind: str, context: str = "") -> List[str]:
     """Raise IntegrityError when a run must not be scored. Returns a list of report-only notes.
 
-    arm_kind: "mappo", "dijkstra_traveltime", "dijkstra_distance", "no_control" or "other".
+    arm_kind: "mappo", "dijkstra_traveltime", "dijkstra_distance", "assigned_route", "no_control"
+    or "other".
     """
     problems: List[str] = []
     notes: List[str] = []
@@ -505,31 +661,49 @@ def check_controller_integrity(stats: Mapping[str, object], arm_kind: str, conte
         problems.append(f"{stats.get('outcome_vanished')} vehicles vanished")
     metrics = stats.get("controller_runtime_metrics") or {}
     inserted = int(stats.get("outcome_intended", 0) or 0) - int(stats.get("outcome_never_inserted", 0) or 0)
-    if (arm_kind in ("mappo", "dijkstra_traveltime", "dijkstra_distance")
-            and "decision_requests" in stats and int(stats.get("decision_requests") or 0) == 0 and inserted > 0):
+    if (arm_kind in ("mappo", "dijkstra_traveltime", "dijkstra_distance", "assigned_route")
+            and "decision_requests" in stats and int(stats.get("decision_requests") or 0) == 0
+            and inserted > 0 and int(stats.get("vehicles_with_choice_opportunity", inserted) or 0) > 0):
         problems.append(f"{inserted} controlled vehicles drove but the controller was never asked for a decision")
+    # Opportunity measured from the driven edges, not from controller counters. Stats without
+    # the field fall back to the inserted count, or to "some opportunity" if that is unknown too.
+    if "vehicles_with_choice_opportunity" in stats:
+        opportunity = int(stats.get("vehicles_with_choice_opportunity") or 0)
+    elif "outcome_intended" in stats:
+        opportunity = inserted
+    else:
+        opportunity = 1
+    req = int(stats.get("decision_requests", 0) or 0)
+    ret = int(stats.get("decisions_returned", 0) or 0)
+    attempts = int(stats.get("apply_attempts", 0) or 0)
+    successes = int(stats.get("apply_success", 0) or 0)
     if arm_kind == "mappo":
         epochs = int(metrics.get("epoch_boundaries", 0) or 0)
         if epochs > 0:
             if int(metrics.get("candidate_epochs", 0) or 0) == 0:
                 problems.append("MAPPO reached epoch boundaries but never had a feasible candidate")
+            elif int(metrics.get("actor_applied_epochs", 0) or 0) == 0:
+                problems.append("MAPPO had feasible candidates but the actor never applied a route")
             if int(metrics.get("multi_candidate_epochs", 0) or 0) == 0:
-                problems.append("MAPPO never had two or more valid candidates at an epoch boundary")
-            if int(metrics.get("actor_applied_epochs", 0) or 0) == 0:
-                problems.append("MAPPO actor never applied a route")
-        elif int(stats.get("decision_requests", 0) or 0) > 0:
-            # A controller that never reaches its own epoch logic is doing nothing.
-            problems.append("MAPPO received decision requests but reached no epoch boundary")
+                notes.append("MAPPO never had two or more valid candidates at an epoch boundary")
+        elif opportunity > 0:
+            # Vehicles drove past points where a route could be chosen and the controller never
+            # reached its own epoch logic: it is doing nothing.
+            problems.append(f"MAPPO reached no epoch boundary although {opportunity} vehicles had a "
+                            "choice opportunity")
         else:
-            notes.append("MAPPO reached no epoch boundary")
-    elif arm_kind in ("dijkstra_traveltime", "dijkstra_distance"):
-        req = int(stats.get("decision_requests", 0) or 0)
-        ret = int(stats.get("decisions_returned", 0) or 0)
-        if req > 0 and ret == 0:
-            problems.append("Dijkstra received decision requests but returned no decision")
-        if arm_kind == "dijkstra_traveltime" and req > 0:
+            notes.append("MAPPO reached no epoch boundary; no vehicle had a choice opportunity")
+    elif arm_kind in ("dijkstra_traveltime", "dijkstra_distance", "assigned_route"):
+        label = "Dijkstra" if arm_kind != "assigned_route" else "assigned-route controller"
+        if req > 0 and ret == 0 and opportunity > 0:
+            problems.append(f"{label} received decision requests but returned no decision")
+        if "apply_success" in stats and attempts > 0 and successes == 0:
+            problems.append(f"{label}: all {attempts} route applications failed")
+        if arm_kind == "dijkstra_traveltime" and req > 0 and opportunity > 0:
             if int(metrics.get("dynamic_weight_reads", 0) or 0) == 0:
                 problems.append("travel-time Dijkstra made no successful live weight read")
+    if attempts > 0 and successes == 0 and "apply_success" in stats and arm_kind == "mappo":
+        problems.append(f"MAPPO: all {attempts} route applications through the harness failed")
     if problems:
         raise IntegrityError((context + ": " if context else "") + "; ".join(problems))
     return notes
@@ -543,32 +717,80 @@ TRIPINFO_FLAGS = ("--tripinfo-output.write-unfinished", "--tripinfo-output.write
 
 
 def arm_kind_for(controller) -> str:
-    """Integrity arm kind from the controller object (no import of the controller modules)."""
-    name = type(controller).__name__
-    if name == "MAPPOPolicy":
+    """Integrity arm kind from the controller object (no import of the controller modules).
+
+    A controller may declare ``integrity_arm_kind``; otherwise the class hierarchy decides, so
+    subclasses (Toll-/Reservation-Dijkstra, the split policies) get their parent's checks.
+    """
+    declared = getattr(controller, "integrity_arm_kind", None)
+    if declared:
+        return str(declared)
+    names = {k.__name__ for k in type(controller).__mro__}
+    if "MAPPOPolicy" in names:
         return "mappo"
-    if name == "DijkstraPolicy":
+    if "DijkstraPolicy" in names:
         mode = str(getattr(controller, "weight_mode", "distance"))
         return "dijkstra_traveltime" if mode == "traveltime" else "dijkstra_distance"
+    if "_AssignedRoutePolicy" in names:
+        return "assigned_route"
     return "other"
 
 
-def guard_fleet_eval_run(stats: Mapping[str, object], controller, context: str = "") -> Dict[str, object]:
+def guard_fleet_eval_run(stats: Mapping[str, object], controller, context: str = "",
+                         tripinfo_path: Optional[str] = None,
+                         intended: Optional[Mapping[str, str]] = None) -> Dict[str, object]:
     """Checks for scripts whose primary metric is tripinfo duration + departDelay over all users.
 
     Such a metric would charge a controlled vehicle that ended away from its destination its short
-    elapsed time (plan.md P12), so a run with one is refused rather than scored. Returns outcome
-    columns to record next to the metric.
+    elapsed time (plan.md P12), so a run with one is refused rather than scored. With
+    ``tripinfo_path`` and ``intended`` (controlled ID -> destination edge) the tripinfo file is
+    classified independently and must agree with the live outcome of every controlled vehicle.
+    Returns outcome columns to record next to the metric.
     """
     check_controller_integrity(stats, arm_kind_for(controller), context=context)
     elsewhere = int(stats.get("ended_elsewhere", 0) or 0)
     if elsewhere:
         raise IntegrityError(f"{context}: {elsewhere} controlled vehicles ended away from their destination; "
                              "the fleet travel-time metric cannot score this run")
+    parity = None
+    if tripinfo_path is not None and intended is not None:
+        sched = stats.get("scheduled_depart_by_vehicle") or None
+        trip = from_tripinfo(tripinfo_path, intended, scheduled_depart=sched,
+                             end_time=float(stats.get("max_step", 0) or 0) or None)
+        roster = stats.get("demand_roster")
+        if roster:
+            # The fleet metric averages every tripinfo row: the scored population must be the
+            # realized demand, each vehicle once, none removed by SUMO.
+            end = float(stats.get("max_step", 0) or 0)
+            ids, removed = [], []
+            for _event, elem in ET.iterparse(tripinfo_path):
+                if elem.tag == "tripinfo":
+                    ids.append(elem.get("id"))
+                    vap = (elem.get("vaporized") or "").strip()
+                    if vap and vap not in ("teleport", "end"):
+                        removed.append(elem.get("id"))
+                    elem.clear()
+            expected = {v for v, dep in roster.items() if not (dep == dep and end and dep > end)}
+            if len(ids) != len(set(ids)) or not expected <= set(ids) or removed:
+                raise IntegrityError(f"{context}: tripinfo does not cover the realized demand once each "
+                                     f"(rows {len(ids)}, unique {len(set(ids))}, missing "
+                                     f"{sorted(expected - set(ids))[:5]}, removed {removed[:5]})")
+        live = stats.get("final_state_by_vehicle") or {}
+        disagree = [v for v, o in trip.items() if v in live and live[v] != o.state]
+        missing = [v for v in intended if v not in live]
+        if disagree or missing:
+            raise IntegrityError(f"{context}: live outcomes and tripinfo disagree for {len(disagree)} vehicles "
+                                 f"({disagree[:5]}), {len(missing)} intended vehicles not tracked ({missing[:5]})")
+        elsewhere_trip = [v for v, o in trip.items() if o.state == ENDED_ELSEWHERE]
+        if elsewhere_trip:
+            raise IntegrityError(f"{context}: tripinfo shows {len(elsewhere_trip)} controlled vehicles ending away "
+                                 f"from their destination ({elsewhere_trip[:5]})")
+        parity = len(trip)
     return {
         "ctl_arrived": stats.get("outcome_arrived"),
         "ctl_arrived_via_teleport": stats.get("outcome_arrived_via_teleport"),
         "ctl_capped": stats.get("outcome_capped"),
         "ctl_never_inserted": stats.get("outcome_never_inserted"),
+        "ctl_tripinfo_parity_checked": parity,
         "outcome_protocol": OUTCOME_PROTOCOL_VERSION,
     }

@@ -8,7 +8,46 @@ produced.
 Run everything from the repo root with the project venv (SUMO is installed as a
 pip package inside it; the scripts set `SUMO_HOME` themselves if unset).
 
-## 2026-07 revision: attribution, price of anarchy, replicated protocol
+## 2026-12 NYC retrain and evaluation (current Table 2)
+
+The July NYC numbers below are superseded (plan.md P12: controlled vehicles started on a
+one-edge stub and could "arrive" without reaching their destination; P16: the price-of-anarchy
+solvers did not converge). The current NYC table comes from a retrained checkpoint evaluated
+under the outcome contract of `core/vehicle_outcomes.py`:
+
+```bash
+# Train (300 episodes, own run folder with settings.json, candidates/ and the selected checkpoint)
+PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES="" .venv/bin/python train_rl.py --episodes 300 --eval-every 10 \
+    --eval-seeds 6000,6002,6004,6006,6008 --eval-stochastic-samples 0 --torch-seed 0 --torch-threads 1 \
+    --run-dir <run>/train
+# Evaluate: 6 arms x 20 carried scenarios x 5 SUMO seeds, into a fresh folder
+PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES="" .venv/bin/python Selfless_routing/reproduce/attribution_eval.py \
+    --model <run>/train/model.best.pt --out-dir <run>/eval --workers 10
+# One-sided paired Wilcoxon, Holm, bootstrap CIs; writes analysis/nyc_table.tex
+PYTHONHASHSEED=0 .venv/bin/python Selfless_routing/reproduce/analyze_attribution.py --eval-dir <run>/eval
+cp <run>/eval/analysis/nyc_table.tex Selfless_routing/tables/nyc_attrib_rows.tex
+```
+
+**Which code reproduces the published run.** The paper's NYC run was trained and evaluated
+with the code at commit `e758d4b`. Checked file by file: every `.py` file of the run's worktree
+at evaluation time equals `e758d4b` except `make_nyc_training_figure.py` (not used by the paper);
+training ran on 6fd185c plus `tmp_review_2026-12/stages/bundle_2026-12-19/`, whose `core/`,
+`controller/` and `train_rl.py` equal `e758d4b` except that `core/vehicle_outcomes.py` then lacked
+the fleet-eval guard appended at its end (used only by the Braess and two-route scripts). Later fixes from the Codex implementation review change the training
+reward and the evaluation harness (`teleport_protocol` `teleport-start-nonterminal-v2` instead of
+`offroad-teleport-nonterminal-v1`, `attribution-eval-v3`, `outcomes-v2`), so the commands above
+on newer code give a new run, not the published one. To reproduce the published run, check out
+`e758d4b` in a separate worktree first.
+
+The run behind the paper: `runs/nyc_retrain_2026-12-19/` in the retrain worktree, with
+`PROVENANCE.json` (training code), `PROVENANCE_eval.json` (evaluation code) and
+`PROVENANCE_analysis.json` (analysis script, inputs, outputs). Results log:
+`docs/fix_design_2026-12.md`, section "NYC retrain and evaluation".
+
+`penetration_sweep.py` now refuses results files written before the fix; `measure_poa.py`
+outputs are not used by the paper.
+
+## 2026-07 revision: attribution, price of anarchy, replicated protocol (superseded for NYC)
 
 The revision reframes the paper around a layered attribution and a *measured*
 price of anarchy, under a deterministic, replication-averaged protocol. Run the

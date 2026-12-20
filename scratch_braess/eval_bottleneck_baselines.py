@@ -104,6 +104,8 @@ class BottleneckSplitPolicy(RouteController):
     interleaved deterministically by first-seen order (same spirit as the
     Braess FixedSplitPolicy)."""
 
+    integrity_arm_kind = "assigned_route"
+
     def __init__(self, connection_info, n_vehicles, fa=0.40, fb=0.30):
         super().__init__(connection_info)
         n = int(n_vehicles)
@@ -145,7 +147,8 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
     traci.start([SUMO, "-c", pipe.runtime_sumocfg_path, "--quit-on-end",
                  "--no-step-log", "--no-warnings", "--seed", str(int(sumo_seed)),
                  "--tripinfo-output", tripinfo_path,
-                 "--tripinfo-output.write-unfinished"])
+                 "--tripinfo-output.write-unfinished",
+                 "--tripinfo-output.write-undeparted"])
     try:
         *_, stats = sim.run(verbose=False, return_stats=True, print_runtime_summary=False)
     finally:
@@ -153,6 +156,11 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
             traci.close()
         except Exception:
             pass
+    # Outcome contract (Codex impl review round 2): this harness bypassed it.
+    from core.vehicle_outcomes import guard_fleet_eval_run
+    stats.update(guard_fleet_eval_run(
+        stats, controller, context=str(tripinfo_path), tripinfo_path=tripinfo_path,
+        intended={str(vid): str(v.destination) for vid, v in vehicles.items()}))
     tri_mean, tri_n, tri_unf = parse_tripinfo(tripinfo_path)
     stats["tripinfo_mean_tt"] = tri_mean
     stats["tripinfo_n"] = tri_n

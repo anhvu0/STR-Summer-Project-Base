@@ -36,3 +36,7 @@ __pycache__/
 
 # Archived evidence snapshots (old_runs/README.md), local only
 /old_runs/*/
+
+# Per-generation trips files (core/target_vehicles_generation_protocols.py)
+*.rou.xml.trips.xml
+*.rou.xml.trips.xml.tmp

@@ -95,6 +95,8 @@ def parse_tripinfo(path):
     out = {}
     for t in ET.parse(path).getroot().iter("tripinfo"):
         dd = max(float(t.get("departDelay", 0.0)), 0.0)
+        if int(t.get("id")) in out:
+            raise RuntimeError(f"{path}: duplicate tripinfo id {t.get('id')}")
         out[int(t.get("id"))] = float(t.get("duration", 0.0)) + dd
     return out
 
@@ -112,7 +114,8 @@ def run_arm(controller, controlled_ids, sumo_seed, tripinfo_path):
     _np.random.seed(int(sumo_seed))
     _torch.manual_seed(int(sumo_seed))
     write_training_routes(ROUTE_PATH, controlled_ids)
-    sim = StrSumo(controller, pipe.connection_info, make_vehicles(controlled_ids))
+    vehicles = make_vehicles(controlled_ids)
+    sim = StrSumo(controller, pipe.connection_info, vehicles)
     traci.start([SUMO, "-c", pipe.runtime_sumocfg_path, "--quit-on-end",
                  "--no-step-log", "--no-warnings", "--seed", str(int(sumo_seed)),
                  "--tripinfo-output", tripinfo_path,
@@ -125,7 +128,9 @@ def run_arm(controller, controlled_ids, sumo_seed, tripinfo_path):
             traci.close()
         except Exception:
             pass
-    stats.update(guard_fleet_eval_run(stats, controller, context=str(tripinfo_path)))
+    stats.update(guard_fleet_eval_run(
+        stats, controller, context=str(tripinfo_path), tripinfo_path=tripinfo_path,
+        intended={str(vid): str(v.destination) for vid, v in vehicles.items()}))
     per_veh = parse_tripinfo(tripinfo_path)
     return stats, per_veh
 

@@ -18,12 +18,16 @@ import sumolib
 import numpy as np
 from controller.RouteController import *
 from core.vehicle_outcomes import (
+    CAPPED,
     COMPLETED_STATES,
     OUTCOME_PROTOCOL_VERSION,
     IntegrityError,
     RouteEndTracker,
     assert_no_vehicle_removal,
     executed_prefix_report,
+    demand_roster_from_files,
+    initial_route_ends_from_files,
+    route_files_of_sumo,
 )
 
 """
@@ -125,6 +129,8 @@ class StrSumo:
             "apply_attempts": 0,
             "apply_success": 0,
             "apply_failures": 0,
+            "teleport_interruptions": 0,
+            "control_skipped_unobserved": 0,
         }
 
         step = 0
@@ -155,11 +161,16 @@ class StrSumo:
         self._initialize_edge_subscriptions()
 
         assert_no_vehicle_removal(traci)
+        demand_files = route_files_of_sumo(traci)
+        demand_roster, demand_has_flows = demand_roster_from_files(demand_files)
         tracker = RouteEndTracker(
             {vid: (v.destination, scheduled_depart[vid]) for vid, v in self.controlled_vehicles.items()},
             get_route=traci.vehicle.getRoute,
             get_route_id=traci.vehicle.getRouteID,
             get_route_index=traci.vehicle.getRouteIndex,
+            # A vehicle inserted and arrived within one step is never observed; its initial
+            # route end comes from the demand files (Codex impl review round 1).
+            initial_route_end=initial_route_ends_from_files(demand_files, controlled_vehicle_ids),
         )
         self.outcome_tracker = tracker
         aborted = False
@@ -210,6 +221,12 @@ class StrSumo:
                         vehicle_IDs_in_simulation.add(vehicle_id)
                         vehicle_set_color(vehicle_id, (255, 0, 0)) # set color so we can visually track controlled vehicles
                         self.controlled_vehicles[vehicle_id].start_time = float(step)#Use the detected release time as start time
+
+                    if vehicle_id in controlled_vehicle_ids and not tracker.tracks[vehicle_id].seen:
+                        # Its route could not be read this step: do not reroute a vehicle whose
+                        # route evidence the tracker does not hold (Codex impl review round 2).
+                        decision_counters["control_skipped_unobserved"] += 1
+                        continue
 
                     if vehicle_id in controlled_vehicle_ids:
                         result = vehicle_results.get(vehicle_id) or {}
@@ -295,9 +312,21 @@ class StrSumo:
                 simulation_step()
                 step += 1
 
-                tracker.teleport_start(get_starting_teleports())
+                starting_teleports = [v for v in get_starting_teleports() if v in controlled_vehicle_ids]
+                tracker.teleport_start(starting_teleports)
                 tracker.teleport_end(get_ending_teleports())
                 arrived_at_destination = simulation_get_arrived_ids()
+                # A teleport is not an end state (design A5): the controller releases the
+                # vehicle's open commitments so an off-road vehicle does not steer others, and the
+                # vehicle starts afresh where it reappears.
+                arrived_now = set(arrived_at_destination)
+                for vehicle_id in starting_teleports:
+                    if vehicle_id in arrived_now:
+                        continue
+                    decision_counters["teleport_interruptions"] += 1
+                    self.controlled_vehicles[vehicle_id].current_edge = None
+                    if hasattr(self.route_controller, "on_teleport_start"):
+                        self.route_controller.on_teleport_start(vehicle_id)
 
                 for vehicle_id in arrived_at_destination:
                     if vehicle_id not in controlled_vehicle_ids:
@@ -359,6 +388,9 @@ class StrSumo:
 
         final_states = tracker.finalize(step)
         outcome_summary = tracker.summary()
+        # Unfinished = every intended vehicle not finished at the end (still driving, off-road in a
+        # teleport, on its final edge, or never inserted), from the final outcomes.
+        alive_at_step_cap_ids = {vid for vid, st in final_states.items() if st == CAPPED}
 
         num_deadlines_missed = len(deadlines_missed)
         total_controlled = max(len(self.controlled_vehicles), 1)
@@ -414,6 +446,14 @@ class StrSumo:
         }
         stats.update(outcome_summary)
         stats.update(decision_counters)
+        # Opportunity for the integrity gate, independent of controller counters: vehicles seen on
+        # a fork from which their destination stays reachable along two or more successors.
+        outgoing = getattr(self.connection_info, "outgoing_edges_dict", None)
+        if outgoing is not None:
+            stats['vehicles_with_choice_opportunity'] = tracker.choice_opportunities(
+                {e: list(d.values()) for e, d in outgoing.items()})
+        stats['scheduled_depart_by_vehicle'] = dict(scheduled_depart)
+        stats['demand_roster'] = None if demand_has_flows else demand_roster
         commit_log = getattr(self.route_controller, "actor_commit_log", None)
         if commit_log is not None:
             stats.update({"exec_" + k: v for k, v in executed_prefix_report(tracker, commit_log).items()})

@@ -389,13 +389,20 @@ Training (300 episodes, PYTHONHASHSEED=0, CPU, torch seed 0, 1 thread):
 - Selection: every 10 episodes on seeds 6000-6008 (even), 0.5 s. Greedy mean wanders
   336-356 s around static Dijkstra 354.9 s with no trend; median approx. KL 0.0022.
   Selected episode 289 (score_key p90 633.6, mean 336.3).
-- terminal_credit_no_entry: median 10 per episode (vehicles that arrive before any decision),
-  but 213-252 in episodes 88, 159, 204, 212. All four drew destination 36806659 under
-  pattern 2; probe (scratch copy, seed 88) shows 252 controlled vehicles start ON the
-  destination edge (one-edge route) and 198 on the edge just upstream (one forced decision),
-  so no route decision exists. Degenerate demand from the generator, not an accounting bug.
-  None of the 20 test scenarios uses that destination; every test scenario has >1000 actor
-  epochs per run.
+- Zero actor decisions in SIX episodes (corrected after Codex impl review round 1; the first
+  pass found four): 88, 159, 204, 212 (destination 36806659) and 160, 239 (destination
+  1041018377#0, immediately downstream on the same isolated corridor). A probe (scratch copy,
+  seed 88) shows 252 controlled vehicles inserted ON the destination edge and 198 on the edge just
+  upstream (one forced decision), so no route decision exists; 160 and 239 have 665 and 687
+  forced critic-only transitions and terminal_credit_no_entry 0. Degenerate pattern-2 demand from
+  the generator, not an accounting bug. Their critic-only transitions entered later updates
+  (they train the critic, not the actor); episodes 159 and 239 were followed by a selection
+  evaluation without a fresh update, and neither checkpoint was selected.
+- terminal_credit_no_entry otherwise: median 10 per episode (vehicles that arrive before any
+  decision).
+- None of the 20 test scenarios uses either destination. Minimum actor epochs per run in the
+  test evaluation: 973 for deployed MAPPO (seed 4018), 560 over all MAPPO arms (mappo_index0,
+  seed 4012).
 
 Evaluation (attribution_eval.py, 20 scenarios x 5 repeats x 6 arms, 600/600 cells, reservations
 on from checkpoint meta). analyze_attribution.py, penalized version (identical to
@@ -418,3 +425,111 @@ Notes: `route_choice_nonzero_rate` counts filtered index != 0, not "not structur
 shortest"; the paper no longer reports it. `make_nyc_training_figure.py` now takes
 `--run-dir` and refuses to overwrite without `--force`; the paper dropped the NYC training
 figure (Images/nyc_training.pdf is left as it was, unused).
+
+## Codex implementation review, round 1 (2026-12-19) and resolutions
+
+Review of e758d4b against 6fd185c; full text in `tmp_review_2026-12/codex_impl/out_r1.txt`.
+Codex confirmed: the NYC comparison (600 cells, demand hashes, paired seeds, reservation
+setting), the generated table, the one-sided Holm statistics, the selected episode, R9, R10
+keying in this run, the A4 exclusion and CPU RNG restoration. Findings and what was done:
+
+1. Teleport starts escaping the A5 penalty (high). Confirmed: only off-road teleports were
+   handled; same-step jumps got no penalty and kept their pending decision. Fixed: every
+   controlled teleport start that is not an arrival in the same step is handled once
+   (`onroad_teleport_jumps` counted next to `offroad_teleports`); `fail_teleport` in the CSV now
+   reports the A5 counter. Smoke: 10 teleported vehicles -> 10 events (2 off-road, 8 jumps).
+   The -40 penalty is clipped to -20 by the reward clip (also before the fixes); the paper now
+   says -20. **The retrained NYC checkpoint was trained before this fix**: it charged only
+   off-road teleports (595 over 300 episodes; about 2,100 teleported vehicle-episodes).
+2. Integrity gate accepting all-failed applications and missing subclasses (high). Fixed:
+   all-failed harness applications fail Dijkstra, assigned-route and MAPPO arms;
+   `arm_kind_for` follows the class hierarchy (Toll/Resv-Dijkstra -> travel-time Dijkstra, split
+   policies -> assigned_route) and honours `integrity_arm_kind`.
+3. MAPPO gate rejecting valid short demand (high). Fixed: opportunity is measured from the
+   driven edges (`vehicles_with_choice_opportunity`: two distinct edges before the destination);
+   no epoch is a failure only if some vehicle had an opportunity; single-candidate epochs are a
+   note.
+4. Inference keeping teleport-interrupted commitments (high). Fixed: `StrSumo` calls
+   `on_teleport_start` for controlled teleports that do not arrive in the same step;
+   `MAPPOPolicy.on_teleport_start` clears pending, ownership and epoch state (non-terminal).
+   Not active in the NYC evaluation already run.
+5. Penetration sweep reusing pre-fix rows (high; not used by the paper). Fixed: rows carry
+   `outcome_protocol` and `model_sha256`; a results file with any other row is refused; runs
+   pass `check_controller_integrity` and refuse ended-elsewhere vehicles.
+6. Failed route refresh keeping stale destination credit (high). Fixed: a failed re-read marks
+   the route uncertain; such an arrival counts only with direct evidence (last normal edge is the
+   destination). Initial route ends are seeded from the running simulation's route files in
+   both `StrSumo` and training, so an arrival never observed live is classified correctly.
+7. Fleet scripts scoring unreconciled tripinfo (medium). Fixed: `guard_fleet_eval_run` takes
+   the tripinfo path and intended roster, requires per-vehicle parity with live outcomes and no
+   ended-elsewhere trip; Braess and two-route parsers reject duplicate IDs; Braess inference
+   rows export the outcome columns.
+8. Timeout counting and selection clock (medium). Fixed: StrSumo's timeout/unfinished counts
+   come from the final outcomes (capped = still driving, off-road, on the final edge or never
+   inserted). Selection still ranks the first-sight clock; the paper now compares selection and
+   test static means on that clock (355 vs 565 s).
+9. Zero-actor episodes (medium). Corrected above: six episodes, test minimum 973 epochs.
+10. attribution_eval resume (medium). Fixed: resume needs the manifest, drops vehicle rows of
+    cells without a complete summary row and truncated lines, refuses rows from another
+    checkpoint, and renames a stale FAILED_CELLS.json once every cell is present.
+11. Analysis provenance (medium). Fixed: `PROVENANCE_analysis.json` in the run folder (script,
+    input and output hashes, versions; table hash equals the paper's rows file); reproduce
+    README documents the current NYC commands.
+12. Paper overstatement (medium). Fixed: attribution limited to this stack and one random
+    initialization; guard reported as a failed prespecified test (Holm p=0.99) plus a
+    descriptive, unadjusted interval; the KL-versus-target inference removed (also in
+    limitations); static Dijkstra described as replanning with fixed length weights; NYC solver
+    convergence described as unestablished.
+13. duarouter failures and background count (medium). Fixed: the vendored randomTrips.py exits
+    non-zero when duarouter fails, and the generator deletes the old route file first; the
+    paper says about 150 background vehicles (142-149 after routing).
+
+Tests: `test/test_impl_review_round1.py` (new), two real-SUMO tests added; full suite 88 passed,
+2 known failures.
+
+## Codex implementation review, round 2 (2026-12-19) and resolutions
+
+Verdict: needs-attention. Round-1 items 2, 8, 9 and 11 closed; the rest partly closed. Codex:
+the historical NYC comparison stands with disclosure; results for the revised teleport reward
+need a retrain.
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 | Teleport fallback re-clipped an accumulated reward (−45 could rise to −20) | Penalty added unclipped to the recorded transition; no re-clip |
+| 2 | Interrupted transitions bootstrapped from the pre-teleport state; discount from `last_credit_step` | Discount now from `decision_step` (as at every other call site). The bootstrap target is **open**: cutting the trajectory (`done=True`) was implemented and reverted, because the NYC selection window has undiscounted returns of −85 to −1,138 per vehicle (about −0.5 per simulated second in congestion), so a congested continuation is worth far less than the −20 penalty and a cut would reward being teleported. Kept non-terminal with the pre-jump bootstrap as a documented approximation; the proper fix (defer the bootstrap to the first post-jump observation, truncate at episode end) needs a design decision before any retrain. `teleport_protocol` = `teleport-start-nonterminal-v2` |
+| 3 | Two-edge opportunity rule rejected corridor demand and admitted inactive controllers | `RouteEndTracker.choice_opportunities(successors)`: a vehicle counts only if seen on an edge with two or more successors that still reach its destination. Computed in `StrSumo` from `connection_info`. Selection on seeds 88, 160 and 239 now passes the gate |
+| 4 | Failed first observation then reroute could earn completion from the seeded end; unobserved arrivals counted as never inserted | `StrSumo` and the training loop skip control of an unobserved vehicle (`control_skipped_unobserved`); `arrived_unobserved` keeps such a vehicle out of `never_inserted` |
+| 5 | Paper and README describe a reward the NYC checkpoint never used | Protocol versions bumped (`teleport-start-nonterminal-v2`, `outcomes-v2-2026-12-19`, `attribution-eval-v3-2026-12-19`); architecture.tex states that the single NYC run charged only off-road teleports and that its evaluation predates the commitment-release fix; README pins the published run to `e758d4b` and states file by file how its training and evaluation sources compare; architecture.tex discloses the 8-point cut for an arrival after a teleport |
+| 6 | Fleet parity covered only controlled vehicles; no `scheduled_depart`; bottleneck harness bypassed the guard | `StrSumo` exports `demand_roster` (every vehicle and trip in the route files, None if flows) and `scheduled_depart_by_vehicle`; the guard requires every vehicle departing before the end in tripinfo exactly once, none removed. `scratch_braess/eval_bottleneck_baselines.py` calls the guard and writes undeparted vehicles; its split policy declares `integrity_arm_kind = "assigned_route"` |
+| 7 | Resume accepted incomplete or duplicate vehicle groups; manifest ignored dirty code; files rewritten before the manifest check | A cell survives resume only with exactly one summary row and exactly the expected vehicle IDs; `code_sources_sha256` over the eval, `core/` and `controller/` sources; the manifest (minus demand) is checked before `prepare_scenario` writes |
+| 8 | Sweep `--phase run` used stale legacy route files | A cell refuses to run unless every controlled vehicle's initial route ends at its destination |
+| 9 | Non-terminal cleanup dropped lifetime telemetry; reservations survive a teleport | `_edges_observed` is kept on non-terminal cleanup. Reservations: Layer B bookings are aggregate edge weights that decay (0.85 per step); documented, not retracted (same in training) |
+| 10 | Seeding omitted flows and additional files; cwd tried first | `route_files_of_sumo` refuses an ambiguous relative path (both config-relative and cwd copies exist and differ); `initial_route_unseeded` counter in the summary; the demand roster is None when flows are present |
+| 11 | Paper wording | Heading "The Policy Does Not Beat Replanning"; "a random actor initialization (one per scenario) … within 2 s"; "as on the grid" removed; detour-refund sentence now matches the code (relief bonus above a threshold, 60% refund of estimated extra time cost, other detours penalized); NYC added to single-run evidence |
+| 12 | Shared `trips.trips.xml` | randomTrips writes `<route file>.trips.xml`; generated vehicles are identical (checked on two seeds; only the header comment differs) |
+
+Checks: 93 tests pass (2 known failures); 2-episode NYC training smoke with selection seeds
+88, 160, 239 and 6000, rc 0; one-scenario attribution smoke (seed 4018), rc 0. Dijkstra,
+replanner, MAPPO-off and MAPPO reproduce the published cells to the millisecond. The index0
+and untrained arms differ (390.7 to 379.8 s, 403.1 to 405.2 s): those runs had 10 and 2
+teleport interruptions, which now reset the vehicle's epoch (deployed MAPPO had 0). Unobserved
+skips and route-refresh failures were 0; 445 of 450 vehicles had a choice opportunity.
+
+### Full evaluation of the published checkpoint on current code (2026-12-19)
+
+All 600 cells of the published NYC checkpoint, rerun with the post-round-2 code
+(`attribution-eval-v3`) in a scratch copy; outputs saved to `tmp_review_2026-12/head_eval_2026-12-19/`.
+Static Dijkstra (605.9 s) and the replanner (511.6 s) reproduce exactly. The MAPPO arms move
+because teleport interruptions now reset epochs: deployed MAPPO 538.8 → 535.3 s, MAPPO-off 521.1 → 527.1,
+index0 607.6 → 597.9, untrained 606.6 → 591.6.
+
+| Comparison (one-sided, Holm) | Published | Current code |
+|---|---|---|
+| MAPPO vs static | −67.1 s, 14/20, p .018 | −70.6 s, 14/20, p .021 |
+| MAPPO vs replanner | +27.2 s, 10/20, p .985 | +23.7 s, 10/20, p 1.00 |
+| Trained vs index0 | −68.8 s, p .018 | −62.6 s, p .021 |
+| Trained vs untrained | −67.8 s, p .006 | −56.2 s, p .009 |
+| Guard on vs off | +17.7 s, CI [3.6, 38.0] | +8.2 s, CI [−25.2, 40.3] |
+
+All conclusions survive. The guard's descriptive cost does not hold up, and "within 2 s of static"
+holds only for the published harness. discussion.tex now reports the rerun in one sentence.

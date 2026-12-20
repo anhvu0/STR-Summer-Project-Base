@@ -93,3 +93,34 @@ def test_teleported_vehicle_is_accounted_for(two_route):
     states = stats["final_state_by_vehicle"]
     assert len(states) == len(two_route[2])
     assert states[stopper.stopped] in set(COMPLETED_STATES) | {"ended_elsewhere", "capped"}
+
+
+class StopOneWithHook(StopOne):
+    """Records the non-terminal teleport callback (Codex impl review round 1)."""
+
+    def __init__(self):
+        super().__init__()
+        self.teleport_calls = []
+
+    def on_teleport_start(self, vehicle_id):
+        self.teleport_calls.append(vehicle_id)
+
+
+def test_teleport_start_releases_the_controller_state(two_route):
+    ctl = StopOneWithHook()
+    stats = _run(two_route, lambda ci: ctl, extra=("--time-to-teleport", "5"))
+    assert stats["vehicles_teleported"] >= 1
+    assert ctl.stopped in ctl.teleport_calls
+    assert stats["teleport_interruptions"] == len(ctl.teleport_calls)
+
+
+def test_initial_route_ends_read_from_the_running_simulation(two_route):
+    from core.vehicle_outcomes import initial_route_ends_from_sumo
+
+    net, rou, controlled, _departs, _out = two_route
+    traci.start([checkBinary("sumo"), "-n", net, "-r", rou, "--no-step-log", "--no-warnings"])
+    try:
+        ends = initial_route_ends_from_sumo(traci, controlled)
+    finally:
+        traci.close()
+    assert set(ends) == controlled and set(ends.values()) == {"E2"}

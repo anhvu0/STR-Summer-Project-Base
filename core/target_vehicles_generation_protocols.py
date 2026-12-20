@@ -497,12 +497,18 @@ class target_vehicles_generator:
             print("ERROR: No valid spawn/destination edge candidates after one-way/dead-end filtering.")
             return None
         import subprocess
+        # A failed run must not leave last episode's demand behind (Codex impl review round 1).
+        if os.path.exists(target_xml_file):
+            os.remove(target_xml_file)
         cmd = [
             sys.executable, "randomTrips.py",
             "-n", net_xml_file,
             "-e", str(latest_release_time),
             "-p", str(density),
             "-r", target_xml_file,
+            # Private trips file next to the route file, not the shared ./trips.trips.xml, so two
+            # generators in one checkout do not read each other's trips (Codex impl review round 2).
+            "-o", target_xml_file + ".trips.xml",
             # Resample O/D pairs with no connecting path instead of letting duarouter
             # drop them. On strongly connected nets (NYC grid) this is a no-op; on
             # directed corridor/Braess funnel maps most random pairs are unreachable, so

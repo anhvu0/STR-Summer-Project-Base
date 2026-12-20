@@ -411,14 +411,29 @@ class MAPPOPolicy(RouteController):
         except traci.TraCIException:
             return
 
-    def cleanup_vehicle_state(self, vehicle_id):
+    def on_teleport_start(self, vehicle_id):
+        """A controlled vehicle started a teleport (not an end state, design A5).
+
+        As in training, its open pending decision and route commitment are released, so an
+        off-road vehicle no longer seeds pending coordination, and it starts a fresh epoch as at
+        first sight where it reappears. Bookings it already made in the Layer B reservation field
+        are aggregate edge weights that cannot be retracted per vehicle; they decay (factor 0.85
+        per step) like every other booking. This matches training.
         """
-        Clear per-vehicle inference state once SUMO reports a terminal outcome.
+        self._bump("teleport_interruptions")
+        self.cleanup_vehicle_state(vehicle_id, terminal=False)
+
+    def cleanup_vehicle_state(self, vehicle_id, terminal=True):
+        """
+        Clear per-vehicle inference state once SUMO reports a terminal outcome
+        (or, with terminal=False, when a teleport interrupts the vehicle).
         """
         vid = str(vehicle_id)
-        if vid in self._edges_observed and vid not in self._first_actor_edge_index:
+        if terminal and vid in self._edges_observed and vid not in self._first_actor_edge_index:
             self._bump("ended_without_actor_decision")
-        self._edges_observed.pop(vid, None)
+        if terminal:
+            # Lifetime telemetry survives a teleport interruption (Codex impl review round 2).
+            self._edges_observed.pop(vid, None)
         self._pending_decisions.pop(vid, None)
         self._visit_count.pop(vid, None)
         self._best_dist.pop(vid, None)

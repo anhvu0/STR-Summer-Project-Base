@@ -588,7 +588,9 @@ def main(options):
         args2 = args + ['-o', options.routefile]
         print("calling", " ".join(args2))
         sys.stdout.flush()
-        subprocess.call(args2)
+        # Local patch (2026-12-19): a failed duarouter must fail the run, not leave a stale file.
+        if subprocess.call(args2) != 0:
+            sys.exit("duarouter failed: " + " ".join(args2))
         sys.stdout.flush()
 
     if options.validate:
@@ -599,7 +601,9 @@ def main(options):
             args2 += ['--write-trips.junctions']
         print("calling", " ".join(args2))
         sys.stdout.flush()
-        subprocess.call(args2)
+        # Local patch (2026-12-19): a failed duarouter must fail the run, not leave a stale file.
+        if subprocess.call(args2) != 0:
+            sys.exit("duarouter failed: " + " ".join(args2))
         sys.stdout.flush()
         os.remove(options.tripfile)  # on windows, rename does not overwrite
         os.rename(tmpTrips, options.tripfile)

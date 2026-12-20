@@ -84,11 +84,12 @@ marg.\ cap $B$ / per-step cap & -- & 30 / 0.6 \\
 The dominant reward terms are in travel-time units, so the core trade-off of own versus
 fleet delay sits on one scale; the auxiliary shaping coefficients below are heuristic. Each simulation step charges a small base time cost (0.07 per step),
 plus explicit costs for occupying above-average-density roads; reaching the destination
-pays $+50$ and a teleport (SUMO's last resort for a stuck vehicle) costs $-40$. Because a
+pays $+50$ ($8$ less after a teleport) and a teleport (SUMO's last resort for a stuck
+vehicle) costs $-20$ after clipping. Because a
 detour costs extra seconds and a mean objective alone drives the policy back to the
-shortest path, the base reward also includes a small detour-shaping term \emph{gated by
-congestion}: near zero in light traffic, and in heavy traffic refunding a 60\% share of
-measured relief, so only clearly relieving detours pay. On top of these sits an
+shortest path, the base reward also includes a small detour-shaping term: a detour whose
+density relief clears a threshold earns a relief bonus that grows with congestion plus a
+refund of 60\% of its estimated extra time cost, and any other detour is penalized. On top of these sits an
 \emph{explicit} cooperative credit-assignment term, for which we study two forms. Let $\rho_i$ be vehicle $i$'s normalized slowness (0 at free flow, 1
 at standstill), $\bar\rho$ the live-fleet mean, and $\Delta t$ an elapsed interval.
 
@@ -149,7 +150,8 @@ Section~\ref{ssec:tworoute}.
 
 The \textbf{NYC grid} is a corner of the New York City street network imported from
 OpenStreetMap~\citep{osm}: 132 drivable edges, 360 lanes, 90 junctions (53 signalized). To create congestion we route ranged origins to one shared
-destination edge, 450 controlled and 150 background vehicles at a 0.5\,s interval,
+destination edge, 450 controlled and about 150 background vehicles (142--149 after
+routing) at a 0.5\,s interval,
 concentrating flow into a corridor without permanent gridlock; its dense
 parallel streets give many near-equal routes.
 
@@ -186,10 +188,10 @@ two Braess policies: the marginal-cost policy was selected over 50 episodes on s
 episodes (best at episode 39) on seeds 6000--6004 at 0.5\,s. The Braess and bottleneck
 checkpoints were trained before a fix to the training buffer, which until then could keep
 a partial batch from one episode for the next; this happened in the bottleneck run. The NYC
-policy was retrained after that fix, with every controlled vehicle inserted on its
-free-flow shortest route and an arrival counted only on its destination edge; its
-selection evaluated a checkpoint every 10 episodes on seeds 6000--6008 (even) at 0.5\,s.
-Selection ranks completion, timeouts, and 90th-percentile travel time before the mean.
+policy was retrained once after that fix (full initial routes, arrival only on the
+destination edge, only off-road teleports charged) and selected every 10 episodes on seeds
+6000--6008 (even) at 0.5\,s, ranking completion, timeouts, and 90th-percentile travel time
+before the mean.
 
 \subsection{Baselines and the Price of Anarchy}\label{ssec:baselines}
 The central baseline is \textbf{Dijkstra-dynamic}, our stand-in for an everyday navigation
@@ -199,7 +201,7 @@ the policy commits a route for an epoch of five edges on the NYC grid, two on th
 bottleneck, and one on Braess. Static Dijkstra uses the same execution with length
 weights. The replanner sees at least as much live
 congestion as the policy, so beating it, rather than the static congestion-blind
-\textbf{Dijkstra} that never reroutes, separates coordination from information. It is a
+\textbf{Dijkstra}, which replans only with fixed length weights, separates coordination from information. It is a
 selfish baseline, not an equilibrium: the audit below shows it settles far from one. One
 asymmetry remains: the policy also reads the route-reservation field, so its edge mixes
 learning with communication. We isolate that channel with the reservation ablation

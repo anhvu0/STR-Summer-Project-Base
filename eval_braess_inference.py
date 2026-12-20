@@ -101,7 +101,11 @@ def parse_tripinfo(path):
     gap-captured fraction no longer mixes two metrics."""
     tri = ET.parse(path).getroot()
     tts, n_unfinished = [], 0
+    seen_ids = set()
     for t in tri.iter("tripinfo"):
+        if t.get("id") in seen_ids:
+            raise RuntimeError(f"{path}: duplicate tripinfo id {t.get('id')}")
+        seen_ids.add(t.get("id"))
         dur = float(t.get("duration", 0.0))
         dd = max(float(t.get("departDelay", 0.0)), 0.0)  # -1 marks never-inserted
         if t.get("arrival", "-1") in ("-1", "-1.00"):
@@ -142,7 +146,9 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
             traci.close()
         except Exception:
             pass
-    stats.update(guard_fleet_eval_run(stats, controller, context=str(tripinfo_path)))
+    stats.update(guard_fleet_eval_run(
+        stats, controller, context=str(tripinfo_path), tripinfo_path=tripinfo_path,
+        intended={str(vid): str(v.destination) for vid, v in vehicles.items()}))
     stats.update(parse_tripinfo(tripinfo_path))
     return stats
 
@@ -211,6 +217,12 @@ for seed in SEEDS:
             "step_limit_reached": int(s["step_limit_reached"]),
             "max_step": s["max_step"],
             "p90_travel_time": round(s["p90_travel_time"], 3),
+            "ctl_arrived": s.get("ctl_arrived"),
+            "ctl_arrived_via_teleport": s.get("ctl_arrived_via_teleport"),
+            "ctl_capped": s.get("ctl_capped"),
+            "ctl_never_inserted": s.get("ctl_never_inserted"),
+            "ctl_tripinfo_parity_checked": s.get("ctl_tripinfo_parity_checked"),
+            "outcome_protocol": s.get("outcome_protocol"),
         })
     print(f"{seed:>6} {arms['MAPPO-greedy'][-1]:>10.1f} {arms['MAPPO-stoch'][-1]:>10.1f} "
           f"{arms['Dijkstra-static'][-1]:>11.1f} {arms['Dijkstra-dynamic'][-1]:>12.1f} {float(nz)*100:>8.1f}%")

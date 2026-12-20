@@ -35,6 +35,7 @@ from core.vehicle_outcomes import (
     RouteEndTracker,
     assert_no_vehicle_removal,
     check_controller_integrity,
+    initial_route_ends_from_sumo,
 )
 
 if 'SUMO_HOME' in os.environ:
@@ -1708,12 +1709,24 @@ class RLTrainingPipeline:
         last_snapshot_by_vehicle,
         decision_metrics,
         central_observation,
+        offroad=True,
     ):
-        """A controlled vehicle left the network in a teleport (design A5, a named reward change).
+        """A controlled vehicle started a teleport (design A5, a named reward change).
 
-        Legacy code treated this as a terminal outcome. Now it is a non-terminal event: the open
-        pending decision and the open actor trace are closed here with the teleport penalty
-        (applied once), ``done=False``, and the vehicle keeps its identity; on reinsertion it starts
+        ``offroad``: the vehicle left the network (it reappears later); otherwise the teleport
+        started and ended within the step and the vehicle jumped along its route. Both are
+        handled the same way: a teleport start is penalized once and interrupts the vehicle.
+
+        Codex impl review round 2: the penalty is added to an already recorded transition without
+        re-clipping its accumulated reward. The interrupted transition stays non-terminal and
+        bootstraps from the last observed (pre-teleport) state, a known approximation: cutting
+        it (``done=True``) was tried and rejected, because in congestion the continuation value
+        is far below the -20 penalty, which would make being teleported look better than driving
+        on. Deferring the bootstrap to the post-jump observation is the open alternative.
+
+        Legacy code treated this as a terminal outcome of the episode. Now the vehicle keeps its
+        identity: the open pending decision and the open actor trace are closed here with the
+        teleport penalty (applied once); on reinsertion it starts
         a fresh epoch as at first sight. Its arrival, or the cap, finalizes it later.
         Returns the reward added to the episode return.
         """
@@ -1731,7 +1744,7 @@ class RLTrainingPipeline:
                 next_state=next_state,
                 next_central_observation=central,
                 done=False,
-                discount_steps=max(int(step) - int(getattr(pending, "last_credit_step", step)), 1),
+                discount_steps=max(int(step) - int(getattr(pending, "decision_step", step)), 1),
                 metadata={"teleport_interrupted": True},
             ))
         trace = vehicle_route_trace.pop(vehicle_id, None)
@@ -1756,12 +1769,12 @@ class RLTrainingPipeline:
                     t = self.trainer.buffer[buf_idx]
                     t_meta = t.metadata if isinstance(t.metadata, dict) else {}
                     if not t_meta.get("route_apply_failed") and not bool(t.done):
-                        t.reward = self._clip_reward(t.reward + penalty)
+                        t.reward = float(t.reward) + float(penalty)
                         assigned = True
         if not assigned:
             decision_metrics["teleport_penalty_unassigned"] += 1
         decision_metrics["fail_teleport"] += 1
-        decision_metrics["offroad_teleports"] += 1
+        decision_metrics["offroad_teleports" if offroad else "onroad_teleport_jumps"] += 1
         vehicle_actor_owned_route.pop(vehicle_id, None)
         vehicle_edges_since_reroute.pop(vehicle_id, None)
         prev_edge_by_vehicle.pop(vehicle_id, None)
@@ -2602,7 +2615,9 @@ class RLTrainingPipeline:
             "eval_stochastic_samples": getattr(self, "eval_stochastic_samples", None),
             "eval_deterministic": getattr(self, "eval_deterministic", None),
             "insertion_protocol": "full-initial-route-v1",
-            "teleport_protocol": "offroad-teleport-nonterminal-v1",
+            # v2 (Codex impl review rounds 1-2): every teleport start (off-road or same-step jump)
+            # is penalized once, without re-clipping accumulated rewards; non-terminal.
+            "teleport_protocol": "teleport-start-nonterminal-v2",
             "training_sumo_seed": "episode seed (demand seed) per episode",
             "selection_sumo_seed": "eval seed",
             "trainer_config": dict(vars(self.mappo_config)) if hasattr(self.mappo_config, "__dict__") else None,
@@ -2933,7 +2948,7 @@ class RLTrainingPipeline:
             "route_detour_reward_congested_mean", "route_detour_reward_light_mean",
             "route_detour_congested_count", "route_detour_light_count",
             # Outcome contract and R10/A4/A5 bookkeeping (docs/fix_design_2026-12.md).
-            "sumo_seed", "ended_elsewhere", "capped_never_inserted", "offroad_teleports",
+            "sumo_seed", "ended_elsewhere", "capped_never_inserted", "offroad_teleports", "onroad_teleport_jumps",
             "teleport_penalty_unassigned", "terminal_credit_unassigned", "terminal_credit_no_entry",
             "outcome_arrived", "outcome_arrived_via_teleport", "outcome_ended_elsewhere", "outcome_capped",
             "arrival_crosscheck_mismatch", "buffer_retained_after_update",
@@ -2984,6 +2999,7 @@ class RLTrainingPipeline:
                 get_route=traci.vehicle.getRoute,
                 get_route_id=traci.vehicle.getRouteID,
                 get_route_index=traci.vehicle.getRouteIndex,
+                initial_route_end=initial_route_ends_from_sumo(traci, vehicles.keys()),
             )
             self.last_outcome_tracker = outcome_tracker
             self._active_vehicle_subscriptions = set()
@@ -3527,6 +3543,11 @@ class RLTrainingPipeline:
                     )
 
                     for vehicle_id in controlled_live_ids:
+                        if not outcome_tracker.tracks[vehicle_id].seen:
+                            # Route unreadable this step: no decision on missing route evidence
+                            # (Codex impl review round 2).
+                            decision_metrics["control_skipped_unobserved"] += 1
+                            continue
                         snapshot = step_snapshots.get(vehicle_id)
                         if snapshot is None:
                             # Reset event latch if we cannot observe this step; avoids stale active flags.
@@ -4513,8 +4534,9 @@ class RLTrainingPipeline:
                     simulation_step()
 
                     arrived_this_step = set(simulation_get_arrived_ids())
-                    outcome_tracker.teleport_start(
-                        v for v in traci.simulation.getStartingTeleportIDList() if v in vehicles)
+                    starting_teleport_ids = [
+                        v for v in traci.simulation.getStartingTeleportIDList() if v in vehicles]
+                    outcome_tracker.teleport_start(starting_teleport_ids)
                     outcome_tracker.teleport_end(traci.simulation.getEndingTeleportIDList())
                     controlled_arrivals_this_step = {
                         vid for vid in arrived_this_step
@@ -4541,12 +4563,19 @@ class RLTrainingPipeline:
                         raise IntegrityError(
                             "controlled vehicles left the simulation without arriving or teleporting: "
                             f"{sorted(vanished_ids)[:5]}")
-                    for tele_id in sorted(offroad_teleport_ids):
+                    # Every teleport start of a controlled vehicle that did not arrive in the same
+                    # step: off-road teleports and same-step jumps alike (design A5; Codex impl
+                    # review round 1 found jumps escaping the penalty).
+                    teleport_interrupted_ids = (
+                        {v for v in starting_teleport_ids if v not in arrived_this_step}
+                        | offroad_teleport_ids)
+                    for tele_id in sorted(teleport_interrupted_ids):
                         episode_return_total += self._handle_offroad_teleport_start(
                             tele_id, vehicles[tele_id], step, pending_decisions, vehicle_route_trace,
                             vehicle_actor_owned_route, vehicle_edges_since_reroute, prev_edge_by_vehicle,
                             recent_edge_history, last_snapshot_by_vehicle, decision_metrics,
                             step_transition_central_observation,
+                            offroad=tele_id in offroad_teleport_ids,
                         )
                         # A speed sample from before the jump would read as a hard brake on reinsertion.
                         prev_speed_by_vehicle.pop(tele_id, None)
@@ -5330,7 +5359,7 @@ class RLTrainingPipeline:
                         "mean_route_difficulty_eta": mean_route_difficulty_eta,
                         "p50_route_difficulty_eta": p50_route_difficulty_eta,
                         "p90_route_difficulty_eta": p90_route_difficulty_eta,
-                        "fail_teleport": terminal_teleport_count,
+                        "fail_teleport": int(decision_metrics["fail_teleport"]),
                         "mean_network_density": mean_network_density,
                         "p95_network_density": p95_network_density,
                         "congestion_high_pressure_steps": congestion_high_pressure_steps,
@@ -5393,6 +5422,7 @@ class RLTrainingPipeline:
                         "ended_elsewhere": sum(1 for o in final_outcome_by_vehicle.values() if o == "ended_elsewhere"),
                         "capped_never_inserted": sum(1 for o in final_outcome_by_vehicle.values() if o == "capped_never_inserted"),
                         "offroad_teleports": int(decision_metrics["offroad_teleports"]),
+                        "onroad_teleport_jumps": int(decision_metrics["onroad_teleport_jumps"]),
                         "teleport_penalty_unassigned": int(decision_metrics["teleport_penalty_unassigned"]),
                         "terminal_credit_unassigned": int(decision_metrics["terminal_credit_unassigned"]),
                         "terminal_credit_no_entry": int(decision_metrics["terminal_credit_no_entry"]),

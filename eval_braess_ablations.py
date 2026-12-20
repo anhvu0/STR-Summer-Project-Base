@@ -92,7 +92,11 @@ def median(xs):
 def parse_tripinfo(path):
     tri = ET.parse(path).getroot()
     tts, unfinished = [], 0
+    seen_ids = set()
     for t in tri.iter("tripinfo"):
+        if t.get("id") in seen_ids:
+            raise RuntimeError(f"{path}: duplicate tripinfo id {t.get('id')}")
+        seen_ids.add(t.get("id"))
         dur = float(t.get("duration", 0.0))
         dd = max(float(t.get("departDelay", 0.0)), 0.0)
         if t.get("arrival", "-1") in ("-1", "-1.00"):
@@ -118,7 +122,9 @@ def run_ctrl(controller, vehicles, sumo_seed, tripinfo_path):
             traci.close()
         except Exception:
             pass
-    stats.update(guard_fleet_eval_run(stats, controller, context=str(tripinfo_path)))
+    stats.update(guard_fleet_eval_run(
+        stats, controller, context=str(tripinfo_path), tripinfo_path=tripinfo_path,
+        intended={str(vid): str(v.destination) for vid, v in vehicles.items()}))
     tri_mean, tri_n, tri_unf = parse_tripinfo(tripinfo_path)
     stats["tripinfo_mean_tt"] = tri_mean
     stats["tripinfo_unfinished"] = tri_unf

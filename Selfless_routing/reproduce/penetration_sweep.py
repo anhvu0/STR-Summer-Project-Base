@@ -85,6 +85,9 @@ CSV_FIELDS = [
     "strsumo_avg_tt", "strsumo_completion", "strsumo_deadlines",
     "strsumo_timeout_rate", "step_limit_reached",
     "route_choice_nonzero_rate", "wall_seconds",
+    # Rows written before the 2026-12-19 fixes (insertion stubs, arrival anywhere) lack these two
+    # fields and are never reused (Codex impl review round 1).
+    "outcome_protocol", "model_sha256",
 ]
 
 _ENV_READY = False
@@ -262,6 +265,16 @@ def run_one(task):
         for vid in sorted(subset, key=int)
     }
 
+    # Generated inputs from before the fix give controlled vehicles a one-edge stub; never run
+    # (or label as current) a cell whose initial routes do not end at the destination.
+    from core.vehicle_outcomes import IntegrityError, initial_route_ends_from_files
+    ends = initial_route_ends_from_files([patched_route_path(seed, level)], vehicles.keys())
+    stale = [v for v, veh in vehicles.items() if ends.get(v) != veh.destination]
+    if stale:
+        raise IntegrityError("%s: %d controlled vehicles have initial routes that do not end at their "
+                             "destination (pre-fix generated file? rerun --phase gen)"
+                             % (patched_route_path(seed, level), len(stale)))
+
     connection_info = ConnectionInfo(NET_FILE)
     if arm == "dijkstra":
         from controller.DijkstraController import DijkstraPolicy
@@ -291,7 +304,17 @@ def run_one(task):
         except Exception:
             pass
 
+    from core.vehicle_outcomes import (OUTCOME_PROTOCOL_VERSION, check_controller_integrity)
+    check_controller_integrity(
+        stats, "dijkstra_distance" if arm == "dijkstra" else "mappo",
+        context="s%d p%d %s" % (seed, level, arm))
+    if int(stats.get("ended_elsewhere", 0) or 0):
+        from core.vehicle_outcomes import IntegrityError
+        raise IntegrityError("s%d p%d %s: %d controlled vehicles ended away from their destination"
+                             % (seed, level, arm, int(stats["ended_elsewhere"])))
     row = _metrics_from_tripinfo(trip_path, meta, subset, end_time=float(stats.get("max_step", 0)))
+    row["outcome_protocol"] = OUTCOME_PROTOCOL_VERSION
+    row["model_sha256"] = _sha256(model_path) if arm != "dijkstra" else ""
     row.update({
         "seed": seed, "level_pct": level, "arm": arm,
         "n_subset": len(subset), "n_static": len(by_id) - len(subset),
@@ -364,18 +387,38 @@ def _metrics_from_tripinfo(trip_path, meta, subset, end_time=None):
     }
 
 
-def _done_keys():
+def _sha256(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _done_keys(model_path):
+    """Keys already computed under the current outcome protocol and checkpoint. A results file
+    holding any row from another protocol or checkpoint is refused, not mixed."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from core.vehicle_outcomes import OUTCOME_PROTOCOL_VERSION
     done = set()
     if os.path.exists(CSV_PATH):
+        model_sha = _sha256(model_path)
         with open(CSV_PATH) as f:
             for row in csv.DictReader(f):
+                if row.get("outcome_protocol") != OUTCOME_PROTOCOL_VERSION or (
+                        row["arm"] != "dijkstra" and row.get("model_sha256") != model_sha):
+                    raise SystemExit(
+                        "%s holds rows from another outcome protocol or checkpoint; move it aside "
+                        "(results before 2026-12-19 used insertion stubs and are not comparable)" % CSV_PATH)
                 done.add((int(row["seed"]), int(row["level_pct"]), row["arm"]))
     return done
 
 
 def run_sweep(seeds, levels, arms, workers, model_path):
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    done = _done_keys()
+    done = _done_keys(model_path)
     tasks = [(s, l, a, model_path) for s in seeds for l in levels for a in arms
              if (s, l, a) not in done]
     rng = random.Random(0)
