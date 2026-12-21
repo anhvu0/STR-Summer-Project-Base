@@ -533,3 +533,201 @@ index0 607.6 → 597.9, untrained 606.6 → 591.6.
 
 All conclusions survive. The guard's descriptive cost does not hold up, and "within 2 s of static"
 holds only for the published harness. discussion.tex now reports the rerun in one sentence.
+
+## Round 3 design (2026-12-19): deferred teleport bootstrap, terminal patch, NYC retrain v2
+
+Status: BLOCKED, not implemented (revision 3 after advisor reviews 1-2 and Codex design reviews
+1-2, both needs-attention). Awaiting the user's choice of scope; see "Codex design review 2" at
+the end of this section. The user approved both open decisions (implement the deferred bootstrap;
+retrain NYC).
+
+### Facts this design rests on (checked in code and by instrumented runs)
+
+- Loop order per step: observe live vehicles (tracker, `step_snapshots`), decide, then
+  `simulation_step()`, then arrivals, teleport starts (`_handle_offroad_teleport_start`) and
+  the terminal set. A post-teleport observation is first available in the observation phase
+  of a later iteration (the next one for a same-step jump).
+- Off-road vehicles are not in `getIDList`: no dense reward accrues while off-road, although
+  tripinfo duration counts that time.
+- Two transition kinds per vehicle in route-epoch mode (NYC): the route trace (the policy
+  trajectory; step-based time cost via `_accumulate_route_epoch_step_reward`, fields
+  `route_last_credit_step`, `route_elapsed_steps`, used as its discount) and junction pending
+  decisions (forced ones recorded `critic_only`, solo in GAE; heuristic ones carry no MAPPO
+  trace and are not recordable; time cost via `pending.last_credit_step`).
+- `_handle_offroad_teleport_start` today closes the open pending and trace immediately with
+  `done=False` and `next_state` from the last pre-teleport snapshot.
+- Terminal credit paths, measured on 3 instrumented NYC training episodes (scratch copy):
+  arrivals with an open trace (84-94%) get the outcome reward through the trace, unclipped;
+  arrivals without one (6-13%: 35, 57, 27 per episode) patch the last recorded transition with
+  `t.reward = _clip_reward(t.reward + reward)`, which clipped 112 of 119, losing 21-32 reward
+  units each; arrivals with an open pending: 0. The rest had no transition at all.
+- Reward clip: per-step [-20, +20]; terminal outcome [-20, 55]. Teleport penalty -40 -> -20.
+
+### Codex design review 1 (verdict needs-attention) and what changed
+
+Revision 2 parked the trace and pending and flushed them at the first post-teleport
+observation. Codex (tmp_review_2026-12/codex_design_r3/out_r1.txt) showed, with code
+references: (1) junction pendings are not uniformly recordable (heuristic decisions pass
+`selection=None`; fallback pendings can lack MAPPO metadata), so penalties could be lost;
+(2) the first valid snapshot is not a route-policy state: route features are zero before
+candidate generation, and the trace's next policy state is the next epoch boundary;
+(3) a saturating time charge plus discounting lets a long deferral beat driving; (4) a
+direct arrival flush would bypass the outcome classification (ended_elsewhere); (5) the
+pending-None arrival already charges one step, and the -8 assisted-arrival term uses the
+narrow clip (52.9 - 8 -> 20); (6) an aggregate invariant cannot prove exactly-once credit, and
+cap processing sits outside the R9 rollback; (7) the regression gate could pass a broken
+implementation; (8) the reporting plan claimed a cause the run cannot identify; (9) D-T2 also
+changes timeout and ended_elsewhere patches and does not change the recipient. All accepted.
+Also found in code: after a teleport, `vehicle_edges_since_reroute` is popped and the first
+edge change sets it to 1 (core/rl_training_pipeline.py ~3619), so today a reinserted vehicle
+drives up to 5 edges with no trace and no accrued time cost.
+
+### D-T1 (revision 3). Keep the route trace open through a teleport (switch `teleport_keep_trace_open`, default on)
+
+1. Route trace: at a controlled teleport start (off-road or same-step jump, not arriving in
+   that step) the open trace is NOT closed. Its accumulator gets the clipped penalty (-20) and
+   `trace["teleport_penalties"] += 1`. Ownership (`vehicle_actor_owned_route`) is kept: SUMO
+   keeps the vehicle's route through a teleport and reinserts it on a later edge of it.
+2. Forced epoch boundary: `vehicle_edges_since_reroute[vid]` is set to
+   `reroute_epoch_edges` instead of popped, and the edge-change increment must not reset it,
+   so the first eligible decision point after reinsertion runs the normal epoch boundary
+   (core/rl_training_pipeline.py ~4184-4263). That existing code closes the trace with the
+   candidate-populated state, the matching central observation, `reward=0` plus accumulator,
+   `done=False`, step-based `route_elapsed_steps` discount, and opens the next epoch. No new
+   bootstrap code; the next policy state is a real policy state.
+3. Off-road accrual: every step while the vehicle is off-road (in `outcome_tracker.teleporting`)
+   with an open owned trace, call the existing `_accumulate_route_epoch_step_reward` with the
+   last on-road edge, so each off-road step costs what a step standing on that edge at the
+   current density costs (the "still stuck" counterfactual), in one-step chunks (no
+   saturation), also added to `episode_return_total`. Same-step jumps stay live and accrue
+   normally.
+4. Terminal outcomes: unchanged code. Arrival, ended_elsewhere and cap already record an open
+   trace with the classified outcome reward (~4656-4680, ~4775-4795); off-road vehicles at the
+   cap are in the cap set already.
+5. Junction pending at the teleport start: popped and discarded, never recorded (critic-only
+   value targets or unrecordable heuristic decisions; one interrupted sample per teleport).
+   Counters `teleport_pending_discarded_critic_only`, `_unrecordable`.
+6. No open trace (e.g. before the first epoch): add the clipped penalty to the vehicle's last
+   recorded POLICY transition of this episode (tracked separately from critic-only entries:
+   `_vehicle_last_policy_buffer_pos`) if not done and not apply-failed, without re-clipping;
+   otherwise `teleport_penalty_unassigned` += 1.
+7. Exactly-once accounting, per (episode, vehicle): the teleport-start denominator is the set
+   of controlled teleport starts in steps where the vehicle did not arrive. Each start gets one
+   disposition: `open_trace`, `fallback_policy_entry`, or `unassigned`, logged per vehicle.
+   Pre-update audit (IntegrityError): for every vehicle, starts = recorded traces'
+   `teleport_penalties` + fallbacks + unassigned; each (episode, vehicle) policy trajectory has
+   at most one `done=True`, as its last entry; consecutive policy transitions chain
+   (`next_observation[k] == observation[k+1]`) unless `done[k]`. Measured on real pre-update
+   buffers of the current code (scratch copy): episode 0 (no teleports) 0 breaks in 1,037
+   pairs; episode 1 exactly 4 breaks, all on `teleport_interrupted` transitions. The invariant
+   holds on normal data, and the current code fails it exactly where expected.
+8. Incentive statement. This relaxes the constraint given to Codex ("being teleported must
+   never beat driving on"), which no discounted reward can guarantee state by state: comparing
+   paths of different duration, any delay discounts a negative continuation (driving slowly
+   too). What revision 3 guarantees: an off-road step costs the same dense cost as a stuck step
+   on the last edge, with the same discounting, plus -20 per teleport start. For equal elapsed
+   time a teleport is therefore exactly 20 worse; it wins only if its landing state is worth
+   more than staying stuck by 20 / gamma^k (gamma 0.995 per step):
+
+   | off-road steps k | per-step cost | V after (stay) | teleport, same landing | break-even dV |
+   |---|---|---|---|---|
+   | 1 | 0.07 | -10.02 | -30.02 | 20.1 |
+   | 1 | 0.3 | -79.90 | -99.90 | 20.1 |
+   | 400 | 0.07 | -13.46 | -33.46 | 148.5 |
+   | 400 | 0.3 | -62.69 | -82.69 | 148.5 |
+
+   A jump that shortens travel by that much is also credited by the tripinfo metric. Unit test:
+   off-road accrual per step equals stuck accrual per step at the same edge and density.
+9. Inference parity (`MAPPOController.on_teleport_start`): today it pops the epoch counter and
+   the owned route, and both training and inference wait 5 edges after reinsertion (the same
+   delay a new vehicle gets, since a first observation sets the counter to 1). With D-T1 on,
+   inference sets `_vehicle_edges_since_reroute[vid] = reroute_epoch_edges` and keeps
+   `_vehicle_actor_owned_route[vid]`, clearing the rest as today, so both re-decide at the first
+   eligible point after reinsertion. Frozen selection and the 600-cell eval use this controller.
+10. Checked premises: (a) the only `process_selected_action` call with a selection is the
+   forced, critic-only one (core/rl_training_pipeline.py ~4394), so discarding a pending never
+   loses a policy transition; (b) while a route is owned the junction branch is skipped
+   (~4356), so owned vehicles have no junction pendings; (c) readers of state the handler
+   still clears: `prev_edge_by_vehicle` (mismatch/loop bookkeeping; no pending survives to
+   compare), `recent_edge_history` (loop detection; jumped edges are not a loop),
+   `_episode_route_obs` (regenerated at the forced boundary before encoding).
+
+### D-T2 (revision 3). Terminal credit arithmetic (switch `terminal_additive_credit`, default on)
+
+- Patch: `t.reward = t.reward + outcome_reward` for every patched outcome (arrival, timeout,
+  ended_elsewhere), each outcome reward clipped once in its own range. Recipient unchanged
+  (the last recorded transition, possibly critic-only); dispositions logged as
+  `terminal_patch_policy`, `_critic_only`, `_apply_failed`, `_no_entry`.
+- Assisted arrival: `reward - 8` clipped to the terminal range [-20, 55], not [-20, 20].
+- With D-T1 on, an open trace carries arrival credit far more often, so patches get rarer.
+
+### D-T4. R9 boundary
+
+Cap processing, the pre-update audit and the metrics-row write move inside the rollback
+boundary: any exception there drops the episode's transitions and re-raises, as in the loop.
+The boundary ends before `trainer.update()`; an update cannot be rolled back, so nothing that
+can fail an integrity check runs after it.
+
+### D-T3 (revision 3). NYC retrain v2, gate, reporting
+
+- Provenance: worktree at 83d35b1 plus a hashed bundle of the diff (no new commit needed);
+  run dir `runs/nyc_retrain_v2_2026-12-19/`; PROVENANCE.json; same command, environment and
+  hyperparameters as the published run, checked field by field against its `settings.json`.
+- Gate (real SUMO, scratch copy):
+  (a) all switches off: 2 episodes; the common CSV columns (wall time excluded) and the final
+      `model.pt` tensors equal a run of 83d35b1 exactly;
+  (b) switches on, 1 episode, buffer captured before the first update: audit 7 passes; every
+      teleported vehicle's trace spanning the teleport has `teleport_penalties` >= 1 and a
+      discount covering the off-road steps; each D-T1/D-T2 counter is reported;
+  (c) positive control: the same audit on the switches-off buffer must report chain breaks
+      for teleported vehicles (proves the audit can fail);
+  (d) unit tests: open-trace teleport, double teleport, no open trace (fallback and
+      unassigned), discarded critic-only and unrecordable pendings, forced boundary after
+      reinsertion, off-road accrual parity, terminal patch dispositions, assisted-arrival clip,
+      R9 rollback on a cap-stage exception with an earlier episode retained.
+- Evaluation: 600 cells, same analysis; the penalized family is primary.
+- Reporting, fixed now: v2 replaces Table 2 whatever it shows; the test scenarios were already
+  seen with v1, disclosed; the v1 same-harness numbers stay as a descriptive comparison whose
+  cause is unidentified (one training seed; reward, teleport and terminal changes together);
+  the paper names each network's training protocol version.
+
+### Questions for the reviewers (revision 3)
+
+1. Is closing the interrupted trace at the next real epoch boundary (forced at the first
+   eligible point after reinsertion) correct for the actor and critic, including when that
+   point is a no-choice epoch or the vehicle ends first?
+2. Is the off-road accrual (item 3) free of double counting and omissions, and is the
+   incentive statement (item 8) honest and sufficient?
+3. Are training (items 1-3) and inference (item 9) now identical after a teleport?
+4. Is anything in the exactly-once audit, the gate or D-T4 unable to catch a real mistake?
+5. Does D-T2 (additive patch, terminal-range assisted clip) change anything beyond what is
+   stated, and is the reporting plan honest?
+
+### Codex design review 2 (verdict needs-attention): why revision 3 is not implemented
+
+Output: tmp_review_2026-12/codex_design_r3/out_r2.txt. Round-1 findings 1, 4 and 9 closed;
+2, 5, 6, 7 and 8 partly closed; 3 (incentive) not closed. New high findings, each with code
+references and, where marked, a reproduction:
+1. Reward inversion under NYC's difference reward (reproduced with the existing reward code):
+   an off-road vehicle is absent from the live slowness cache and defaults to fleet-average
+   slowness, so its team charge is zero, while a stopped vehicle pays it (0.07 vs 0.22 per step
+   at fleet slowness 0.5); after 134 steps a teleport scores -29.38 vs -29.48 for staying stuck.
+   The incentive table also used off-road duration where GAE discounts the whole epoch.
+2. The existing epoch boundary closes the trace unconditionally, even when no successor policy
+   decision follows (no feasible candidate: 43 epochs in the published 300 episodes; route
+   application failures self-bootstrap). Pre-existing for every vehicle, not only teleported ones.
+3. No settled terminal clock for off-road accrual (pre- vs post-advance membership, cap step
+   vs tracker finalize step, internal-edge gaps, arrival's built-in one-step charge).
+4. The count-based audit can certify missing or doubled penalties; the trace field is not
+   persisted at closure; the chain check ignores the central observation.
+5. D-T4 is impossible as written: the metrics row needs optimizer results from the update.
+6. The enabled gate can pass with no teleport in the captured episode.
+Medium: a forced re-decision after reinsertion can select a cyclic route (reproduced on the NYC
+map); inference wake-up, cleanup and no-choice handling still differ from training; the saved
+v1 rerun is no longer a same-harness comparison once the controller changes.
+
+Assessment: the teleport-specific part concerns about 2 off-road teleports and a few jumps per
+450-vehicle episode, but a correct fix requires redesigning pre-existing credit assignment
+(no-choice epochs, the team charge for absent vehicles, an explicit interval clock, staged
+metrics publication). D-T2's arithmetic (additive terminal patch; assisted clip in the terminal
+range at both sites, ~1912 and ~2022) was judged defensible in review 2.
