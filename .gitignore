@@ -10,3 +10,8 @@ Selfless_routing/
 
 # Ignore system/editor files
 .DS_Store
+
+.codex
+.gemini
+.env
+.venv/
