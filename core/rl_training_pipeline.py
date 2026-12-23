@@ -14,19 +14,25 @@ from controller.DijkstraController import DijkstraPolicy
 from controller.RouteController import RouteController
 from controller.MAPPOController import MAPPOPolicy
 from core.STR_SUMO import StrSumo, build_runtime_sumocfg
-from core.mappo import MAPPOConfig, MAPPOTrainer, action_mask_from_valid_actions
+from core.mappo import ActionSelection, MAPPOConfig, MAPPOTrainer, action_mask_from_valid_actions
 from core.junction_decision_engine import JunctionDecisionEngine, VehicleSnapshot
 from core.shared_decision_policy import SharedDecisionPolicy
 from core.Util import ConnectionInfo
 from core.target_vehicles_generation_protocols import target_vehicles_generator
 from core.route_loop_safety import transition_signal
+from core.candidate_metrics import feature_dim, legacy_density_relief, legacy_values, time_to_cap
+from core.central_observation import CENTRAL_OBSERVATION_SIZE, build_central_observation
+from core.live_eta import LiveETAConfig, LiveETAEstimator
+from core.provenance import backend_name, derive_stream_seed, sha256_file
+from core.run_config import EvalProtocolConfig, ModelInterfaceConfig, RunConfig
 from core.route_candidate_generator import (
-    ROUTE_FEATURE_DIM,
     RouteCandidateGenerator,
+    baseline_index,
     filter_candidates_by_first_edges,
     pack_route_candidate_features,
 )
 from core.coordination_throttle import ReservationField, ReservationFieldConfig
+from tools.stats_protocol import GUARDRAIL_MARGINS, refuse_test_seeds
 
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
@@ -109,8 +115,27 @@ class RLTrainingPipeline:
         eval_every=0,
         frozen_eval_seeds=None,
         eval_spawn_interval=None,
-        route_reservations=True,
+        route_reservations=None,
         eval_stochastic_samples=3,
+        reward_mode="legacy",
+        route_executor=None,
+        schema_version="v1",
+        generator_mode=None,
+        live_eta=False,
+        include_signal_delay=False,
+        pin_live_shortest=True,
+        first_meaningful_branch=False,
+        f3_cadence=False,
+        detour_throttle=None,
+        min_policy_decisions=None,
+        max_episodes_per_update=4,
+        min_flush_decisions=32,
+        clean_cost_per_second=0.01,
+        stall_penalty_extra_rate=0.0,
+        run_seed=None,
+        max_discarded_episodes=5,
+        strict_protocol=True,
+        legacy_replay=False,
     ):
         """
         Args:
@@ -128,22 +153,83 @@ class RLTrainingPipeline:
             normalize_per_step_cost_by_route_difficulty: If True, scales only the
                 per-step travel-time cost by estimated O-D ETA so very long routes
                 are not structurally over-penalized.
+            route_reservations, detour_throttle: Layers B and A. None means on with the
+                junction executor and off with the matched one. Layer A never acts while
+                a policy trains with the junction executor; both settings reach the
+                frozen evaluation.
+            reward_mode: "legacy" is the historical shaped reward, "clean" is travel time
+                only and needs the matched executor.
+            route_executor: "junction" is the historical stack. "matched" installs full
+                routes and scores episodes with the trip ledger
+                (core/clean_training.py); its CSV files are written next to
+                model_output_path. None means matched for "clean" and junction for
+                "legacy". Legacy reward with "matched" is arm L0.
+            generator_mode: None means G2 with the matched executor, else G1.
+            schema_version, live_eta, include_signal_delay, pin_live_shortest,
+                first_meaningful_branch, f3_cadence, legacy_replay: see
+                core.run_config.ModelInterfaceConfig. F2 and F3 need the matched executor.
+            min_policy_decisions: Update once this many decisions with a real choice
+                are buffered. After max_episodes_per_update episodes without an update,
+                use the buffer if it has at least min_flush_decisions, else drop it.
+                The policy is frozen in between. None keeps the transition threshold of
+                mappo_config with the junction executor and means 800 with the matched one.
+            stall_penalty_extra_rate: Clean reward only: extra cost per second, relative
+                to clean_cost_per_second, after 60 s of waiting.
+            run_seed: Order of minibatches, and with the matched executor the order of
+                the training scenarios. None means 0.
+            strict_protocol: Matched executor: only accept pattern 2 demand and frozen
+                evaluation on VAL-select seeds from all three primary strata.
         """
+        if reward_mode not in ("legacy", "clean"):
+            raise ValueError("reward_mode must be 'legacy' or 'clean', got {!r}".format(reward_mode))
+        self.reward_mode = reward_mode
+        clean = reward_mode == "clean"
+        if route_executor is None:
+            route_executor = "matched" if clean else "junction"
+        if route_executor not in ("junction", "matched"):
+            raise ValueError("route_executor must be 'junction' or 'matched', got {!r}".format(route_executor))
+        matched = route_executor == "matched"
+        if clean and not matched:
+            raise ValueError("reward_mode='clean' needs route_executor='matched': its rewards come from the ledger")
+        if stall_penalty_extra_rate and not clean:
+            raise ValueError("stall_penalty_extra_rate needs reward_mode='clean'")
+        if (first_meaningful_branch or f3_cadence) and not matched:
+            raise ValueError("first_meaningful_branch and f3_cadence need route_executor='matched'")
+        self.route_executor = route_executor
+        generator_mode = generator_mode or ("G2" if matched else "G1")
+        self.strict_protocol = bool(strict_protocol)
+        self.legacy_replay = bool(legacy_replay)
+        self.route_reservations = (not matched) if route_reservations is None else bool(route_reservations)
+        self.detour_throttle = (not matched) if detour_throttle is None else bool(detour_throttle)
+        self.min_policy_decisions = 800 if matched and min_policy_decisions is None else min_policy_decisions
+        self.max_episodes_per_update = max(int(max_episodes_per_update), 1)
+        self.min_flush_decisions = max(int(min_flush_decisions), 1)
+        self.episodes_since_update = 0
+        self.dropped_transitions = 0
+        self.clean_cost_per_second = float(clean_cost_per_second)
+        self.stall_penalty_extra_rate = float(stall_penalty_extra_rate)
+        self.run_seed = run_seed
+        self.max_discarded_episodes = int(max_discarded_episodes)
+        self.discarded_episodes = 0
         self.sumocfg_path = sumocfg_path
         self.model_output_path = model_output_path
         self.best_model_output_path = best_model_output_path or self._default_best_model_output_path(model_output_path)
         self.episodes = episodes
         self.spawn_interval = float(spawn_interval)
         self.eval_every = max(int(eval_every), 0)
-        default_eval_seeds = self._default_frozen_eval_seeds() if self.eval_every > 0 else []
+        # With the matched executor, CleanTrainingLoop picks and checks the seeds.
+        default_eval_seeds = self._default_frozen_eval_seeds() if self.eval_every > 0 and not matched else []
         self.frozen_eval_seeds = [int(seed) for seed in (frozen_eval_seeds or default_eval_seeds)]
+        refuse_test_seeds(self.frozen_eval_seeds, "Checkpoint selection")
         self.eval_spawn_interval = float(eval_spawn_interval) if eval_spawn_interval is not None else float(self.spawn_interval)
         self._best_frozen_eval_key = None
         self._best_frozen_eval_summary = None
         self.seed_with_episode = seed_with_episode
         self.destination_reward = destination_reward
         self.teleport_penalty = teleport_penalty
-        self.mappo_config = mappo_config or MAPPOConfig()
+        if mappo_config is None:
+            mappo_config = MAPPOConfig(popart=matched, **({"gamma": 1.0} if clean else {}))
+        self.mappo_config = mappo_config
         self.rolling_window = rolling_window
         self.target_pattern = target_pattern
         self.num_target_vehicles = int(num_target_vehicles)
@@ -191,7 +277,9 @@ class RLTrainingPipeline:
             self.decision_debug_csv_path = None
         if self.fast_training_profile:
             self.density_refresh_every = max(self.density_refresh_every, 4)
-        self.runtime_sumocfg_path = build_runtime_sumocfg(self.sumocfg_path, fast_mode=self.fast_training_profile)
+        # The matched executor writes a config of its own into every run directory.
+        self.runtime_sumocfg_path = None if matched else build_runtime_sumocfg(
+            self.sumocfg_path, fast_mode=self.fast_training_profile)
         self._distance_cache = {}
         self._cache_metrics = defaultdict(float)
         self.progress_reward_scale = 1.00
@@ -284,7 +372,9 @@ class RLTrainingPipeline:
         self.sumocfg_dir = os.path.dirname(sumocfg_path)
         self.net_file, self.route_file = self.parse_sumocfg(sumocfg_path)
 
-        self.net = sumolib.net.readNet(os.path.join(self.sumocfg_dir, self.net_file))
+        # Signal programs are only read by schema v2 and the live ETA.
+        self.net = sumolib.net.readNet(
+            os.path.join(self.sumocfg_dir, self.net_file), withPrograms=live_eta or schema_version != "v1")
 
         self.connection_info = ConnectionInfo(os.path.join(self.sumocfg_dir, self.net_file))
         self._edge_list = tuple(self.connection_info.edge_list)
@@ -302,6 +392,7 @@ class RLTrainingPipeline:
             self.connection_info,
             self.net,
             self.route_helper.direction_choices,
+            legacy_replay=self.legacy_replay,
         )
 
         # state = [edge_embedding, destination_embedding]
@@ -310,7 +401,31 @@ class RLTrainingPipeline:
         #         + local congestion summary
         #         + per-action branch features (6 actions * 5 features)
         # NOTE: compact-state size changed; retraining is required.
-        self.edge_embedding_dim = 8
+        # Saved with every checkpoint, so that evaluation reads what training read.
+        self.run_config = RunConfig(
+            ModelInterfaceConfig(
+                observation_schema_version=schema_version,
+                max_simulation_steps=MAX_SIMULATION_STEPS,
+                loop_window=self.loop_window,
+                generator_mode=generator_mode,
+                live_eta=live_eta,
+                route_executor=route_executor,
+                first_meaningful_branch=first_meaningful_branch,
+                f3_cadence=f3_cadence,
+                include_signal_delay=include_signal_delay,
+                pin_live_shortest=pin_live_shortest,
+                legacy_replay=self.legacy_replay,
+            ).with_edges(self.connection_info.edge_list),
+            EvalProtocolConfig(
+                horizon=MAX_SIMULATION_STEPS,
+                density_refresh_every=1 if matched else self.density_refresh_every,
+                detour_throttle=self.detour_throttle,
+                route_reservations=self.route_reservations,
+                backend=backend_name(traci),
+                net_sha256=sha256_file(os.path.join(self.sumocfg_dir, self.net_file)),
+            ),
+        )
+        self.edge_embedding_dim = self.run_config.interface.edge_embedding_dim
         self.shared_policy = SharedDecisionPolicy(
             self.connection_info,
             self.decision_engine,
@@ -320,19 +435,22 @@ class RLTrainingPipeline:
             max_simulation_steps=MAX_SIMULATION_STEPS,
         )
         self.local_congestion_k = self.shared_policy.local_congestion_k
-        self._init_edge_embeddings(seed=1337)
-        self.route_k = 4                           # number of candidate routes offered to policy
-        self.route_feature_dim = ROUTE_FEATURE_DIM
+        self._init_edge_embeddings()
+        self.route_k = self.run_config.interface.route_k  # number of candidate routes offered to policy
+        self.route_feature_dim = feature_dim(schema_version)
         self.route_obs_dim = self.route_k * self.route_feature_dim
         self.reroute_epoch_edges = 5               # re-query policy every N completed edges
         self.state_size = self.shared_policy.compact_state_size + self.route_obs_dim
-        self.central_observation_size = 18
+        self.central_observation_size = CENTRAL_OBSERVATION_SIZE
         self.action_size = self.route_k            # policy picks a route index, not a direction
         if int(getattr(self.mappo_config, "route_candidate_feature_dim", 0)) != self.route_feature_dim:
             self.mappo_config = replace(
                 self.mappo_config,
                 route_candidate_feature_dim=self.route_feature_dim,
             )
+        self.live_eta_estimator = LiveETAEstimator(
+            self.connection_info, self.net,
+            LiveETAConfig(include_signal_delay=bool(include_signal_delay))) if live_eta else None
         self.route_generator = RouteCandidateGenerator(
             connection_info=self.connection_info,
             net=self.net,
@@ -340,6 +458,10 @@ class RLTrainingPipeline:
             oversample=max(self.route_k * 2, 8),
             max_route_length_m=8000.0,
             lru_maxsize=2048,
+            generator_mode=generator_mode,
+            schema_version=schema_version,
+            live_eta_estimator=self.live_eta_estimator,
+            pin_live_shortest=pin_live_shortest,
         )
         self._episode_route_obs: dict = {}         # vehicle_id -> route obs array, reset each episode
         self.metrics_csv_path = os.path.join(self.sumocfg_dir, "rl_episode_metrics.csv")
@@ -360,7 +482,7 @@ class RLTrainingPipeline:
         # The Layer A veto is a deployment-time guardrail (controller only) and is not
         # applied during training to keep the on-policy action/log-prob consistent.
         self._reservation_field = ReservationField(
-            ReservationFieldConfig(enabled=bool(route_reservations))
+            ReservationFieldConfig(enabled=self.route_reservations)
         )
         self._lane_length_cache = {}
         self._passenger_edge_set = set(self.connection_info.edge_list)
@@ -387,7 +509,10 @@ class RLTrainingPipeline:
             self.central_observation_size,
             self.action_size,
             config=self.mappo_config,
+            minibatch_seed=derive_stream_seed(int(run_seed or 0), "minibatches"),
         )
+        self.trainer.run_config = self.run_config
+        self._episode_index = 0
         # Maps vehicle_id -> (buffer_index, buffer_generation) for terminal credit patching.
         self._vehicle_last_buffer_pos: dict = {}
         self._decision_debug_fields = [
@@ -399,6 +524,50 @@ class RLTrainingPipeline:
             "edge_density", "mean_density", "externality_penalty", "marginal_pressure",
             "terminal_outcome", "last_confirmed_edge", "destination", "in_arrived_ids", "in_teleport_ids",
         ]
+
+    def disable_route_balance(self):
+        """Zero every term of the hand-crafted route-balance reward."""
+        self.route_balance_reward_scale = 0.0
+        self.route_balance_detour_refund_fraction = 0.0
+        self.route_balance_detour_penalty_scale = 0.0
+        self.route_balance_congestion_penalty_scale = 0.0
+
+    def disable_tail_delay_penalty(self):
+        """Zero the tail-delay cost, per step and at arrival."""
+        self.tail_delay_linear_penalty = 0.0
+        self.tail_delay_quadratic_penalty = 0.0
+        self.tail_arrival_penalty_per_25_steps = 0.0
+
+    @property
+    def genuine_decisions_buffered(self):
+        """Buffered decisions with more than one candidate."""
+        return self.trainer.genuine_decisions_buffered
+
+    def maybe_update_policy(self, final=False):
+        """Update if enough was collected. Returns the number of transitions used.
+
+        Call it after every episode. Until an update happens the policy stays the
+        same, so the data carried over remains on-policy. After
+        ``max_episodes_per_update`` episodes, or with ``final``, what is there is used if
+        it has ``min_flush_decisions`` genuine decisions, else dropped. Either way the
+        count of episodes starts again.
+        """
+        if self.min_policy_decisions is None:
+            return self.trainer.update()
+        genuine = self.genuine_decisions_buffered
+        due = genuine >= self.min_policy_decisions
+        if not due and not final and self.episodes_since_update < self.max_episodes_per_update:
+            return 0
+        self.episodes_since_update = 0
+        if due or genuine >= self.min_flush_decisions:
+            return self.trainer.update(force=True)
+        if self.trainer.buffer:
+            dropped = self.trainer.discard_buffer()
+            self.dropped_transitions += dropped
+            print("{}: dropped {} transitions with {} genuine decisions, fewer than {}".format(
+                "End of training" if final else "No update after {} episodes".format(self.max_episodes_per_update),
+                dropped, genuine, self.min_flush_decisions))
+        return 0
 
     def _ensure_decision_debug_csv_header(self):
         if not self.decision_debug_csv_path:
@@ -436,12 +605,16 @@ class RLTrainingPipeline:
         valid_logits = np.sort(logits[valid])
         return float(valid_logits[-1] - valid_logits[-2])
 
+    def _baseline_index(self, feasible_candidates):
+        generator = getattr(self, "route_generator", None)
+        return baseline_index(feasible_candidates, getattr(generator, "generator_mode", "G1"))
+
     def _record_route_actor_choice(self, decision_metrics, selection, feasible_candidates, chosen_idx):
         valid_count = len(feasible_candidates)
         decision_metrics[f"route_valid_candidates_{valid_count}"] += 1
         decision_metrics["route_valid_candidate_sum"] += valid_count
         decision_metrics[f"route_choice_idx_{chosen_idx}"] += 1
-        if int(chosen_idx) != 0:
+        if int(chosen_idx) != self._baseline_index(feasible_candidates):
             decision_metrics["route_choice_nonzero_count"] += 1
 
         decision_metrics["route_logit_margin_sum"] += self._route_logit_margin(
@@ -450,12 +623,11 @@ class RLTrainingPipeline:
         )
         decision_metrics["route_logit_margin_count"] += 1
 
-        features = np.asarray(feasible_candidates[int(chosen_idx)].features, dtype=np.float32)
-        if features.size >= ROUTE_FEATURE_DIM:
-            decision_metrics["route_chosen_length_norm_sum"] += float(features[0])
-            decision_metrics["route_chosen_eta_norm_sum"] += float(features[1])
-            decision_metrics["route_chosen_density_sum"] += float(features[2])
-            decision_metrics["route_chosen_first_density_sum"] += float(features[4])
+        values = legacy_values(feasible_candidates[int(chosen_idx)])
+        decision_metrics["route_chosen_length_norm_sum"] += values["length_norm"]
+        decision_metrics["route_chosen_eta_norm_sum"] += values["eta_norm"]
+        decision_metrics["route_chosen_density_sum"] += values["mean_density"]
+        decision_metrics["route_chosen_first_density_sum"] += values["first_edge_density"]
 
     def _route_candidate_balance_components(self, feasible_candidates, chosen_idx):
         if not feasible_candidates:
@@ -472,23 +644,10 @@ class RLTrainingPipeline:
         except (IndexError, TypeError, ValueError):
             chosen = feasible_candidates[0]
 
-        features = np.asarray(chosen.features, dtype=np.float32).reshape(-1)
-        if features.size <= 10:
-            return {
-                "reward": 0.0,
-                "eta_delta_steps": 0.0,
-                "density_relief": 0.0,
-                "required_relief": self.route_balance_density_deadband,
-                "accepted_detour": False,
-                "penalized_detour": False,
-                "baseline_density": 0.0,
-                "is_detour": bool(int(chosen_idx) != 0),
-                "congested_baseline": False,
-            }
-
-        eta_delta_norm = float(features[7])
+        values = legacy_values(chosen)
+        eta_delta_norm = values["eta_delta"]
         eta_delta_steps = eta_delta_norm * float(self.route_eta_delta_feature_scale_s)
-        density_relief = (0.65 * float(features[9])) + (0.35 * float(features[10]))
+        density_relief = legacy_density_relief(values)
         detour_norm = max(eta_delta_norm, 0.0)
         faster_norm = max(-eta_delta_norm, 0.0)
 
@@ -496,7 +655,8 @@ class RLTrainingPipeline:
         # helps other vehicles regardless of whether the alternative is less dense.
         # The congestion gate g is ~0 in light traffic (light-seed behaviour unchanged)
         # and grows with how congested the shortest-path baseline is.
-        baseline_density = float(feasible_candidates[0].features[2]) if feasible_candidates else 0.0
+        baseline_density = legacy_values(
+            feasible_candidates[self._baseline_index(feasible_candidates)])["mean_density"]
         congestion_gate = max(
             baseline_density - float(self.route_balance_density_deadband), 0.0
         )
@@ -600,66 +760,33 @@ class RLTrainingPipeline:
         coordination_state,
         open_decision_count,
     ):
-        observation = np.zeros(self.central_observation_size, dtype=np.float32)
-        total_controlled = max(int(total_controlled), 1)
-        live_count = int(len(step_snapshots))
-        arrived_count = int(len(arrived_ids))
-        pending_summary = self._summarize_pending_backlog(pending_decisions, step)
-
-        speeds = [float(snapshot.speed) for snapshot in step_snapshots.values()]
-        waits = [self._vehicle_wait_time(vehicle_id) for vehicle_id in step_snapshots.keys()]
-        remaining_etas = []
-        for vehicle_id, snapshot in step_snapshots.items():
-            vehicle = vehicles.get(vehicle_id)
-            if vehicle is None:
-                continue
-            eta = self._estimate_remaining_eta(snapshot.edge_id, vehicle.destination)
-            if math.isfinite(eta):
-                remaining_etas.append(float(eta))
-
-        observation[0] = min(float(step) / float(MAX_SIMULATION_STEPS), 1.0)
-        observation[1] = float(arrived_count) / float(total_controlled)
-        observation[2] = float(live_count) / float(total_controlled)
-        observation[3] = float(pending_summary["total_open"]) / float(total_controlled)
-        observation[4] = float(max(int(open_decision_count), 0)) / float(total_controlled)
-        observation[5] = min(float(np.mean(speeds)) / 20.0, 1.0) if speeds else 0.0
-        observation[6] = min(float(np.std(speeds)) / 10.0, 1.0) if len(speeds) > 1 else 0.0
-        observation[7] = (
-            min(float(np.mean(remaining_etas)) / float(MAX_SIMULATION_STEPS), 1.0)
-            if remaining_etas else 0.0
+        etas = [
+            self._estimate_remaining_eta(snapshot.edge_id, vehicles[vehicle_id].destination)
+            for vehicle_id, snapshot in step_snapshots.items() if vehicle_id in vehicles
+        ]
+        elapsed = float(step) / float(MAX_SIMULATION_STEPS)
+        legacy_schema = self.run_config.interface.observation_schema_version == "v1"
+        return build_central_observation(
+            time_feature=elapsed if legacy_schema else 1.0 - elapsed,
+            max_steps=MAX_SIMULATION_STEPS,
+            total_controlled=total_controlled,
+            arrived_count=len(arrived_ids),
+            speeds=[float(snapshot.speed) for snapshot in step_snapshots.values()],
+            waits=[self._vehicle_wait_time(vehicle_id) for vehicle_id in step_snapshots],
+            remaining_etas=[float(eta) for eta in etas if math.isfinite(eta)],
+            density_stats=(self._density_mean, self._density_std, self._density_p95),
+            vehicle_densities=[self._edge_density(snapshot.edge_id) for snapshot in step_snapshots.values()],
+            open_decision_count=open_decision_count,
+            reserved_agents_share=(
+                0.0 if coordination_state is None
+                else float(coordination_state.reserved_agents)
+                / max(float(self.shared_policy.coordination_reserved_agents_cap), 1.0)
+            ),
+            pending=self._summarize_pending_backlog(pending_decisions, step),
+            pending_timeout_steps=self.decision_engine.route_pending_hard_timeout_steps,
+            jam_density=self.congestion_density_threshold,
+            jam_speed=self.congestion_low_speed_threshold,
         )
-        observation[8] = (
-            min(float(max(remaining_etas)) / float(MAX_SIMULATION_STEPS), 1.0)
-            if remaining_etas else 0.0
-        )
-        observation[9] = min(float(np.mean(waits)) / 120.0, 1.0) if waits else 0.0
-        observation[10] = float(np.clip(self._density_mean, 0.0, 1.0))
-        observation[11] = float(np.clip(self._density_std, 0.0, 1.0))
-        observation[12] = float(np.clip(self._density_p95, 0.0, 1.0))
-        if coordination_state is not None:
-            observation[13] = float(
-                np.clip(
-                    float(coordination_state.reserved_agents)
-                    / max(float(self.shared_policy.coordination_reserved_agents_cap), 1.0),
-                    0.0,
-                    1.0,
-                )
-            )
-        observation[14] = min(
-            float(pending_summary["mean_age_all"]) / float(self.decision_engine.route_pending_hard_timeout_steps),
-            1.0,
-        )
-        observation[15] = min(
-            float(pending_summary["max_age_all"]) / float(self.decision_engine.route_pending_hard_timeout_steps),
-            1.0,
-        )
-        observation[16] = float(pending_summary["active_monitoring_open"]) / float(total_controlled)
-        observation[17] = 1.0 if (
-            live_count > 0
-            and float(np.mean([self._edge_density(snapshot.edge_id) for snapshot in step_snapshots.values()])) >= self.congestion_density_threshold
-            and float(np.mean(speeds)) <= self.congestion_low_speed_threshold
-        ) else 0.0
-        return observation.reshape(1, -1)
 
     def _build_mappo_trace(self, state, central_observation, selection):
         return {
@@ -669,6 +796,8 @@ class RLTrainingPipeline:
             "mappo_log_prob": float(selection.log_prob),
             "mappo_value": float(selection.value),
             "mappo_action_mask": np.asarray(selection.action_mask, dtype=np.float32).reshape(-1).copy(),
+            "mappo_probs": getattr(selection, "probs", None),
+            "mappo_prior_logits": getattr(selection, "prior_logits", None),
             "mappo_reward_accumulator": 0.0,
         }
 
@@ -762,6 +891,10 @@ class RLTrainingPipeline:
             discount_steps=max(int(discount_steps), 1),
             metadata=stored_metadata,
             critic_only=bool(trace.get("mappo_critic_only", False)),
+            trajectory_key=None if vid is None else (getattr(self, "_episode_index", 0), vid),
+            actor_eligible=float(np.sum(trace["mappo_action_mask"])) > 1.0,
+            old_probs=trace.get("mappo_probs"),
+            prior_logits=trace.get("mappo_prior_logits"),
         )
         if vid is not None:
             self._vehicle_last_buffer_pos[vid] = (len(self.trainer.buffer) - 1, self.trainer.buffer_generation)
@@ -1209,15 +1342,16 @@ class RLTrainingPipeline:
             return 0.0
         return float(np.percentile(occupied, 95))
 
-    def _init_edge_embeddings(self, seed=1337):
+    def _init_edge_embeddings(self):
         """
-        Fixed edge embeddings avoid fake ordinal structure from raw edge indices.
+        Fixed edge embeddings avoid fake ordinal structure from raw edge indices. They
+        come from the run config, so they are saved with the checkpoint and do not
+        depend on the order of edges in the net file.
         """
-        rng = np.random.default_rng(seed)
-        self._edge_embeddings = {}
-        for edge_id in self.connection_info.edge_list:
-            emb = rng.normal(loc=0.0, scale=0.1, size=self.edge_embedding_dim).astype(np.float32)
-            self._edge_embeddings[edge_id] = emb
+        self._edge_embeddings = {
+            edge_id: np.asarray(vector, dtype=np.float32)
+            for edge_id, vector in self.run_config.interface.edge_embeddings.items()
+        }
 
     def _get_edge_embedding(self, edge_id):
         return self._edge_embeddings.get(
@@ -1374,29 +1508,20 @@ class RLTrainingPipeline:
     # =========================
     def get_teleport_ids(self):
         """
-        Return a set of vehicle IDs that teleported this step.
+        Return the IDs of vehicles that start, end or are in a teleport this step.
 
-        SUMO/TraCI API differs by version, so we try multiple methods.
+        This is a state: a vehicle is listed on every step of its teleport. Count
+        teleports with get_teleport_start_ids().
         """
-        teleported = set()
+        return (
+            self.get_teleport_start_ids()
+            | set(traci.simulation.getEndingTeleportIDList())
+            | set(traci.vehicle.getTeleportingIDList())
+        )
 
-        # Most common in many SUMO versions:
-        try:
-            teleported.update(traci.simulation.getStartingTeleportIDList())
-        except Exception:
-            pass
-        try:
-            teleported.update(traci.simulation.getEndingTeleportIDList())
-        except Exception:
-            pass
-
-        # Some versions expose a vehicle-level list:
-        try:
-            teleported.update(traci.vehicle.getTeleportingList())
-        except Exception:
-            pass
-
-        return teleported
+    def get_teleport_start_ids(self):
+        """Return the IDs of vehicles whose teleport starts this step, once per teleport."""
+        return set(traci.simulation.getStartingTeleportIDList())
 
     def _lane_length(self, lane_id):
         if lane_id in self._lane_length_cache:
@@ -1429,9 +1554,10 @@ class RLTrainingPipeline:
             occupancy = float(traci.lane.getLastStepOccupancy(lane_id))
         except Exception:
             occupancy = 0.0
-        if occupancy > 1.0:
-            occupancy /= 100.0
-        occupancy = float(np.clip(occupancy, 0.0, 1.0))
+        if self.legacy_replay:  # Old defect: values up to 1% were read as a share.
+            occupancy = float(np.clip(occupancy / 100.0 if occupancy > 1.0 else occupancy, 0.0, 1.0))
+        else:
+            occupancy = float(np.clip(occupancy / 100.0, 0.0, 1.0))  # TraCI reports percent.
         self._step_lane_occupancy_cache[lane_id] = occupancy
         return occupancy
 
@@ -2270,6 +2396,23 @@ class RLTrainingPipeline:
         # NOT drive selection -- doing so once picked an over-detoured checkpoint whose greedy
         # deployment was the worst of the run. Tail first (p90 before mean) per the Phase 0
         # finding that the routing gain lives in the congested tail.
+        #
+        # Clean mode has ledger costs instead: first the number of safety guardrails that
+        # are worse than the baseline by more than their margin, then the mean cost, in
+        # which every failed or teleported trip counts until the horizon.
+        if "mean_cost" in summary:
+            failed = 0
+            for name, margin in GUARDRAIL_MARGINS.items():
+                value, baseline = summary[name], summary["baseline_" + name]
+                if value is None or baseline is None:  # Without background traffic there is no bg_delay.
+                    continue
+                allowed = margin.margin * abs(baseline) if margin.relative else margin.margin
+                failed += int(value > baseline + allowed)
+            return (
+                float(failed),
+                self._safe_eval_metric(summary["mean_cost"]),
+                self._safe_eval_metric(summary["p90"]),
+            )
         completion = summary.get("completion_rate_mean", 0.0)
         avg = summary.get("avg_travel_time_mean", float("inf"))
         p90 = summary.get("p90_travel_time_mean", float("inf"))
@@ -2364,6 +2507,8 @@ class RLTrainingPipeline:
                 self._frozen_eval_model_path,
                 net_xml_file=os.path.join(self.sumocfg_dir, self.net_file),
                 deterministic=self.eval_deterministic,
+                detour_throttle=self.detour_throttle,
+                route_reservations=self.route_reservations,
             )
             stats = run_eval_controller(policy, rl_vehicles)
             runtime_metrics = stats.get("controller_runtime_metrics") or {}
@@ -2378,7 +2523,6 @@ class RLTrainingPipeline:
             # its fleet-level effect are visible. See phase0/layer-A findings.
             stoch_avg, stoch_p90, stoch_compl, stoch_nonzero = [], [], [], []
             for sample_idx in range(self.eval_stochastic_samples):
-                np.random.seed(int(eval_seed) * 1000 + sample_idx)
                 sample_vehicles = copy.deepcopy(vehicles)
                 sample_policy = MAPPOPolicy(
                     sample_vehicles,
@@ -2387,6 +2531,8 @@ class RLTrainingPipeline:
                     net_xml_file=os.path.join(self.sumocfg_dir, self.net_file),
                     deterministic=False,
                     detour_throttle=False,
+                    route_reservations=self.route_reservations,
+                    rng=np.random.default_rng(int(eval_seed) * 1000 + sample_idx),
                 )
                 sample_stats = run_eval_controller(sample_policy, sample_vehicles)
                 sample_runtime = sample_stats.get("controller_runtime_metrics") or {}
@@ -2554,6 +2700,10 @@ class RLTrainingPipeline:
 
     def run(self):
         """Run RL training with shared junction-aware feasibility + pending-decision finalization."""
+        if self.route_executor == "matched":
+            from core.clean_training import CleanTrainingLoop
+            CleanTrainingLoop(self).run()
+            return
         sumo_binary = checkBinary('sumo')
         rolling_teleport_events = deque(maxlen=self.rolling_window)
         rolling_teleported_controlled = deque(maxlen=self.rolling_window)
@@ -2662,6 +2812,11 @@ class RLTrainingPipeline:
             vehicle_route_trace: dict = {}            # vehicle_id -> route-epoch MAPPO trace
             vehicle_actor_owned_route: dict = {}      # vehicle_id -> actor-committed route tuple for current epoch
             self._reset_episode_density_state()
+            # Vehicle IDs repeat in every episode, and the buffer may span several.
+            self._episode_index = episode
+            self._vehicle_last_buffer_pos.clear()
+            if self.live_eta_estimator is not None:
+                self.live_eta_estimator.reset()
             recent_edge_history = defaultdict(lambda: deque(maxlen=self.loop_window))
             prev_edge_by_vehicle = {}
             decision_metrics = defaultdict(float)
@@ -3090,13 +3245,17 @@ class RLTrainingPipeline:
                         every=self.density_refresh_every,
                         edge_results=edge_subscription_results,
                     )
+                    if self.live_eta_estimator is not None:
+                        self.live_eta_estimator.update(step, traci)
                     # Layer B: fade last step's route bookings before this step decides.
                     self._reservation_field.decay()
                     vehicle_ids = list(vehicle_get_ids())
                     controlled_live_ids = [vid for vid in vehicle_ids if vid in vehicles]
                     for _uid in vehicle_ids:
-                        if _uid not in vehicles:
-                            uncontrolled_total_wait_steps += traci.vehicle.getWaitingTime(_uid)
+                        # One per vehicle and step spent waiting. Adding up getWaitingTime
+                        # itself would count a wait of n steps about n^2 / 2 times.
+                        if _uid not in vehicles and traci.vehicle.getWaitingTime(_uid) > 0.0:
+                            uncontrolled_total_wait_steps += 1.0
                     self._ensure_vehicle_subscriptions(controlled_live_ids)
                     vehicle_subscription_results = traci.vehicle.getAllSubscriptionResults() or {}
                     self._step_vehicle_results = vehicle_subscription_results
@@ -3166,7 +3325,12 @@ class RLTrainingPipeline:
                         vehicles=vehicles,
                         pending_decisions=pending_decisions,
                         coordination_state=step_coordination_state,
-                        open_decision_count=0,
+                        open_decision_count=sum(
+                            vehicle_edges_since_reroute.get(vid, 0)
+                            + int(last_seen_edge_by_vehicle.get(vid) != snapshot.edge_id)
+                            >= self.reroute_epoch_edges
+                            for vid, snapshot in step_snapshots.items()
+                        ),  # Route decisions that are due in this step.
                     )
 
                     for vehicle_id in controlled_live_ids:
@@ -3272,6 +3436,7 @@ class RLTrainingPipeline:
                                 edge_out_degree=self._edge_out_degree_map(history_before_edge + [current_edge]),
                                 edge_distance_lookup=edge_distance_lookup,
                                 progress_slack=self.decision_engine.loop_distance_slack,
+                                detect_revisits=not self.legacy_replay,
                             )
                             if loop_signals["aba_bounce"]:
                                 decision_metrics["aba_bounce_events"] += 1
@@ -3821,6 +3986,13 @@ class RLTrainingPipeline:
                                     if previous_actor_route is not None else None
                                 ),
                                 allowed_first_edges=allowed_first_edges,
+                                lane_index=context.lane_index,
+                                distance_to_end_m=context.dist_to_end,
+                                reserved_count_fn=(
+                                    self._reservation_field.reserved_count
+                                    if self._reservation_field.enabled else None
+                                ),
+                                time_to_cap=time_to_cap(step, MAX_SIMULATION_STEPS),
                             )
                             decision_metrics["route_candidate_count"] += len(candidates)
                             feasible_candidates = filter_candidates_by_first_edges(
@@ -3879,6 +4051,7 @@ class RLTrainingPipeline:
                                     valid_route_indices,
                                     step_transition_central_observation,
                                     deterministic=False,
+                                    candidate_etas_s=[c.metrics.eta_live_s for c in feasible_candidates],
                                 )
                                 chosen_filtered_idx = int(route_selection.action)
                                 chosen_route = feasible_candidates[chosen_filtered_idx].route_edges
@@ -3983,11 +4156,14 @@ class RLTrainingPipeline:
                                 context=context,
                                 coordination_state=step_coordination_state,
                             )
-                            forced_selection = self.trainer.select_action(
-                                state,
-                                [decision_mode.action],
-                                step_transition_central_observation,
-                                deterministic=True,
+                            # A direction, not a route index: only the critic can judge it.
+                            forced_selection = ActionSelection(
+                                action=int(decision_mode.action),
+                                log_prob=0.0,
+                                value=self.trainer.evaluate_critic(state, step_transition_central_observation),
+                                entropy=0.0,
+                                action_mask=np.zeros(self.action_size, dtype=np.float32),
+                                masked_logits=np.zeros(self.action_size, dtype=np.float32),
                             )
                             decision_metrics["critic_only_queued"] += 1
                             effective_action = process_selected_action(
@@ -4146,11 +4322,12 @@ class RLTrainingPipeline:
                         if vid not in live_after_step and vid in vehicles
                     }
 
-                    if teleported_ids:
-                        episode_teleport_events += len(teleported_ids)
-                        decision_metrics["teleports"] += len(teleported_ids)
-                        teleported_controlled_ids.update(tid for tid in teleported_ids if tid in vehicles)
-                        for tid in teleported_ids:
+                    teleport_start_ids = self.get_teleport_start_ids()
+                    if teleport_start_ids:
+                        episode_teleport_events += len(teleport_start_ids)
+                        decision_metrics["teleports"] += len(teleport_start_ids)
+                        teleported_controlled_ids.update(tid for tid in teleport_start_ids if tid in vehicles)
+                        for tid in teleport_start_ids:
                             if tid not in vehicles:
                                 continue
                             edge_id = last_seen_edge_by_vehicle.get(tid)
@@ -4596,7 +4773,8 @@ class RLTrainingPipeline:
                 roll_mismatch = sum(rolling_mismatch) / len(rolling_mismatch)
 
                 self.trainer.set_entropy_progress(episode / max(self.episodes - 1, 1))
-                updated_transition_count = self.trainer.update()
+                self.episodes_since_update += 1
+                updated_transition_count = self.maybe_update_policy(final=episode == self.episodes - 1)
                 pending_observe_abort_total = (
                     float(decision_metrics["pending_release_observe_abort_no_progress"])
                     + float(decision_metrics["pending_release_observe_abort_low_speed"])

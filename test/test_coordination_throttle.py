@@ -50,11 +50,11 @@ def test_detour_with_slack_is_kept():
     assert detour_should_fallback(1, cands, network_density_p95=0.9, config=cfg) is False
 
 
-def test_saturated_alt_vetoed_when_network_saturated():
+def test_network_saturation_alone_does_not_veto_a_relieving_detour():
     cfg = DetourThrottleConfig()
-    # Alt near capacity AND network saturated -> revert even though relief looks positive.
+    # The network-wide trigger was retired: relieving detours help most under saturation.
     cands = [_features(), _features(max_density=0.8, mean_relief=0.5, first_relief=0.5)]
-    assert detour_should_fallback(1, cands, network_density_p95=0.4, config=cfg) is True
+    assert detour_should_fallback(1, cands, network_density_p95=0.4, config=cfg) is False
 
 
 def test_saturated_alt_vetoed_on_illusory_relief():

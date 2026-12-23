@@ -1,5 +1,6 @@
+import math
 from collections import Counter, deque
-from typing import Deque, Dict, Iterable, Optional
+from typing import Deque, Dict, Iterable, Optional, Tuple
 
 
 def is_aba_bounce(history: Iterable[str]) -> bool:
@@ -53,29 +54,70 @@ def has_long_horizon_revisit(
     return False
 
 
+def has_revisit_without_progress_history(
+    history: Iterable[Tuple[str, float, float]],
+    progress_slack: float = 20.0,
+    best_distance_seen: Optional[float] = None,
+) -> bool:
+    """
+    True if the last edge was visited before and the vehicle is still not closer.
+
+    ``history`` holds ``(edge, step, remaining_distance)``, oldest first. Remaining
+    distance is measured at that moment, so it may include the position on the edge.
+    Progress means beating the best distance seen before by at least
+    ``progress_slack`` metres. ``best_distance_seen`` adds a best value from before
+    the start of ``history``, for callers that only keep a short window.
+
+    Repeated entries for one continuous stay on an edge are a single visit.
+    """
+    visits = list(history)
+    if not visits:
+        return False
+    current, _, current_dist = visits[-1]
+    # Skip the current stay: only leaving the edge and coming back is a revisit.
+    last_other = len(visits) - 1
+    while last_other >= 0 and visits[last_other][0] == current:
+        last_other -= 1
+    if not any(edge == current for edge, _, _ in visits[:last_other + 1]):
+        return False
+    if not math.isfinite(current_dist):
+        return False
+    earlier = [distance for _, _, distance in visits[:last_other + 1] if math.isfinite(distance)]
+    if best_distance_seen is not None and math.isfinite(best_distance_seen):
+        earlier.append(best_distance_seen)
+    if not earlier:
+        return False
+    return current_dist > min(earlier) - float(progress_slack)
+
+
 def has_revisit_without_progress(
-    history: Iterable[str],
+    history: Iterable[object],
     edge_distance_lookup: Optional[Dict[str, float]] = None,
     progress_slack: float = 20.0,
+    best_distance_seen: Optional[float] = None,
 ) -> bool:
-    if not edge_distance_lookup:
-        return False
+    """
+    True if the last edge is a revisit that brought no progress to the destination.
+
+    ``history`` holds edge IDs, looked up in ``edge_distance_lookup``, or
+    ``(edge, step, remaining_distance)`` tuples (see the function above).
+
+    With edge IDs, the distance of an edge is a constant. Coming back to an edge
+    therefore always means standing where the vehicle stood before, so every
+    revisit with a known distance fires, and an edge seen for the first time never
+    does. The old code subtracted the edge's distance from itself, always got 0 and
+    never fired. Use tuples to tell a revisit with progress from one without.
+    """
     seq = list(history)
-    if len(seq) < 3:
+    if seq and isinstance(seq[-1], tuple):
+        return has_revisit_without_progress_history(seq, progress_slack, best_distance_seen)
+    if not edge_distance_lookup or len(seq) < 3:
         return False
-    current = seq[-1]
-    current_dist = edge_distance_lookup.get(current, float("inf"))
-    if current_dist == float("inf"):
-        return False
-    prior_distances = [
-        edge_distance_lookup.get(edge, float("inf"))
-        for edge in seq[:-1]
-        if edge == current
-    ]
-    if not prior_distances:
-        return False
-    best_seen = min(prior_distances)
-    return (current_dist - best_seen) >= float(progress_slack)
+    return has_revisit_without_progress_history(
+        [(edge, index, edge_distance_lookup.get(edge, float("inf"))) for index, edge in enumerate(seq)],
+        progress_slack,
+        best_distance_seen,
+    )
 
 
 def transition_signal(
@@ -84,7 +126,13 @@ def transition_signal(
     edge_out_degree: Dict[str, int],
     edge_distance_lookup: Optional[Dict[str, float]] = None,
     progress_slack: float = 20.0,
+    detect_revisits: bool = True,
 ) -> Dict[str, bool]:
+    """Loop signals of moving to ``current_edge``.
+
+    ``detect_revisits=False`` replays the behavior before revisit detection worked:
+    ``revisit_without_progress`` never fired.
+    """
     probe = deque(history, maxlen=history.maxlen)
     probe.append(current_edge)
     current_out_degree = int(edge_out_degree.get(current_edge, 0))
@@ -94,7 +142,7 @@ def transition_signal(
         "dead_end_reentry": dead_end_reentry_count(probe, edge_out_degree) > 0,
         "forced_corridor": current_out_degree == 1,
         "long_horizon_loop": has_long_horizon_revisit(probe),
-        "revisit_without_progress": has_revisit_without_progress(
+        "revisit_without_progress": detect_revisits and has_revisit_without_progress(
             probe,
             edge_distance_lookup=edge_distance_lookup,
             progress_slack=progress_slack,

@@ -1,26 +1,17 @@
 """Entry point for training the MAPPO routing policy."""
 import argparse
-import sys
 
-# --- Use libsumo as a drop-in TraCI backend for training only ----------------
-# libsumo runs SUMO in-process and skips the per-call TraCI socket round-trips
-# that dominate the step loop. It is API- and value-compatible with traci (same
-# functions, same constants, same returned values), so this changes no logic or
-# metrics -- only the transport. We register it in sys.modules *before* importing
-# the pipeline/controller so their top-level `import traci` and
-# `from traci import constants` transparently resolve to libsumo in THIS process
-# only. main.py is a separate process that never runs this file, so its GUI traci
-# is untouched. If libsumo is unavailable we silently fall back to real traci.
-try:
-    import libsumo as _libsumo
-    sys.modules["traci"] = _libsumo
-    sys.modules["traci.constants"] = _libsumo.constants
-except ImportError:
-    pass
-# -----------------------------------------------------------------------------
+# Nothing here may import TraCI, directly or through the pipeline: main() first picks
+# the backend. libsumo runs SUMO in-process and returns the same values as TraCI without
+# the socket round-trips. It is registered as "traci" for this process only.
+from core.provenance import resolve_traci_backend, seed_all_rngs
 
-from core.mappo import MAPPOConfig
-from core.rl_training_pipeline import RLTrainingPipeline
+LEGACY_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc.pt"
+CLEAN_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc_clean.pt"
+L0_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc_legacy_matched.pt"
+# Median seconds between route decisions at the legacy cadence: 94, 82 and 88 in the first
+# three clean episodes of an untrained policy. Measure it again on trained P1 policies.
+F3_GAE_TIME_SCALE_S = 88.0
 
 
 def parse_eval_seeds(raw_value):
@@ -43,12 +34,13 @@ def build_parser():
 
     parser.add_argument(
         "--model-output",
-        default="./configurations/model/mappo_policy_nyc.pt",
-        help="Path to save the trained model.",
+        default=None,
+        help="Path to save the trained model. Default: {} (legacy), {} (clean) or {} (L0).".format(
+            LEGACY_MODEL_OUTPUT, CLEAN_MODEL_OUTPUT, L0_MODEL_OUTPUT),
     )
     parser.add_argument(
         "--best-model-output",
-        default="./configurations/model/mappo_policy_nyc.best.pt",
+        default=None,
         help="Optional path for the best held-out frozen-eval checkpoint. Defaults to <model-output>.best.pt.",
     )
     parser.add_argument(
@@ -107,8 +99,10 @@ def build_parser():
     )
     parser.add_argument(
         "--eval-seeds",
-        default="6000,6001,6002,6003,6004,6005,6006,6007,6008,6009,6010",
-        help="Comma-separated held-out seeds for frozen inference evaluation.",
+        default=None,
+        help="Comma-separated held-out seeds for frozen inference evaluation. Default: 6000-6010 with the "
+             "junction executor; with the matched one the first 40 seeds of VAL-select outside stratum X, "
+             "so an evaluation takes several times longer. VAL-select is 31000-31999.",
     )
     parser.add_argument(
         "--eval-spawn-interval",
@@ -161,8 +155,8 @@ def build_parser():
     )
     parser.add_argument("--actor-lr", type=float, default=3.0e-4, help="MAPPO actor learning rate.")
     parser.add_argument("--critic-lr", type=float, default=1.0e-3, help="MAPPO critic learning rate.")
-    parser.add_argument("--gamma", type=float, default=0.995,
-                        help="Discount factor for simulation-step returns. Higher default preserves delayed selfless-routing effects.")
+    parser.add_argument("--gamma", type=float, default=None,
+                        help="Discount factor per simulated second. Default: 0.995 (legacy) or 1.0 (clean).")
     parser.add_argument("--gae-lambda", type=float, default=0.95, help="GAE lambda for advantage estimation.")
     parser.add_argument("--clip-epsilon", type=float, default=0.05, help="PPO clipping coefficient.")
     parser.add_argument("--entropy-coef", type=float, default=0.15,
@@ -207,22 +201,129 @@ def build_parser():
              "candidate generator scores against effective (live + reserved) density, "
              "damping the simultaneous detour pile-on. See docs/coordination_throttle.md.",
     )
-    parser.set_defaults(fast_mode=True, normalize_value_targets=True)
+    parser.add_argument(
+        "--disable-detour-throttle",
+        action="store_true",
+        help="Turn off Layer A, the detour veto, in frozen evaluation and in the saved protocol. "
+             "It is on by default in legacy mode and off in clean mode.",
+    )
+    parser.add_argument("--backend", choices=["libsumo", "traci"], default="libsumo",
+                        help="SUMO backend. It is an error if it is not installed.")
+    parser.add_argument("--allow-backend-fallback", action="store_true",
+                        help="Use traci, with a warning, if libsumo is not installed.")
+    parser.add_argument(
+        "--reward-mode",
+        choices=["legacy", "clean"],
+        default="legacy",
+        help="legacy=shaped reward. clean=travel time only, scored by the trip ledger (a teleported "
+             "trip costs as much as one stuck until the end), on the matched executor. The team, "
+             "balance and tail options only apply to legacy.",
+    )
+    parser.add_argument(
+        "--route-executor",
+        choices=["junction", "matched"],
+        default=None,
+        help="junction=historical stack, only for the legacy reward. matched=full routes, G2 candidates and "
+             "the trip ledger. Default: matched for clean, junction for legacy. "
+             "--reward-mode legacy --route-executor matched is arm L0.",
+    )
+    parser.add_argument("--no-strict-protocol", dest="strict_protocol", action="store_false",
+                        help="Matched executor: allow other demand patterns and frozen evaluation outside "
+                             "VAL-select. TEST seeds stay forbidden. Not for reported results.")
+    parser.add_argument("--schema-version", choices=["v1", "v2"], default="v1",
+                        help="Candidate features. v2 adds live ETA, jam, queue, lane and signal values.")
+    parser.add_argument("--generator-mode", choices=["G1", "G2"], default=None,
+                        help="Candidate generator. G2 filters for feasibility first and flags the baseline. "
+                             "Default: G2 with the matched executor, else G1.")
+    parser.add_argument("--enable-live-eta", action="store_true",
+                        help="F1: estimate travel times from current traffic. Use with --schema-version v2.")
+    parser.add_argument("--include-signal-delay", action="store_true",
+                        help="With --enable-live-eta: add the expected red-light wait (Webster). Off by default: "
+                             "it made routing by live ETA worse on three DEV-cal seeds.")
+    parser.add_argument("--no-live-route-pin", dest="pin_live_shortest", action="store_false",
+                        help="With --enable-live-eta: offer the same G2 routes as without it, so the fastest live "
+                             "route may be missing. For ablations of the ETA as a score.")
+    parser.add_argument("--first-meaningful-branch", action="store_true",
+                        help="F2 (matched executor only): first decision at the first edge with a real choice of turn.")
+    parser.add_argument("--enable-f3-cadence", action="store_true",
+                        help="F3 (matched executor only, needs --enable-live-eta): 20 s dwell, 15 s switching gain, "
+                             "replanning after 60 s of waiting, lane support and a GAE trace in time.")
+    parser.add_argument("--gae-time-scale", type=float, default=None,
+                        help="Apply --gae-lambda once per this many seconds instead of once per decision. "
+                             "Default: {:g} with --enable-f3-cadence, else off. 0 turns it off.".format(
+                                 F3_GAE_TIME_SCALE_S))
+    parser.add_argument("--residual-prior-beta", type=float, default=0.0,
+                        help="F4: weight in 1/s of a bounded prior for the fastest candidate. 0 disables.")
+    parser.add_argument("--residual-prior-kl-coef", type=float, default=0.0,
+                        help="F4: weight of KL(policy || prior), which then replaces the entropy bonus. "
+                             "Needed with --residual-prior-beta.")
+    parser.add_argument("--allow-unregularized-prior", action="store_true",
+                        help="F4: allow a prior without its KL term.")
+    parser.add_argument("--stall-penalty-extra-rate", type=float, default=0.0,
+                        help="Clean only: extra cost per second after 60 s of waiting, relative to the "
+                             "normal cost. 0.5 is the planned value if the teleport guardrail fails.")
+    parser.add_argument("--popart", dest="popart", action="store_true",
+                        help="Keep critic predictions unchanged when value statistics move. Default with the matched executor.")
+    parser.add_argument("--no-popart", dest="popart", action="store_false", help="Turn PopArt off.")
+    parser.add_argument("--max-kl-rollback", type=float, default=0.03,
+                        help="Undo an actor epoch that ends above this KL divergence. 0 disables.")
+    parser.add_argument("--min-policy-decisions", type=int, default=None,
+                        help="Update once this many decisions with a real choice are buffered. Default: 800 "
+                             "with the matched executor; else --min-transitions-per-update applies instead.")
+    parser.add_argument("--max-episodes-per-update", type=int, default=4,
+                        help="With --min-policy-decisions: after this many episodes, update with at least 32 such "
+                             "decisions or drop the data.")
+    parser.add_argument("--seed", type=int, default=None,
+                        help="Seed of all random streams. With the matched executor it also sets the order of the "
+                             "TRAIN scenarios; the junction executor always uses the episode number.")
+    parser.add_argument("--torch-seed", type=int, default=None,
+                        help="Separate seed for network weights and action sampling.")
+    parser.set_defaults(fast_mode=True, normalize_value_targets=True, popart=None,
+                        strict_protocol=True, pin_live_shortest=True)
     return parser
 
 
-def main():
+def main(argv=None):
     """
     Run the RL training pipeline.
 
     Better run main.py without arguments to avoid conflicts with files declared in main.py
     """
     parser = build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    clean = args.reward_mode == "clean"
+    executor = args.route_executor or ("matched" if clean else "junction")
+    matched = executor == "matched"
+    if clean and not matched:
+        parser.error("--reward-mode clean needs --route-executor matched")
+    if args.stall_penalty_extra_rate and not clean:
+        parser.error("--stall-penalty-extra-rate needs --reward-mode clean")
+    if (args.first_meaningful_branch or args.enable_f3_cadence) and not matched:
+        parser.error("--first-meaningful-branch and --enable-f3-cadence need --route-executor matched")
+    if args.popart and not args.normalize_value_targets:
+        parser.error("--popart needs value normalization")
+    if args.residual_prior_beta > 0 and args.residual_prior_kl_coef <= 0 and not args.allow_unregularized_prior:
+        parser.error("--residual-prior-beta needs --residual-prior-kl-coef or --allow-unregularized-prior")
+    if args.enable_f3_cadence and not args.enable_live_eta:
+        parser.error("--enable-f3-cadence needs --enable-live-eta")
+    if args.enable_live_eta and args.schema_version == "v1":
+        print("Note: schema v1 has no live ETA feature; only rules and the F4 prior will use it.")
+    model_output = args.model_output or (
+        CLEAN_MODEL_OUTPUT if clean else L0_MODEL_OUTPUT if matched else LEGACY_MODEL_OUTPUT)
+    gae_time_scale = args.gae_time_scale
+    if gae_time_scale is None and args.enable_f3_cadence:
+        gae_time_scale = F3_GAE_TIME_SCALE_S
+
+    resolve_traci_backend(args.backend, allow_fallback=args.allow_backend_fallback, install=True)
+    if args.seed is not None or args.torch_seed is not None:
+        seed_all_rngs(args.seed or 0, args.torch_seed)
+    from core.mappo import MAPPOConfig
+    from core.rl_training_pipeline import RLTrainingPipeline
+
     mappo_config = MAPPOConfig(
         actor_learning_rate=args.actor_lr,
         critic_learning_rate=args.critic_lr,
-        gamma=args.gamma,
+        gamma=args.gamma if args.gamma is not None else (1.0 if clean else 0.995),
         gae_lambda=args.gae_lambda,
         clip_epsilon=args.clip_epsilon,
         entropy_coef=args.entropy_coef,
@@ -233,10 +334,16 @@ def main():
         min_transitions_per_update=args.min_transitions_per_update,
         target_kl=args.target_kl if args.target_kl > 0 else None,
         normalize_value_targets=args.normalize_value_targets,
+        max_kl_rollback=args.max_kl_rollback if args.max_kl_rollback > 0 else None,
+        popart=(matched and args.normalize_value_targets) if args.popart is None else args.popart,
+        gae_time_scale=gae_time_scale or None,
+        residual_prior_beta=args.residual_prior_beta,
+        residual_prior_kl_coef=args.residual_prior_kl_coef,
+        allow_unregularized_prior=args.allow_unregularized_prior,
     )
     pipeline = RLTrainingPipeline(
         sumocfg_path=args.sumocfg,
-        model_output_path=args.model_output,
+        model_output_path=model_output,
         best_model_output_path=args.best_model_output,
         episodes=args.episodes,
         spawn_interval=args.spawn_interval,
@@ -252,14 +359,28 @@ def main():
         team_reward_scale=args.team_reward_scale,
         team_reward_mode=args.team_reward_mode,
         eval_deterministic=(args.eval_policy == "greedy"),
-        route_reservations=not args.disable_route_reservations,
+        route_reservations=False if args.disable_route_reservations else None,
+        detour_throttle=False if args.disable_detour_throttle else None,
+        reward_mode=args.reward_mode,
+        route_executor=executor,
+        strict_protocol=args.strict_protocol,
+        schema_version=args.schema_version,
+        generator_mode=args.generator_mode,
+        live_eta=args.enable_live_eta,
+        include_signal_delay=args.include_signal_delay,
+        pin_live_shortest=args.pin_live_shortest,
+        first_meaningful_branch=args.first_meaningful_branch,
+        f3_cadence=args.enable_f3_cadence,
+        min_policy_decisions=args.min_policy_decisions,
+        max_episodes_per_update=args.max_episodes_per_update,
+        stall_penalty_extra_rate=args.stall_penalty_extra_rate,
+        run_seed=args.seed,
         eval_stochastic_samples=args.eval_stochastic_samples,
     )
     if args.disable_tail_delay_penalty:
-        pipeline.tail_delay_linear_penalty = 0.0
-        pipeline.tail_delay_quadratic_penalty = 0.0
+        pipeline.disable_tail_delay_penalty()
     if args.disable_route_balance:
-        pipeline.route_balance_reward_scale = 0.0
+        pipeline.disable_route_balance()
     pipeline.run()
 
 

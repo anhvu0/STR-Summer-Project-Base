@@ -13,7 +13,11 @@ import sys
 import xml.dom.minidom 
 from core import Util
 from core import network_map_data_structures
+from core.demand_manifest import build_demand_manifest
+from core.provenance import run_artifact_paths, sha256_file
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RANDOM_TRIPS_SCRIPT = os.path.join(REPO_ROOT, "randomTrips.py")
 
 # CHECK VERSION INFORMATION AND SET UP VERSION REFERENCE VARIABLES:
 CURRENT_PY_VERSION = None
@@ -148,7 +152,8 @@ class target_vehicles_generator:
         return int(deadline_time)
 
 
-    def generate_target_vehicles(self, num_vehicles, target_xml_file, pattern=None):
+    def generate_target_vehicles(self, num_vehicles, target_xml_file, pattern=None,
+                                 exclude_same_edge=False, avoid_double_sampling=False):
         """
             param @num_vehicles <int>: the number of target-vehicles desired.
             param @target_xml_file <str>: name of the target xml file.
@@ -171,6 +176,9 @@ class target_vehicles_generator:
             @target_vehicles_generator.edge_list. The start point(s) are written into
             the output xml file, and the list of the generated vehicles' information
             (in tuples) is returned.
+
+            @exclude_same_edge and @avoid_double_sampling are passed on to the
+            range-based patterns (2 and 3).
         """
         
         vehicles_info = []
@@ -192,10 +200,14 @@ class target_vehicles_generator:
             elif type(pattern[0]) is list:
                 if type(pattern[1]) is sumolib.net.edge.Edge:
                     # -- CASE 2. --
-                    vehicles_info = self.generate_with_ranged_starts_one_dest(num_vehicles, pattern[0], pattern[1])
+                    vehicles_info = self.generate_with_ranged_starts_one_dest(
+                        num_vehicles, pattern[0], pattern[1],
+                        exclude_same_edge=exclude_same_edge, avoid_double_sampling=avoid_double_sampling)
                 elif type(pattern[1]) is list:
                     # -- CASE 3. --
-                    vehicles_info = self.generate_with_ranged_starts_ranged_dests(num_vehicles, pattern[0], pattern[1])
+                    vehicles_info = self.generate_with_ranged_starts_ranged_dests(
+                        num_vehicles, pattern[0], pattern[1],
+                        exclude_same_edge=exclude_same_edge, avoid_double_sampling=avoid_double_sampling)
                 else:
                     __error_message__ = "Invalid pattern for generating random vehicles: The 1st element of " + str(pattern) + " is not an instance of sumolib.net.edge.Edge or a list of such instances!"
             else:
@@ -258,7 +270,27 @@ class target_vehicles_generator:
         return vehicles_info
         
         
-    def generate_with_ranged_starts_one_dest(self, num_vehicles, start_point_lst, destination):
+    def __pairs_from_drawn_lists(self, num_vehicles, starts, destinations, exclude_same_edge):
+        """
+            Build vehicle information from already drawn (start, destination) pairs,
+            keeping their order. Raises ValueError if a pair is unusable, because
+            replacing it here would sample a second time.
+        """
+        if len(starts) != num_vehicles or len(destinations) != num_vehicles:
+            raise ValueError("avoid_double_sampling needs exactly one drawn pair per vehicle.")
+        first_ID = target_vehicles_generator.target_vehicles_output_dict[self.__current_target_xml_file__]
+        vehicles_info = []
+        for i, (start, destination) in enumerate(zip(starts, destinations)):
+            if exclude_same_edge and start.getID() == destination.getID():
+                raise ValueError("Drawn pair starts and ends on edge " + start.getID())
+            if not validate_path(self.net, start, destination):
+                raise ValueError("No path from " + start.getID() + " to " + destination.getID())
+            vehicles_info.append( (first_ID + i, (start, destination), True) )
+        return vehicles_info
+
+
+    def generate_with_ranged_starts_one_dest(self, num_vehicles, start_point_lst, destination,
+                                             exclude_same_edge=False, avoid_double_sampling=False):
         """
             param @num_vehicles <int>: the number of target-vehicles desired.
             param @start_point_lst <list>: a list of start-points, from which one for each
@@ -278,7 +310,18 @@ class target_vehicles_generator:
             assigned or updated before the function call, an error caused by the file name
             not being found may occur, or the user may be writing target-vehicle information
             to the wrong target-xml output file.
+
+            @avoid_double_sampling: use @start_point_lst as the final draw, one entry
+            per vehicle, instead of sampling from it again.
+            @exclude_same_edge: never start a vehicle on @destination.
         """
+        if avoid_double_sampling:
+            return self.__pairs_from_drawn_lists(
+                num_vehicles, start_point_lst, [destination] * num_vehicles, exclude_same_edge)
+        if exclude_same_edge:
+            start_point_lst = [s for s in start_point_lst if s.getID() != destination.getID()]
+            if not start_point_lst:
+                raise ValueError("No start-point differs from destination " + destination.getID())
         vehicles_info = []
         # Generate @num_vehicle start-points using a random choice function:
         assigned_start_point_lst = None
@@ -308,7 +351,8 @@ class target_vehicles_generator:
         return vehicles_info
 
 
-    def generate_with_ranged_starts_ranged_dests(self, num_vehicles, start_point_lst, destination_lst):
+    def generate_with_ranged_starts_ranged_dests(self, num_vehicles, start_point_lst, destination_lst,
+                                                 exclude_same_edge=False, avoid_double_sampling=False):
         """
             param @num_vehicles <int>: the number of target-vehicles desired.
             param @start_point_lst <list>: a list of start-points, from which one for each
@@ -330,7 +374,17 @@ class target_vehicles_generator:
             assigned or updated before the function call, an error caused by the file name
             not being found may occur, or the user may be writing target-vehicle information
             to the wrong target-xml output file.
+
+            @avoid_double_sampling: treat the two lists as already drawn pairs, one per
+            vehicle, instead of sampling each list again independently.
+            @exclude_same_edge: reject pairs with equal start and destination, in the
+            first draw and in every retry.
         """
+        if avoid_double_sampling:
+            return self.__pairs_from_drawn_lists(
+                num_vehicles, start_point_lst, destination_lst, exclude_same_edge)
+        if exclude_same_edge and len({e.getID() for e in list(start_point_lst) + list(destination_lst)}) < 2:
+            raise ValueError("Start-points and destinations are all the same edge.")
         vehicles_info = []
         # Generate @num_vehicle start-points and destinations using a random choice function:
         assigned_start_point_lst = None
@@ -347,6 +401,10 @@ class target_vehicles_generator:
         i = 0
         while i < num_vehicles:
             valid_pair = True
+            if exclude_same_edge and assigned_start_point_lst[i].getID() == assigned_destination_lst[i].getID():
+                assigned_start_point_lst[i] = random.choice(start_point_lst)
+                assigned_destination_lst[i] = random.choice(destination_lst)
+                continue
             if not validate_path(self.net, assigned_start_point_lst[i], assigned_destination_lst[i]):
                 valid_pair = False
                 
@@ -441,7 +499,9 @@ class target_vehicles_generator:
         
         target_vehicles_generator.target_vehicles_output_dict[target_xml_file] = 0
 
-    def generate_vehicles(self, num_target_vehicles, num_random_vehicles, pattern, target_xml_file, net_xml_file, spawn_interval = None, seed = None):
+    def generate_vehicles(self, num_target_vehicles, num_random_vehicles, pattern, target_xml_file, net_xml_file, spawn_interval = None, seed = None,
+                          run_dir=None, full_initial_route=False, exclude_same_edge=False,
+                          avoid_double_sampling=False, return_manifest=False, stratum_map=None):
         """
             param @num_target_vehicles <int>: The number of target vehicles.
             param @num_random_vehicles <int>: The number of uncontrolled vehicles.
@@ -459,16 +519,48 @@ class target_vehicles_generator:
             The result will be written into the target_xml_file.
             There is no guaratnee on the contents in target_xml_file if the generation fails, i.e., returns None
 
+            The remaining options default to the historical behavior, which reproduces
+            existing seeds exactly:
+            param @run_dir: Existing directory that receives the trip file, the route file and
+                duarouter's .rou.alt.xml, so parallel workers share nothing. A bare file name in
+                @target_xml_file is placed inside it; None selects routes.rou.xml; a path outside
+                it is an error. Without @run_dir, trips.trips.xml goes to the working directory.
+            param @full_initial_route: Write the whole shortest passenger route instead of only
+                the start edge.
+            param @exclude_same_edge: Never create a trip that starts on its destination edge.
+            param @avoid_double_sampling: Patterns 2 and 3 use the validated draw directly
+                instead of sampling from it a second time.
+            param @return_manifest: Return (vehicle_list, DemandManifest) instead of the list. With
+                @run_dir, the manifest is also saved there as demand_manifest.json.
+            param @stratum_map: Optional {destination edge id: stratum} stored in the manifest.
+
             Important: Make sure Vehicle doesn't spawn on in-going dead-end or doesn't finish at out-going dead-end because they can't U-turn
 
         """
+        trip_file = "trips.trips.xml"
+        if run_dir is not None:
+            run_dir = os.path.realpath(str(run_dir))
+            if not os.path.isdir(run_dir):
+                raise NotADirectoryError(run_dir)
+            trip_file = os.path.join(run_dir, "trips.trips.xml")
+            target_xml_file = str(target_xml_file or "routes.rou.xml")
+            if os.path.dirname(target_xml_file) == "":
+                target_xml_file = os.path.join(run_dir, target_xml_file)
+            target_xml_file = os.path.realpath(target_xml_file)
+            if os.path.commonpath([run_dir, target_xml_file]) != run_dir:
+                raise ValueError("Route file {} is outside run_dir {}".format(target_xml_file, run_dir))
+            if target_xml_file == trip_file:
+                raise ValueError("The route file cannot replace the trip file " + trip_file)
         #set the start time as 0 (by default) and the end time as 50
         #calculate the density of vehicles accordingly
         latest_release_time = 50.0 #a constant number for the latest release time of all vehicles
         if spawn_interval is not None:
             latest_release_time = float(spawn_interval) * float(num_target_vehicles)
-        density =  latest_release_time / float(num_random_vehicles)
-        density = int(density * 100)/100.0
+        # No background traffic: there is no period then, and randomTrips is not called.
+        density = None
+        if num_random_vehicles > 0:
+            density =  latest_release_time / float(num_random_vehicles)
+            density = max(int(density * 100)/100.0, 0.01)
         if seed is not None:
             random.seed(int(seed))
         #copy the file randomTrips.py to the current directory
@@ -495,18 +587,24 @@ class target_vehicles_generator:
             print("ERROR: No valid spawn/destination edge candidates after one-way/dead-end filtering.")
             return None
         import subprocess
-        cmd = [
-            sys.executable, "randomTrips.py",
-            "-n", net_xml_file,
-            "-e", str(latest_release_time),
-            "-p", str(density),
-            "-r", target_xml_file,
-        ]
-        if seed is not None:
-            cmd += ["-s", str(int(seed))]
-        if subprocess.run(cmd).returncode != 0:
-            print("ERROR: Failed to invoke randomTrips.py.")
-            return None
+        if density is None:
+            for path in (trip_file, target_xml_file):
+                with open(path, 'w') as f:
+                    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<routes>\n</routes>\n')
+        else:
+            cmd = [
+                sys.executable, RANDOM_TRIPS_SCRIPT,
+                "-n", net_xml_file,
+                "-o", trip_file,
+                "-e", str(latest_release_time),
+                "-p", str(density),
+                "-r", target_xml_file,
+            ]
+            if seed is not None:
+                cmd += ["-s", str(int(seed))]
+            if subprocess.run(cmd).returncode != 0:
+                print("ERROR: Failed to invoke randomTrips.py.")
+                return None
         #delete randomTrips.py
         # command_str = "rm ./randomTrips.py"
         # if os.system(command_str) != 0:
@@ -518,10 +616,12 @@ class target_vehicles_generator:
         if pattern == 1:
             param_start = random.choice(spawn_edges)
             param_dest = random.choice(dest_edges)
-            while not validate_path(self.net, param_start, param_dest):
+            while (exclude_same_edge and param_start == param_dest) or not validate_path(self.net, param_start, param_dest):
                 param_start = random.choice(spawn_edges)
                 param_dest = random.choice(dest_edges)
-            result_dict = self.generate_target_vehicles(num_target_vehicles, target_xml_file, (param_start, param_dest))
+            result_dict = self.generate_target_vehicles(
+                num_target_vehicles, target_xml_file, (param_start, param_dest),
+                exclude_same_edge=exclude_same_edge, avoid_double_sampling=avoid_double_sampling)
         elif pattern==2:
             # Build exactly num_target_vehicles valid starts for one shared destination.
             # Keep deterministic behavior under the provided seed by relying on random.choice.
@@ -531,6 +631,8 @@ class target_vehicles_generator:
             for _ in range(max_attempts):
                 candidate_dest = random.choice(dest_edges)
                 valid_starts = [s for s in spawn_edges if validate_path(self.net, s, candidate_dest)]
+                if exclude_same_edge:
+                    valid_starts = [s for s in valid_starts if s != candidate_dest]
                 if not valid_starts:
                     continue
                 param_dest = candidate_dest
@@ -539,7 +641,9 @@ class target_vehicles_generator:
             if param_dest is None or param_start is None:
                 print("ERROR: Failed to find a shared destination with valid starts.")
                 return None
-            result_dict = self.generate_target_vehicles(num_target_vehicles, target_xml_file, (param_start, param_dest))
+            result_dict = self.generate_target_vehicles(
+                num_target_vehicles, target_xml_file, (param_start, param_dest),
+                exclude_same_edge=exclude_same_edge, avoid_double_sampling=avoid_double_sampling)
         elif pattern == 3:
             param_start = []
             param_dest = []
@@ -555,11 +659,14 @@ class target_vehicles_generator:
                 param_start.append(param_start_temp)
                 param_dest.append(param_dest_temp)
                 x += 1
-            result_dict = self.generate_target_vehicles(num_target_vehicles, target_xml_file, (param_start, param_dest))
+            result_dict = self.generate_target_vehicles(
+                num_target_vehicles, target_xml_file, (param_start, param_dest),
+                exclude_same_edge=exclude_same_edge, avoid_double_sampling=avoid_double_sampling)
         else:
             print("ERROR: Unknown pattern type.")
             return None
         error_message = result_dict[self.__ERROR_MESSAGE__]
+        controlled_trips = []
         result_lst = result_dict[self.VEHICLES_INFO]
         if error_message != None:
             print(error_message)
@@ -567,7 +674,7 @@ class target_vehicles_generator:
         #put the vehicle information into a list of Vehicle objects
         vehicle_list = []
         release_time = 0
-        release_period = latest_release_time/float(num_target_vehicles)
+        release_period = latest_release_time/float(max(num_target_vehicles, 1))
         if spawn_interval is not None:
             release_period = float(spawn_interval)
 
@@ -577,7 +684,8 @@ class target_vehicles_generator:
         vs = root.getElementsByTagName("vehicle")
         index = 0
         print(len(vs))
-        id_now = int(vs.item(len(vs) - 1).getAttribute('id')) + 1
+        # Background trips may be missing: none requested, or none with a route.
+        id_now = int(vs.item(len(vs) - 1).getAttribute('id')) + 1 if len(vs) > 0 else 0
         # Estimate deadline from route difficulty rather than a fixed random range.
         for r in result_lst:
             #find the vehicle slot based on the depart time (departure time must be sorted in xml)
@@ -593,9 +701,13 @@ class target_vehicles_generator:
             temp_v.setAttribute('depart', str(release_time))
             temp_v.setAttribute('id', str(id_now))
             temp_r = doc.createElement('route')
-            temp_r.setAttribute('edges', r[1][0].getID()) #set the start edge as the route
+            route_edges = [r[1][0].getID()] #set the start edge as the route
+            if full_initial_route:
+                route_edges = self.__full_route(r[1][0], r[1][1])
+            temp_r.setAttribute('edges', " ".join(route_edges))
+            controlled_trips.append((str(id_now), r[1][0].getID(), r[1][1].getID(), release_time))
             temp_v.appendChild(temp_r)
-            if index == len(vs) - 1:
+            if index >= len(vs) - 1:
                 root.appendChild(temp_v)
             else:
                 root.insertBefore(temp_v, vs[index+1])
@@ -624,7 +736,26 @@ class target_vehicles_generator:
             f.write(doc.toprettyxml())
             f.flush()
             f.close
-        return vehicle_list
+        if not return_manifest:
+            return vehicle_list
+        manifest = build_demand_manifest(
+            trip_file, target_xml_file, controlled_trips,
+            scenario_seed=None if seed is None else int(seed),
+            stratum_map=stratum_map,
+            net_sha256=sha256_file(net_xml_file),
+        )
+        if run_dir is not None:
+            manifest.save(run_artifact_paths(run_dir)["manifest"])
+        return vehicle_list, manifest
+
+    def __full_route(self, start_edge, destination_edge):
+        """
+            Edge ids of the shortest passenger route, including both ends.
+        """
+        path = self.net.getShortestPath(start_edge, destination_edge, vClass="passenger")[0]
+        if path is None:
+            raise ValueError("No passenger route from " + start_edge.getID() + " to " + destination_edge.getID())
+        return [edge.getID() for edge in path]
 
 
     

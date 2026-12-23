@@ -7,16 +7,25 @@ from traci import constants as tc
 import sumolib
 import math
 from collections import deque
+from dataclasses import replace
 
 from xml.dom.minidom import parse
 import os
-from core.mappo import load_mappo_checkpoint, action_mask_from_valid_actions
+from core.mappo import (
+    MAPPOConfig, action_mask_from_valid_actions, load_mappo_checkpoint, residual_prior_logits,
+)
 from core.junction_decision_engine import JunctionDecisionEngine, VehicleSnapshot
 from core.shared_decision_policy import SharedDecisionPolicy
 from core.route_loop_safety import transition_signal
+from core.candidate_metrics import feature_dim, legacy_density_relief, legacy_values, time_to_cap
+from core.live_eta import LiveETAConfig, LiveETAEstimator
+from core.route_authority import rules_for
+from core.run_config import (
+    ETA_ESTIMATOR_VERSION, RUN_CONFIG_KEY, CheckpointCompatibilityError, EvalProtocolConfig, RunConfig,
+)
 from core.route_candidate_generator import (
-    ROUTE_FEATURE_DIM,
     RouteCandidateGenerator,
+    baseline_index,
     filter_candidates_by_first_edges,
     pack_route_candidate_features,
 )
@@ -34,16 +43,90 @@ def parse_sumocfg(sumocfg_path):
 net_path = parse_sumocfg("./configurations/myconfig.sumocfg")
 
 
+def resolve_run_config(run_config, checkpoint, edge_ids, allow_legacy_upgrade=False):
+    """The configuration a policy runs with, or None for a checkpoint without one.
+
+    ``run_config`` (RunConfig or its dictionary) wins over the checkpoint's, but its
+    model interface must match. Edges without a saved embedding get the one derived
+    from their ID.
+
+    A checkpoint without metadata was trained with other embeddings and time scales
+    than any modern config describes, and nothing can check that. Giving it one is an
+    error unless ``allow_legacy_upgrade`` is set.
+    """
+    saved = checkpoint.get(RUN_CONFIG_KEY)
+    if run_config is None and saved is None:
+        return None
+    if saved is None and not allow_legacy_upgrade:
+        raise CheckpointCompatibilityError(
+            "This checkpoint has no run_config metadata, so the given run_config cannot be verified and would "
+            "change what the network reads. Leave run_config out to use the settings of old checkpoints, or "
+            "pass allow_legacy_upgrade=True.")
+    config = saved if run_config is None else run_config
+    if not isinstance(config, RunConfig):
+        config = RunConfig.from_dict(config)
+    config = RunConfig(config.interface.with_edges(edge_ids), config.protocol)
+    if saved is not None:
+        config.validate_checkpoint_compatibility(checkpoint)
+    return config
+
+
 class MAPPOPolicy(RouteController):
+    """Deployment of a MAPPO checkpoint.
+
+    A checkpoint with ``run_config`` metadata, or an explicit ``run_config``, defines
+    everything the network reads. Without either, the values of the checkpoints from
+    before that metadata existed apply: schema v1, G1, time features normalized by
+    2000 steps, a loop window of 10 and embeddings in file order.
+
+    ``legacy_replay`` brings back the defects under which old results were made: lane
+    occupancy up to 1% read as a share, the first instead of the nearest serving lane,
+    no detection of revisits and, unless ``legacy_layer_a_veto`` says otherwise, the
+    Layer A veto on saturation. ``rng`` (Generator or RandomState) draws the actions of
+    a stochastic policy.
+
+    ``detour_throttle`` and ``route_reservations`` (Layers A and B) default to the
+    protocol of the run config, or to True without one.
+
+    ``trainer`` replaces ``model_file``: the policy then uses the live network of a
+    ``MAPPOTrainer`` and needs ``run_config`` or ``trainer.run_config``.
+    """
+
     def __init__(self, vehicles, connection_info, model_file, net_xml_file=net_path, deterministic=True,
-                 detour_throttle=True, route_reservations=True, force_index0=False,
-                 randomize_actor=False, randomize_seed=0):
+                 detour_throttle=None, route_reservations=None, force_index0=False,
+                 randomize_actor=False, randomize_seed=0, run_config=None, trainer=None, net=None,
+                 rng=None, legacy_replay=None, legacy_layer_a_veto=None, allow_legacy_upgrade=False):
         super().__init__(connection_info)
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if trainer is None:
+            self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+            self.actor, _, self.model_checkpoint = load_mappo_checkpoint(model_file, device=self.device)
+        else:
+            self.device, self.actor = trainer.device, trainer.actor
+            self.model_checkpoint = {"config": vars(trainer.config)}
+            run_config = trainer.run_config if run_config is None else run_config
+        self.run_config = resolve_run_config(run_config, self.model_checkpoint, connection_info.edge_list,
+                                             allow_legacy_upgrade or trainer is not None)
+        interface = self.run_config.interface if self.run_config is not None else None
+        protocol = self.run_config.protocol if self.run_config is not None else None
+        if detour_throttle is None:
+            detour_throttle = protocol.detour_throttle if protocol else True
+        if route_reservations is None:
+            route_reservations = protocol.route_reservations if protocol else True
+        self.horizon = protocol.horizon if protocol else EvalProtocolConfig().horizon
+        saved_replay = bool(interface and interface.legacy_replay)
+        if legacy_replay is not None and interface is not None and bool(legacy_replay) != saved_replay:
+            raise CheckpointCompatibilityError("legacy_replay: checkpoint={}, runtime={}".format(
+                saved_replay, bool(legacy_replay)))
+        self.legacy_replay = saved_replay if legacy_replay is None else bool(legacy_replay)
+        self.legacy_layer_a_veto = self.legacy_replay if legacy_layer_a_veto is None else bool(legacy_layer_a_veto)
+        self._rng = rng
+        self.density_refresh_every = protocol.density_refresh_every if protocol else 1
+        self.model_config = MAPPOConfig.from_checkpoint(self.model_checkpoint.get("config"))
         # Saturation-aware detour coordination (see core/coordination_throttle.py).
         # Layer A: deterministic spare-capacity veto on the policy's route choice.
         # Layer B: anticipatory reservation field feeding effective density to candidates.
-        self._throttle_config = DetourThrottleConfig(enabled=bool(detour_throttle))
+        self._throttle_config = DetourThrottleConfig(
+            enabled=bool(detour_throttle), legacy_saturation_veto=self.legacy_layer_a_veto)
         self._reservation_field = ReservationField(
             ReservationFieldConfig(enabled=bool(route_reservations))
         )
@@ -52,13 +135,12 @@ class MAPPOPolicy(RouteController):
         # the fleet across alternative routes instead of herding onto one "best" route.
         self.deterministic = bool(deterministic)
         # Attribution baselines (paper ablations, not deployment):
-        # force_index0 always selects candidate 0 (congestion-aware shortest route),
+        # force_index0 always selects the baseline candidate (is_baseline in G2, 0 in G1),
         #   isolating the engineered stack (candidate generator + reservations +
         #   replanning cadence) from the learned policy.
         # randomize_actor re-initializes the actor scorer to random weights,
         #   isolating training from architecture (an untrained route scorer).
         self._force_index0 = bool(force_index0)
-        self.actor, _, self.model_checkpoint = load_mappo_checkpoint(model_file, device=self.device)
         if randomize_actor:
             torch.manual_seed(int(randomize_seed))
             scorer = getattr(self.actor, "candidate_scorer", None) or getattr(self.actor, "network", None)
@@ -69,8 +151,21 @@ class MAPPOPolicy(RouteController):
                         torch.nn.init.zeros_(module.bias)
         self.model_state_size = int(self.actor.observation_size)
         self.vehicles = vehicles
-        self.net = sumolib.net.readNet(net_xml_file)
-        self.decision_engine = JunctionDecisionEngine(connection_info, self.net, self.direction_choices)
+        schema_version = interface.observation_schema_version if interface else "v1"
+        generator_mode = interface.generator_mode if interface else "G1"
+        live_eta = bool(interface and interface.live_eta)
+        # Signal programs are only read by schema v2 and the live ETA.
+        self.net = net if net is not None else sumolib.net.readNet(
+            net_xml_file, withPrograms=live_eta or schema_version != "v1")
+        if live_eta and interface.eta_estimator_version != ETA_ESTIMATOR_VERSION:
+            raise CheckpointCompatibilityError("Live ETA version: checkpoint={}, runtime={}".format(
+                interface.eta_estimator_version, ETA_ESTIMATOR_VERSION))
+        self.live_eta_estimator = LiveETAEstimator(
+            connection_info, self.net,
+            LiveETAConfig(include_signal_delay=interface.include_signal_delay)) if live_eta else None
+        self.insertion_time = {}  # vehicle ID -> first time it was seen on the network
+        self.decision_engine = JunctionDecisionEngine(
+            connection_info, self.net, self.direction_choices, legacy_replay=self.legacy_replay)
         self._visit_count = {}
         self._best_dist = {}
         self._recent_edges = {}
@@ -154,20 +249,21 @@ class MAPPOPolicy(RouteController):
         # Cache for shortest-path distances (edge_id, dest_id) -> cost
         # How many actions to plan ahead each time
         self.decision_horizon = 1
-        self.loop_window = 10
+        self.loop_window = interface.loop_window if interface else 10
         self.loop_repeat_threshold = 2
         self.score_slack = 30.0
-        self.edge_embedding_dim = 8
+        self.edge_embedding_dim = interface.edge_embedding_dim if interface else 8
         self.shared_policy = SharedDecisionPolicy(
             self.connection_info,
             self.decision_engine,
             self.direction_choices,
             edge_embedding_dim=self.edge_embedding_dim,
             density_scale_m=100.0,
+            max_simulation_steps=interface.max_simulation_steps if interface else 2000,
         )
         self.compact_state_size = self.shared_policy.compact_state_size
-        self.route_k = 4
-        self.route_feature_dim = ROUTE_FEATURE_DIM
+        self.route_k = interface.route_k if interface else 4
+        self.route_feature_dim = feature_dim(schema_version)
         self.route_obs_dim = self.route_k * self.route_feature_dim
         self.route_eta_delta_feature_scale_s = 120.0
         self.reroute_epoch_edges = 5
@@ -182,6 +278,10 @@ class MAPPOPolicy(RouteController):
             oversample=max(self.route_k * 2, 8),
             max_route_length_m=8000.0,
             lru_maxsize=2048,
+            generator_mode=generator_mode,
+            schema_version=schema_version,
+            live_eta_estimator=self.live_eta_estimator,
+            pin_live_shortest=interface.pin_live_shortest if interface else True,
         )
         self.use_coordination_state = True
         if self.model_state_size != self.compact_state_size + self.route_obs_dim:
@@ -241,6 +341,29 @@ class MAPPOPolicy(RouteController):
         self._step_lane_occupancy_cache = {}
         self._step_lane_halting_cache = {}
         self._init_edge_embeddings(seed=1337)
+        self._executor = None
+        if interface is not None and interface.route_executor == "matched":
+            from controller.MatchedControllers import MatchedMAPPOController
+            self._executor = MatchedMAPPOController(
+                self, self.live_eta_estimator, rules_for(interface.first_meaningful_branch, interface.f3_cadence))
+
+    @property
+    def requires_full_routes(self):
+        """True for checkpoints of the matched executor; StrSumo checks it."""
+        return self._executor is not None
+
+    def effective_run_config(self):
+        """The settings this policy really runs with, for provenance. None without metadata."""
+        if self.run_config is None:
+            return None
+        return RunConfig(self.run_config.interface, replace(
+            self.run_config.protocol, detour_throttle=self._throttle_config.enabled,
+            route_reservations=self._reservation_field.enabled))
+
+    def on_route_apply_result(self, vehicle_id, requested_route, accepted, actual_route=None):
+        """StrSumo reports whether SUMO took a route."""
+        if self._executor is not None:
+            self._executor.on_route_apply_result(vehicle_id, requested_route, accepted, actual_route)
 
     def _predict_action_logits(self, states):
         self.actor.eval()
@@ -254,6 +377,13 @@ class MAPPOPolicy(RouteController):
         return f"inf_dec_{self._decision_seq}"
 
     def _init_edge_embeddings(self, seed=1337):
+        if self.run_config is not None:
+            self._edge_embeddings = {
+                edge_id: np.asarray(vector, dtype=np.float32)
+                for edge_id, vector in self.run_config.interface.edge_embeddings.items()
+            }
+            return
+        # Older checkpoints: the vectors depend on the order of edges in the net file.
         rng = np.random.default_rng(seed)
         self._edge_embeddings = {}
         for edge_id in self.connection_info.edge_list:
@@ -308,9 +438,10 @@ class MAPPOPolicy(RouteController):
             occupancy = float(traci.lane.getLastStepOccupancy(lane_id))
         except Exception:
             occupancy = 0.0
-        if occupancy > 1.0:
-            occupancy /= 100.0
-        occupancy = float(np.clip(occupancy, 0.0, 1.0))
+        if self.legacy_replay:  # Old defect: values up to 1% were read as a share.
+            occupancy = float(np.clip(occupancy / 100.0 if occupancy > 1.0 else occupancy, 0.0, 1.0))
+        else:
+            occupancy = float(np.clip(occupancy / 100.0, 0.0, 1.0))  # TraCI reports percent.
         self._step_lane_occupancy_cache[lane_id] = occupancy
         return occupancy
 
@@ -408,7 +539,14 @@ class MAPPOPolicy(RouteController):
         """
         Clear per-vehicle inference state once SUMO reports a terminal outcome.
         """
+        if self._executor is not None:
+            self._executor.cleanup_vehicle_state(vehicle_id)  # Calls forget_vehicle.
+        else:
+            self.forget_vehicle(vehicle_id)
+
+    def forget_vehicle(self, vehicle_id):
         vid = str(vehicle_id)
+        self.insertion_time.pop(vid, None)
         self._pending_decisions.pop(vid, None)
         self._visit_count.pop(vid, None)
         self._best_dist.pop(vid, None)
@@ -469,6 +607,7 @@ class MAPPOPolicy(RouteController):
             edge_out_degree=self._edge_out_degree_map(list(recent_history) + [current_edge]),
             edge_distance_lookup=edge_distance_lookup,
             progress_slack=self.decision_engine.loop_distance_slack,
+            detect_revisits=not self.legacy_replay,
         )
         if loop_signals.get("aba_bounce"):
             self._metrics["aba_bounce_events"] += 1
@@ -520,6 +659,7 @@ class MAPPOPolicy(RouteController):
             edge_out_degree=self._edge_out_degree_map(list(recent_history) + [actual_edge]),
             edge_distance_lookup=edge_distance_lookup,
             progress_slack=self.decision_engine.loop_distance_slack,
+            detect_revisits=not self.legacy_replay,
         )
         committed_cyclic = bool(
             repeated_recent_edges > 1
@@ -639,12 +779,12 @@ class MAPPOPolicy(RouteController):
         valid_logits = np.sort(logits[valid])
         return float(valid_logits[-1] - valid_logits[-2])
 
-    def _record_route_actor_choice(self, feasible_candidates, chosen_idx, masked_logits):
+    def _record_route_actor_choice(self, feasible_candidates, chosen_idx, masked_logits, baseline_idx=0):
         valid_count = len(feasible_candidates)
         self._metrics[f"route_valid_candidates_{valid_count}"] += 1
         self._metrics["route_valid_candidate_sum"] += valid_count
         self._metrics[f"route_choice_idx_{chosen_idx}"] += 1
-        if int(chosen_idx) != 0:
+        if int(chosen_idx) != int(baseline_idx):
             self._metrics["route_choice_nonzero_count"] += 1
 
         self._metrics["route_logit_margin_sum"] += self._route_logit_margin(
@@ -653,22 +793,20 @@ class MAPPOPolicy(RouteController):
         )
         self._metrics["route_logit_margin_count"] += 1
 
-        features = np.asarray(feasible_candidates[int(chosen_idx)].features, dtype=np.float32)
-        if features.size >= ROUTE_FEATURE_DIM:
-            self._metrics["route_chosen_length_norm_sum"] += float(features[0])
-            self._metrics["route_chosen_eta_norm_sum"] += float(features[1])
-            self._metrics["route_chosen_density_sum"] += float(features[2])
-            self._metrics["route_chosen_first_density_sum"] += float(features[4])
-            if features.size > 10:
-                self._metrics["route_eta_delta_steps_sum"] += (
-                    float(features[7]) * float(self.route_eta_delta_feature_scale_s)
-                )
-                self._metrics["route_density_relief_sum"] += (
-                    0.65 * float(features[9]) + 0.35 * float(features[10])
-                )
+        values = legacy_values(feasible_candidates[int(chosen_idx)])
+        self._metrics["route_chosen_length_norm_sum"] += values["length_norm"]
+        self._metrics["route_chosen_eta_norm_sum"] += values["eta_norm"]
+        self._metrics["route_chosen_density_sum"] += values["mean_density"]
+        self._metrics["route_chosen_first_density_sum"] += values["first_edge_density"]
+        self._metrics["route_eta_delta_steps_sum"] += (
+            values["eta_delta"] * float(self.route_eta_delta_feature_scale_s)
+        )
+        self._metrics["route_density_relief_sum"] += legacy_density_relief(values)
 
     def get_runtime_metrics(self):
         metrics = dict(self._metrics)
+        if self._executor is not None:
+            metrics.update(self._executor.get_runtime_metrics())
         decisions = float(max(metrics.get("decisions", 0), 1))
         fallback_total = float(max(metrics.get("fallback_selected_total", 0), 1))
         committed_total = float(max(metrics.get("committed_cyclic_revisit_events", 0), 1))
@@ -965,6 +1103,8 @@ class MAPPOPolicy(RouteController):
         return context
 
     def should_control_vehicle(self, vehicle_id, vehicle, step):
+        if self._executor is not None:
+            return self._executor.should_control_vehicle(vehicle_id, vehicle, step)
         vid = str(vehicle_id)
         step = int(step)
         self._prepare_step_cache(step)
@@ -1041,10 +1181,14 @@ class MAPPOPolicy(RouteController):
 
 
     def make_decisions(self, vehicles, connection_info: ConnectionInfo):
+        if self._executor is not None:
+            return self._executor.make_decisions(vehicles, connection_info)
         local_targets = {}
         step = int(traci.simulation.getTime())
         self._prepare_step_cache(step)
-        self._refresh_density_stats(step)
+        self._refresh_density_stats(step, self.density_refresh_every)
+        if self.live_eta_estimator is not None:
+            self.live_eta_estimator.update(step, traci)
         # Layer B: fade last step's route bookings before this step's decisions accrue.
         self._reservation_field.decay()
         open_decision_batch = []
@@ -1344,6 +1488,12 @@ class MAPPOPolicy(RouteController):
                         if previous_actor_route is not None else None
                     ),
                     allowed_first_edges=allowed_first_edges,
+                    lane_index=context.lane_index,
+                    distance_to_end_m=context.dist_to_end,
+                    reserved_count_fn=(
+                        self._reservation_field.reserved_count if self._reservation_field.enabled else None
+                    ),
+                    time_to_cap=time_to_cap(step, self.horizon),
                 )
                 self._metrics["route_candidate_count"] += len(candidates)
                 feasible_candidates = filter_candidates_by_first_edges(
@@ -1363,27 +1513,32 @@ class MAPPOPolicy(RouteController):
                         context=context, coordination_state=step_coordination_state,
                     )
                     valid_route_indices = list(range(len(feasible_candidates)))
-                    chosen_filtered_idx, masked_logits = self._act_route(route_state, valid_route_indices)
-                    # Attribution baseline: pin to candidate 0 (congestion-aware
+                    baseline_idx = baseline_index(feasible_candidates, self.route_generator.generator_mode)
+                    chosen_filtered_idx, masked_logits = self._act_route(
+                        route_state, valid_route_indices,
+                        [candidate.metrics.eta_live_s for candidate in feasible_candidates])
+                    # Attribution baseline: pin to the baseline candidate (congestion-aware
                     # shortest route) to measure the engineered stack without the
                     # learned route preference.
                     if self._force_index0:
-                        chosen_filtered_idx = 0
+                        chosen_filtered_idx = baseline_idx
                     # Layer A: veto a detour onto a near-capacity alternative and fall
-                    # back to the shortest-path baseline (candidate 0), optimal at PoA~=1.
+                    # back to the shortest-path baseline, optimal at PoA~=1.
                     if detour_should_fallback(
                         chosen_filtered_idx,
-                        [candidate.features for candidate in feasible_candidates],
+                        feasible_candidates,
                         float(getattr(self, "_density_p95", 0.0)),
                         self._throttle_config,
+                        baseline_idx,
                     ):
                         self._metrics["detour_throttle_fallbacks"] += 1
-                        chosen_filtered_idx = 0
+                        chosen_filtered_idx = baseline_idx
                     chosen_route = feasible_candidates[chosen_filtered_idx].route_edges
                     self._record_route_actor_choice(
                         feasible_candidates,
                         chosen_filtered_idx,
                         masked_logits,
+                        baseline_idx,
                     )
                     self._metrics["route_decisions_total"] += 1
                     route_applied = False
@@ -1553,7 +1708,7 @@ class MAPPOPolicy(RouteController):
 
 
 
-    def _act_route(self, state, valid_route_indices):
+    def _act_route(self, state, valid_route_indices, candidate_etas_s=()):
         """Route selection using the actor (route_k outputs).
 
         Greedy (argmax) when self.deterministic, else sampled from the masked
@@ -1563,6 +1718,9 @@ class MAPPOPolicy(RouteController):
         available = list(valid_route_indices)
         if not available:
             return 0, logits
+        prior_logits = residual_prior_logits(candidate_etas_s, self.route_k, self.model_config)
+        if prior_logits is not None:
+            logits = logits + prior_logits
         action_mask = action_mask_from_valid_actions(self.route_k, available)
         masked = np.where(action_mask > 0.5, logits, -1.0e9)
         if self.deterministic:
@@ -1574,7 +1732,9 @@ class MAPPOPolicy(RouteController):
         if not np.isfinite(total) or total <= 0.0:
             return int(np.argmax(masked)), masked
         probs = probs / total
-        return int(np.random.choice(len(probs), p=probs)), masked
+        if self._rng is None:  # Reproducible through np.random.seed, as before.
+            self._rng = np.random.default_rng(np.random.randint(2 ** 31))
+        return int(self._rng.choice(len(probs), p=probs)), masked
 
     # this function gives the current state of the vehicle based on the state size
     def getState(self, vehicle_id, edge_now, destination_edge, context=None, coordination_state=None):
@@ -1646,7 +1806,8 @@ class MAPPOPolicy(RouteController):
             global_density_stats=(float(self._density_mean), float(self._density_std)),
             edge_lane_meters_fn=self._edge_lane_meters,
             step=current_step,
-            vehicle_start_time=(float(vehicle_obj.start_time) if vehicle_obj is not None else None),
+            vehicle_start_time=self.insertion_time.get(
+                str(vehicle_id), float(vehicle_obj.start_time) if vehicle_obj is not None else None),
             vehicle_wait_time_fn=self._vehicle_wait_time,
             lane_halting_density_fn=self._lane_halting_density,
             lane_occupancy_fn=self._lane_occupancy,

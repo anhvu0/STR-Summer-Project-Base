@@ -82,10 +82,15 @@ class JunctionDecisionEngine:
     Shared decision feasibility and route-fragment planner for training + inference.
     """
 
-    def __init__(self, connection_info, net, direction_choices):
+    legacy_replay = False
+
+    def __init__(self, connection_info, net, direction_choices, legacy_replay=False):
         self.connection_info = connection_info
         self.net = net
         self.direction_choices = direction_choices
+        # Replays two old defects: lane changes went to the first serving lane instead of
+        # the nearest, and revisits without progress were never detected.
+        self.legacy_replay = bool(legacy_replay)
         self._direction_to_index = {
             direction: idx for idx, direction in enumerate(self.direction_choices)
         }
@@ -583,6 +588,7 @@ class JunctionDecisionEngine:
             edge_out_degree=edge_out_degree,
             edge_distance_lookup=edge_distance_lookup,
             progress_slack=self.loop_distance_slack,
+            detect_revisits=not self.legacy_replay,
         )
         trap_like = (
             next_edge != destination
@@ -632,20 +638,26 @@ class JunctionDecisionEngine:
             return False, True
 
         lane_ids = self.connection_info.edge_lane_ids.get(context.edge_id, [])
-        target_lane = None
-        for target_lane_idx, lane_candidate in enumerate(lane_ids):
-            candidate_map = self.connection_info.lane_outgoing_edges_dict.get(lane_candidate, {})
-            if direction in candidate_map:
-                target_lane = target_lane_idx
-                break
-        if target_lane is None:
+        serving_lanes = [
+            index for index, lane_candidate in enumerate(lane_ids)
+            if direction in self.connection_info.lane_outgoing_edges_dict.get(lane_candidate, {})
+        ]
+        if not serving_lanes:
             return False, False
+        # Nearest lane first; the lower index wins a tie.
+        target_lane = serving_lanes[0] if self.legacy_replay else min(
+            serving_lanes, key=lambda index: (abs(index - int(context.lane_index)), index))
 
         try:
             traci.vehicle.changeLane(context.vehicle_id, target_lane, duration)
             return True, True
         except traci.TraCIException:
             return True, False
+
+    def has_divertible_lane(self, context: DecisionContext, current_next_edge: Optional[str]) -> bool:
+        """True if an available action leads somewhere else than ``current_next_edge``."""
+        next_edges = (self.get_next_edge(context.edge_id, action) for action in context.available_actions)
+        return any(edge is not None and edge != current_next_edge for edge in next_edges)
 
     def get_next_edge(self, edge_id: str, action_idx: int) -> Optional[str]:
         outgoing = self.connection_info.outgoing_edges_dict.get(edge_id, {})

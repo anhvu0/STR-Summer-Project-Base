@@ -1,11 +1,24 @@
+from collections import defaultdict
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Hashable, List, Mapping, Optional, Sequence, Tuple, Union
+import copy
+import json
 import os
 
 import numpy as np
 import torch
 from torch import nn
 from torch.distributions import Categorical
+
+from core.provenance import sha256_file
+from core.run_config import RUN_CONFIG_KEY, RunConfig
+
+# Smallest value standard deviation PopArt divides by.
+POPART_MIN_STD = 1.0e-2
+# PopArt restarts Adam for the output layer when one update moves the standard
+# deviation, or the mean in units of it, by more than this fraction.
+POPART_RESET_FRACTION = 0.20
 
 
 class RunningMeanStd:
@@ -17,9 +30,12 @@ class RunningMeanStd:
     *target* to ~unit variance keeps the critic well-conditioned regardless of the
     absolute return scale. Advantages/returns are still computed in real reward
     units for GAE; only the regression target the critic sees is normalized.
+
+    ``min_std`` is a floor on ``std``, shared by everything that scales with it.
     """
 
-    def __init__(self, epsilon: float = 1.0e-4):
+    def __init__(self, epsilon: float = 1.0e-4, min_std: Optional[float] = None):
+        self.min_std = None if min_std is None else float(min_std)
         self.mean = 0.0
         self.var = 1.0
         self.count = float(epsilon)
@@ -42,6 +58,8 @@ class RunningMeanStd:
 
     @property
     def std(self) -> float:
+        if self.min_std is not None:
+            return max(float(np.sqrt(self.var)), self.min_std)
         return float(np.sqrt(self.var) + 1.0e-8)
 
     def normalize(self, x: np.ndarray) -> np.ndarray:
@@ -87,11 +105,9 @@ def action_mask_from_valid_actions(action_size: int, valid_actions: Optional[Seq
 
 def _masked_logits(logits: torch.Tensor, action_masks: torch.Tensor) -> torch.Tensor:
     action_masks = action_masks.to(dtype=torch.bool)
-    safe_logits = logits.masked_fill(~action_masks, -1.0e9)
-    no_valid = ~action_masks.any(dim=-1, keepdim=True)
-    if no_valid.any():
-        safe_logits = torch.where(no_valid, logits, safe_logits)
-    return safe_logits
+    if not bool(action_masks.any(dim=-1).all()):
+        raise ValueError("An action mask allows no action, so there is no policy to evaluate")
+    return logits.masked_fill(~action_masks, -1.0e9)
 
 
 @dataclass(frozen=True)
@@ -118,6 +134,41 @@ class MAPPOConfig:
     actor_hidden_sizes: Tuple[int, ...] = (256, 128)
     critic_hidden_sizes: Tuple[int, ...] = (256, 128)
     route_candidate_feature_dim: int = 0
+    # KL(old || new) after an epoch: above target_kl the actor stops for this update,
+    # above max_kl_rollback that epoch of the actor is undone as well. None disables.
+    max_kl_rollback: Optional[float] = 0.03
+    # Rescale the critic's output layer whenever the return statistics change, so its
+    # predictions in reward units stay the same.
+    popart: bool = False
+    # Seconds over which gae_lambda applies once. None applies it once per decision,
+    # which makes the trace depend on how often a vehicle decides.
+    gae_time_scale: Optional[float] = None
+    # Residual ETA prior (F4): logits += clip(beta * (min ETA - ETA), *clip), beta in
+    # 1/s. When beta > 0, kl_coef * KL(policy || prior) replaces the entropy bonus.
+    residual_prior_beta: float = 0.0
+    residual_prior_clip: Tuple[float, float] = (-3.0, 0.0)
+    residual_prior_kl_coef: float = 0.0
+    # beta > 0 with kl_coef = 0 trains without any regularizer. That has to be asked for.
+    allow_unregularized_prior: bool = False
+
+    def __post_init__(self):
+        if self.popart and not self.normalize_value_targets:
+            raise ValueError("popart=True needs normalize_value_targets=True")
+        if self.residual_prior_beta > 0 and self.residual_prior_kl_coef <= 0 and not self.allow_unregularized_prior:
+            raise ValueError(
+                "residual_prior_beta > 0 replaces the entropy bonus by the KL to the prior, so "
+                "residual_prior_kl_coef must be positive. Set allow_unregularized_prior=True to train "
+                "without a regularizer.")
+
+    @classmethod
+    def from_checkpoint(cls, saved: Optional[Mapping[str, Any]]) -> "MAPPOConfig":
+        """Config of a saved checkpoint, made explicit where older code chose silently."""
+        values = dict(saved or {})
+        if values.get("popart"):
+            values["normalize_value_targets"] = True  # PopArt always normalized.
+        if values.get("residual_prior_beta", 0.0) > 0 and values.get("residual_prior_kl_coef", 0.0) <= 0:
+            values["allow_unregularized_prior"] = True
+        return cls(**values)
 
 
 @dataclass
@@ -134,7 +185,23 @@ class MAPPOTransition:
     done: bool
     discount_steps: int = 1
     metadata: Dict[str, object] = field(default_factory=dict)
+    # Shorthand for a forced action: neither a trajectory member nor actor-eligible.
     critic_only: bool = False
+    # Chain this transition belongs to. Without it, metadata["vehicle_id"] is used,
+    # which is only safe if the buffer holds a single episode.
+    trajectory_key: Optional[Tuple] = None
+    # Part of its chain in GAE. A decision with one candidate is, although it has no
+    # policy gradient: leaving it out would break the chain around it.
+    trajectory_member: bool = True
+    # Counts for the actor: loss, advantage normalization, entropy, KL, clip fraction.
+    actor_eligible: bool = True
+    old_probs: Optional[np.ndarray] = None  # Behavior policy over all actions.
+    prior_logits: Optional[np.ndarray] = None  # Residual ETA prior, if it was used.
+
+    def __post_init__(self):
+        if self.critic_only:
+            self.trajectory_member = False
+            self.actor_eligible = False
 
 
 @dataclass(frozen=True)
@@ -145,6 +212,22 @@ class ActionSelection:
     entropy: float
     action_mask: np.ndarray
     masked_logits: np.ndarray
+    probs: Optional[np.ndarray] = None
+    prior_logits: Optional[np.ndarray] = None
+
+
+def residual_prior_logits(
+    etas_s: Sequence[float], action_size: int, config: MAPPOConfig,
+) -> Optional[np.ndarray]:
+    """Bounded prior logits of the candidates, 0 for the fastest. None if disabled."""
+    beta = float(config.residual_prior_beta)
+    if beta <= 0.0 or not len(etas_s):
+        return None
+    etas = np.asarray(etas_s, dtype=np.float64)[:int(action_size)]
+    low, high = config.residual_prior_clip
+    logits = np.zeros(int(action_size), dtype=np.float32)
+    logits[:len(etas)] = np.clip(beta * (etas.min() - etas), float(low), float(high))
+    return logits
 
 
 class MAPPOActor(nn.Module):
@@ -220,7 +303,11 @@ class MAPPOTrainer:
         action_size: int,
         config: Optional[MAPPOConfig] = None,
         device: Optional[torch.device] = None,
+        minibatch_seed: int = 0,
     ):
+        # Minibatch order has its own stream, so nothing else that draws random numbers,
+        # such as a frozen evaluation, can change the next update.
+        self._minibatch_rng = np.random.default_rng(int(minibatch_seed))
         self.observation_size = int(observation_size)
         self.central_observation_size = int(central_observation_size)
         self.action_size = int(action_size)
@@ -247,9 +334,16 @@ class MAPPOTrainer:
             lr=float(self.config.critic_learning_rate),
         )
 
-        self.value_normalizer = (
-            RunningMeanStd() if bool(self.config.normalize_value_targets) else None
-        )
+        if self.config.popart:
+            self.value_normalizer = RunningMeanStd(min_std=POPART_MIN_STD)
+        else:
+            self.value_normalizer = (
+                RunningMeanStd() if bool(self.config.normalize_value_targets) else None
+            )
+        # Saved with every checkpoint when set (RunConfig or its dictionary).
+        self.run_config: Optional[Union[RunConfig, Mapping[str, Any]]] = None
+        # Seeds and scenario roster of the training run; saved with every checkpoint.
+        self.training_provenance: Optional[Mapping[str, Any]] = None
 
         self.buffer: List[MAPPOTransition] = []
         self.buffer_generation: int = 0
@@ -263,8 +357,22 @@ class MAPPOTrainer:
         self.last_entropy: Optional[float] = None
         self.last_approx_kl: Optional[float] = None
         self.last_clip_fraction: Optional[float] = None
+        self.last_kl_p95: Optional[float] = None
+        self.last_kl_max: Optional[float] = None
+        self.last_kl_rollbacks: int = 0
+        # Steps of rejected epochs count as attempted only; their weights were undone.
+        self.last_actor_steps_attempted: int = 0
+        self.last_actor_steps_accepted: int = 0
+        self.last_critic_steps: int = 0
+        self.last_actor_samples: int = 0
+        self.last_popart_reset: bool = False
         self.last_entropy_coef: float = float(self.config.entropy_coef)
         self._effective_entropy_coef: float = float(self.config.entropy_coef)
+
+    @property
+    def last_actor_steps(self) -> int:
+        """Actor steps that are part of the current weights."""
+        return self.last_actor_steps_accepted
 
     @property
     def train_steps(self) -> int:
@@ -311,6 +419,13 @@ class MAPPOTrainer:
             "entropy_coef_effective",
             "approx_kl",
             "clip_fraction",
+            "kl_p95",
+            "kl_max",
+            "kl_rollbacks",
+            "actor_steps_attempted",
+            "actor_steps_accepted",
+            "critic_steps",
+            "actor_samples",
         )
 
     def reset_episode_tracking(self) -> None:
@@ -319,6 +434,12 @@ class MAPPOTrainer:
         self.last_entropy = None
         self.last_approx_kl = None
         self.last_clip_fraction = None
+        self.last_kl_p95 = None
+        self.last_kl_max = None
+        self.last_kl_rollbacks = 0
+        self.last_actor_steps_attempted = self.last_actor_steps_accepted = 0
+        self.last_critic_steps = 0
+        self.last_actor_samples = 0
 
     def capture_episode_metric_snapshot(self) -> Dict[str, int]:
         return {
@@ -341,6 +462,13 @@ class MAPPOTrainer:
             "entropy_coef_effective": self.last_entropy_coef,
             "approx_kl": self.last_approx_kl if self.last_approx_kl is not None else "",
             "clip_fraction": self.last_clip_fraction if self.last_clip_fraction is not None else "",
+            "kl_p95": self.last_kl_p95 if self.last_kl_p95 is not None else "",
+            "kl_max": self.last_kl_max if self.last_kl_max is not None else "",
+            "kl_rollbacks": self.last_kl_rollbacks,
+            "actor_steps_attempted": self.last_actor_steps_attempted,
+            "actor_steps_accepted": self.last_actor_steps_accepted,
+            "critic_steps": self.last_critic_steps,
+            "actor_samples": self.last_actor_samples,
         }
 
     def _to_tensor(self, array: np.ndarray) -> torch.Tensor:
@@ -353,16 +481,23 @@ class MAPPOTrainer:
         central_observation: np.ndarray,
         *,
         deterministic: bool = False,
+        candidate_etas_s: Optional[Sequence[float]] = None,
     ) -> ActionSelection:
+        """Choose an action. ``candidate_etas_s`` feeds the residual prior, if enabled."""
         observation_array = np.asarray(observation, dtype=np.float32).reshape(1, -1)
         central_array = np.asarray(central_observation, dtype=np.float32).reshape(1, -1)
         action_mask = action_mask_from_valid_actions(self.action_size, valid_actions).reshape(1, -1)
+        prior_logits = None
+        if candidate_etas_s is not None:
+            prior_logits = residual_prior_logits(candidate_etas_s, self.action_size, self.config)
 
         with torch.no_grad():
             observation_tensor = self._to_tensor(observation_array)
             central_tensor = self._to_tensor(central_array)
             action_mask_tensor = self._to_tensor(action_mask)
             logits = self.actor(observation_tensor)
+            if prior_logits is not None:
+                logits = logits + self._to_tensor(prior_logits).reshape(1, -1)
             masked_logits = _masked_logits(logits, action_mask_tensor)
             distribution = Categorical(logits=masked_logits)
             if deterministic:
@@ -387,7 +522,46 @@ class MAPPOTrainer:
             entropy=float(entropy_tensor.item()),
             action_mask=action_mask.reshape(-1).copy(),
             masked_logits=masked_logits.detach().cpu().numpy().reshape(-1).copy(),
+            probs=distribution.probs.detach().cpu().numpy().reshape(-1).copy(),
+            prior_logits=prior_logits,
         )
+
+    def evaluate_critic(self, observation: np.ndarray, central_observation: np.ndarray) -> float:
+        """Critic value in reward units, without involving the actor."""
+        with torch.no_grad():
+            value = float(self.critic(
+                self._to_tensor(np.asarray(observation, dtype=np.float32).reshape(1, -1)),
+                self._to_tensor(np.asarray(central_observation, dtype=np.float32).reshape(1, -1)),
+            ).item())
+        if self.value_normalizer is not None:
+            value = float(self.value_normalizer.denormalize(value))
+        return value
+
+    @property
+    def genuine_decisions_buffered(self) -> int:
+        """Buffered decisions the actor can learn from."""
+        return sum(1 for transition in self.buffer if transition.actor_eligible)
+
+    def discard_buffer(self) -> int:
+        """Drop everything collected since the last update. Returns the number dropped."""
+        dropped = len(self.buffer)
+        self.buffer.clear()
+        self.buffer_generation += 1
+        return dropped
+
+    @contextmanager
+    def atomic_recording(self):
+        """Keep all transitions recorded inside the block, or none if it raises."""
+        buffered, collected = len(self.buffer), self.transitions_collected
+        generation = self.buffer_generation
+        try:
+            yield
+        except BaseException:
+            if self.buffer_generation != generation:
+                raise RuntimeError("The buffer was cleared while an episode was being recorded")
+            del self.buffer[buffered:]
+            self.transitions_collected = collected
+            raise
 
     def record_transition(
         self,
@@ -405,7 +579,33 @@ class MAPPOTrainer:
         discount_steps: int = 1,
         metadata: Optional[Dict[str, object]] = None,
         critic_only: bool = False,
+        trajectory_key: Optional[Tuple] = None,
+        trajectory_member: bool = True,
+        actor_eligible: Optional[bool] = None,
+        old_probs: Optional[np.ndarray] = None,
+        prior_logits: Optional[np.ndarray] = None,
     ) -> None:
+        """Buffer one transition.
+
+        ``actor_eligible`` defaults to whether the mask leaves at least two actions; a
+        decision without a choice has no policy gradient. ``discount_steps`` may be 0,
+        for two decisions at the same time: gamma ** 0 = 1.
+        """
+        valid_actions = int((np.asarray(action_mask, dtype=np.float32) > 0.5).sum())
+        if critic_only:
+            actor_eligible = False
+        elif actor_eligible is None:
+            if valid_actions == 0:
+                raise ValueError("The action mask allows no action")
+            actor_eligible = valid_actions >= 2
+        elif actor_eligible and valid_actions < 2:
+            raise ValueError("actor_eligible=True needs at least two valid actions, got {}".format(valid_actions))
+        if int(discount_steps) < 0:
+            raise ValueError("discount_steps must not be negative, got {}".format(discount_steps))
+
+        def optional_vector(values):
+            return None if values is None else np.asarray(values, dtype=np.float32).reshape(-1).copy()
+
         transition = MAPPOTransition(
             observation=np.asarray(observation, dtype=np.float32).reshape(-1),
             central_observation=np.asarray(central_observation, dtype=np.float32).reshape(-1),
@@ -417,9 +617,14 @@ class MAPPOTrainer:
             next_observation=np.asarray(next_observation, dtype=np.float32).reshape(-1),
             next_central_observation=np.asarray(next_central_observation, dtype=np.float32).reshape(-1),
             done=bool(done),
-            discount_steps=max(int(discount_steps), 1),
+            discount_steps=int(discount_steps),
             metadata=dict(metadata or {}),
             critic_only=bool(critic_only),
+            trajectory_key=None if trajectory_key is None else tuple(trajectory_key),
+            trajectory_member=bool(trajectory_member),
+            actor_eligible=bool(actor_eligible),
+            old_probs=optional_vector(old_probs),
+            prior_logits=optional_vector(prior_logits),
         )
         self.buffer.append(transition)
         self.transitions_collected += 1
@@ -433,21 +638,6 @@ class MAPPOTrainer:
     def flush_staged_episode(self, *args, **kwargs) -> None:
         return None
 
-    def _evaluate_actions(
-        self,
-        observations: torch.Tensor,
-        central_observations: torch.Tensor,
-        actions: torch.Tensor,
-        action_masks: torch.Tensor,
-    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        logits = self.actor(observations)
-        masked_logits = _masked_logits(logits, action_masks)
-        distribution = Categorical(logits=masked_logits)
-        log_probs = distribution.log_prob(actions)
-        entropy = distribution.entropy()
-        values = self.critic(observations, central_observations)
-        return log_probs, entropy, values
-
     def _compute_gae(
         self,
         rewards: np.ndarray,
@@ -456,198 +646,277 @@ class MAPPOTrainer:
         dones: np.ndarray,
         discount_steps: np.ndarray,
     ) -> Tuple[np.ndarray, np.ndarray]:
-        transition_count = len(rewards)
-        advantages = np.zeros(transition_count, dtype=np.float32)
+        advantages = np.zeros(len(rewards), dtype=np.float32)
 
-        # Group policy transitions by vehicle_id for per-trajectory GAE.
-        # Critic-only samples are value targets for forced junction mechanics; keeping
-        # them out of the route trajectory prevents macro-route advantages from being
-        # chained through overlapping micro decisions.
-        from collections import defaultdict
-        traj_indices: Dict[str, List[int]] = defaultdict(list)
-        solo_indices: List[int] = []
-        for i, t in enumerate(self.buffer):
-            vid = t.metadata.get("vehicle_id") if isinstance(t.metadata, dict) else None
-            if bool(getattr(t, "critic_only", False)):
-                solo_indices.append(i)
-            elif vid:
-                traj_indices[vid].append(i)
-            else:
-                solo_indices.append(i)
+        # One chain per trajectory. Transitions that are not members (forced junction
+        # mechanics) are value targets on their own: chaining them would mix the
+        # advantages of a route with overlapping micro decisions.
+        chains: Dict[Hashable, List[int]] = defaultdict(list)
+        for i, transition in enumerate(self.buffer):
+            key: Optional[Hashable] = None
+            if transition.trajectory_member:
+                key = transition.trajectory_key
+                if key is None and isinstance(transition.metadata, dict):
+                    key = transition.metadata.get("vehicle_id") or None
+            chains[("alone", i) if key is None else ("chain", key)].append(i)
 
         gamma = float(self.config.gamma)
         lam = float(self.config.gae_lambda)
-
-        for indices in list(traj_indices.values()) + [[i] for i in solo_indices]:
+        time_scale = self.config.gae_time_scale
+        for indices in chains.values():
             gae = 0.0
             for i in reversed(indices):
                 df = float(np.power(gamma, discount_steps[i]))
+                trace = lam if time_scale is None else lam ** (float(discount_steps[i]) / float(time_scale))
                 delta = rewards[i] + df * next_values[i] * (1.0 - dones[i]) - old_values[i]
-                gae = delta + df * lam * (1.0 - dones[i]) * gae
+                gae = delta + df * trace * (1.0 - dones[i]) * gae
                 advantages[i] = gae
 
         returns = advantages + old_values
         return advantages, returns
 
-    def update(self) -> int:
+    def _update_value_statistics(self, returns: np.ndarray) -> None:
+        """Add a batch of returns to the statistics; with PopArt, keep predictions unchanged."""
+        normalizer = self.value_normalizer
+        old_mean, old_std = normalizer.mean, normalizer.std
+        normalizer.update(returns)
+        self.last_popart_reset = False
+        if not self.config.popart:
+            return
+        new_mean, new_std = normalizer.mean, normalizer.std
+        output_layer = self.critic.network[-1]
+        with torch.no_grad():
+            output_layer.weight.mul_(old_std / new_std)
+            output_layer.bias.mul_(old_std).add_(old_mean - new_mean).div_(new_std)
+        self.last_popart_reset = (
+            abs(new_std - old_std) / old_std > POPART_RESET_FRACTION
+            or abs(new_mean - old_mean) > POPART_RESET_FRACTION * old_std
+        )
+        if self.last_popart_reset:
+            # The moments were measured for the old scale. The other layers keep theirs.
+            for parameter in output_layer.parameters():
+                state = self.critic_optimizer.state.get(parameter, {})
+                for name in ("exp_avg", "exp_avg_sq", "max_exp_avg_sq"):
+                    if name in state:
+                        state[name].zero_()
+                if "step" in state:
+                    state["step"] = state["step"] * 0
+
+    def _policy_logits(
+        self, observations: torch.Tensor, action_masks: torch.Tensor, prior_logits: torch.Tensor,
+    ) -> torch.Tensor:
+        return _masked_logits(self.actor(observations) + prior_logits, action_masks)
+
+    def _actor_losses(self, batch: Dict[str, torch.Tensor]) -> Tuple[torch.Tensor, Dict[str, float]]:
+        """Actor loss on actor-eligible samples."""
+        clip = float(self.config.clip_epsilon)
+        distribution = Categorical(logits=self._policy_logits(
+            batch["observations"], batch["action_masks"], batch["prior_logits"]))
+        ratio = torch.exp(distribution.log_prob(batch["actions"]) - batch["old_log_probs"])
+        advantages = batch["advantages"]
+        policy_loss = -torch.min(
+            ratio * advantages, torch.clamp(ratio, 1.0 - clip, 1.0 + clip) * advantages).mean()
+        entropy = distribution.entropy().mean()
+        if float(self.config.residual_prior_beta) > 0.0:
+            prior = Categorical(logits=_masked_logits(batch["prior_logits"], batch["action_masks"]))
+            regularizer = float(self.config.residual_prior_kl_coef) * (
+                distribution.probs * (distribution.logits - prior.logits)
+            ).masked_fill(batch["action_masks"] <= 0.5, 0.0).sum(dim=-1).mean()
+        else:
+            regularizer = -float(self._effective_entropy_coef) * entropy
+        stats = {
+            "policy_loss": float(policy_loss.detach().cpu().item()),
+            "entropy": float(entropy.detach().cpu().item()),
+            "clip_fraction": float((torch.abs(ratio - 1.0) > clip).float().mean().detach().cpu().item()),
+        }
+        return policy_loss + regularizer, stats
+
+    def _behavior_kl(self, batch: Dict[str, torch.Tensor]) -> np.ndarray:
+        """KL(old || new) of every sample in ``batch``.
+
+        Exact over all actions where the old distribution was stored. Otherwise the
+        single-sample estimate (r - 1) - log r, which is never negative either.
+        """
+        with torch.no_grad():
+            distribution = Categorical(logits=self._policy_logits(
+                batch["observations"], batch["action_masks"], batch["prior_logits"]))
+            old = batch["old_probs"]
+            exact = torch.where(
+                old > 0.0,
+                old * (torch.log(old.clamp(min=1.0e-38)) - distribution.logits),
+                torch.zeros_like(old),
+            ).sum(dim=-1)
+            log_ratio = distribution.log_prob(batch["actions"]) - batch["old_log_probs"]
+            estimate = torch.exp(log_ratio) - 1.0 - log_ratio
+            values = torch.where(batch["has_old_probs"], exact, estimate)
+        return values.clamp(min=0.0).cpu().numpy()
+
+    def _run_epoch(
+        self,
+        samples: Dict[str, torch.Tensor],
+        eligible: np.ndarray,
+        train_actor: bool,
+        train_critic: bool,
+        logs: Dict[str, List[float]],
+    ) -> None:
+        """One pass over the buffer in shuffled minibatches."""
+        max_grad_norm = float(self.config.max_grad_norm)
+        order = np.arange(len(eligible))
+        self._minibatch_rng.shuffle(order)
+        size = max(1, min(int(self.config.minibatch_size), len(order)))
+        for start in range(0, len(order), size):
+            batch_idx = order[start:start + size]
+            if train_critic:
+                values = self.critic(samples["observations"][batch_idx], samples["central_observations"][batch_idx])
+                value_loss = torch.mean((values - samples["value_targets"][batch_idx]) ** 2)
+                self.critic_optimizer.zero_grad(set_to_none=True)
+                (float(self.config.value_coef) * value_loss).backward()
+                torch.nn.utils.clip_grad_norm_(self.critic.parameters(), max_grad_norm)
+                self.critic_optimizer.step()
+                self.last_critic_steps += 1
+                logs["value_loss"].append(float(value_loss.detach().cpu().item()))
+            actor_idx = batch_idx[eligible[batch_idx]]
+            # Adam's momentum would move the weights even with a zero gradient, so a
+            # minibatch without genuine decisions must not reach the optimizer.
+            if train_actor and len(actor_idx):
+                loss, stats = self._actor_losses({name: values[actor_idx] for name, values in samples.items()})
+                self.actor_optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.actor.parameters(), max_grad_norm)
+                self.actor_optimizer.step()
+                self.last_actor_steps_attempted += 1
+                for name, value in stats.items():
+                    logs[name].append(value)
+
+    def _train(self, samples: Dict[str, torch.Tensor], eligible: np.ndarray, logs: Dict[str, List[float]]) -> None:
+        """All epochs, with the KL rules of ``MAPPOConfig``."""
+        target_kl, rollback_kl = self.config.target_kl, self.config.max_kl_rollback
+        eligible_idx = np.flatnonzero(eligible)
+        eligible_samples = {name: values[eligible_idx] for name, values in samples.items()}
+        actor_active = len(eligible_idx) > 0
+
+        for epoch in range(int(self.config.update_epochs)):
+            attempts = 2 if epoch == 0 else 1  # Only a rejected first epoch is retried.
+            for attempt in range(attempts):
+                if attempt and not actor_active:
+                    break
+                if actor_active:
+                    before = copy.deepcopy((self.actor.state_dict(), self.actor_optimizer.state_dict()))
+                    attempted = self.last_actor_steps_attempted
+                self._run_epoch(samples, eligible, actor_active, attempt == 0, logs)
+                if not actor_active:
+                    break
+                kl = self._behavior_kl(eligible_samples)
+                if rollback_kl is not None and float(kl.mean()) > float(rollback_kl):
+                    self.actor.load_state_dict(before[0])
+                    self.actor_optimizer.load_state_dict(before[1])
+                    self.last_kl_rollbacks += 1
+                    if attempt + 1 < attempts:
+                        for group in self.actor_optimizer.param_groups:
+                            group["lr"] *= 0.5
+                        continue
+                    actor_active = False
+                    kl = self._behavior_kl(eligible_samples)  # Of the weights that are kept.
+                else:
+                    self.last_actor_steps_accepted += self.last_actor_steps_attempted - attempted
+                    if target_kl is not None and float(kl.mean()) > float(target_kl):
+                        actor_active = False
+                self.last_approx_kl = float(kl.mean())
+                self.last_kl_p95 = float(np.percentile(kl, 95))
+                self.last_kl_max = float(kl.max())
+                break
+
+    def update(self, force: bool = False) -> int:
+        """Train on the buffer and clear it. Returns the number of transitions used.
+
+        ``force`` skips the ``min_transitions_per_update`` check, for callers that
+        decide themselves when to update.
+
+        A rejected first epoch is retried at half the actor learning rate. The lower
+        rate lasts until the end of this update.
+        """
         transition_count = len(self.buffer)
-        if transition_count < int(self.config.min_transitions_per_update):
+        if transition_count == 0 or (
+            not force and transition_count < int(self.config.min_transitions_per_update)
+        ):
             return 0
 
-        observations = np.stack([transition.observation for transition in self.buffer], axis=0)
-        central_observations = np.stack([transition.central_observation for transition in self.buffer], axis=0)
-        actions = np.asarray([transition.action for transition in self.buffer], dtype=np.int64)
-        action_masks = np.stack([transition.action_mask for transition in self.buffer], axis=0)
-        old_log_probs = np.asarray([transition.log_prob for transition in self.buffer], dtype=np.float32)
-        old_values = np.asarray([transition.value for transition in self.buffer], dtype=np.float32)
-        rewards = np.asarray([transition.reward for transition in self.buffer], dtype=np.float32)
-        next_observations = np.stack([transition.next_observation for transition in self.buffer], axis=0)
-        next_central_observations = np.stack(
-            [transition.next_central_observation for transition in self.buffer],
-            axis=0,
-        )
-        dones = np.asarray([transition.done for transition in self.buffer], dtype=np.float32)
-        discount_steps = np.asarray([transition.discount_steps for transition in self.buffer], dtype=np.float32)
-        critic_only_flags = np.asarray([transition.critic_only for transition in self.buffer], dtype=bool)
-        critic_only_tensor = torch.as_tensor(critic_only_flags, dtype=torch.bool, device=self.device)
+        def stack(name, dtype=np.float32):
+            return np.asarray([getattr(t, name) for t in self.buffer], dtype=dtype)
+
+        observations, central_observations = stack("observation"), stack("central_observation")
+        old_values = stack("value")
+        eligible = stack("actor_eligible", bool)
+        no_vector = np.zeros(self.action_size, dtype=np.float32)
 
         with torch.no_grad():
-            next_obs_tensor = self._to_tensor(next_observations)
-            next_central_tensor = self._to_tensor(next_central_observations)
-            next_values = self.critic(next_obs_tensor, next_central_tensor).cpu().numpy()
+            next_values = self.critic(
+                self._to_tensor(stack("next_observation")),
+                self._to_tensor(stack("next_central_observation")),
+            ).cpu().numpy()
         # Bring bootstrapped values back to real reward units before GAE.
         if self.value_normalizer is not None:
             next_values = self.value_normalizer.denormalize(next_values)
 
-        advantages, returns = self._compute_gae(rewards, old_values, next_values, dones, discount_steps)
+        advantages, returns = self._compute_gae(
+            stack("reward"), old_values, next_values, stack("done"), stack("discount_steps"))
 
-        # Value-target normalization: refresh running return stats, then regress the
-        # critic on normalized returns. GAE/advantages above stay in real units.
+        # The statistics change here only, after GAE and before the critic's targets.
         if self.value_normalizer is not None:
-            self.value_normalizer.update(returns)
+            self._update_value_statistics(returns)
             value_targets = self.value_normalizer.normalize(returns)
         else:
             value_targets = returns
 
-        if self.config.normalize_advantages and transition_count > 1:
-            policy_mask = ~critic_only_flags
-            if policy_mask.sum() > 1:
-                policy_advantages = advantages[policy_mask]
-                advantages[policy_mask] = (
-                    (policy_advantages - policy_advantages.mean())
-                    / max(policy_advantages.std(), 1.0e-8)
-                )
+        if self.config.normalize_advantages and eligible.sum() > 1:
+            genuine = advantages[eligible]
+            advantages[eligible] = (genuine - genuine.mean()) / max(genuine.std(), 1.0e-8)
 
-        obs_tensor = self._to_tensor(observations)
-        central_tensor = self._to_tensor(central_observations)
-        actions_tensor = torch.as_tensor(actions, dtype=torch.int64, device=self.device)
-        action_mask_tensor = self._to_tensor(action_masks)
-        old_log_prob_tensor = self._to_tensor(old_log_probs)
-        # Critic regresses on normalized targets (predicted_values are in the same
-        # normalized space); advantages remain in real units for the policy loss.
-        returns_tensor = self._to_tensor(value_targets)
-        advantage_tensor = self._to_tensor(advantages)
+        samples = {
+            "observations": self._to_tensor(observations),
+            "central_observations": self._to_tensor(central_observations),
+            # Forced transitions may carry one of 6 directions instead of a route
+            # index. They never reach the actor; -1 would fail loudly if one did.
+            "actions": torch.as_tensor(
+                np.where(eligible, stack("action", np.int64), -1), dtype=torch.int64, device=self.device),
+            "action_masks": self._to_tensor(stack("action_mask")),
+            "old_log_probs": self._to_tensor(stack("log_prob")),
+            "advantages": self._to_tensor(advantages),
+            "value_targets": self._to_tensor(value_targets),
+            "old_probs": self._to_tensor(np.stack(
+                [no_vector if t.old_probs is None else t.old_probs for t in self.buffer])),
+            "has_old_probs": torch.as_tensor(
+                np.asarray([t.old_probs is not None for t in self.buffer]), dtype=torch.bool, device=self.device),
+            "prior_logits": self._to_tensor(np.stack(
+                [no_vector if t.prior_logits is None else t.prior_logits for t in self.buffer])),
+        }
+        self.last_kl_rollbacks = self.last_critic_steps = 0
+        self.last_actor_steps_attempted = self.last_actor_steps_accepted = 0
+        self.last_actor_samples = int(eligible.sum())
+        self.last_approx_kl = self.last_kl_p95 = self.last_kl_max = None
+        logs: Dict[str, List[float]] = defaultdict(list)
+        actor_lrs = [group["lr"] for group in self.actor_optimizer.param_groups]
+        try:
+            self._train(samples, eligible, logs)
+        finally:
+            for group, learning_rate in zip(self.actor_optimizer.param_groups, actor_lrs):
+                group["lr"] = learning_rate
 
-        minibatch_size = max(1, min(int(self.config.minibatch_size), transition_count))
-        policy_losses: List[float] = []
-        value_losses: List[float] = []
-        entropies: List[float] = []
-        approx_kls: List[float] = []
-        clip_fractions: List[float] = []
+        def mean_log(name):
+            return float(np.mean(logs[name])) if logs[name] else None
 
-        index_array = np.arange(transition_count)
-        target_kl = self.config.target_kl
-        kl_exceeded = False
-        for _ in range(int(self.config.update_epochs)):
-            if kl_exceeded:
-                break
-            np.random.shuffle(index_array)
-            for start in range(0, transition_count, minibatch_size):
-                batch_idx = index_array[start:start + minibatch_size]
-                batch_obs = obs_tensor[batch_idx]
-                batch_central = central_tensor[batch_idx]
-                batch_actions = actions_tensor[batch_idx]
-                batch_masks = action_mask_tensor[batch_idx]
-                batch_old_log_probs = old_log_prob_tensor[batch_idx]
-                batch_returns = returns_tensor[batch_idx]
-                batch_advantages = advantage_tensor[batch_idx]
-
-                batch_critic_only = critic_only_tensor[batch_idx]
-                is_policy = ~batch_critic_only   # True for genuine policy decisions
-
-                # critic_only transitions carry direction-level action indices (0-5) from the
-                # forced branch, which are out of range for the route actor (action_size=4).
-                # Clamp them to 0 — their log_probs are multiplied by a zero mask anyway.
-                batch_actions_safe = batch_actions.clone()
-                if batch_critic_only.any():
-                    batch_actions_safe[batch_critic_only] = batch_actions_safe[batch_critic_only].clamp(0, self.action_size - 1)
-
-                new_log_probs, entropy, predicted_values = self._evaluate_actions(
-                    batch_obs,
-                    batch_central,
-                    batch_actions_safe,
-                    batch_masks,
-                )
-                log_ratio = new_log_probs - batch_old_log_probs
-                ratio = torch.exp(log_ratio)
-                clipped_ratio = torch.clamp(
-                    ratio,
-                    1.0 - float(self.config.clip_epsilon),
-                    1.0 + float(self.config.clip_epsilon),
-                )
-                # Policy loss and entropy only from genuine policy decisions (not critic_only forced transitions).
-                surrogate = torch.min(ratio * batch_advantages, clipped_ratio * batch_advantages)
-                n_policy = is_policy.float().sum().clamp(min=1.0)
-                policy_loss = -(surrogate * is_policy.float()).sum() / n_policy
-                value_loss = torch.mean((predicted_values - batch_returns) ** 2)
-                entropy_bonus = (entropy * is_policy.float()).sum() / n_policy
-                total_loss = (
-                    policy_loss
-                    + float(self.config.value_coef) * value_loss
-                    - float(self._effective_entropy_coef) * entropy_bonus
-                )
-
-                self.actor_optimizer.zero_grad(set_to_none=True)
-                self.critic_optimizer.zero_grad(set_to_none=True)
-                total_loss.backward()
-                torch.nn.utils.clip_grad_norm_(self.actor.parameters(), float(self.config.max_grad_norm))
-                torch.nn.utils.clip_grad_norm_(self.critic.parameters(), float(self.config.max_grad_norm))
-                self.actor_optimizer.step()
-                self.critic_optimizer.step()
-
-                # KL and clip metrics computed only on policy decisions.
-                if is_policy.any():
-                    batch_approx_kl = float(
-                        (batch_old_log_probs[is_policy] - new_log_probs[is_policy]).mean().detach().cpu().item()
-                    )
-                    clip_frac = float(
-                        (torch.abs(ratio[is_policy] - 1.0) > float(self.config.clip_epsilon))
-                        .float().mean().detach().cpu().item()
-                    )
-                else:
-                    batch_approx_kl = 0.0
-                    clip_frac = 0.0
-                policy_losses.append(float(policy_loss.detach().cpu().item()))
-                value_losses.append(float(value_loss.detach().cpu().item()))
-                entropies.append(float(entropy_bonus.detach().cpu().item()))
-                approx_kls.append(batch_approx_kl)
-                clip_fractions.append(clip_frac)
-
-                if target_kl is not None and batch_approx_kl > float(target_kl):
-                    kl_exceeded = True
-                    break
-
-        self.last_policy_loss = float(np.mean(policy_losses)) if policy_losses else None
-        self.last_value_loss = float(np.mean(value_losses)) if value_losses else None
-        self.last_entropy = float(np.mean(entropies)) if entropies else None
-        self.last_approx_kl = float(np.mean(approx_kls)) if approx_kls else None
-        self.last_clip_fraction = float(np.mean(clip_fractions)) if clip_fractions else None
+        self.last_policy_loss = mean_log("policy_loss")
+        self.last_value_loss = mean_log("value_loss")
+        self.last_entropy = mean_log("entropy")
+        self.last_clip_fraction = mean_log("clip_fraction")
         self.update_steps += 1
-        self.buffer.clear()
-        self.buffer_generation += 1
+        self.discard_buffer()
         return transition_count
 
-    def save_checkpoint(self, path: str) -> None:
+    def save_checkpoint(
+        self, path: str, run_config: Optional[Union[RunConfig, Mapping[str, Any]]] = None,
+    ) -> None:
+        """Write a checkpoint, with ``run_config`` (default ``self.run_config``) if there is one."""
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         checkpoint = {
             "format": "str-mappo-v1",
@@ -665,10 +934,80 @@ class MAPPOTrainer:
                 self.value_normalizer.state_dict() if self.value_normalizer is not None else None
             ),
         }
+        run_config = self.run_config if run_config is None else run_config
+        if run_config is not None:
+            checkpoint[RUN_CONFIG_KEY] = (
+                run_config.to_dict() if isinstance(run_config, RunConfig) else dict(run_config)
+            )
+        if self.training_provenance is not None:
+            checkpoint["training_provenance"] = dict(self.training_provenance)
         torch.save(checkpoint, path)
 
 
+def describe_checkpoint(path: str) -> Dict[str, Any]:
+    """Where a checkpoint comes from: hash, interface and, from its .meta.json, its evaluation."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    saved = checkpoint.get(RUN_CONFIG_KEY)
+    meta: Dict[str, Any] = {}
+    if os.path.exists(path + ".meta.json"):
+        with open(path + ".meta.json", encoding="utf-8") as handle:
+            meta = json.load(handle)
+    aggregate = meta.get("aggregate") or {}
+    interface = saved["interface"] if saved is not None else {
+        "observation_schema_version": "v1", "generator_mode": "G1", "live_eta": False, "route_executor": "junction"}
+    return {
+        "path": path,
+        "sha256": sha256_file(path),
+        "episode": meta.get("episode"),
+        "nonzero_rate": aggregate.get("nonbaseline_rate", aggregate.get("route_choice_nonzero_rate_mean")),
+        "has_run_config": saved is not None,
+        "schema": interface["observation_schema_version"],
+        "generator": interface["generator_mode"],
+        "live_eta": interface["live_eta"],
+        "executor": interface["route_executor"],
+        "updates": checkpoint.get("update_steps"),
+        "first_meaningful_branch": bool(interface.get("first_meaningful_branch", False)),
+        "f3_cadence": bool(interface.get("f3_cadence", False)),
+        "include_signal_delay": bool(interface.get("include_signal_delay", interface["live_eta"])),
+        "interface_hash": None if saved is None else saved.get("interface_hash"),
+        "training": checkpoint.get("training_provenance"),
+    }
+
+
+def ledger_required(info: Mapping[str, Any], requested: Optional[bool] = None) -> bool:
+    """Whether a described checkpoint must be run on full routes with the trip ledger.
+
+    ``requested`` is the user's choice, None if there was none. A checkpoint of the
+    matched executor turns the ledger on; asking for the legacy run with one-edge
+    routes, on which it was never trained, is an error. Call this before generating
+    demand.
+    """
+    if info["executor"] != "matched":
+        return bool(requested)
+    if requested is False:
+        raise ValueError(
+            "{} was trained on the matched executor. It needs full initial routes and the trip ledger, so it "
+            "cannot run in legacy mode. Remove the option that turns the ledger off.".format(info["path"]))
+    return True
+
+
+def format_checkpoint_description(info: Mapping[str, Any]) -> str:
+    def shown(value, pattern="{}"):
+        return "unknown" if value is None else pattern.format(value)
+
+    return ("Checkpoint {path}\n  sha256={sha256}\n  episode={} updates={} schema={schema} generator={generator} "
+            "live_eta={live_eta} executor={executor} nonzero_rate={}{}").format(
+        shown(info["episode"]), shown(info["updates"]), shown(info["nonzero_rate"], "{:.1%}"),
+        "" if info["has_run_config"] else "\n  No run_config: read with the settings from before it existed.",
+        **{k: info[k] for k in ("path", "sha256", "schema", "generator", "live_eta", "executor")})
+
+
 def load_mappo_checkpoint(path: str, device: Optional[torch.device] = None):
+    """Return ``(actor, critic, checkpoint)``.
+
+    ``checkpoint["run_config"]`` is checked against its own hashes when present.
+    Checkpoints written before it existed load as they always did.
+    """
     map_location = device if device is not None else "cpu"
     checkpoint = torch.load(path, map_location=map_location, weights_only=False)
     if not isinstance(checkpoint, dict):
@@ -678,7 +1017,10 @@ def load_mappo_checkpoint(path: str, device: Optional[torch.device] = None):
             f"{path} uses checkpoint format {checkpoint.get('format')!r}; expected 'str-mappo-v1'."
         )
 
-    config = MAPPOConfig(**dict(checkpoint.get("config") or {}))
+    if checkpoint.get(RUN_CONFIG_KEY) is not None:
+        RunConfig.from_dict(checkpoint[RUN_CONFIG_KEY])
+
+    config = MAPPOConfig.from_checkpoint(checkpoint.get("config"))
     runtime_device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     actor = MAPPOActor(
         checkpoint["state_size"],

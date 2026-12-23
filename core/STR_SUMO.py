@@ -17,6 +17,7 @@ from traci import constants as tc
 import sumolib
 import numpy as np
 from controller.RouteController import *
+from core.trip_ledger import VehicleObservation
 
 """
 SUMO Selfless Traffic Routing (STR) Testbed
@@ -33,26 +34,92 @@ SLIGHT_LEFT = "L"
 SLIGHT_RIGHT = "R"
 
 
-def build_runtime_sumocfg(sumocfg_path, fast_mode=False):
-    resolved_path = os.path.abspath(sumocfg_path)
-    if not fast_mode:
-        return resolved_path
+# Options whose relative paths SUMO resolves against the config file's directory.
+_SUMOCFG_INPUT_PATHS = (
+    "net-file", "net", "n", "route-files", "route", "r", "additional-files", "additional", "a",
+    "weight-files", "load-state", "gui-settings-file",
+)
 
-    runtime_path = os.path.splitext(resolved_path)[0] + ".fast.sumocfg"
+
+def build_runtime_sumocfg(sumocfg_path, fast_mode=False, output_path=None, route_file=None):
+    """
+    Return the path of the config file to run.
+
+    By default the original path is returned, or with fast_mode a copy without the
+    <output> section, written next to it as <name>.fast.sumocfg. That file is shared,
+    so parallel runs must pass output_path inside their own run directory. Input paths
+    are then made absolute, because SUMO resolves them against the config's location.
+
+    :param route_file: optional route file that replaces the configured one. Needs output_path.
+
+    fast_mode removes outputs from the config file only. Options on the command line,
+    such as those from core.trip_ledger.sumo_output_args(), are not affected.
+    """
+    resolved_path = os.path.abspath(sumocfg_path)
+    if output_path is None:
+        if route_file is not None:
+            raise ValueError("route_file needs output_path, so the shared config is not changed")
+        if not fast_mode:
+            return resolved_path
+        runtime_path = os.path.splitext(resolved_path)[0] + ".fast.sumocfg"
+    else:
+        runtime_path = os.path.abspath(output_path)
+        if os.path.realpath(runtime_path) == os.path.realpath(resolved_path):
+            raise ValueError("output_path would overwrite the source config " + resolved_path)
+
     tree = ET.parse(resolved_path)
     root = tree.getroot()
-    for output_node in list(root.findall("output")):
-        root.remove(output_node)
+    if fast_mode:
+        for output_node in list(root.findall("output")):
+            root.remove(output_node)
+    if output_path is not None:
+        source_dir = os.path.dirname(resolved_path)
+        for node in root.iter():
+            if node.tag in _SUMOCFG_INPUT_PATHS and node.get("value"):
+                node.set("value", ",".join(
+                    os.path.normpath(os.path.join(source_dir, part.strip()))
+                    for part in node.get("value").split(",")
+                ))
+        if route_file is not None:
+            route_nodes = [n for n in root.iter() if n.tag in ("route-files", "route", "r")]
+            if len(route_nodes) != 1:
+                raise ValueError("Expected one route-files entry in " + resolved_path)
+            route_nodes[0].set("value", os.path.abspath(route_file))
     tree.write(runtime_path, encoding="utf-8", xml_declaration=False)
     return runtime_path
 
 class StrSumo:
-    def __init__(self, route_controller, connection_info, controlled_vehicles):
+    def __init__(self, route_controller, connection_info, controlled_vehicles,
+                 trip_ledger=None, preserve_scheduled_start_time=False, max_steps=MAX_SIMULATION_STEPS,
+                 trajectory_hasher=None, explicit_route_only=False, exact_horizon=None):
         """
         :param route_controller: object that implements the scheduling algorithm for controlled vehicles
         :param connection_info: object that includes the map information
         :param controlled_vehicles: a dictionary that includes the vehicles under control
+
+        The options below default to the historical behavior.
+
+        :param trip_ledger: core.trip_ledger.TripLedger that receives every event. After run(), call
+                            traci.close() and then trip_ledger.reconcile() to get outcomes.
+        :param preserve_scheduled_start_time: keep vehicle.start_time as the scheduled release instead of
+                            replacing it with the first step the vehicle was seen. The real insertion time
+                            is stored in vehicle.actual_depart_time.
+        :param max_steps: step limit.
+        :param trajectory_hasher: core.provenance.TrajectoryHasher fed after every step.
+        :param explicit_route_only: only accept complete edge lists as decisions; a single target edge
+                            raises TypeError instead of letting SUMO's router fill in the path.
+        :param exact_horizon: run at most max_steps steps. The historical loop runs one more. Defaults to
+                            the value of preserve_scheduled_start_time.
         """
+        if getattr(route_controller, "requires_full_routes", False) and not explicit_route_only:
+            raise ValueError("This controller belongs to the matched executor: vehicles must start on full "
+                             "routes and explicit_route_only must be set. Use core.ledger_runner.run_scenario.")
+        self.trip_ledger = trip_ledger
+        self.preserve_scheduled_start_time = bool(preserve_scheduled_start_time)
+        self.max_steps = int(max_steps)
+        self.trajectory_hasher = trajectory_hasher
+        self.explicit_route_only = bool(explicit_route_only)
+        self.exact_horizon = self.preserve_scheduled_start_time if exact_horizon is None else bool(exact_horizon)
         self.direction_choices = [STRAIGHT, TURN_AROUND, SLIGHT_RIGHT, RIGHT, SLIGHT_LEFT, LEFT]
         self.connection_info = connection_info
         self.route_controller = route_controller
@@ -78,6 +145,43 @@ class StrSumo:
                 self._active_vehicle_subscriptions.add(vehicle_id)
             except traci.TraCIException:
                 continue
+
+    def _record_step(self):
+        """Pass the state after a step to the ledger and the hasher."""
+        time = float(traci.simulation.getTime())
+        departed = traci.simulation.getDepartedIDList()
+        arrived = traci.simulation.getArrivedIDList()
+        teleport_started = traci.simulation.getStartingTeleportIDList()
+        teleport_ended = traci.simulation.getEndingTeleportIDList()
+        vehicle_ids = sorted(traci.vehicle.getIDList())
+        edges = {vid: traci.vehicle.getRoadID(vid) for vid in vehicle_ids}
+        speeds = {vid: float(traci.vehicle.getSpeed(vid)) for vid in vehicle_ids}
+
+        if self.trip_ledger is not None:
+            self.trip_ledger.record_step(
+                time,
+                departed=departed,
+                arrived=arrived,
+                teleport_started=teleport_started,
+                teleport_ended=teleport_ended,
+                teleporting=traci.vehicle.getTeleportingIDList(),
+                observations={
+                    vid: VehicleObservation(
+                        edges[vid], speeds[vid], float(traci.vehicle.getAccumulatedWaitingTime(vid)))
+                    for vid in vehicle_ids
+                },
+            )
+        if self.trajectory_hasher is not None:
+            self.trajectory_hasher.update_step(time, (
+                (vid, edges[vid], traci.vehicle.getLaneID(vid), traci.vehicle.getLanePosition(vid), speeds[vid])
+                for vid in vehicle_ids
+            ))
+            self.trajectory_hasher.update_events(time, {
+                "departed": departed,
+                "arrived": arrived,
+                "teleport_start": teleport_started,
+                "teleport_end": teleport_ended,
+            })
 
     def run(self, verbose=True, return_stats=False, print_runtime_summary=True):
         """
@@ -121,11 +225,14 @@ class StrSumo:
         edge_get_all_subscription_results = traci.edge.getAllSubscriptionResults
         self._active_vehicle_subscriptions = set()
         self._initialize_edge_subscriptions()
+        # Only used by the opt-in modes, so legacy callers make no extra TraCI calls.
+        record_steps = self.trip_ledger is not None or self.trajectory_hasher is not None
 
         try:
             while simulation_get_min_expected() > 0:
-                vehicle_ids = set(vehicle_get_ids())
-                self._ensure_vehicle_subscriptions(vehicle_ids & controlled_vehicle_ids)
+                # Sorted so that decisions never depend on set or TraCI order.
+                vehicle_ids = sorted(vehicle_get_ids())
+                self._ensure_vehicle_subscriptions([vid for vid in vehicle_ids if vid in controlled_vehicle_ids])
                 vehicle_results = vehicle_get_all_subscription_results() or {}
                 edge_results = edge_get_all_subscription_results() or {}
 
@@ -145,7 +252,8 @@ class StrSumo:
                     if vehicle_id not in vehicle_IDs_in_simulation and vehicle_id in controlled_vehicle_ids:
                         vehicle_IDs_in_simulation.add(vehicle_id)
                         vehicle_set_color(vehicle_id, (255, 0, 0)) # set color so we can visually track controlled vehicles
-                        self.controlled_vehicles[vehicle_id].start_time = float(step)#Use the detected release time as start time
+                        if not self.preserve_scheduled_start_time:
+                            self.controlled_vehicles[vehicle_id].start_time = float(step)#Use the detected release time as start time
 
                     if vehicle_id in controlled_vehicle_ids:
                         result = vehicle_results.get(vehicle_id) or {}
@@ -191,11 +299,18 @@ class StrSumo:
                             queued_ids.add(vehicle_id)
                 #print(len(vehicles_to_direct))
                 vehicle_decisions_by_id = self.route_controller.make_decisions(vehicles_to_direct, self.connection_info)
-                live_vehicle_ids = vehicle_ids
+                live_vehicle_ids = set(vehicle_ids)
+                # Tells the controller at once whether SUMO took the route. Reading the route
+                # back later cannot tell a rejected request from one whose routes have merged.
+                report_result = getattr(self.route_controller, "on_route_apply_result", None)
                 for vehicle_id, route_decision in vehicle_decisions_by_id.items():
                     if vehicle_id in live_vehicle_ids:
+                        is_edge_list = isinstance(route_decision, (list, tuple))
+                        if self.explicit_route_only and not (is_edge_list and len(route_decision) >= 1):
+                            raise TypeError("explicit_route_only needs an edge list for vehicle {}, got {!r}".format(
+                                vehicle_id, route_decision))
                         try:
-                            if isinstance(route_decision, (list, tuple)) and len(route_decision) >= 2:
+                            if is_edge_list and (len(route_decision) >= 2 or self.explicit_route_only):
                                 # Preferred path: apply one contiguous explicit route.
                                 vehicle_set_route(vehicle_id, list(route_decision))
                                 self.controlled_vehicles[vehicle_id].local_destination = route_decision[-1]
@@ -209,14 +324,41 @@ class StrSumo:
                                     vehicle_set_via(vehicle_id, [])
                                 vehicle_change_target(vehicle_id, destination)
                                 self.controlled_vehicles[vehicle_id].local_destination = local_target_edge
-                        except traci.exceptions.TraCIException:
+                            if self.trip_ledger is not None or report_result is not None:
+                                actual_route = list(traci.vehicle.getRoute(vehicle_id))
+                            if self.trip_ledger is not None:
+                                self.trip_ledger.record_route(
+                                    traci.simulation.getTime(), vehicle_id, actual_route,
+                                    requested=list(route_decision) if is_edge_list else [route_decision])
+                        except traci.exceptions.TraCIException as err:
+                            if self.trip_ledger is not None:
+                                self.trip_ledger.record_route_failure(
+                                    traci.simulation.getTime(), vehicle_id,
+                                    list(route_decision) if is_edge_list else [route_decision], err)
+                            if report_result is not None:
+                                report_result(vehicle_id, route_decision, False, None)
                             # If SUMO cannot build a route to this local target from
                             # current lane/route context, keep the previous target and
                             # retry on the next control step.
                             continue
+                        if report_result is not None:
+                            # SUMO keeps the edges already driven in front of the new route.
+                            requested_route = list(route_decision) if is_edge_list else [route_decision]
+                            report_result(
+                                vehicle_id, route_decision,
+                                actual_route[-len(requested_route):] == requested_route, actual_route)
+                    elif report_result is not None:
+                        report_result(vehicle_id, route_decision, False, None)
 
                 simulation_step()
                 step += 1
+
+                if self.preserve_scheduled_start_time:
+                    for vehicle_id in traci.simulation.getDepartedIDList():
+                        if vehicle_id in controlled_vehicle_ids:
+                            self.controlled_vehicles[vehicle_id].actual_depart_time = float(step)
+                if record_steps:
+                    self._record_step()
 
                 arrived_at_destination = simulation_get_arrived_ids()
 
@@ -242,7 +384,7 @@ class StrSumo:
                         except Exception:
                             pass
 
-                if step > MAX_SIMULATION_STEPS:
+                if step > self.max_steps or (self.exact_horizon and step == self.max_steps):
                     step_limit_reached = True
                     alive_at_step_cap_ids = set()
                     for vehicle_id in vehicle_get_ids():
@@ -258,7 +400,16 @@ class StrSumo:
                         print('Ending due to timeout.')
                     break
 
+            if self.trip_ledger is not None:
+                self.trip_ledger.finalize_horizon(
+                    traci.simulation.getTime(),
+                    alive=vehicle_get_ids(),
+                    teleporting=traci.vehicle.getTeleportingIDList(),
+                )
+
         except ValueError as err:
+            if self.trip_ledger is not None or self.trajectory_hasher is not None:
+                raise # A run cut short by an error must not be scored as if it had finished.
             if verbose:
                 print('Exception caught.')
                 print(err)

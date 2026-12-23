@@ -135,6 +135,10 @@ def test_route_candidate_scorer_masks_and_round_trips(tmp_path):
 
 def test_route_epoch_step_reward_accumulates_elapsed_time():
     pipeline = RLTrainingPipeline.__new__(RLTrainingPipeline)
+    pipeline.connection_info = SimpleNamespace(
+        edge_vehicle_count={"edgeA": 0}, edge_length_dict={"edgeA": 100.0}, edge_lane_ids={"edgeA": ["edgeA_0"]})
+    pipeline.density_scale_m = 100.0
+    pipeline._edge_lane_meters_cache = {"edgeA": 100.0}
     pipeline.compute_pending_step_reward = (
         lambda vehicle, edge_id, elapsed, step, **kwargs: -float(elapsed)
     )
