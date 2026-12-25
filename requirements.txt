@@ -3,6 +3,9 @@ torch==2.12.0
 numpy==2.4.6
 scipy==1.17.1
 
+# Figures of tools/generate_results_report.py.
+matplotlib==3.10.9
+
 # SUMO Python client libraries. Keep these aligned with the installed SUMO binary.
 traci==1.27.0
 sumolib==1.27.0

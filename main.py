@@ -26,7 +26,7 @@ from controller.MAPPOController import MAPPOPolicy, load_mappo_checkpoint
 from core.target_vehicles_generation_protocols import *
 from core.ledger_runner import InsertionTimeView, Scenario, run_scenario
 from core.mappo import describe_checkpoint, format_checkpoint_description, ledger_required
-from core.provenance import backend_name, derive_stream_seed
+from core.provenance import backend_name, derive_stream_seed, sha256_file
 from core.run_config import RUN_CONFIG_KEY, EvalProtocolConfig, RunConfig
 from tools.stats_protocol import refuse_test_seeds
 import copy
@@ -44,6 +44,8 @@ from sumolib import checkBinary
 import sumolib
 import traci
 
+
+DEFAULT_SUMOCFG = "./configurations/myconfig.sumocfg"
 
 DEFAULT_EVAL_SEEDS = ""
 for i in range(10,20):
@@ -65,6 +67,16 @@ def build_parser():
         dest="model_path",
         default=None,
         help="Optional model checkpoint path. Defaults to the best frozen-eval checkpoint when present, otherwise the final checkpoint.",
+    )
+    parser.add_argument(
+        "--sumocfg",
+        default=DEFAULT_SUMOCFG,
+        help="Path to SUMO .sumocfg file. Its network should be the one the checkpoint was trained on.",
+    )
+    parser.add_argument(
+        "--allow-net-mismatch",
+        action="store_true",
+        help="Run a checkpoint on another network than the one it was trained on.",
     )
     parser.add_argument(
         "--spawn-interval",
@@ -180,6 +192,48 @@ def resolve_model_path(raw_model_path=None):
     return final_model_path
 
 
+def resolve_sumocfg_paths(sumocfg_path):
+    """(network path, route path) of a .sumocfg, resolved against its own directory like SUMO does."""
+    config_dir = os.path.dirname(os.path.abspath(sumocfg_path))
+    dom = parse(str(sumocfg_path))
+
+    def resolve(tag):
+        values = [node.getAttribute("value").strip() for node in dom.getElementsByTagName(tag)]
+        if len(values) != 1 or not values[0] or "," in values[0]:
+            raise ValueError("{} needs exactly one <{}> entry with one file, found {}".format(
+                sumocfg_path, tag, values))
+        return os.path.normpath(os.path.join(config_dir, values[0]))
+
+    return resolve("net-file"), resolve("route-files")
+
+
+def resolve_connection_info(connection_info, sumocfg_path):
+    """``connection_info``, or that of the network of ``sumocfg_path`` if it is None."""
+    if connection_info is not None:
+        return connection_info
+    return ConnectionInfo(resolve_sumocfg_paths(sumocfg_path)[0])
+
+
+def check_checkpoint_net_compatibility(info, net_path, allow_mismatch=False):
+    """Refuse a checkpoint that was trained on another network than ``net_path``.
+
+    Checkpoints that did not record their network are accepted.
+    """
+    trained_on = (info.get("training") or {}).get("net_sha256")
+    if not trained_on:
+        return
+    selected = sha256_file(net_path)
+    if selected == trained_on:
+        return
+    message = "{} was trained on the network with SHA-256 {}, but {} has SHA-256 {}.".format(
+        info.get("path", "The checkpoint"), trained_on, net_path, selected)
+    if not allow_mismatch:
+        raise ValueError(
+            message + " Select its network with --sumocfg, for the Fixed NYC map --sumocfg "
+            "configurations/fixed/myconfig_fixed.sumocfg (or pass --allow-net-mismatch to run it anyway).")
+    print("WARNING: " + message + " Continuing because of --allow-net-mismatch.")
+
+
 def announce_checkpoint(model_path, is_default):
     """Print where the checkpoint comes from. Returns its description."""
     info = describe_checkpoint(model_path)
@@ -190,46 +244,57 @@ def announce_checkpoint(model_path, is_default):
     return info
 
 
-def prepare_evaluation(args, model_path):
+def prepare_evaluation(args, model_path, net_path=None):
     """Check seeds and checkpoint before any demand exists. Returns the seeds.
 
+    The checkpoint must also have been trained on the network ``net_path``. By default
+    that is the network of ``args.sumocfg``.
     Sets ``args.use_ledger`` to what the checkpoint needs.
     """
     seeds = resolve_run_seeds(args.seed, args.seeds)
     refuse_test_seeds(seeds, "main.py")
     info = announce_checkpoint(model_path, is_default=args.model_path is None)
+    if net_path is None and getattr(args, "sumocfg", None):
+        net_path = resolve_sumocfg_paths(args.sumocfg)[0]
+    if net_path is not None:
+        check_checkpoint_net_compatibility(info, net_path, getattr(args, "allow_net_mismatch", False))
     requested, args.use_ledger = args.use_ledger, ledger_required(info, args.use_ledger)
     if args.use_ledger and requested is None:
         print("Matched executor: full initial routes and the trip ledger are turned on.")
     return seeds
 
 
-def evaluate_with_ledger(args, model_path, seeds):
+def evaluate_with_ledger(args, model_path, seeds, sumocfg_path=None, connection_info=None):
     """Compare MAPPO with Dijkstra on ledger costs.
 
     A checkpoint of the matched executor is compared with the fastest free-flow route
     on the same executor. One of the junction stack is compared with legacy Dijkstra.
+    ``sumocfg_path`` defaults to ``args.sumocfg``. ``connection_info`` must describe its network;
+    without it, that network is read.
     """
+    if sumocfg_path is None:
+        sumocfg_path = getattr(args, "sumocfg", None) or DEFAULT_SUMOCFG
+    connection_info = resolve_connection_info(connection_info, sumocfg_path)
     checkpoint = load_mappo_checkpoint(model_path)[2]
     saved = checkpoint.get(RUN_CONFIG_KEY)
     config = RunConfig.from_dict(saved) if saved is not None else None
     matched = config is not None and config.interface.route_executor == "matched"
     protocol = dataclasses.replace(
         config.protocol if config is not None else EvalProtocolConfig(), backend=backend_name(traci))
-    net_path = init_connection_info.net_filename
+    net_path = connection_info.net_filename
     net = sumolib.net.readNet(net_path, withPrograms=True)
-    scenario = Scenario("./configurations/myconfig.sumocfg", net_path, args.controlled_vehicles,
+    scenario = Scenario(sumocfg_path, net_path, args.controlled_vehicles,
                         args.uncontrolled_vehicles, args.pattern, args.spawn_interval)
 
     def dijkstra(vehicles):
         if matched:
-            return DijkstraPolicy(init_connection_info, "freeflow_time", explicit_route=True, net=net)
-        return DijkstraPolicy(init_connection_info)
+            return DijkstraPolicy(connection_info, "freeflow_time", explicit_route=True, net=net)
+        return DijkstraPolicy(connection_info)
 
     def mappo(vehicles, seed):
         return MAPPOPolicy(
             {vid: InsertionTimeView(vehicle) for vid, vehicle in vehicles.items()} if not matched else vehicles,
-            init_connection_info, model_path, net_xml_file=net_path, net=net,
+            connection_info, model_path, net_xml_file=net_path, net=net,
             deterministic=args.eval_policy == "greedy",
             rng=np.random.default_rng(derive_stream_seed(seed, "deployment")),
             detour_throttle=False if args.disable_detour_throttle else None,
@@ -240,7 +305,7 @@ def evaluate_with_ledger(args, model_path, seeds):
         for name, build_controller in (
                 ("Dijkstra", dijkstra), ("MAPPO", lambda vehicles: mappo(vehicles, seed))):
             with tempfile.TemporaryDirectory(prefix="str_main_") as run_dir:
-                row = run_scenario(scenario, seed, run_dir, init_connection_info, build_controller,
+                row = run_scenario(scenario, seed, run_dir, connection_info, build_controller,
                                    protocol, matched=matched).summary()
             rows[name].append(row)
             print("[LEDGER] seed={} {}: mean_cost={:.1f} p90={:.1f} teleports={} unfinished={:.1%}".format(
@@ -264,7 +329,7 @@ def resolve_run_seeds(single_seed=None, seed_list_raw=None):
 # use vehicle generation protocols to generate vehicle list
 def get_controlled_vehicles(route_filename, connection_info, \
     num_controlled_vehicles=20, num_uncontrolled_vehicles=30, pattern = 2,
-    spawn_interval=None, seed=None):
+    spawn_interval=None, seed=None, run_dir=None):
     '''
     :param @route_filename <str>: the name of the route file to generate
     :param @connection_info <object>: an object that includes the map inforamtion
@@ -273,6 +338,7 @@ def get_controlled_vehicles(route_filename, connection_info, \
     :param @pattern <int>: one of four possible patterns. FORMAT:
     :param @spawn_interval <float|None>: optional controlled-vehicle release spacing
     :param @seed <int|None>: optional seed for reproducible route generation
+    :param @run_dir <str|None>: optional directory for all generated files, including trips.trips.xml
             -- CASES BEGIN --
                 #1. one start point, one destination for all target vehicles
                 #2. ranged start point, one destination for all target vehicles
@@ -292,6 +358,7 @@ def get_controlled_vehicles(route_filename, connection_info, \
         connection_info.net_filename,
         spawn_interval=spawn_interval,
         seed=seed,
+        run_dir=run_dir,
     )
 
     for vehicle in vehicle_list:
@@ -300,30 +367,59 @@ def get_controlled_vehicles(route_filename, connection_info, \
     return vehicle_dict
 
 
-def test_dijkstra_policy(vehicles, fast_mode=False, traci_port=8873):
+def test_dijkstra_policy(vehicles, fast_mode=False, traci_port=8873, sumocfg_path=DEFAULT_SUMOCFG,
+                         route_file_override=None, runtime_sumocfg_path=None, connection_info=None, sumo_binary=None):
+    """See run_simulation() for the options."""
     print("Testing Dijkstra's Algorithm Route Controller")
-    scheduler = DijkstraPolicy(init_connection_info)
-    return run_simulation(scheduler, vehicles, fast_mode=fast_mode, traci_port=traci_port)
+    sumocfg_path = sumocfg_path or DEFAULT_SUMOCFG
+    connection_info = resolve_connection_info(connection_info, sumocfg_path)
+    scheduler = DijkstraPolicy(connection_info)
+    return run_simulation(
+        scheduler, vehicles, fast_mode=fast_mode, traci_port=traci_port, sumocfg_path=sumocfg_path,
+        route_file_override=route_file_override, runtime_sumocfg_path=runtime_sumocfg_path,
+        connection_info=connection_info, sumo_binary=sumo_binary)
 
 
 def test_mappo(vehicles, model_path, fast_mode=False, traci_port=8873, deterministic=True,
-               detour_throttle=None, route_reservations=None, seed=0):
+               detour_throttle=None, route_reservations=None, seed=0, sumocfg_path=DEFAULT_SUMOCFG,
+               route_file_override=None, runtime_sumocfg_path=None, connection_info=None, sumo_binary=None):
+    """See run_simulation() for the options."""
     print("Testing MAPPO Route Controller ({} inference)".format("greedy" if deterministic else "stochastic"))
+    sumocfg_path = sumocfg_path or DEFAULT_SUMOCFG
+    connection_info = resolve_connection_info(connection_info, sumocfg_path)
     scheduler = MAPPOPolicy(
-        vehicles, init_connection_info, model_path, deterministic=deterministic,
+        vehicles, connection_info, model_path, net_xml_file=connection_info.net_filename,
+        deterministic=deterministic,
         detour_throttle=detour_throttle, route_reservations=route_reservations,
         rng=np.random.default_rng(derive_stream_seed(seed, "deployment")),
     )
-    return run_simulation(scheduler, vehicles, fast_mode=fast_mode, traci_port=traci_port)
+    return run_simulation(
+        scheduler, vehicles, fast_mode=fast_mode, traci_port=traci_port, sumocfg_path=sumocfg_path,
+        route_file_override=route_file_override, runtime_sumocfg_path=runtime_sumocfg_path,
+        connection_info=connection_info, sumo_binary=sumo_binary)
 
 
-def run_simulation(scheduler, vehicles, fast_mode=False, traci_port=8873):
-
-    simulation = StrSumo(scheduler, init_connection_info, vehicles)
-    runtime_sumocfg = build_runtime_sumocfg("./configurations/myconfig.sumocfg", fast_mode=fast_mode)
+def run_simulation(scheduler, vehicles, fast_mode=False, traci_port=8873, sumocfg_path=DEFAULT_SUMOCFG,
+                   route_file_override=None, runtime_sumocfg_path=None, connection_info=None, sumo_binary=None):
+    """
+    :param route_file_override: optional route file that replaces the one of the config. Needs runtime_sumocfg_path.
+    :param runtime_sumocfg_path: optional place for the config that SUMO runs, instead of next to the source config.
+    :param connection_info: network of sumocfg_path. Read from there by default.
+    :param sumo_binary: SUMO executable. Found with checkBinary by default.
+    """
+    sumocfg_path = sumocfg_path or DEFAULT_SUMOCFG
+    connection_info = resolve_connection_info(connection_info, sumocfg_path)
+    if sumo_binary is None:
+        sumo_binary = checkBinary('sumo')
+    simulation = StrSumo(scheduler, connection_info, vehicles)
+    if route_file_override is None and runtime_sumocfg_path is None:
+        runtime_sumocfg = build_runtime_sumocfg(sumocfg_path, fast_mode=fast_mode)
+    else:
+        runtime_sumocfg = build_runtime_sumocfg(
+            sumocfg_path, fast_mode=fast_mode, output_path=runtime_sumocfg_path, route_file=route_file_override)
 
     """
-    The traci start below use sumocfg files from configurations, which match with the one you use in train_rl.py. If you change in either place, you need to change in the other one too.
+    The traci start below uses the file of --sumocfg. It should name the network that the checkpoint was trained on with train_rl.py --sumocfg.
 
     Output from main.py will be located in main_output to avoid confusion with the output generated by train_rl.py which located in configurations
     """
@@ -393,25 +489,76 @@ def summarize_runs(label, rows):
     )
 
 
+def evaluate_legacy(args, model_path, seeds, sumocfg_path=None, connection_info=None, sumo_binary=None):
+    """Compare MAPPO with Dijkstra on the legacy run.
+
+    ``sumocfg_path`` defaults to ``args.sumocfg``. ``connection_info`` must describe its network;
+    without it, that network is read. ``sumo_binary`` defaults to the installed SUMO.
+    The demand and the config of each seed live in a temporary directory, so the route file
+    that --sumocfg names is never written.
+    """
+    if sumocfg_path is None:
+        sumocfg_path = getattr(args, "sumocfg", None) or DEFAULT_SUMOCFG
+    connection_info = resolve_connection_info(connection_info, sumocfg_path)
+    if sumo_binary is None:
+        sumo_binary = checkBinary('sumo')
+    dijkstra_results = []
+    rl_results = []
+    for seed in seeds:
+        with tempfile.TemporaryDirectory(prefix="str_main_legacy_") as tmp_dir:
+            temp_route_file = os.path.join(tmp_dir, "routes.rou.xml")
+            run_options = {
+                "connection_info": connection_info,
+                "sumo_binary": sumo_binary,
+                "sumocfg_path": sumocfg_path,
+                "route_file_override": temp_route_file,
+                "runtime_sumocfg_path": os.path.join(tmp_dir, "runtime.sumocfg"),
+            }
+            vehicles = get_controlled_vehicles(
+                temp_route_file,
+                connection_info,
+                args.controlled_vehicles,
+                args.uncontrolled_vehicles,
+                pattern=args.pattern,
+                spawn_interval=args.spawn_interval,
+                seed=seed,
+                run_dir=tmp_dir,
+            )
+            print("Scenario seed:", seed)
+            #print the controlled vehicles generated
+            if not args.fast_mode:
+                for vid, v in vehicles.items():
+                    print("id: {}, destination: {}, start time:{}, deadline: {};".format(vid, \
+                        v.destination, v.start_time, v.deadline))
+            dijkstra_results.append(
+                test_dijkstra_policy(
+                    copy.deepcopy(vehicles), fast_mode=args.fast_mode, traci_port=args.traci_port, **run_options)
+            )
+            print("Using MAPPO checkpoint:", model_path)
+            rl_results.append(
+                test_mappo(
+                    copy.deepcopy(vehicles), model_path, fast_mode=args.fast_mode,
+                    traci_port=args.traci_port, deterministic=(args.eval_policy == "greedy"),
+                    detour_throttle=False if args.disable_detour_throttle else None,
+                    route_reservations=False if args.disable_route_reservations else None,
+                    seed=seed,
+                    **run_options,
+                )
+            )
+    summarize_runs("Dijkstra", dijkstra_results)
+    summarize_runs("MAPPO", rl_results)
+    return {"Dijkstra": dijkstra_results, "MAPPO": rl_results}
+
+
 if __name__ == "__main__":
     args = build_parser().parse_args()
     model_path = resolve_model_path(args.model_path)
     sumo_binary = checkBinary('sumo')
     # sumo_binary = checkBinary('sumo')#use this line if you do not want the UI of SUMO
 
-    # parse config file for map file name
-    dom = parse("./configurations/myconfig.sumocfg")
-
-    net_file_node = dom.getElementsByTagName('net-file')
-    net_file_attr = net_file_node[0].attributes
-
-    net_file = net_file_attr['value'].nodeValue
-    init_connection_info = ConnectionInfo("./configurations/"+net_file)
-
-    route_file_node = dom.getElementsByTagName('route-files')
-    route_file_attr = route_file_node[0].attributes
-    route_file = "./configurations/"+route_file_attr['value'].nodeValue
-    run_seeds = prepare_evaluation(args, model_path)
+    net_file, _ = resolve_sumocfg_paths(args.sumocfg)
+    run_seeds = prepare_evaluation(args, model_path, net_file)
+    init_connection_info = ConnectionInfo(net_file)
     print(
         "Inference scenario: controlled={}, uncontrolled={}, pattern={}, spawn_interval={}, seeds={}".format(
             args.controlled_vehicles,
@@ -422,38 +569,9 @@ if __name__ == "__main__":
         )
     )
     if args.use_ledger:
-        evaluate_with_ledger(args, model_path, run_seeds)
+        evaluate_with_ledger(
+            args, model_path, run_seeds, sumocfg_path=args.sumocfg, connection_info=init_connection_info)
         sys.exit(0)
-    dijkstra_results = []
-    rl_results = []
-    for seed in run_seeds:
-        vehicles = get_controlled_vehicles(
-            route_file,
-            init_connection_info,
-            args.controlled_vehicles,
-            args.uncontrolled_vehicles,
-            pattern=args.pattern,
-            spawn_interval=args.spawn_interval,
-            seed=seed,
-        )
-        print("Scenario seed:", seed)
-        #print the controlled vehicles generated
-        if not args.fast_mode:
-            for vid, v in vehicles.items():
-                print("id: {}, destination: {}, start time:{}, deadline: {};".format(vid, \
-                    v.destination, v.start_time, v.deadline))
-        dijkstra_results.append(
-            test_dijkstra_policy(copy.deepcopy(vehicles), fast_mode=args.fast_mode, traci_port=args.traci_port)
-        )
-        print("Using MAPPO checkpoint:", model_path)
-        rl_results.append(
-            test_mappo(
-                copy.deepcopy(vehicles), model_path, fast_mode=args.fast_mode,
-                traci_port=args.traci_port, deterministic=(args.eval_policy == "greedy"),
-                detour_throttle=False if args.disable_detour_throttle else None,
-                route_reservations=False if args.disable_route_reservations else None,
-                seed=seed,
-            )
-        )
-    summarize_runs("Dijkstra", dijkstra_results)
-    summarize_runs("MAPPO", rl_results)
+    evaluate_legacy(
+        args, model_path, run_seeds, sumocfg_path=args.sumocfg, connection_info=init_connection_info,
+        sumo_binary=sumo_binary)

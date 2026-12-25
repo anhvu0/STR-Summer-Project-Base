@@ -1,0 +1,506 @@
+{
+ "claim_bootstrap_draws": 10000,
+ "per_seed_bootstrap_draws": 2000,
+ "locked_test": {
+  "scenarios": 410,
+  "weighted_scenarios": 400,
+  "arms": {
+   "L*": {
+    "runs": 3200,
+    "scenarios": 400,
+    "mean_cost": 489.373,
+    "stratum_mean_cost": {
+     "M": 404.466,
+     "L_2f": 622.556,
+     "L_1f": 714.258
+    },
+    "mean_cost_ts1": 479.616,
+    "mean_cost_ts2": 480.622,
+    "p90": 863.429,
+    "teleports": 1.5086,
+    "bg_delay": 101.962,
+    "stalled_veh_s": 68214.4,
+    "unfinished": 1.13821e-05,
+    "clean_arrivals": 0.996685
+   },
+   "A3": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 512.833,
+    "stratum_mean_cost": {
+     "M": 401.734,
+     "L_2f": 698.321,
+     "L_1f": 784.646
+    },
+    "mean_cost_ts1": 477.94,
+    "mean_cost_ts2": 481.593,
+    "p90": 876.525,
+    "teleports": 5.47913,
+    "bg_delay": 145.454,
+    "stalled_veh_s": 106516.0,
+    "unfinished": 0.000120145,
+    "clean_arrivals": 0.98809
+   },
+   "A4*": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 550.513,
+    "stratum_mean_cost": {
+     "M": 419.928,
+     "L_2f": 796.641,
+     "L_1f": 813.789
+    },
+    "mean_cost_ts1": 493.005,
+    "mean_cost_ts2": 499.14,
+    "p90": 941.617,
+    "teleports": 9.20256,
+    "bg_delay": 168.71,
+    "stalled_veh_s": 123511.0,
+    "unfinished": 0.000263475,
+    "clean_arrivals": 0.980251
+   },
+   "A4-G2": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 562.418,
+    "stratum_mean_cost": {
+     "M": 434.671,
+     "L_2f": 807.33,
+     "L_1f": 811.705
+    },
+    "mean_cost_ts1": 497.757,
+    "mean_cost_ts2": 504.524,
+    "p90": 947.646,
+    "teleports": 10.1513,
+    "bg_delay": 177.659,
+    "stalled_veh_s": 127954.0,
+    "unfinished": 0.000236073,
+    "clean_arrivals": 0.978106
+   },
+   "A2m": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 708.624,
+    "stratum_mean_cost": {
+     "M": 522.916,
+     "L_2f": 1106.06,
+     "L_1f": 988.206
+    },
+    "mean_cost_ts1": 582.565,
+    "mean_cost_ts2": 597.435,
+    "p90": 1287.64,
+    "teleports": 22.3082,
+    "bg_delay": 227.469,
+    "stalled_veh_s": 172311.0,
+    "unfinished": 0.000522734,
+    "clean_arrivals": 0.953904
+   },
+   "A0t": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 708.722,
+    "stratum_mean_cost": {
+     "M": 526.316,
+     "L_2f": 1096.98,
+     "L_1f": 987.551
+    },
+    "mean_cost_ts1": 581.474,
+    "mean_cost_ts2": 596.296,
+    "p90": 1289.49,
+    "teleports": 22.2342,
+    "bg_delay": 228.342,
+    "stalled_veh_s": 171990.0,
+    "unfinished": 0.000467931,
+    "clean_arrivals": 0.953735
+   },
+   "A0-leg": {
+    "runs": 640,
+    "scenarios": 400,
+    "mean_cost": 741.707,
+    "stratum_mean_cost": {
+     "M": 541.704,
+     "L_2f": 1182.35,
+     "L_1f": 1017.58
+    },
+    "mean_cost_ts1": 589.907,
+    "mean_cost_ts2": 608.321,
+    "p90": 1381.28,
+    "teleports": 27.6304,
+    "bg_delay": 247.091,
+    "stalled_veh_s": 174876.0,
+    "unfinished": 0.000744053,
+    "clean_arrivals": 0.943719
+   }
+  },
+  "claim": {
+   "contrast": "L* - A4*",
+   "estimate": -61.1403,
+   "lower": -85.8983,
+   "upper": -40.3001,
+   "p_value": 0.00019998,
+   "category": "BETTER",
+   "claim_allowed": true,
+   "claim_blockers": [],
+   "seed_t_upper": -58.4767
+  },
+  "guardrails": {
+   "stalled_veh_s": {
+    "status": "PASSED",
+    "estimate": -55296.2,
+    "lower": -63640.5,
+    "upper": -47904.2,
+    "margin": 6175.53,
+    "p_adjusted": 0.00049995
+   },
+   "p90": {
+    "status": "PASSED",
+    "estimate": -78.1875,
+    "lower": -129.995,
+    "upper": -33.9476,
+    "margin": 30.0,
+    "p_adjusted": 0.00049995
+   },
+   "bg_delay": {
+    "status": "PASSED",
+    "estimate": -66.7482,
+    "lower": -74.664,
+    "upper": -59.2217,
+    "margin": 15.0,
+    "p_adjusted": 0.00049995
+   },
+   "teleports": {
+    "status": "PASSED",
+    "estimate": -7.69397,
+    "lower": -9.43476,
+    "upper": -6.1269,
+    "margin": 1.0,
+    "p_adjusted": 0.00049995
+   },
+   "unfinished": {
+    "status": "PASSED",
+    "estimate": -0.000252093,
+    "lower": -0.00052569,
+    "upper": -2.98453e-05,
+    "margin": 0.005,
+    "p_adjusted": 0.00049995
+   }
+  },
+  "per_seed": {
+   "L* - A4*": {
+    "201": {
+     "estimate": -64.0332,
+     "lower": -88.1743,
+     "upper": -43.4763
+    },
+    "202": {
+     "estimate": -60.1106,
+     "lower": -82.7794,
+     "upper": -40.3816
+    },
+    "203": {
+     "estimate": -62.6459,
+     "lower": -86.5966,
+     "upper": -41.8184
+    },
+    "204": {
+     "estimate": -58.7358,
+     "lower": -83.7509,
+     "upper": -37.6316
+    },
+    "205": {
+     "estimate": -60.1761,
+     "lower": -84.4384,
+     "upper": -39.089
+    }
+   },
+   "L* - A3": {
+    "201": {
+     "estimate": -26.353,
+     "lower": -39.6268,
+     "upper": -14.9075
+    },
+    "202": {
+     "estimate": -22.4304,
+     "lower": -33.9319,
+     "upper": -12.3975
+    },
+    "203": {
+     "estimate": -24.9658,
+     "lower": -37.6628,
+     "upper": -13.6949
+    },
+    "204": {
+     "estimate": -21.0556,
+     "lower": -35.6001,
+     "upper": -8.87858
+    },
+    "205": {
+     "estimate": -22.4959,
+     "lower": -34.712,
+     "upper": -11.4366
+    }
+   }
+  }
+ },
+ "val_compare": {
+  "scenarios": 100,
+  "arms": {
+   "P1_L0": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 557.752,
+    "stratum_mean_cost": {
+     "M": 430.805,
+     "L_2f": 749.073,
+     "L_1f": 909.591
+    },
+    "mean_cost_ts1": 519.952,
+    "mean_cost_ts2": 524.058,
+    "p90": 955.164,
+    "teleports": 6.1585,
+    "bg_delay": 137.669,
+    "stalled_veh_s": 108582.0,
+    "unfinished": 6.90189e-05,
+    "clean_arrivals": 0.986573,
+    "description": "legacy reward",
+    "rules": "F1",
+    "vs_matched_reference": {
+     "estimate": -6.40453,
+     "lower": -28.9722,
+     "upper": 14.3929
+    }
+   },
+   "P1_R1": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 687.417,
+    "stratum_mean_cost": {
+     "M": 499.989,
+     "L_2f": 983.286,
+     "L_1f": 1180.08
+    },
+    "mean_cost_ts1": 570.254,
+    "mean_cost_ts2": 584.198,
+    "p90": 1217.52,
+    "teleports": 21.0005,
+    "bg_delay": 216.091,
+    "stalled_veh_s": 166511.0,
+    "unfinished": 0.000502589,
+    "clean_arrivals": 0.956658,
+    "description": "clean, \u03b3=1",
+    "rules": "F1",
+    "vs_matched_reference": {
+     "estimate": 123.26,
+     "lower": 86.0713,
+     "upper": 168.337
+    }
+   },
+   "P1_R2": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 661.698,
+    "stratum_mean_cost": {
+     "M": 487.235,
+     "L_2f": 945.244,
+     "L_1f": 1104.0
+    },
+    "mean_cost_ts1": 556.039,
+    "mean_cost_ts2": 568.045,
+    "p90": 1170.72,
+    "teleports": 18.0105,
+    "bg_delay": 208.061,
+    "stalled_veh_s": 160558.0,
+    "unfinished": 0.000434451,
+    "clean_arrivals": 0.962158,
+    "description": "clean, \u03b3=0.999",
+    "rules": "F1",
+    "vs_matched_reference": {
+     "estimate": 97.5411,
+     "lower": 62.6381,
+     "upper": 140.059
+    }
+   },
+   "P1_R3": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 667.098,
+    "stratum_mean_cost": {
+     "M": 489.61,
+     "L_2f": 964.075,
+     "L_1f": 1100.04
+    },
+    "mean_cost_ts1": 559.927,
+    "mean_cost_ts2": 572.259,
+    "p90": 1188.42,
+    "teleports": 18.5023,
+    "bg_delay": 208.315,
+    "stalled_veh_s": 162301.0,
+    "unfinished": 0.000512918,
+    "clean_arrivals": 0.961345,
+    "description": "R2 + entropy, clip",
+    "rules": "F1",
+    "vs_matched_reference": {
+     "estimate": 102.942,
+     "lower": 68.5942,
+     "upper": 149.757
+    }
+   },
+   "P2_F2F3": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 539.15,
+    "stratum_mean_cost": {
+     "M": 409.601,
+     "L_2f": 706.388,
+     "L_1f": 954.21
+    },
+    "mean_cost_ts1": 502.735,
+    "mean_cost_ts2": 506.532,
+    "p90": 907.248,
+    "teleports": 5.6957,
+    "bg_delay": 150.699,
+    "stalled_veh_s": 115092.0,
+    "unfinished": 0.000126108,
+    "clean_arrivals": 0.987589,
+    "description": "",
+    "rules": "F1F2F3",
+    "vs_matched_reference": {
+     "estimate": 20.9299,
+     "lower": 6.50751,
+     "upper": 39.3031
+    }
+   },
+   "P2_F1F3": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 527.241,
+    "stratum_mean_cost": {
+     "M": 405.943,
+     "L_2f": 681.578,
+     "L_1f": 920.363
+    },
+    "mean_cost_ts1": 499.679,
+    "mean_cost_ts2": 502.502,
+    "p90": 894.151,
+    "teleports": 4.23544,
+    "bg_delay": 141.653,
+    "stalled_veh_s": 107658.0,
+    "unfinished": 3.61108e-05,
+    "clean_arrivals": 0.990713,
+    "description": "",
+    "rules": "F1F3",
+    "vs_matched_reference": {
+     "estimate": 1.09859,
+     "lower": -6.9282,
+     "upper": 10.3356
+    }
+   },
+   "P2_F1F2F3": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 507.576,
+    "stratum_mean_cost": {
+     "M": 393.667,
+     "L_2f": 642.343,
+     "L_1f": 897.089
+    },
+    "mean_cost_ts1": 487.934,
+    "mean_cost_ts2": 489.942,
+    "p90": 876.969,
+    "teleports": 3.01377,
+    "bg_delay": 132.448,
+    "stalled_veh_s": 98747.7,
+    "unfinished": 2.338e-05,
+    "clean_arrivals": 0.993349,
+    "description": "",
+    "rules": "F1F2F3",
+    "vs_matched_reference": {
+     "estimate": -10.6442,
+     "lower": -24.1606,
+     "upper": 0.102748
+    }
+   },
+   "P2_F1F2": {
+    "runs": 540,
+    "scenarios": 100,
+    "mean_cost": 502.794,
+    "stratum_mean_cost": {
+     "M": 405.744,
+     "L_2f": 619.58,
+     "L_1f": 830.728
+    },
+    "mean_cost_ts1": 493.069,
+    "mean_cost_ts2": 494.07,
+    "p90": 884.848,
+    "teleports": 1.50154,
+    "bg_delay": 101.401,
+    "stalled_veh_s": 69942.8,
+    "unfinished": 8.32711e-06,
+    "clean_arrivals": 0.996693,
+    "description": "",
+    "rules": "F1F2",
+    "vs_matched_reference": {
+     "estimate": -66.8097,
+     "lower": -99.724,
+     "upper": -40.0948
+    }
+   }
+  },
+  "references": {
+   "A4-G2": {
+    "runs": 180,
+    "scenarios": 100,
+    "mean_cost": 564.157,
+    "stratum_mean_cost": {
+     "M": 428.246,
+     "L_2f": 741.48,
+     "L_1f": 995.85
+    },
+    "mean_cost_ts1": 504.717,
+    "mean_cost_ts2": 510.867,
+    "p90": 960.91,
+    "teleports": 9.22477,
+    "bg_delay": 175.578,
+    "stalled_veh_s": 129306.0,
+    "unfinished": 7.11007e-05,
+    "clean_arrivals": 0.979968
+   },
+   "A4*(F1F2)": {
+    "runs": 180,
+    "scenarios": 100,
+    "mean_cost": 569.604,
+    "stratum_mean_cost": {
+     "M": 422.309,
+     "L_2f": 776.746,
+     "L_1f": 1007.52
+    },
+    "mean_cost_ts1": 508.099,
+    "mean_cost_ts2": 514.743,
+    "p90": 985.919,
+    "teleports": 9.96606,
+    "bg_delay": 167.852,
+    "stalled_veh_s": 128088.0,
+    "unfinished": 0.000266387,
+    "clean_arrivals": 0.978704
+   },
+   "A4*(F1F2F3)": {
+    "runs": 180,
+    "scenarios": 100,
+    "mean_cost": 518.22,
+    "stratum_mean_cost": {
+     "M": 393.518,
+     "L_2f": 666.409,
+     "L_1f": 943.336
+    },
+    "mean_cost_ts1": 492.004,
+    "mean_cost_ts2": 494.751,
+    "p90": 885.28,
+    "teleports": 4.12321,
+    "bg_delay": 140.104,
+    "stalled_veh_s": 107792.0,
+    "unfinished": 3.81926e-05,
+    "clean_arrivals": 0.991063
+   }
+  }
+ }
+}
