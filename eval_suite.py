@@ -10,6 +10,11 @@ ledger, so a teleport-assisted arrival is charged to the horizon.
     python eval_suite.py --mode attribution --arms A0t A3 "A4*" --finalist F1F2 --seeds 30200 30201
     python eval_suite.py --mode finalist --finalist-checkpoints s11.pt s12.pt s13.pt s14.pt s15.pt \
         --screening-seeds 1 2 3 --workers 8
+    python eval_suite.py --mode attribution --net configurations/maps/simple_nyc_fixed.net.xml \
+        --demand-net configurations/maps/simple_nyc.net.xml --workers 8
+
+With --demand-net, trips, routes and deadlines are made on that net and simulated on --net.
+Compare runs on two maps only with tools/compare_maps.py, never inside one directory.
 
 If a ledger does not reconcile, a run fails, or a run is not deterministic (stop rules S1
 and S2), the results are written but nothing is compared.
@@ -20,6 +25,7 @@ chosen inside each worker process.
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import subprocess
@@ -227,6 +233,62 @@ def effective_run_config(arm: ArmSpec, run: "RunSpec", controller, protocol):
 
 
 # --------------------------------------------------------------------------
+# Signals
+# --------------------------------------------------------------------------
+# Traffic light -> incoming edge of its main links. The repair of the NYC map changes this
+# signal, and it is actuated, so its real green time is only known from the simulation.
+TIMED_SIGNALS = {"GS_42443676": "226041041#0"}
+
+
+class SignalTimer:
+    """Seconds that each state of the ``TIMED_SIGNALS`` in the network was active.
+
+    ``tls_green_s`` counts steps with any green link. On the Original map that includes a
+    phase whose only green link has no connection, so compare maps by ``main_green_s``.
+    """
+
+    def __init__(self, traci_module, signals: Mapping[str, str] = TIMED_SIGNALS):
+        self._lights = traci_module.trafficlight
+        self._step_length = float(traci_module.simulation.getDeltaT())
+        present = set(self._lights.getIDList()) if signals else set()
+        self.main_links = {
+            tls: [index for index, links in enumerate(self._lights.getControlledLinks(tls))
+                  if any(link[0].rpartition("_")[0] == edge for link in links)]
+            for tls, edge in signals.items() if tls in present}
+        self.steps: Dict[str, Counter] = {tls: Counter() for tls in self.main_links}
+
+    def record(self) -> None:
+        for tls, steps in self.steps.items():
+            steps[self._lights.getRedYellowGreenState(tls)] += 1
+
+    def install(self, traci_module) -> "SignalTimer":
+        """Record after every simulation step until the connection is closed."""
+        timer = self
+
+        class Listener(traci_module.StepListener):
+            def step(self, t=0):
+                timer.record()
+                return True  # Keep listening.
+
+        if self.steps and traci_module.addStepListener(Listener()) is None:
+            raise RuntimeError("The signal timer could not be installed")
+        return self
+
+    def _seconds(self, counts) -> Dict[str, float]:
+        return {tls: sum(n for state, n in steps.items() if counts(tls, state)) * self._step_length
+                for tls, steps in self.steps.items()}
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "tls_green_s": self._seconds(lambda tls, state: any(c in "Gg" for c in state)),
+            "main_green_s": self._seconds(lambda tls, state: any(state[i] in "Gg" for i in self.main_links[tls])),
+            "tls_observed_s": self._seconds(lambda tls, state: True),
+            "tls_state_s": {tls: {state: n * self._step_length for state, n in sorted(steps.items())}
+                            for tls, steps in self.steps.items()},
+            "tls_main_links": self.main_links}
+
+
+# --------------------------------------------------------------------------
 # One run
 # --------------------------------------------------------------------------
 @dataclass(frozen=True)
@@ -249,6 +311,10 @@ class RunSpec:
     include_signal_delay: bool = False  # Live ETA of the arms without a checkpoint.
     train_seed: int = 0  # L* only.
     checkpoint: Optional[str] = None  # L* only.
+    demand_net: Optional[str] = None  # Net on which demand is made; default: ``net``.
+    # Set by pin_demand_net, so that a worker notices a net that was replaced meanwhile.
+    net_sha256: Optional[str] = None
+    demand_net_sha256: Optional[str] = None
 
     @property
     def run_id(self) -> str:
@@ -256,12 +322,46 @@ class RunSpec:
             self.arm.replace("*", "star"), self.scenario_seed, self.sumo_replicate, self.policy_seed, self.hash_seed)
         if self.checkpoint:
             name += "_t{}".format(self.train_seed)
-        return name + ("_cal" if self.calibrate else "")
+        name += "_cal" if self.calibrate else ""
+        if self.demand_net:
+            from core.provenance import sha256_file
+            name += "_dm" + (self.demand_net_sha256 or sha256_file(self.demand_net))[:8]
+        return name
+
+    def to_dict(self) -> Dict[str, Any]:
+        """All settings. Without a demand net, its fields are left out, as in older runs."""
+        return {k: v for k, v in asdict(self).items()
+                if self.demand_net or k not in ("demand_net", "net_sha256", "demand_net_sha256")}
 
     def identity(self) -> Dict[str, Any]:
-        return {"run": asdict(self), "run_id": self.run_id, "arm": self.arm, "scenario_seed": self.scenario_seed,
+        return {"run": self.to_dict(), "run_id": self.run_id, "arm": self.arm, "scenario_seed": self.scenario_seed,
                 "sumo_replicate": self.sumo_replicate, "policy_seed": self.policy_seed,
                 "hash_seed": self.hash_seed, "train_seed": self.train_seed}
+
+
+def pin_demand_net(runs: Sequence[RunSpec]) -> List[RunSpec]:
+    """Check every pair of net and demand net and store both hashes in the runs.
+
+    Raises ``DemandNetError`` if they do not fit or changed since they were stored.
+    """
+    from core.demand_manifest import DemandNetError, require_demand_net
+    from core.provenance import sha256_file
+    hashes = {}
+    for net, demand_net in {(run.net, run.demand_net) for run in runs if run.demand_net}:
+        hashes[(net, demand_net)] = before = sha256_file(net), sha256_file(demand_net)
+        require_demand_net(net, demand_net)
+        if (sha256_file(net), sha256_file(demand_net)) != before:
+            raise DemandNetError("{} or {} changed while it was read".format(net, demand_net))
+    result = []
+    for run in runs:
+        if run.demand_net:
+            found = hashes[(run.net, run.demand_net)]
+            for old, new in zip((run.net_sha256, run.demand_net_sha256), found):
+                if old not in (None, new):
+                    raise DemandNetError("{}: a net file changed since the run was planned".format(run.run_id))
+            run = replace(run, net_sha256=found[0], demand_net_sha256=found[1])
+        result.append(run)
+    return result
 
 
 def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
@@ -269,27 +369,36 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     the backend must be chosen before anything imports TraCI."""
     from core.provenance import (
         RunProvenance, TrajectoryHasher, derive_stream_seed, query_effective_options, resolve_traci_backend,
-        run_artifact_paths, seed_all_rngs, sha256_file, sumo_version)
+        run_artifact_paths, seed_all_rngs, sha256_file, sumo_version, trip_ledger_sha256)
     started = time.perf_counter()
+    run, = pin_demand_net([run])  # Again, in case a net was replaced since the campaign started.
     traci = resolve_traci_backend(run.backend, install=True)
     import sumolib
     from core.STR_SUMO import StrSumo, build_runtime_sumocfg
     from core.Util import ConnectionInfo
-    from core.demand_manifest import build_stratum_map
+    from core.demand_manifest import build_stratum_map, depart_defaults_hash, route_hashes
     from core.run_config import EvalProtocolConfig
     from core.target_vehicles_generation_protocols import target_vehicles_generator
     from core.trip_ledger import LedgerIntegrityError, TripLedger, sumo_output_args
+    from tools.eta_golden import NEW_VERSION, OLD_VERSION
 
+    ledger_sha256 = trip_ledger_sha256()  # Now, while the file is the code that was just imported.
     arm, paths = get_arm(run.arm), run_artifact_paths(run_dir)
     net = sumolib.net.readNet(run.net, withPrograms=True)
-    generated = target_vehicles_generator(run.net).generate_vehicles(
-        run.controlled, run.background, run.pattern, None, run.net, spawn_interval=run.spawn_interval,
+    demand_net = run.demand_net or run.net
+    generated = target_vehicles_generator(demand_net).generate_vehicles(
+        run.controlled, run.background, run.pattern, None, demand_net, spawn_interval=run.spawn_interval,
         seed=run.scenario_seed, run_dir=str(run_dir), full_initial_route=arm.matched, exclude_same_edge=True,
-        avoid_double_sampling=True, return_manifest=True, stratum_map=build_stratum_map(net))
+        avoid_double_sampling=True, return_manifest=True,
+        stratum_map=build_stratum_map(demand_net if run.demand_net else net))
     if generated is None:
         raise RuntimeError("Demand generation failed for seed {}".format(run.scenario_seed))
     vehicle_list, manifest = generated
     vehicles = {str(v.vehicle_id): v for v in vehicle_list}
+    # manifest_hash covers the requested trips only. A0 and A0-leg share one manifest.
+    demand_hashes = route_hashes(paths["routes"], {vid: v.deadline for vid, v in vehicles.items()})
+    if run.demand_net:
+        demand_hashes.update(net_sha256=run.net_sha256, demand_net_sha256=run.demand_net_sha256)
 
     sumo_seed = derive_stream_seed(run.scenario_seed, "sumo:{}".format(run.sumo_replicate))
     policy_seed = derive_stream_seed(run.policy_seed, "policy:{}".format(run.scenario_seed))
@@ -325,6 +434,8 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     traci.start(command)
     try:
         options = query_effective_options(traci)
+        demand_hashes["depart_defaults_sha256"] = depart_defaults_hash(options)
+        signals = SignalTimer(traci).install(traci)
         simulation.run(verbose=False, print_runtime_summary=False)
     finally:
         traci.close()  # Also writes the end of tripinfo.
@@ -333,16 +444,26 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     ledger.journal.save(paths["journal"])
 
     rules = asdict(arm_rules(arm, run.finalist))
+    files = {"net": run.net, "routes": paths["routes"], "sumocfg": paths["sumocfg"],
+             "checkpoint": run.checkpoint or arm.checkpoint}
+    if run.demand_net:
+        files["demand_net"] = run.demand_net
+    interface = config.interface
+    interface_hashes = {
+        "edge_embeddings_sha256": hashlib.sha256(json.dumps(
+            interface.to_dict()["edge_embeddings"], sort_keys=True).encode("utf-8")).hexdigest(),
+        # Old runs recorded only interface_hash. Relabelled, it can be compared across ETA versions.
+        "interface_hash_by_eta_version": {
+            version: replace(interface, eta_estimator_version=version).interface_hash()
+            for version in (OLD_VERSION, NEW_VERSION)}}
     RunProvenance.build(
-        traci, sumo_version(binary), command, options,
-        files={"net": run.net, "routes": paths["routes"], "sumocfg": paths["sumocfg"],
-               "checkpoint": run.checkpoint or arm.checkpoint},
-        run_config=config, seeds=seeds, trajectory_hasher=hasher,
-        extra={"arm": asdict(arm), "run": asdict(run), "rules": rules,
+        traci, sumo_version(binary), command, options, files=files,
+        run_config=config, seeds=seeds, trajectory_hasher=hasher, ledger_sha256=ledger_sha256,
+        extra={"arm": asdict(arm), "run": run.to_dict(), "rules": rules,
                "run_config": {  # In full, except for the edge embeddings, which the hash covers.
                    "interface": {k: v for k, v in config.interface.to_dict().items() if k != "edge_embeddings"},
                    "protocol": config.protocol.to_dict()},
-               "manifest_sha256": manifest.manifest_hash()},
+               "manifest_sha256": manifest.manifest_hash(), **demand_hashes, **interface_hashes},
     ).save(paths["provenance"])
 
     result = dict(
@@ -351,7 +472,9 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
         interface_hash=config.interface_hash(),
         # What must be equal for two arms to differ only in how they choose.
         eta_settings={"include_signal_delay": config.interface.include_signal_delay,
-                      "version": config.interface.eta_estimator_version})
+                      "version": config.interface.eta_estimator_version},
+        departure_defaults={name: options["default." + name] for name in ("departlane", "departspeed")},
+        trip_ledger_sha256=ledger_sha256, **demand_hashes, **interface_hashes, **signals.to_dict())
     try:
         ledger.require_integrity()
     except LedgerIntegrityError as error:
@@ -430,7 +553,7 @@ def _run_in_subprocess(run: RunSpec, output_dir: Path, timeout: Optional[float])
     with open(run_dir / "worker.log", "w", encoding="utf-8") as log:
         try:
             code = subprocess.run(
-                [sys.executable, str(REPO / "eval_suite.py"), "--worker", json.dumps(asdict(run)), str(run_dir)],
+                [sys.executable, str(REPO / "eval_suite.py"), "--worker", json.dumps(run.to_dict()), str(run_dir)],
                 cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout).returncode
         except subprocess.TimeoutExpired:
             code = "timeout"
@@ -452,6 +575,7 @@ def run_many(runs: Sequence[RunSpec], output_dir, workers: int = 1, timeout: Opt
     from tools.stats_protocol import refuse_test_seeds
     if not test_block_opened:
         refuse_test_seeds([run.scenario_seed for run in runs], "run_many")
+    runs = pin_demand_net(runs)
     ids = Counter(run.run_id for run in runs)
     if any(count > 1 for count in ids.values()):
         raise ValueError("Duplicate runs: {}".format([i for i, n in ids.items() if n > 1][:3]))
@@ -724,7 +848,13 @@ def plan_runs(args) -> List[RunSpec]:
     bundle = finalist["bundle"] or "F1"
     arm_rules(ARMS["A4*"], bundle)  # Rejects an unknown bundle.
 
-    classify = pattern2_classifier(args.net)
+    if args.demand_net:  # Before any seed, directory or TEST block is used.
+        from core.demand_manifest import DemandNetError
+        try:
+            pinned, = pin_demand_net([RunSpec("A0", 0, net=args.net, demand_net=args.demand_net)])
+        except (DemandNetError, OSError) as error:
+            raise SystemExit("--demand-net: {}".format(error))
+    classify = pattern2_classifier(args.demand_net or args.net)
     seeds = args.seeds
     if seeds is None:
         if args.new_test_block:
@@ -749,6 +879,9 @@ def plan_runs(args) -> List[RunSpec]:
                    spawn_interval=args.spawn_interval, horizon=args.horizon, backend=args.backend, net=args.net,
                    time_to_teleport=args.time_to_teleport, calibrate=args.mode == "dev-cal",
                    finalist=bundle, include_signal_delay=finalist["include_signal_delay"])
+    if args.demand_net:
+        base = replace(base, demand_net=args.demand_net, net_sha256=pinned.net_sha256,
+                       demand_net_sha256=pinned.demand_net_sha256)
     runs = []
     for seed in seeds:
         stratum = classify(seed).stratum
@@ -797,6 +930,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--time-to-teleport", type=int, default=300)
     parser.add_argument("--backend", choices=("libsumo", "traci"), default="libsumo")
     parser.add_argument("--net", default=NYC_NET)
+    parser.add_argument("--demand-net", metavar="PATH",
+                        help="make trips, routes and deadlines on this net instead of --net. Refused unless both "
+                             "have the same edges, movements, reachable pairs and strata")
     parser.add_argument("--timeout", type=float, help="seconds per run")
     parser.add_argument("--output-dir", help="new directory; default: runs/<mode>_<time>")
     parser.add_argument("--open-test-block", action="store_true",

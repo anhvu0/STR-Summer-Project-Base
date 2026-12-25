@@ -1,14 +1,17 @@
 """Entry point for training the MAPPO routing policy."""
 import argparse
+import os
 
 # Nothing here may import TraCI, directly or through the pipeline: main() first picks
 # the backend. libsumo runs SUMO in-process and returns the same values as TraCI without
 # the socket round-trips. It is registered as "traci" for this process only.
 from core.provenance import resolve_traci_backend, seed_all_rngs
+from core.run_claim import (
+    OutputClaimError, claim_paths, default_best_path, junction_records, matched_records, planned_outputs,
+    refuse_existing, run_directory,
+)
 
 LEGACY_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc.pt"
-CLEAN_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc_clean.pt"
-L0_MODEL_OUTPUT = "./configurations/model/mappo_policy_nyc_legacy_matched.pt"
 # Median seconds between route decisions at the legacy cadence: 94, 82 and 88 in the first
 # three clean episodes of an untrained policy. Measure it again on trained P1 policies.
 F3_GAE_TIME_SCALE_S = 88.0
@@ -35,9 +38,20 @@ def build_parser():
     parser.add_argument(
         "--model-output",
         default=None,
-        help="Path to save the trained model. Default: {} (legacy), {} (clean) or {} (L0).".format(
-            LEGACY_MODEL_OUTPUT, CLEAN_MODEL_OUTPUT, L0_MODEL_OUTPUT),
+        help="Path to save the trained model. Default: the directory of --run-name. Without either, the junction "
+             "executor uses {} and the matched one refuses to start.".format(LEGACY_MODEL_OUTPUT),
     )
+    parser.add_argument(
+        "--run-name",
+        default=None,
+        help="Give the run its own directory <runs-root>/<first 8 characters of the network hash>/<run-name>/"
+             "seed<seed>, with policy.pt and policy.best.pt. The junction executor then also keeps its demand, "
+             "SUMO config and metrics there, in runtime/. Use one name per arm.",
+    )
+    parser.add_argument("--runs-root", default="runs/train", help="Parent directory of the runs with a --run-name.")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="Delete and replace the outputs of an earlier run. By default training refuses to start "
+                             "if any exist. A run that is still going is never replaced.")
     parser.add_argument(
         "--best-model-output",
         default=None,
@@ -283,6 +297,31 @@ def build_parser():
     return parser
 
 
+def resolve_outputs(args, executor):
+    """
+    Return (model_output, best_model_output, isolated_output_dir) without touching any file.
+
+    Raises ValueError if the options are not usable and OutputClaimError if an output exists.
+    """
+    matched = executor == "matched"
+    if args.run_name is None and not args.model_output and matched:
+        raise ValueError("training with the matched executor needs --run-name or --model-output, so that maps, arms "
+                         "and seeds never overwrite each other")
+    run_dir = None
+    if args.run_name is not None:
+        run_dir = run_directory(args.runs_root, args.sumocfg, args.run_name, args.seed)
+    model_output = args.model_output or (os.path.join(run_dir, "policy.pt") if run_dir else LEGACY_MODEL_OUTPUT)
+    best_output = args.best_model_output or default_best_path(model_output)
+    isolated_dir = None if matched else run_dir
+    records = matched_records(model_output) if matched else junction_records(
+        model_output, args.sumocfg, isolated_dir, fast_mode=args.fast_mode,
+        decision_debug_csv=None if args.fast_mode else getattr(args, "decision_debug_csv", None))
+    outputs = planned_outputs(model_output, best_output, records)
+    if not args.overwrite:
+        refuse_existing(claim_paths(model_output, best_output, records) + outputs)
+    return model_output, best_output, isolated_dir
+
+
 def main(argv=None):
     """
     Run the RL training pipeline.
@@ -308,8 +347,10 @@ def main(argv=None):
         parser.error("--enable-f3-cadence needs --enable-live-eta")
     if args.enable_live_eta and args.schema_version == "v1":
         print("Note: schema v1 has no live ETA feature; only rules and the F4 prior will use it.")
-    model_output = args.model_output or (
-        CLEAN_MODEL_OUTPUT if clean else L0_MODEL_OUTPUT if matched else LEGACY_MODEL_OUTPUT)
+    try:  # Early, before anything slow. The pipeline claims the outputs atomically when it starts.
+        model_output, best_model_output, isolated_output_dir = resolve_outputs(args, executor)
+    except (ValueError, OSError, SyntaxError, OutputClaimError) as error:  # ElementTree raises SyntaxErrors.
+        parser.error(str(error))
     gae_time_scale = args.gae_time_scale
     if gae_time_scale is None and args.enable_f3_cadence:
         gae_time_scale = F3_GAE_TIME_SCALE_S
@@ -344,7 +385,7 @@ def main(argv=None):
     pipeline = RLTrainingPipeline(
         sumocfg_path=args.sumocfg,
         model_output_path=model_output,
-        best_model_output_path=args.best_model_output,
+        best_model_output_path=best_model_output,
         episodes=args.episodes,
         spawn_interval=args.spawn_interval,
         mappo_config=mappo_config,
@@ -376,6 +417,9 @@ def main(argv=None):
         stall_penalty_extra_rate=args.stall_penalty_extra_rate,
         run_seed=args.seed,
         eval_stochastic_samples=args.eval_stochastic_samples,
+        run_name=args.run_name,
+        isolated_output_dir=isolated_output_dir,
+        overwrite=args.overwrite,
     )
     if args.disable_tail_delay_penalty:
         pipeline.disable_tail_delay_penalty()

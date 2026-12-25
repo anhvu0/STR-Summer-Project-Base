@@ -5,10 +5,14 @@ import math
 import csv
 import json
 import copy
+import threading
 
 from xml.dom.minidom import parse
+from xml.etree import ElementTree
 from collections import Counter, defaultdict, deque
+from contextlib import contextmanager
 from dataclasses import replace
+from typing import Optional
 import random
 from controller.DijkstraController import DijkstraPolicy
 from controller.RouteController import RouteController
@@ -24,6 +28,10 @@ from core.candidate_metrics import feature_dim, legacy_density_relief, legacy_va
 from core.central_observation import CENTRAL_OBSERVATION_SIZE, build_central_observation
 from core.live_eta import LiveETAConfig, LiveETAEstimator
 from core.provenance import backend_name, derive_stream_seed, sha256_file
+from core.run_claim import (
+    KEPT_RECORDS, OutputClaimError, RunClaim, claim_outputs, claim_paths, default_best_path, directory_outputs,
+    isolate_sumo_outputs, junction_records, matched_records, planned_outputs, purge_outputs, runtime_config_path,
+)
 from core.run_config import EvalProtocolConfig, ModelInterfaceConfig, RunConfig
 from core.route_candidate_generator import (
     RouteCandidateGenerator,
@@ -136,6 +144,9 @@ class RLTrainingPipeline:
         max_discarded_episodes=5,
         strict_protocol=True,
         legacy_replay=False,
+        run_name=None,
+        isolated_output_dir=None,
+        overwrite=False,
     ):
         """
         Args:
@@ -179,6 +190,13 @@ class RLTrainingPipeline:
                 the training scenarios. None means 0.
             strict_protocol: Matched executor: only accept pattern 2 demand and frozen
                 evaluation on VAL-select seeds from all three primary strata.
+            run_name: Label of the run, stored in its records.
+            isolated_output_dir: Junction executor only: keep the demand, the SUMO config,
+                SUMO's outputs and the metrics files in <isolated_output_dir>/runtime instead
+                of next to sumocfg_path. The matched executor never writes there.
+            overwrite: Let run() delete and replace the outputs of an earlier run. By default it
+                raises core.run_claim.OutputClaimError if any exist. It always does if the
+                other run is still going.
         """
         if reward_mode not in ("legacy", "clean"):
             raise ValueError("reward_mode must be 'legacy' or 'clean', got {!r}".format(reward_mode))
@@ -196,6 +214,17 @@ class RLTrainingPipeline:
         if (first_meaningful_branch or f3_cadence) and not matched:
             raise ValueError("first_meaningful_branch and f3_cadence need route_executor='matched'")
         self.route_executor = route_executor
+        if isolated_output_dir is not None and matched:
+            raise ValueError("isolated_output_dir is for route_executor='junction'; the matched one is always isolated")
+        self.run_name = run_name
+        self.isolated_output_dir = isolated_output_dir
+        self.overwrite = bool(overwrite)
+        # Guards the four fields below. Held only to change them, never during the training.
+        self._run_lock = threading.Lock()
+        self._running = False
+        self._run_thread: Optional[int] = None
+        self._outputs_claimed = False
+        self._active_claim: Optional[RunClaim] = None
         generator_mode = generator_mode or ("G2" if matched else "G1")
         self.strict_protocol = bool(strict_protocol)
         self.legacy_replay = bool(legacy_replay)
@@ -278,8 +307,15 @@ class RLTrainingPipeline:
         if self.fast_training_profile:
             self.density_refresh_every = max(self.density_refresh_every, 4)
         # The matched executor writes a config of its own into every run directory.
-        self.runtime_sumocfg_path = None if matched else build_runtime_sumocfg(
-            self.sumocfg_path, fast_mode=self.fast_training_profile)
+        # The junction executor writes its config only after it claimed its outputs.
+        records = self._plan_outputs()
+        self.runtime_dir = records.get("runtime")
+        if matched:
+            self.runtime_sumocfg_path = None
+        elif self.runtime_dir is not None:
+            self.runtime_sumocfg_path = os.path.abspath(os.path.join(self.runtime_dir, "run.sumocfg"))
+        else:
+            self.runtime_sumocfg_path = runtime_config_path(self.sumocfg_path, self.fast_training_profile)
         self._distance_cache = {}
         self._cache_metrics = defaultdict(float)
         self.progress_reward_scale = 1.00
@@ -464,10 +500,10 @@ class RLTrainingPipeline:
             pin_live_shortest=pin_live_shortest,
         )
         self._episode_route_obs: dict = {}         # vehicle_id -> route obs array, reset each episode
-        self.metrics_csv_path = os.path.join(self.sumocfg_dir, "rl_episode_metrics.csv")
-        self.frozen_eval_metrics_csv_path = os.path.join(self.sumocfg_dir, "rl_frozen_eval_metrics.csv")
+        self.metrics_csv_path = records["episodes"]
+        self.frozen_eval_metrics_csv_path = records["eval"]
         self.best_model_metadata_path = self.best_model_output_path + ".meta.json"
-        self._frozen_eval_model_path = self._default_best_model_output_path(self.model_output_path).replace(".best", ".frozen_eval_current")
+        self._frozen_eval_model_path = records.get("frozen_eval_model")
         self._frozen_eval_baseline_cache = {}
         self._density_vec = np.zeros(len(self.connection_info.edge_list), dtype=np.float32)
         self._density_mean = 0.0
@@ -525,6 +561,126 @@ class RLTrainingPipeline:
             "terminal_outcome", "last_confirmed_edge", "destination", "in_arrived_ids", "in_teleport_ids",
         ]
 
+    def run_identity(self):
+        """What tells this run from others: map, arm, seed and ETA version."""
+        identity = {
+            "train_seed": int(self.run_seed or 0), "reward_mode": self.reward_mode,
+            "route_executor": self.route_executor,
+            "net_sha256": self.run_config.protocol.net_sha256,
+            "eta_estimator_version": self.run_config.interface.eta_estimator_version,
+        }
+        if self.run_name:
+            identity["run_name"] = self.run_name
+        return identity
+
+    def _plan_outputs(self):
+        """Work out what this run writes, claims and may delete. Returns the records."""
+        if self.route_executor == "matched":
+            records = matched_records(self.model_output_path)
+        else:
+            records = junction_records(self.model_output_path, self.sumocfg_path, self.isolated_output_dir,
+                                       fast_mode=self.fast_training_profile,
+                                       decision_debug_csv=self.decision_debug_csv_path)
+        self._outputs = planned_outputs(self.model_output_path, self.best_model_output_path, records)
+        self._claims = claim_paths(self.model_output_path, self.best_model_output_path, records)
+        kept = [records.get(name) for name in KEPT_RECORDS]
+        self._purgeable_outputs = [path for path in self._outputs if path not in kept]
+        self._directory_outputs = directory_outputs(records)
+        return records
+
+    @contextmanager
+    def _exclusive_run(self):
+        """One run at a time per instance. Releases the claim at the end, however the run ends.
+
+        A second run gets an OutputClaimError and leaves the claim of the first one alone.
+        """
+        with self._run_lock:
+            if self._running:
+                raise OutputClaimError("This pipeline is already running")
+            self._running = True
+            self._run_thread = threading.get_ident()
+        try:
+            yield
+        finally:
+            with self._run_lock:
+                try:
+                    self._release_claim()
+                finally:
+                    self._running = False
+                    self._run_thread = None
+
+    def _refuse_other_threads(self):
+        """While a run is going, only its own thread may use the claim. Needs ``_run_lock``."""
+        if self._running and self._run_thread != threading.get_ident():
+            raise OutputClaimError("This pipeline is already running in another thread")
+
+    def claim_output_paths(self, overwrite=None):
+        """Reserve every output of this run, before the first write.
+
+        Raises core.run_claim.OutputClaimError, without changing anything, if another run
+        has them. With ``overwrite`` the outputs of a finished run are deleted. The junction
+        executor gets its SUMO config here. Does nothing while this run has the claim, which
+        lasts until ``release_output_claims``. Other threads are refused during ``run``.
+        """
+        with self._run_lock:
+            self._refuse_other_threads()
+            if not self._outputs_claimed:
+                self._acquire_claim(overwrite)
+
+    def _acquire_claim(self, overwrite):
+        """Needs ``_run_lock``."""
+        overwrite = self.overwrite if overwrite is None else bool(overwrite)
+        self._plan_outputs()  # Again: the working directory, where the demand goes, may have changed.
+        self._active_claim = claim_outputs(
+            self._claims, self._outputs, dict(self.run_identity(), pid=os.getpid()), overwrite,
+            dir_outputs=self._directory_outputs)
+        self._outputs_claimed = True
+        try:
+            if overwrite:
+                purge_outputs(self._purgeable_outputs, keep=self._active_claim.paths,
+                              dir_paths=self._directory_outputs)
+            # This instance may have run before. Its best checkpoint is gone, so any new one is better.
+            self._best_frozen_eval_key = None
+            self._best_frozen_eval_summary = None
+            self._prev_eval_greedy_nonzero_rate = None
+            self._write_runtime_sumocfg()
+        except BaseException:
+            self._release_claim()
+            raise
+
+    def release_output_claims(self):
+        """Let later runs with ``overwrite`` replace the outputs. ``run`` does this when it ends."""
+        with self._run_lock:
+            self._refuse_other_threads()
+            self._release_claim()
+
+    def _release_claim(self):
+        """Needs ``_run_lock``."""
+        if self._active_claim is not None:
+            self._active_claim.release()
+        self._active_claim = None
+        self._outputs_claimed = False
+
+    def _write_runtime_sumocfg(self):
+        """Write the SUMO config of the junction executor. The matched one has a config per scenario."""
+        if self.route_executor == "matched":
+            return
+        if self.runtime_dir is None:
+            build_runtime_sumocfg(self.sumocfg_path, fast_mode=self.fast_training_profile)
+            return
+        if not self.fast_training_profile:  # Refuse a bad config before a copy of it is written.
+            isolate_sumo_outputs(ElementTree.parse(self.sumocfg_path).getroot())
+        os.makedirs(self.runtime_dir, exist_ok=True)
+        build_runtime_sumocfg(
+            self.sumocfg_path, fast_mode=self.fast_training_profile, output_path=self.runtime_sumocfg_path,
+            route_file=os.path.join(self.runtime_dir, self._runtime_route_file))
+        tree = ElementTree.parse(self.runtime_sumocfg_path)
+        isolate_sumo_outputs(tree.getroot())  # Relative to the config, so now in runtime_dir.
+        tree.write(self.runtime_sumocfg_path, encoding="utf-8")
+
+    # Name of the demand file in the runtime directory of an isolated run.
+    _runtime_route_file = "routes.rou.xml"
+
     def disable_route_balance(self):
         """Zero every term of the hand-crafted route-balance reward."""
         self.route_balance_reward_scale = 0.0
@@ -573,7 +729,9 @@ class RLTrainingPipeline:
         if not self.decision_debug_csv_path:
             return
         if not os.path.isabs(self.decision_debug_csv_path):
-            self.decision_debug_csv_path = os.path.join(self.sumocfg_dir, self.decision_debug_csv_path)
+            # Absolute, so that a second run does not add the directory again.
+            self.decision_debug_csv_path = os.path.abspath(os.path.join(
+                self.runtime_dir or self.sumocfg_dir, self.decision_debug_csv_path))
         if not os.path.exists(self.decision_debug_csv_path):
             with open(self.decision_debug_csv_path, "w", newline="") as f:
                 csv.DictWriter(f, fieldnames=self._decision_debug_fields).writeheader()
@@ -2291,10 +2449,7 @@ class RLTrainingPipeline:
         return self._clip_reward(reward)
 
     def _default_best_model_output_path(self, model_output_path):
-        root, ext = os.path.splitext(model_output_path)
-        if ext:
-            return f"{root}.best{ext}"
-        return model_output_path + ".best"
+        return default_best_path(model_output_path)
 
     def _default_frozen_eval_seeds(self):
         return list(range(6000, 6011))
@@ -2679,9 +2834,16 @@ class RLTrainingPipeline:
     def generate_episode_vehicles(self, episode_seed=None, spawn_interval_override=None):
         """
         Generate controlled and uncontrolled vehicles for one training episode.
+
+        Claims the outputs of the run first, because it writes the demand files. Outside
+        run(), call release_output_claims() when done.
         """
+        self.claim_output_paths()
         generator = target_vehicles_generator(os.path.join(self.sumocfg_dir, self.net_file))
-        route_path = os.path.join(self.sumocfg_dir, self.route_file)
+        if self.runtime_dir is None:
+            route_path = os.path.join(self.sumocfg_dir, self.route_file)
+        else:
+            route_path = self._runtime_route_file
         spawn_interval_value = self.spawn_interval if spawn_interval_override is None else float(spawn_interval_override)
         vehicle_list = generator.generate_vehicles(
             num_target_vehicles=self.num_target_vehicles,
@@ -2691,6 +2853,7 @@ class RLTrainingPipeline:
             net_xml_file=os.path.join(self.sumocfg_dir, self.net_file),
             spawn_interval=spawn_interval_value,
             seed=episode_seed,
+            run_dir=self.runtime_dir,
         )
         if vehicle_list is None:
             raise RuntimeError(
@@ -2699,11 +2862,17 @@ class RLTrainingPipeline:
         return {str(vehicle.vehicle_id): vehicle for vehicle in vehicle_list}
 
     def run(self):
+        """Claim the outputs, train, and release the claim however the training ends."""
+        with self._exclusive_run():
+            if self.route_executor == "matched":
+                from core.clean_training import CleanTrainingLoop
+                CleanTrainingLoop(self)._run()  # Not run(), which would want to be the only run too.
+            else:
+                self._run_junction()
+
+    def _run_junction(self):
         """Run RL training with shared junction-aware feasibility + pending-decision finalization."""
-        if self.route_executor == "matched":
-            from core.clean_training import CleanTrainingLoop
-            CleanTrainingLoop(self).run()
-            return
+        self.claim_output_paths()
         sumo_binary = checkBinary('sumo')
         rolling_teleport_events = deque(maxlen=self.rolling_window)
         rolling_teleported_controlled = deque(maxlen=self.rolling_window)
@@ -2793,7 +2962,9 @@ class RLTrainingPipeline:
                 traci_command.extend(["--no-step-log", "--no-warnings"])
             else:
                 traci_command.extend([
-                    "--tripinfo-output", os.path.join(self.sumocfg_dir, "trips.trips.xml"),
+                    # In runtime_dir, trips.trips.xml is the demand.
+                    "--tripinfo-output", os.path.join(self.sumocfg_dir, "trips.trips.xml")
+                    if self.runtime_dir is None else os.path.join(self.runtime_dir, "tripinfo.xml"),
                 ])
             traci.start(traci_command)
             self._active_vehicle_subscriptions = set()

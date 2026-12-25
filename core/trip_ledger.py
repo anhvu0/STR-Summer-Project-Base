@@ -17,10 +17,14 @@ really reached its destination.
 
 Behaviour of SUMO 1.27 that this module relies on (checked on libsumo and traci):
 
-* A vehicle that teleports past the end of its route is in the arrived list *and*
-  the starting-teleport list of the same step, and tripinfo gives an
+* Tripinfo gives a vehicle that teleports past the end of its route an
   ``arrivalLane`` on its destination edge. Only ``vaporized="teleport"`` tells it
   apart from a real arrival, so ``vaporized`` is read before ``arrivalLane``.
+* If that teleport starts in the step that removes the vehicle, the vehicle is in the
+  arrived list *and* the starting-teleport list of that step. If it was already
+  teleporting, ``getArrivedIDList()`` reports it one step late, and
+  ``getTeleportingIDList()`` still lists it in between. If the run ends in between,
+  there is no arrived event at all.
 * A teleport can start and end in the same step. It then never appears in
   ``getTeleportingIDList()``, so only start events are counted.
 * Teleporting vehicles are not in ``getIDList()``.
@@ -29,7 +33,8 @@ Behaviour of SUMO 1.27 that this module relies on (checked on libsumo and traci)
 * A trip scheduled at or before the last time has a tripinfo row, even if it was never
   inserted. Trips scheduled later have none.
 * Tripinfo and log times are one step earlier than the TraCI time after the step.
-  All times here use the TraCI time after the step.
+  All times here use the TraCI time after the step. The arrived event of a vehicle
+  removed while teleporting can therefore be two steps after its tripinfo time.
 * Teleport reasons are written to ``--error-log`` (even with ``--no-warnings``),
   not to ``--message-log``.
 
@@ -168,6 +173,10 @@ class TripinfoRow:
     def left_network(self) -> bool:
         return self.arrival >= 0
 
+    @property
+    def removed_by_teleport(self) -> bool:
+        return self.left_network and self.vaporized == "teleport"
+
 
 def parse_tripinfo(path) -> Dict[str, TripinfoRow]:
     try:
@@ -256,7 +265,9 @@ class TripState:
     lifecycle: Lifecycle = Lifecycle.SCHEDULED
     first_observed: Optional[float] = None
     departed_at: Optional[float] = None
-    left_at: Optional[float] = None  # Time of the arrived event, whatever its cause.
+    # Time of the arrived event, whatever its cause. It can be one step late for
+    # vaporized="teleport"; use TripLedger.exit_time() for when the vehicle really left.
+    left_at: Optional[float] = None
     teleport_starts: List[float] = field(default_factory=list)
     teleport_ends: List[float] = field(default_factory=list)
     teleport_reasons: List[str] = field(default_factory=list)
@@ -265,7 +276,9 @@ class TripState:
     installed_route: Optional[Tuple[str, ...]] = None
     max_accumulated_waiting: float = 0.0
     stalled_seconds: float = 0.0
-    present_at_end: bool = False
+    present_at_end: bool = False  # Either of the two below.
+    alive_at_end: bool = False
+    teleporting_at_end: bool = False
     past_end_logged: bool = False
     observed_teleporting: bool = False
     tripinfo: Optional[TripinfoRow] = None
@@ -487,6 +500,7 @@ class TripLedger:
                 state = self._state(vehicle_id)
                 if state is not None:
                     state.present_at_end = True
+                    setattr(state, label, True)
                     if state.departed_at is None:
                         self.anomalies.append("{}: in the network without a departure".format(vehicle_id))
         self.finalized_at = time
@@ -506,7 +520,12 @@ class TripLedger:
                 continue
             state.tripinfo = row
             if row.left_network and state.left_at is not None:
-                if abs(row.arrival + self.step_length - state.left_at) > _TIME_TOLERANCE:
+                removal_time = row.arrival + self.step_length
+                expected = [removal_time]
+                if row.removed_by_teleport and self._teleport_active_at(state, removal_time):
+                    # SUMO reports a vehicle that was already teleporting one step late.
+                    expected.append(removal_time + self.step_length)
+                if all(abs(time - state.left_at) > _TIME_TOLERANCE for time in expected):
                     state.clock_conflict = "{}: arrival event at {} but tripinfo says {}".format(
                         vehicle_id, state.left_at, row.arrival)
                     self.anomalies.append(state.clock_conflict)
@@ -534,6 +553,20 @@ class TripLedger:
         self.reconciled = True
 
     # -- outcomes -----------------------------------------------------------
+    @staticmethod
+    def _teleport_active_at(state: TripState, time: float) -> bool:
+        """A teleport that TraCI reported had started by ``time`` and not ended. Log times do not count."""
+        starts = sum(1 for t in state.teleport_starts if t <= time + _TIME_TOLERANCE)
+        ends = sum(1 for t in state.teleport_ends if t <= time + _TIME_TOLERANCE)
+        return starts > ends
+
+    def _removed_in_last_step(self, state: TripState, exit_time: float) -> bool:
+        """Removed while teleporting in the last step, so its arrived event never came."""
+        return (state.teleporting_at_end and not state.alive_at_end and state.left_at is None
+                and state.tripinfo is not None and state.tripinfo.removed_by_teleport
+                and self.finalized_at is not None and abs(exit_time - self.finalized_at) <= _TIME_TOLERANCE
+                and self._teleport_active_at(state, exit_time))
+
     def first_teleport_time(self, vehicle_id: str) -> Optional[float]:
         """Earliest time with evidence of a teleport. From then on a trip cannot be clean."""
         state = self.trips[vehicle_id]
@@ -545,6 +578,9 @@ class TripLedger:
     def exit_time(self, vehicle_id: str) -> Optional[float]:
         """When the vehicle left the network, on the TraCI after-step clock."""
         state = self.trips[vehicle_id]
+        if state.tripinfo is not None and state.tripinfo.removed_by_teleport:
+            # The arrived event may be one step late, so left_at is not the removal step.
+            return state.tripinfo.arrival + self.step_length
         if state.left_at is not None:
             return state.left_at
         if state.tripinfo is not None and state.tripinfo.left_network:
@@ -577,8 +613,11 @@ class TripLedger:
         if exit_time is not None and exit_time > self.horizon + _TIME_TOLERANCE:
             return Outcome.UNFINISHED
         if state.present_at_end:
-            # Tripinfo must agree that the vehicle was still there.
-            return Outcome.UNFINISHED if exit_time is None else Outcome.UNRESOLVED
+            # Tripinfo must agree that the vehicle was still there, with one exact exception.
+            if exit_time is None:
+                return Outcome.UNFINISHED
+            return (Outcome.TELEPORTED_PAST_DESTINATION if self._removed_in_last_step(state, exit_time)
+                    else Outcome.UNRESOLVED)
         if exit_time is None:
             departed = (state.departed_at is not None or state.first_observed is not None
                         or (row is not None and row.departed))
@@ -625,11 +664,16 @@ class TripLedger:
 
     # -- congestion ---------------------------------------------------------
     def _discharge_times(self, destination: str) -> List[float]:
-        """Controlled arrivals at a destination, without teleport removals."""
+        """Controlled arrivals at a destination, without teleport removals.
+
+        A removal that SUMO reports late is not at a teleport start, so only tripinfo
+        shows it. Before ``reconcile()`` such a removal is still counted.
+        """
         return sorted(
             s.left_at for s in self.trips.values()
             if s.trip.vehicle_class == CONTROLLED and s.trip.destination_edge == destination
-            and s.left_at is not None and s.left_at not in s.teleport_starts)
+            and s.left_at is not None and s.left_at not in s.teleport_starts
+            and not (s.tripinfo is not None and s.tripinfo.removed_by_teleport))
 
     def peak_discharge(self, destination: str, window: float = 300.0) -> float:
         """Highest discharge in vehicles per second over any window of this length."""
@@ -657,12 +701,17 @@ class TripLedger:
                 raise KeyError("No reference capacity for destination {!r}".format(destination))
             threshold = SEVERE_DISCHARGE_FRACTION * reference_capacity[destination] * SEVERE_WINDOW_S
             releases = sorted(s.trip.scheduled_depart for s in states)
-            exits = sorted(s.left_at for s in states if s.left_at is not None)
+            # exit_time() rather than left_at, which is late or missing for some teleport removals.
+            exit_times = (self.exit_time(s.trip.vehicle_id) for s in states)
+            exits = sorted(t for t in exit_times if t is not None)
             discharge = self._discharge_times(destination)
             for time, seconds in series:
-                recent = bisect_right(discharge, time) - bisect_right(discharge, time - SEVERE_WINDOW_S)
-                unfinished = bisect_left(releases, time) - bisect_right(exits, time)
-                if time >= SEVERE_WINDOW_S and recent < threshold and unfinished >= SEVERE_MIN_UNFINISHED:
+                # arrival + step_length is inexact for fractional steps (120.4 + 0.2 > 120.6).
+                recent = (bisect_right(discharge, time + _TIME_TOLERANCE)
+                          - bisect_right(discharge, time - SEVERE_WINDOW_S + _TIME_TOLERANCE))
+                unfinished = (bisect_left(releases, time - _TIME_TOLERANCE)
+                              - bisect_right(exits, time + _TIME_TOLERANCE))
+                if time >= SEVERE_WINDOW_S - _TIME_TOLERANCE and recent < threshold and unfinished >= SEVERE_MIN_UNFINISHED:
                     total += seconds
         return total
 

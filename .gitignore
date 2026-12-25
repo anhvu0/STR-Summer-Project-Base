@@ -15,3 +15,15 @@ Selfless_routing/
 .gemini
 .env
 .venv/
+configurations/.build_fixed/
+
+# Experiment outputs & training runs (~34 GB total in runs/)
+runs/
+
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor settings
+.vscode/

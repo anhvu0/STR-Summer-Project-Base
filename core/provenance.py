@@ -23,6 +23,7 @@ DEFAULT_EFFECTIVE_OPTIONS = (
     "seed", "step-length", "begin", "end", "time-to-teleport", "time-to-teleport.highways",
     "time-to-teleport.disconnected", "time-to-teleport.remove", "collision.action",
     "max-depart-delay", "waiting-time-memory", "ignore-route-errors",
+    "default.departlane", "default.departspeed",
 )
 
 
@@ -131,6 +132,11 @@ def sha256_file(path) -> str:
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def trip_ledger_sha256() -> str:
+    """Hash of the code that turns events into outcomes and costs."""
+    return sha256_file(Path(__file__).resolve().with_name("trip_ledger.py"))
 
 
 def sha256_directory(path, ignore: Iterable[str] = ("__pycache__",)) -> str:
@@ -286,6 +292,7 @@ class RunProvenance:
     git_python_dirty: Optional[bool]
     trajectory_hash: Optional[str] = None
     event_hash: Optional[str] = None
+    trip_ledger_sha256: Optional[str] = None  # None only in files from before it was recorded.
     extra: Mapping[str, Any] = field(default_factory=dict)
 
     @classmethod
@@ -302,11 +309,14 @@ class RunProvenance:
         device: str = "cpu",
         trajectory_hasher: Optional[TrajectoryHasher] = None,
         extra: Optional[Mapping[str, Any]] = None,
+        ledger_sha256: Optional[str] = None,
     ) -> "RunProvenance":
         """Collect a manifest.
 
         ``files`` maps labels (net, demand, config, checkpoint) to paths. A None
         path is kept as None so an absent input is visible; a wrong path raises.
+        ``ledger_sha256`` is ``trip_ledger_sha256()`` from when the run started; by
+        default it is computed now.
         """
         def version(name):
             try:
@@ -339,6 +349,7 @@ class RunProvenance:
             git_python_dirty=dirty,
             trajectory_hash=None if trajectory_hasher is None else trajectory_hasher.trajectory_hash(),
             event_hash=None if trajectory_hasher is None else trajectory_hasher.event_hash(),
+            trip_ledger_sha256=ledger_sha256 or trip_ledger_sha256(),
             extra=dict(extra or {}),
         )
 

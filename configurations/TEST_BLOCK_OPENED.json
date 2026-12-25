@@ -1,0 +1,30 @@
+{
+ "openings": [
+  {
+   "block": "TEST",
+   "first": 40000,
+   "last": 44999,
+   "opened_at": "2026-12-25T02:15:17+00:00",
+   "details": {
+    "mode": "finalist",
+    "arms": [
+     "A0-leg",
+     "A0t",
+     "A2m",
+     "A3",
+     "A4*",
+     "A4-G2",
+     "L*"
+    ],
+    "runs": 7150,
+    "checkpoints": {
+     "runs/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt": "0790746af447f8a64c0b029c96843c4ff19c258c781ff63c226a854febe759e9",
+     "runs/train/93ed94a7/P2_F1F2_confirm/seed202/policy.best.pt": "6162f216eff90985cc7cd12103a6b1660b28db978bc3037295028193894328c2",
+     "runs/train/93ed94a7/P2_F1F2_confirm/seed203/policy.best.pt": "46b68605bde4bad991daa67ff329931366753c9d842ab3dcfb4632b974cf678f",
+     "runs/train/93ed94a7/P2_F1F2_confirm/seed204/policy.best.pt": "92510d34799e7fe41e5922426311d2c0d9854af4a9561aa35a56e6988175f80d",
+     "runs/train/93ed94a7/P2_F1F2_confirm/seed205/policy.best.pt": "072478a025ce434165892c3b30b931483d29dcd338c15bae69c7a47d4812e012"
+    }
+   }
+  }
+ ]
+}

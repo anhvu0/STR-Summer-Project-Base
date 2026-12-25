@@ -49,6 +49,7 @@ from core.legacy_objective import LegacyObjective
 from core.mappo import MAPPOTrainer
 from core.provenance import derive_stream_seed
 from core.route_authority import rules_for
+from core.run_claim import matched_records
 from core.trip_ledger import LedgerIntegrityError, Outcome, TripLedger
 from tools.stats_protocol import (
     DEFAULT_QUOTAS, NYC_WEIGHTS, SEED_BLOCKS, SeedProtocolError, freeze_seeds, pattern2_classifier,
@@ -278,10 +279,15 @@ class CleanTrainingLoop:
     With ``pipeline.strict_protocol`` the demand must be pattern 2 and the frozen
     evaluation must use VAL-select seeds from all three primary strata. Its scores are
     then weighted by ``NYC_WEIGHTS``, the primary endpoint of Plan v3.
+
+    ``run`` first claims every output and refuses to start if one exists. ``overwrite``
+    deletes them instead, unless their run is still going; None takes the setting of the
+    pipeline. The claim ends with ``run``, so a second one has to claim again.
     """
 
-    def __init__(self, pipeline):
+    def __init__(self, pipeline, overwrite: Optional[bool] = None):
         self.pipeline = pipeline
+        self.overwrite = pipeline.overwrite if overwrite is None else bool(overwrite)
         self.trainer: MAPPOTrainer = pipeline.trainer
         self.config = pipeline.run_config
         self.net = pipeline.net
@@ -291,11 +297,10 @@ class CleanTrainingLoop:
             gamma=self.trainer.config.gamma, cost_per_second=pipeline.clean_cost_per_second,
             horizon=self.config.protocol.horizon, stall_extra=pipeline.stall_penalty_extra_rate)
         self.strata = build_stratum_map(self.net_path)
-        root = os.path.splitext(pipeline.model_output_path)[0]
-        self.episodes_csv = root + ".clean_episodes.csv"
-        self.eval_csv = root + ".clean_frozen_eval.csv"
-        self.provenance_path = root + ".clean_provenance.jsonl"
-        self.runs_dir = root + ".clean_runs"  # Only runs that failed stay here.
+        records = matched_records(pipeline.model_output_path)
+        self.episodes_csv, self.eval_csv = records["episodes"], records["eval"]
+        self.provenance_path = records["provenance"]
+        self.runs_dir = records["failed_runs"]  # Only runs that failed stay here.
         self._baseline_cache: Dict[int, Dict[str, Any]] = {}
         self._eval_started = False
         self.train_seed = int(pipeline.run_seed or 0)
@@ -309,7 +314,7 @@ class CleanTrainingLoop:
         self.schedule = training_permutation(roster, self.train_seed)
         self.eval_seeds = self._eval_seeds()
         self.trainer.training_provenance = {
-            "train_seed": self.train_seed, "reward_mode": pipeline.reward_mode,
+            **pipeline.run_identity(),
             "strict_protocol": self.strict, "scenario_block": "TRAIN", "scenarios": len(roster),
             "schedule_sha256": hashlib.sha256(json.dumps(self.schedule).encode()).hexdigest(),
             "frozen_eval_seeds": list(self.eval_seeds),
@@ -357,7 +362,7 @@ class CleanTrainingLoop:
         os.makedirs(self.runs_dir, exist_ok=True)
         run_dir = tempfile.mkdtemp(prefix="{}_{}_".format(purpose, seed), dir=self.runs_dir)
         entry = {
-            "purpose": purpose, "episode": episode, "train_seed": self.train_seed, "scenario_seed": int(seed),
+            **self.pipeline.run_identity(), "purpose": purpose, "episode": episode, "scenario_seed": int(seed),
             "interface_hash": self.config.interface_hash(), "protocol_hash": self.config.protocol_hash()}
         try:
             run = run_scenario(scenario, seed, run_dir, pipeline.connection_info, build_controller,
@@ -404,9 +409,21 @@ class CleanTrainingLoop:
         return result
 
     # -- training ------------------------------------------------------------
+    def claim_output_paths(self) -> None:
+        """Reserve the outputs of this run and start its provenance log."""
+        self.pipeline.claim_output_paths(self.overwrite)  # If this raises, the log is not touched.
+        self._eval_started = False
+        with open(self.provenance_path, "w", encoding="utf-8"):
+            pass  # The log is appended to: drop the entries of an overwritten run.
+
     def run(self) -> None:
+        with self.pipeline._exclusive_run():
+            self._run()
+
+    def _run(self) -> None:
+        """The training itself. The caller holds ``pipeline._exclusive_run()``."""
         pipeline, trainer = self.pipeline, self.trainer
-        os.makedirs(os.path.dirname(pipeline.model_output_path) or ".", exist_ok=True)
+        self.claim_output_paths()
         fields = [*EPISODE_FIELDS, *(f for f in trainer.episode_metric_fields() if f not in EPISODE_FIELDS)]
         with open(self.episodes_csv, "w", newline="") as handle:
             csv.DictWriter(handle, fieldnames=fields).writeheader()

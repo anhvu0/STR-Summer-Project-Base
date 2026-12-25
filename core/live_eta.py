@@ -23,6 +23,11 @@ A *lane group* is the set of movements connected through shared lanes. Queue and
 discharge are both counted per group, because a lane's queue cannot be split
 between the movements it serves.
 
+Where several lanes of one edge lead into the same lane, they cannot all discharge at
+once. mu_0 and the number of effective lanes are then the largest flow and the largest
+matching between sending and receiving lanes. Queues are still stored on all sending
+lanes. Without such a merge, both are plain sums over the sending lanes.
+
 The estimator only reads from TraCI. It never uses subscriptions, which would
 replace those of StrSumo.
 """
@@ -31,7 +36,8 @@ import math
 import warnings
 from collections import defaultdict, deque
 from dataclasses import dataclass
-from typing import Any, Dict, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Tuple
+from fractions import Fraction
+from typing import Any, Dict, Hashable, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -86,6 +92,11 @@ class LaneGroup:
     lanes: Tuple[str, ...]
     movements: Tuple[Movement, ...]
     mu0: float  # Whole group, vehicles per second.
+    effective_lanes: Optional[int] = None  # Lanes that can discharge at once. None: all of them.
+
+    def __post_init__(self):
+        if self.effective_lanes is None:
+            object.__setattr__(self, "effective_lanes", len(self.lanes))
 
 
 class _Link(NamedTuple):
@@ -93,6 +104,60 @@ class _Link(NamedTuple):
     direction: str
     tls_id: str
     tls_index: int
+    to_lane: Optional[str] = None  # Receiving lane. None: unknown, treated as not shared.
+
+
+def _has_shared_receiver(links: Iterable[_Link]) -> bool:
+    """True if at least two different lanes feed the same known receiving lane."""
+    sender_of: Dict[str, str] = {}
+    return any(link.to_lane is not None and sender_of.setdefault(link.to_lane, link.lane) != link.lane
+               for link in links)
+
+
+def _receivers(links: Iterable[_Link]) -> Dict[str, Set[Hashable]]:
+    """Sending lane -> receiving lanes. Every link without a known receiver gets one of its own."""
+    result: Dict[str, Set[Hashable]] = defaultdict(set)
+    for index, link in enumerate(links):
+        result[link.lane].add(("unknown", index) if link.to_lane is None else ("lane", link.to_lane))
+    return result
+
+
+def _max_flow(receivers: Mapping[str, Set[Hashable]], rates: Mapping[str, float]) -> Fraction:
+    """Largest flow from the sending to the receiving lanes (Edmonds-Karp).
+
+    A sending lane carries at most its rate and a receiving lane at most the highest
+    rate of its senders. Fractions keep the result exact, so it does not depend on the
+    order of the links. With all rates 1 it is the size of a maximum matching.
+    """
+    source, sink = ("source",), ("sink",)
+    residual: Dict[Hashable, Dict[Hashable, Fraction]] = defaultdict(lambda: defaultdict(Fraction))
+    for lane, targets in receivers.items():
+        rate = Fraction(rates[lane])
+        residual[source][("sender", lane)] = rate
+        for target in targets:
+            residual[("sender", lane)][target] = rate
+            residual[target][sink] = max(residual[target][sink], rate)
+    total = Fraction(0)
+    while True:
+        parent: Dict[Hashable, Hashable] = {source: source}
+        queue = deque([source])
+        while queue and sink not in parent:
+            node = queue.popleft()
+            for successor, free in residual[node].items():
+                if free > 0 and successor not in parent:
+                    parent[successor] = node
+                    queue.append(successor)
+        if sink not in parent:
+            return total
+        path, node = [], sink
+        while node != source:
+            path.append((parent[node], node))
+            node = parent[node]
+        pushed = min(residual[u][v] for u, v in path)
+        for u, v in path:
+            residual[u][v] -= pushed
+            residual[v][u] += pushed
+        total += pushed
 
 
 class LaneNetwork:
@@ -123,6 +188,10 @@ class LaneNetwork:
         self.group_of_lane: Dict[str, str] = {}
         self.group_of_movement: Dict[Movement, str] = {}
         self._build_groups()
+        # Movements whose lanes merge. Empty on a net without merges.
+        self._merged_capacity: Dict[Movement, float] = {
+            movement: float(_max_flow(_receivers(links), self._movement_rates(links)))
+            for movement, links in self._links.items() if _has_shared_receiver(links)}
 
     def _read_net(self, net) -> None:
         for edge in net.getEdges():
@@ -142,7 +211,8 @@ class LaneNetwork:
                         continue
                     self._links[(edge_id, target.getID())].append(_Link(
                         connection.getFromLane().getID(), connection.getDirection(),
-                        connection.getTLSID() or "", int(connection.getTLLinkIndex())))
+                        connection.getTLSID() or "", int(connection.getTLLinkIndex()),
+                        connection.getToLane().getID()))
         for tls in net.getTrafficLights():
             programs = list(tls.getPrograms().values())
             if programs:  # Only present if the net was read withPrograms=True.
@@ -184,8 +254,15 @@ class LaneNetwork:
                 components = separate + [(lanes, members)]
             for lanes, members in components:
                 ordered = tuple(sorted(lanes, key=self._lane_order))
-                group = LaneGroup(ordered[0], edge_id, ordered, tuple(sorted(members)),
-                                  sum(self._lane_mu0(lane, members) for lane in ordered))
+                links = [link for movement in sorted(members) for link in self._links[movement]]
+                if _has_shared_receiver(links):
+                    receivers = _receivers(links)
+                    mu0 = float(_max_flow(receivers, {lane: self._lane_mu0(lane, members) for lane in ordered}))
+                    effective_lanes = int(_max_flow(receivers, dict.fromkeys(ordered, 1)))
+                else:
+                    mu0 = sum(self._lane_mu0(lane, members) for lane in ordered)
+                    effective_lanes = len(ordered)
+                group = LaneGroup(ordered[0], edge_id, ordered, tuple(sorted(members)), mu0, effective_lanes)
                 self.groups[group.group_id] = group
                 self.group_of_lane.update({lane: group.group_id for lane in ordered})
                 self.group_of_movement.update({movement: group.group_id for movement in members})
@@ -210,11 +287,17 @@ class LaneNetwork:
 
     def capacity(self, source: str, target: str) -> float:
         """Expected discharge of the lanes that serve a movement, vehicles per second."""
-        links = self._links.get((source, target), ())
+        merged = self._merged_capacity.get((source, target))
+        if merged is not None:
+            return merged
+        return sum(self._movement_rates(self._links.get((source, target), ())).values())
+
+    def _movement_rates(self, links: Iterable[_Link]) -> Dict[str, float]:
+        """Prior per sending lane of one movement."""
         per_lane: Dict[str, float] = {}
         for link in links:
             per_lane[link.lane] = self.config.mu0(link.direction, bool(link.tls_id))
-        return sum(per_lane.values())
+        return per_lane
 
     def lane_shifts(self, lane_index: int, source: str, target: str) -> int:
         """Lane changes to the nearest serving lane."""
@@ -446,7 +529,7 @@ class LiveETAEstimator:
         group, state = self.network.groups[group_id], self._groups[group_id]
         rate = (state.discharged + 1.0) / (state.queued_seconds + 1.0 / group.mu0)
         if self.config.saturation_flow is not None:
-            rate = min(rate, max(self.config.saturation_flow * len(group.lanes), group.mu0))
+            rate = min(rate, max(self.config.saturation_flow * group.effective_lanes, group.mu0))
         return rate
 
     def queue_delay(self, source: str, target: str) -> Tuple[float, Dict[str, bool]]:

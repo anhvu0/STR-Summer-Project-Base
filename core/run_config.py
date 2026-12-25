@@ -24,7 +24,12 @@ GENERATOR_MODES = ("G1", "G2")
 ROUTE_EXECUTORS = ("junction", "matched")
 BACKENDS = ("libsumo", "traci")
 # Version of core.live_eta. Raise it whenever the same traffic would give another ETA.
-ETA_ESTIMATOR_VERSION = "lane-group-2"
+# lane-group-3 caps lanes that merge into one receiving lane. On a net without such merges
+# (the Original NYC net) it equals lane-group-2 bit for bit; tools/eta_golden.py proves that.
+# The version is part of interface_hash. Live-ETA checkpoints of another version are refused,
+# and so is any checkpoint with metadata if the caller passes a run_config of another version.
+# The feature serving_lane_count_norm still counts sending lanes.
+ETA_ESTIMATOR_VERSION = "lane-group-3"
 
 
 class CheckpointCompatibilityError(ValueError):

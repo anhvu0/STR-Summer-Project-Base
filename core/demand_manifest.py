@@ -12,7 +12,7 @@ import json
 import xml.etree.ElementTree as ET
 from collections import Counter, deque
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Set, Tuple
 
 CONTROLLED = "controlled"
 BACKGROUND = "background"
@@ -293,3 +293,141 @@ def build_demand_manifest(
         raise ValueError("Route file has vehicles that were never requested: {}".format(
             sorted(unexplained)[:5]))
     return DemandManifest(tuple(records), scenario_seed, net_sha256)
+
+
+# --------------------------------------------------------------------------
+# Routes and deadlines
+# --------------------------------------------------------------------------
+# Hashes of what ``manifest_hash`` leaves out. Each covers one thing, so a difference names its cause.
+ROUTE_HASHES = ("background_routes_sha256", "controlled_init_routes_sha256", "controlled_deadlines_sha256",
+                "route_file_order_sha256")
+DEMAND_HASHES = ROUTE_HASHES + ("depart_defaults_sha256",)
+DEPART_DEFAULTS = ("default.departlane", "default.departspeed")
+
+
+class RouteRow(NamedTuple):
+    """One vehicle of a route file. Attributes that the file leaves out are None, never filled in."""
+
+    vehicle_id: str
+    depart: float
+    vtype: Tuple[Optional[str], Any]  # Type ID, and its definition if the file has one.
+    depart_lane: Optional[str]
+    depart_speed: Optional[str]
+    depart_pos: Optional[str]
+    edges: Tuple[str, ...]
+
+
+def read_routes(route_file) -> List[RouteRow]:
+    """All vehicles in file order, which decides ties at insertion."""
+    root = ET.parse(route_file).getroot()
+    types = {node.get("id"): [[part.tag, sorted(part.attrib.items())] for part in node.iter()]
+             for node in root.iter("vType")}
+    rows = []
+    for node in root.iter("vehicle"):
+        route = node.find("route")
+        edges = (route.get("edges") or "").split() if route is not None else []
+        if not edges:
+            raise ValueError("Vehicle {!r} in {} has no route edges".format(node.get("id"), route_file))
+        vtype = node.get("type")
+        rows.append(RouteRow(
+            node.get("id"), float(node.get("depart")), (vtype, types.get(vtype or "DEFAULT_VEHTYPE")),
+            node.get("departLane"), node.get("departSpeed"), node.get("departPos"), tuple(edges)))
+    return rows
+
+
+def _rows_hash(rows: Sequence[Sequence[Any]]) -> str:
+    return hashlib.sha256(json.dumps(rows, separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def route_hashes(route_file, deadlines: Mapping[str, float]) -> Dict[str, str]:
+    """The hashes named in ``ROUTE_HASHES``, without paths or timestamps.
+
+    ``deadlines`` has one entry per controlled vehicle; all others are background. The
+    order hash covers all vehicles together: the two class hashes cannot show which of two
+    vehicles of different classes comes first at the same departure time.
+    """
+    rows = read_routes(route_file)
+    missing = set(deadlines) - {row.vehicle_id for row in rows}
+    if missing:
+        raise ValueError("Controlled vehicles without a route: {}".format(sorted(missing)[:5]))
+    controlled = [row for row in rows if row.vehicle_id in deadlines]
+    return {
+        "background_routes_sha256": _rows_hash([row for row in rows if row.vehicle_id not in deadlines]),
+        "controlled_init_routes_sha256": _rows_hash(controlled),
+        "controlled_deadlines_sha256": _rows_hash(
+            [[row.vehicle_id, float(deadlines[row.vehicle_id])] for row in controlled]),
+        "route_file_order_sha256": _rows_hash(
+            [[CONTROLLED if row.vehicle_id in deadlines else BACKGROUND, *row] for row in rows])}
+
+
+def depart_defaults_hash(options: Mapping[str, str]) -> str:
+    """Hash of the departure lane and speed that SUMO uses for vehicles without their own.
+
+    ``options`` comes from ``provenance.query_effective_options``. An option that could not
+    be read raises, because two unknown values must not look equal.
+    """
+    values = {name: options.get(name) for name in DEPART_DEFAULTS}
+    unknown = [name for name, value in values.items() if not value or value.startswith("<unavailable")]
+    if unknown:
+        raise ValueError("SUMO did not report {}".format(", ".join(unknown)))
+    return _rows_hash(sorted(values.items()))
+
+
+# --------------------------------------------------------------------------
+# Demand of one net on another
+# --------------------------------------------------------------------------
+class DemandNetError(ValueError):
+    """Demand made on one net must not be simulated on the other."""
+
+
+def demand_net_problems(net_or_path, demand_net_or_path) -> List[str]:
+    """Why demand from ``demand_net`` cannot be used on ``net``. Empty means compatible.
+
+    Checks the invariants I1, I2, I4 and I5 of the Fixed NYC map plan. Lane counts, signals
+    and geometry may differ, except where a lane count changes a stratum.
+    """
+    nets = [load_net(net_or_path), load_net(demand_net_or_path)]
+    problems = []
+
+    def compare(name, values):
+        if values[0] != values[1]:
+            example = ""
+            if all(isinstance(value, (set, dict)) for value in values):
+                rows = [set(v.items()) if isinstance(v, dict) else v for v in values]
+                example = ", e.g. {}".format(sorted(rows[0] ^ rows[1], key=str)[0])
+            problems.append("{} differ{}".format(name, example))
+
+    # The generator draws from the edges in file order.
+    compare("I1: ordered external edges",
+            [[(e.getID(), is_passenger(e)) for e in net.getEdges(withInternal=False)] for net in nets])
+    movements = [{
+        (edge.getID(), target.getID(), connection.getDirection(),
+         is_passenger(connection.getFromLane()) and is_passenger(connection.getToLane()))
+        for edge in net.getEdges(withInternal=False) for target in edge.getOutgoing()
+        for connection in edge.getConnections(target)} for net in nets]
+    compare("I2: movements (from, to, direction, passenger)", movements)
+    for name, rows in zip(("net", "demand net"), movements):
+        targets: Dict[Tuple[str, str], Set[str]] = {}
+        for source, target, direction, _ in rows:
+            targets.setdefault((source, direction), set()).add(target)
+        repeated = sorted(key for key, value in targets.items() if len(value) > 1)
+        if repeated:
+            problems.append("I2: {} uses direction {} twice from edge {}".format(name, repeated[0][1], repeated[0][0]))
+    origins = [set(eligible_origins(net)) for net in nets]
+    destinations = [set(eligible_destinations(net)) for net in nets]
+    compare("I4: origins", origins)
+    compare("I4: destinations", destinations)
+    feeders = [build_feeder_map(net) for net in nets]
+    compare("I4: reachable pairs", [
+        {(origin, destination) for destination in destinations[i]
+         for origin in (edges_reaching(destination, feeders[i]) & origins[i]) - {destination}} for i in (0, 1)])
+    compare("I5: strata, feeders or reachable origins", [
+        {k: (v.stratum, v.feeder_edges, v.reachable_origins) for k, v in classify_destinations(net).items()}
+        for net in nets])
+    return problems
+
+
+def require_demand_net(net_or_path, demand_net_or_path) -> None:
+    problems = demand_net_problems(net_or_path, demand_net_or_path)
+    if problems:
+        raise DemandNetError("The demand net does not fit the simulation net: " + "; ".join(problems))

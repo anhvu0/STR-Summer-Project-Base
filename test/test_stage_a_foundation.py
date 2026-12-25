@@ -479,6 +479,166 @@ class TestTripLedger:
         with pytest.raises(LedgerIntegrityError):
             ledger.require_integrity()
 
+    def teleport_removal(self, tmp_path, offset, vaporized="teleport"):
+        """Teleports from 50 on and is removed at SUMO time 99; the arrived event is at 99 + offset."""
+        left = 99 + offset
+        steps = [(11, "departed"), (50, "teleport_started teleporting")]
+        steps += [(t, "teleporting") for t in range(51, left)] + [(left, "arrived")]
+        log = ("Warning: Teleporting vehicle 'v'; waited too long (yield), lane='x_0', time=49.00.\n"
+               "Warning: Vehicle 'v' teleports beyond arrival edge 'D', time=99.00.\n")
+        return self.run_one(tmp_path, steps, {"arrival": "99.00", "vaporized": vaporized}, log=log)
+
+    @pytest.mark.parametrize("offset", [1, 2])
+    def test_teleport_removal_may_be_reported_one_step_late(self, tmp_path, offset):
+        ledger = self.teleport_removal(tmp_path, offset)
+        state = ledger.trips["v"]
+        assert state.left_at == 99 + offset and state.clock_conflict is None
+        assert ledger.check() == [] and ledger.anomalies == []
+        assert ledger.outcome("v") is Outcome.TELEPORTED_PAST_DESTINATION
+        # The removal step counts, not the late event: 100 - 10, not 101 - 10.
+        assert ledger.exit_time("v") == ledger.rows()[0]["exit_time"] == 100
+        assert ledger.cost("v") == (H - 10, 90, 390)
+        assert ledger.peak_discharge("D") == 0, "a teleport removal is not discharge"
+
+    @pytest.mark.parametrize("offset, vaporized", [
+        (0, "teleport"), (3, "teleport"), (2, ""), (2, "collision")])
+    def test_other_arrival_offsets_stay_fatal(self, tmp_path, offset, vaporized):
+        ledger = self.teleport_removal(tmp_path, offset, vaporized)
+        assert ledger.trips["v"].clock_conflict in ledger.anomalies
+        assert ledger.outcome("v") is Outcome.UNRESOLVED
+        assert ledger.cost("v") == (H - 10,) * 3
+        assert any("arrival times differ" in p for p in ledger.check())
+
+    @pytest.mark.parametrize("vaporized", ["", "collision"])
+    def test_late_arrival_without_any_teleport_is_fatal(self, tmp_path, vaporized):
+        ledger = self.run_one(tmp_path, [(11, "departed"), (101, "arrived")], {"vaporized": vaporized})
+        assert ledger.trips["v"].clock_conflict and ledger.outcome("v") is Outcome.UNRESOLVED
+
+    @pytest.mark.parametrize("arrived, valid", [(99.5, True), (100, True), (100.5, False), (101, False)])
+    def test_late_teleport_removal_scales_with_the_step_length(self, tmp_path, arrived, valid):
+        ledger = TripLedger([trip()], step_length=0.5)
+        ledger.record_step(11, departed=["v"])
+        ledger.record_step(50, teleport_started=["v"], teleporting=["v"])
+        ledger.record_step(arrived, arrived=["v"])
+        ledger.finalize_horizon(H)
+        ledger.reconcile(write_tripinfo(tmp_path / "t.xml", {"v": {"vaporized": "teleport"}}))
+        assert (ledger.check() == []) == valid and ledger.exit_time("v") == 99.5
+
+    def test_severe_congestion_uses_the_removal_step(self, tmp_path):
+        ids = ["v{:02d}".format(i) for i in range(50)]
+        ledger = TripLedger([trip(v, depart=0.0) for v in ids])
+        ledger.record_step(1, departed=ids)
+        ledger.record_step(150, teleport_started=ids[:1], teleporting=ids[:1])
+        ledger.record_step(200, teleporting=ids[:1])  # Removed in this step, reported in the next.
+        ledger.record_step(201, arrived=ids[:1])
+        ledger.finalize_horizon(H)
+        rows = {v: STILL_DRIVING for v in ids[1:]}
+        rows[ids[0]] = {"arrival": "199.00", "vaporized": "teleport"}
+        ledger.reconcile(write_tripinfo(tmp_path / "t.xml", rows))
+        assert ledger.check() == []
+        # 50 are unfinished at 150, only 49 at 200.
+        assert ledger.severe_congestion_seconds({"D": 0.5}) == 1
+
+    def test_severe_congestion_counts_removals_that_only_tripinfo_reports(self, tmp_path):
+        ids = ["v{:02d}".format(i) for i in range(50)]
+        ledger = TripLedger([trip(v, depart=0.0) for v in ids])
+        ledger.record_step(1, departed=ids)
+        for time in (150, 199, 200, 201):
+            ledger.record_step(time, observations={ids[1]: VehicleObservation("B", 0.0)})
+        ledger.finalize_horizon(H, alive=ids[1:])
+        rows = {v: STILL_DRIVING for v in ids[1:]}
+        rows[ids[0]] = {"arrival": "199.00", "vaporized": "teleport"}  # --time-to-teleport.remove
+        ledger.reconcile(write_tripinfo(tmp_path / "t.xml", rows))
+        assert ledger.check() == [] and ledger.trips[ids[0]].left_at is None
+        # 50 are unfinished at 150 and 199, only 49 from 200 on.
+        assert ledger.severe_congestion_seconds({"D": 0.5}) == 2
+
+    def test_severe_congestion_with_a_fractional_step(self, tmp_path):
+        assert 120.4 + 0.2 > 120.6, "the rounding error this test is about"
+        ids = ["v{:02d}".format(i) for i in range(50)]
+        ledger = TripLedger([trip(v, depart=0.0) for v in ids], step_length=0.2)
+        ledger.record_step(0.2, departed=ids)
+        halted = {ids[1]: VehicleObservation("B", 0.0)}
+        ledger.record_step(120.4, observations=halted)
+        ledger.record_step(120.6, teleport_started=ids[:1], arrived=ids[:1], observations=halted)
+        ledger.finalize_horizon(H, alive=ids[1:])
+        rows = {v: STILL_DRIVING for v in ids[1:]}
+        rows[ids[0]] = {"arrival": "120.40", "vaporized": "teleport"}
+        ledger.reconcile(write_tripinfo(tmp_path / "t.xml", rows))
+        assert ledger.check() == []
+        # 50 are unfinished at 120.4, only 49 at 120.6.
+        assert ledger.severe_congestion_seconds({"D": 0.5}) == pytest.approx(0.2)
+
+    # Teleports from 50 on; removed in the last step (140), so SUMO never reports the arrival.
+    BOUNDARY = [(11, "departed"), (50, "teleport_started teleporting"), (140, "teleporting")]
+    REMOVED_AT_140 = {"arrival": "139.00", "vaporized": "teleport"}
+
+    def test_teleport_removal_in_the_last_step(self, tmp_path):
+        ledger = self.run_one(tmp_path, self.BOUNDARY, self.REMOVED_AT_140, teleporting=["v"], horizon=140)
+        state = ledger.trips["v"]
+        assert state.left_at is None and state.present_at_end
+        assert state.teleporting_at_end and not state.alive_at_end
+        assert ledger.outcome("v") is Outcome.TELEPORTED_PAST_DESTINATION
+        assert ledger.check() == [] and ledger.anomalies == []
+        assert ledger.exit_time("v") == 140 and ledger.cost("v") == (130, 130, 130)
+
+    @pytest.mark.parametrize("change", [
+        {"alive": ["v"]},                                               # Still on the road as well.
+        {"alive": ["v"], "teleporting": []},
+        {"row": {"arrival": "138.00", "vaporized": "teleport"}},        # Not the last step.
+        {"row": {"arrival": "139.00"}},                                 # A normal arrival.
+        {"row": {"arrival": "139.00", "vaporized": "collision"}},
+        {"steps": [(11, "departed"), (140, "")]},                       # No teleport start.
+        {"steps": BOUNDARY[:2] + [(140, "teleporting arrived")]},       # The arrival was reported.
+    ])
+    def test_other_vehicles_present_at_the_end_but_gone_stay_unresolved(self, tmp_path, change):
+        case = dict({"steps": self.BOUNDARY, "row": self.REMOVED_AT_140, "teleporting": ["v"]}, **change)
+        ledger = self.run_one(tmp_path, horizon=140, **case)
+        assert ledger.trips["v"].clock_conflict is None
+        assert ledger.outcome("v") is Outcome.UNRESOLVED
+        assert any("unresolved" in p for p in ledger.check())
+
+    @pytest.mark.parametrize("log_time", ["100.00", "49.00"])
+    def test_late_report_needs_a_teleport_that_started_before_the_removal(self, tmp_path, log_time):
+        # Removed at 100 according to tripinfo, but TraCI shows the first teleport start at 101.
+        log = "Warning: Teleporting vehicle 'v'; waited too long (yield), lane='x_0', time={}.\n".format(log_time)
+        ledger = self.run_one(tmp_path, [(11, "departed"), (101, "teleport_started arrived")],
+                              {"arrival": "99.00", "vaporized": "teleport"}, log=log)
+        assert ledger.trips["v"].clock_conflict in ledger.anomalies
+        assert ledger.outcome("v") is Outcome.UNRESOLVED
+        assert any("arrival times differ" in p for p in ledger.check())
+
+    # An earlier teleport that is already over says nothing about the removal.
+    ENDED_TELEPORT = [(11, "departed"), (50, "teleport_started teleporting"), (51, "teleport_ended")]
+
+    @pytest.mark.parametrize("second_start, valid", [(80, True), (101, False)])
+    def test_late_report_needs_a_teleport_active_at_the_removal(self, tmp_path, second_start, valid):
+        steps = self.ENDED_TELEPORT + (
+            [(80, "teleport_started teleporting"), (100, "teleporting"), (101, "arrived")] if valid
+            else [(101, "teleport_started arrived")])
+        log = "".join("Warning: Teleporting vehicle 'v'; waited too long (yield), lane='x_0', time={}.00.\n".format(t)
+                      for t in (49, second_start - 1))
+        ledger = self.run_one(tmp_path, steps, {"arrival": "99.00", "vaporized": "teleport"}, log=log)
+        state = ledger.trips["v"]
+        assert state.teleport_starts == [50, second_start] and state.teleport_ends == [51]
+        if valid:
+            assert state.clock_conflict is None and ledger.anomalies == [] and ledger.check() == []
+            assert ledger.outcome("v") is Outcome.TELEPORTED_PAST_DESTINATION and ledger.exit_time("v") == 100
+        else:
+            assert state.clock_conflict and ledger.anomalies == [state.clock_conflict]
+            assert ledger.outcome("v") is Outcome.UNRESOLVED
+            assert any("arrival times differ" in p for p in ledger.check())
+
+    def test_ended_teleport_does_not_explain_a_removal_in_the_last_step(self, tmp_path):
+        ledger = self.run_one(tmp_path, self.ENDED_TELEPORT + [(140, "")], self.REMOVED_AT_140,
+                              teleporting=["v"], horizon=140)
+        state = ledger.trips["v"]
+        # Everything else about the last-step exception holds; only an active teleport is missing.
+        assert state.teleporting_at_end and not state.alive_at_end and state.left_at is None
+        assert ledger.exit_time("v") == 140 and state.clock_conflict is None
+        assert ledger.outcome("v") is Outcome.UNRESOLVED
+        assert any("unresolved" in p for p in ledger.check())
+
     def test_run_that_stopped_early_does_not_excuse_missing_trips(self, tmp_path):
         ledger = TripLedger([trip(depart=300.0)], horizon=400)
         ledger.record_step(50)
@@ -1069,6 +1229,46 @@ EDGE_CASES = """
                       "rows": sorted(v for v, s in ledger.trips.items() if s.tripinfo is None)}))
 """
 
+# The last edge is full of stopped vehicles, so "past" keeps teleporting until it passes the end.
+LATE_TELEPORT_REMOVAL = """
+    import json, os, subprocess, sys
+    from core.provenance import resolve_traci_backend, run_artifact_paths
+    from core.trip_ledger import TripLedger, sumo_output_args
+    from core.demand_manifest import TripRecord
+    run_dir, horizon = sys.argv[1], int(sys.argv[2])
+    binary = os.path.join(os.environ["SUMO_HOME"], "bin", "")
+    net, routes = os.path.join(run_dir, "g.net.xml"), os.path.join(run_dir, "r.xml")
+    subprocess.run([binary + "netgenerate", "--grid", "--grid.x-number", "4", "--grid.y-number", "1",
+                    "--grid.x-length", "100", "-L", "1", "-o", net], check=True, capture_output=True)
+    stopped = '<vehicle id="%s" depart="0" departPos="%s"><route edges="%s"/>' \\
+              '<stop edge="%s" endPos="%s" duration="900"/></vehicle>'
+    trips = [TripRecord("past", "controlled", "A0B0", "C0D0", 5), TripRecord("mid", "controlled", "B0C0", "B0C0", 0)]
+    with open(routes, "w") as f:
+        f.write("<routes>" + stopped % ("mid", 5, "B0C0", "B0C0", 50))
+        for i, pos in enumerate(range(99, 4, -8)):
+            f.write(stopped % ("full%d" % i, pos, "C0D0", "C0D0", pos + 0.5))
+            trips.append(TripRecord("full%d" % i, "controlled", "C0D0", "C0D0", 0))
+        f.write('<vehicle id="past" depart="5"><route edges="A0B0 B0C0 C0D0"/></vehicle></routes>')
+    ledger = TripLedger(trips, horizon=horizon)
+    traci = resolve_traci_backend("libsumo", install=True)
+    traci.start([binary + "sumo", "-n", net, "-r", routes, "--time-to-teleport", "20", "--no-step-log",
+                 "--no-warnings"] + sumo_output_args(run_dir))
+    s, v = traci.simulation, traci.vehicle
+    for _ in range(horizon):
+        traci.simulationStep()
+        ledger.record_step(s.getTime(), s.getDepartedIDList(), s.getArrivedIDList(), s.getStartingTeleportIDList(),
+                           s.getEndingTeleportIDList(), v.getTeleportingIDList())
+    ledger.finalize_horizon(s.getTime(), v.getIDList(), v.getTeleportingIDList())
+    traci.close()
+    paths = run_artifact_paths(run_dir)
+    ledger.reconcile(paths["tripinfo"], [paths["error_log"], paths["message_log"]])
+    state = ledger.trips["past"]
+    print(json.dumps({"outcome": ledger.outcome("past").value, "arrival": state.tripinfo.arrival,
+                      "left_at": state.left_at, "exit_time": ledger.exit_time("past"),
+                      "alive": state.alive_at_end, "teleporting": state.teleporting_at_end,
+                      "problems": ledger.check(), "anomalies": ledger.anomalies}))
+"""
+
 FULL_CHAIN = """
     import json, os, sys
     from core.provenance import (TrajectoryHasher, query_effective_options, resolve_traci_backend,
@@ -1114,6 +1314,18 @@ class TestRealSumo:
         assert result["reasons"] == ["blocked"]
         assert result["rows"] == ["late", "next"], "SUMO reports every trip due by the last step"
         assert result["problems"] == [] and result["anomalies"] == []
+
+    @pytest.mark.parametrize("horizon, outcome, arrival, left_at, exit_time, teleporting", [
+        (139, "UNFINISHED", -1.0, None, None, True),
+        # Removed in the last step: no arrived event, and still in the teleporting list.
+        (140, "TELEPORTED_PAST_DESTINATION", 139.0, None, 140.0, True),
+        (141, "TELEPORTED_PAST_DESTINATION", 139.0, 141.0, 140.0, False),
+        (200, "TELEPORTED_PAST_DESTINATION", 139.0, 141.0, 140.0, False)])
+    def test_teleport_removal_is_reported_one_step_late(
+            self, tmp_path, horizon, outcome, arrival, left_at, exit_time, teleporting):
+        assert run_script(LATE_TELEPORT_REMOVAL, tmp_path, horizon) == {
+            "outcome": outcome, "arrival": arrival, "left_at": left_at, "exit_time": exit_time,
+            "alive": False, "teleporting": teleporting, "problems": [], "anomalies": []}
 
     def test_full_chain_is_deterministic_and_reconciles(self, tmp_path):
         jobs = [("a", "outputs", "0"), ("b", "outputs", "11"), ("c", "none", "0")]
