@@ -167,6 +167,9 @@ def build_parser():
         action="store_false",
         help="Disable fast mode and keep the heavier debug outputs.",
     )
+    parser.add_argument("--actor-arch", choices=["mlp", "attention"], default="mlp",
+                        help="Route scorer. mlp rates each candidate alone; attention compares the offered candidates, "
+                             "with about as many parameters.")
     parser.add_argument("--actor-lr", type=float, default=3.0e-4, help="MAPPO actor learning rate.")
     parser.add_argument("--critic-lr", type=float, default=1.0e-3, help="MAPPO critic learning rate.")
     parser.add_argument("--gamma", type=float, default=None,
@@ -292,6 +295,21 @@ def build_parser():
                              "TRAIN scenarios; the junction executor always uses the episode number.")
     parser.add_argument("--torch-seed", type=int, default=None,
                         help="Separate seed for network weights and action sampling.")
+    parser.add_argument("--p3-pilot", choices=["H1", "H2"], default=None,
+                        help="Pilot of stage S4: train only on this Pattern 3 regime, which sets the load. All other "
+                             "options must be the locked preset (core/training_mixture.py), and the outputs must be "
+                             "inside runs_part_b/.")
+    parser.add_argument("--s4-smoke", action="store_true",
+                        help="With --p3-pilot H1: a check with 2 episodes, --seed 901 and a run name that starts with "
+                             "S4_PILOT_SMOKE. With --mixture: --episodes 16 --eval-every 8, --seed 901 and a run name "
+                             "that starts with S4_SMOKE. No evaluation accepts its policy.")
+    parser.add_argument("--mixture", choices=["t3_mix_v1", "t3_mix_v1b"], default=None,
+                        help="Stage S4: train on this cycle of pattern 2 and three Pattern 3 loads. Needs --episodes "
+                             "312 --eval-every 104 --eval-stochastic-samples 0. All other options must be the locked "
+                             "preset (core/training_mixture.py), and the outputs must be inside runs_part_b/.")
+    parser.add_argument("--s4-refs", default="runs_part_b/s4_refs.json",
+                        help="With --mixture: frozen reference costs of the checkpoint score, from "
+                             "tools/part_b_stats.py --freeze-s4-refs.")
     parser.set_defaults(fast_mode=True, normalize_value_targets=True, popart=None,
                         strict_protocol=True, pin_live_shortest=True)
     return parser
@@ -345,6 +363,14 @@ def main(argv=None):
         parser.error("--residual-prior-beta needs --residual-prior-kl-coef or --allow-unregularized-prior")
     if args.enable_f3_cadence and not args.enable_live_eta:
         parser.error("--enable-f3-cadence needs --enable-live-eta")
+    if args.s4_smoke and not args.p3_pilot and not args.mixture:
+        parser.error("--s4-smoke needs --p3-pilot or --mixture")
+    if args.p3_pilot or args.mixture:
+        from core.training_mixture import validate_mixture_arguments, validate_pilot_arguments
+        try:
+            (validate_mixture_arguments if args.mixture else validate_pilot_arguments)(args, executor)
+        except ValueError as error:
+            parser.error(str(error))
     if args.enable_live_eta and args.schema_version == "v1":
         print("Note: schema v1 has no live ETA feature; only rules and the F4 prior will use it.")
     try:  # Early, before anything slow. The pipeline claims the outputs atomically when it starts.
@@ -362,6 +388,7 @@ def main(argv=None):
     from core.rl_training_pipeline import RLTrainingPipeline
 
     mappo_config = MAPPOConfig(
+        actor_arch=args.actor_arch,
         actor_learning_rate=args.actor_lr,
         critic_learning_rate=args.critic_lr,
         gamma=args.gamma if args.gamma is not None else (1.0 if clean else 0.995),
@@ -382,45 +409,54 @@ def main(argv=None):
         residual_prior_kl_coef=args.residual_prior_kl_coef,
         allow_unregularized_prior=args.allow_unregularized_prior,
     )
-    pipeline = RLTrainingPipeline(
-        sumocfg_path=args.sumocfg,
-        model_output_path=model_output,
-        best_model_output_path=best_model_output,
-        episodes=args.episodes,
-        spawn_interval=args.spawn_interval,
-        mappo_config=mappo_config,
-        eval_every=args.eval_every,
-        frozen_eval_seeds=parse_eval_seeds(args.eval_seeds),
-        eval_spawn_interval=args.eval_spawn_interval,
-        fast_training_profile=args.fast_mode,
-        target_pattern=args.target_pattern,
-        num_target_vehicles=args.num_target_vehicles,
-        num_random_vehicles=args.num_random_vehicles,
-        team_reward_alpha=args.team_reward_alpha,
-        team_reward_scale=args.team_reward_scale,
-        team_reward_mode=args.team_reward_mode,
-        eval_deterministic=(args.eval_policy == "greedy"),
-        route_reservations=False if args.disable_route_reservations else None,
-        detour_throttle=False if args.disable_detour_throttle else None,
-        reward_mode=args.reward_mode,
-        route_executor=executor,
-        strict_protocol=args.strict_protocol,
-        schema_version=args.schema_version,
-        generator_mode=args.generator_mode,
-        live_eta=args.enable_live_eta,
-        include_signal_delay=args.include_signal_delay,
-        pin_live_shortest=args.pin_live_shortest,
-        first_meaningful_branch=args.first_meaningful_branch,
-        f3_cadence=args.enable_f3_cadence,
-        min_policy_decisions=args.min_policy_decisions,
-        max_episodes_per_update=args.max_episodes_per_update,
-        stall_penalty_extra_rate=args.stall_penalty_extra_rate,
-        run_seed=args.seed,
-        eval_stochastic_samples=args.eval_stochastic_samples,
-        run_name=args.run_name,
-        isolated_output_dir=isolated_output_dir,
-        overwrite=args.overwrite,
-    )
+    try:
+        pipeline = RLTrainingPipeline(
+            sumocfg_path=args.sumocfg,
+            model_output_path=model_output,
+            best_model_output_path=best_model_output,
+            episodes=args.episodes,
+            spawn_interval=args.spawn_interval,
+            mappo_config=mappo_config,
+            eval_every=args.eval_every,
+            frozen_eval_seeds=parse_eval_seeds(args.eval_seeds),
+            eval_spawn_interval=args.eval_spawn_interval,
+            fast_training_profile=args.fast_mode,
+            target_pattern=args.target_pattern,
+            num_target_vehicles=args.num_target_vehicles,
+            num_random_vehicles=args.num_random_vehicles,
+            team_reward_alpha=args.team_reward_alpha,
+            team_reward_scale=args.team_reward_scale,
+            team_reward_mode=args.team_reward_mode,
+            eval_deterministic=(args.eval_policy == "greedy"),
+            route_reservations=False if args.disable_route_reservations else None,
+            detour_throttle=False if args.disable_detour_throttle else None,
+            reward_mode=args.reward_mode,
+            route_executor=executor,
+            strict_protocol=args.strict_protocol,
+            schema_version=args.schema_version,
+            generator_mode=args.generator_mode,
+            live_eta=args.enable_live_eta,
+            include_signal_delay=args.include_signal_delay,
+            pin_live_shortest=args.pin_live_shortest,
+            first_meaningful_branch=args.first_meaningful_branch,
+            f3_cadence=args.enable_f3_cadence,
+            min_policy_decisions=args.min_policy_decisions,
+            max_episodes_per_update=args.max_episodes_per_update,
+            stall_penalty_extra_rate=args.stall_penalty_extra_rate,
+            run_seed=args.seed,
+            eval_stochastic_samples=args.eval_stochastic_samples,
+            run_name=args.run_name,
+            isolated_output_dir=isolated_output_dir,
+            overwrite=args.overwrite,
+            p3_pilot=args.p3_pilot,
+            s4_smoke=args.s4_smoke,
+            mixture=args.mixture,
+            s4_refs_path=args.s4_refs if args.mixture else None,
+        )
+    except ValueError as error:
+        if not args.p3_pilot and not args.mixture:
+            raise
+        parser.error(str(error))  # A difference from the preset, or an output outside of runs_part_b/.
     if args.disable_tail_delay_penalty:
         pipeline.disable_tail_delay_penalty()
     if args.disable_route_balance:

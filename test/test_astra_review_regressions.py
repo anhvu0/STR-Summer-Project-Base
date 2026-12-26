@@ -592,14 +592,18 @@ def test_r16_calibration_needs_ranked_decisions_in_both_regimes():
 # ==========================================================================
 def test_test_block_opens_only_once(tmp_path):
     lock = tmp_path / "opened.json"
-    sp.record_test_opening(lock, sp.SEED_BLOCKS["TEST"], {"mode": "finalist"})
+    with pytest.raises(sp.SeedProtocolError, match="spent"):
+        sp.record_test_opening(lock, sp.SEED_BLOCKS["TEST"], {"mode": "finalist"})
+    assert not lock.exists(), "the first TEST block is spent, also for a new lock file"
+    first = sp.validate_new_test_block(60000, 64999)
+    sp.record_test_opening(lock, first, {"mode": "finalist"})
     with pytest.raises(sp.SeedProtocolError, match="already opened"):
-        sp.record_test_opening(lock, sp.SEED_BLOCKS["TEST"], {})
+        sp.record_test_opening(lock, first, {})
     with pytest.raises(ValueError):
         sp.validate_new_test_block(44000, 46000)
-    fresh = sp.validate_new_test_block(50000, 50999)
+    fresh = sp.validate_new_test_block(65000, 65999)
     sp.record_test_opening(lock, fresh, {})
-    assert [entry["first"] for entry in sp.opened_test_blocks(lock)] == [40000, 50000]
+    assert [entry["first"] for entry in sp.opened_test_blocks(lock)] == [60000, 65000]
     with pytest.raises(sp.SeedProtocolError):
         eval_suite.run_many([eval_suite.RunSpec("A0", 40000)], tmp_path / "out")
     with pytest.raises(SystemExit, match="already opened"):
@@ -609,7 +613,7 @@ def test_test_block_opens_only_once(tmp_path):
 
 
 def test_an_opened_test_block_gives_a_report(matched_checkpoint, monkeypatch, tmp_path):
-    """The complete command on the default TEST seeds, with made-up results. Simulates nothing."""
+    """The complete command on a replacement TEST block, with made-up results. Simulates nothing."""
     template = {r["arm"]: r for r in finalist_results()}
     classify, simulated = sp.pattern2_classifier(NYC), []
 
@@ -631,7 +635,8 @@ def test_an_opened_test_block_gives_a_report(matched_checkpoint, monkeypatch, tm
     output = tmp_path / "out"
     command = ["--mode", "finalist", "--open-test-block", "--test-lock", str(lock), "--output-dir", str(output),
                "--finalist-checkpoints", *copies, "--train-seeds", "101", "102", "103", "104", "105",
-               "--screening-seeds", "1", "2", "3"]
+               "--screening-seeds", "1", "2", "3", "--new-test-block", "60000", "64999",
+               "--seeds", *map(str, range(60100, 60180))]
     output.mkdir()
     with pytest.raises(FileExistsError):
         eval_suite.main(command)

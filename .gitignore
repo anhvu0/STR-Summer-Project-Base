@@ -27,3 +27,17 @@ __pycache__/
 
 # Editor settings
 .vscode/
+
+#Deliverable results for worked MAPPO in new NYC map. It completed Promote a winning checkpoint for Inference.
+#Right now, your main goal is already done and proven: you have a trained MAPPO model (P2_F1F2) that statistically beats every
+# baseline on the cleaned NYC map on a locked, one-time test set (489.4s vs 550.5s matched heuristic and 512.8s live-ETA Dijkstra,
+# with −84% fewer teleports).
+
+#2. Promote a winning checkpoint for inference: Copy one of the 5 confirmed checkpoints (e.g.,
+#  runs/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt, 486.5s / 1.18 teleports) into your deployment path (or wire main.py
+# to support the fixed map + P2_F1F2 cleanly) so anyone running the repo gets the new model out of the box.
+#  3. Write up the paper / report / figures: You already have every table needed (map-fix impact, reward ablation, F1/F2/F3 feature
+#  ablation, and the 410-scenario locked TEST claim). Plotting per-stratum travel time (M vs L_2f vs L_1f) and teleports makes the
+#  story visually obvious.
+runs_deliverable_new_NYC/
+runs_part_b/

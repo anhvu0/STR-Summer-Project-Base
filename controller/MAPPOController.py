@@ -149,6 +149,8 @@ class MAPPOPolicy(RouteController):
                     torch.nn.init.kaiming_uniform_(module.weight, a=math.sqrt(5))
                     if module.bias is not None:
                         torch.nn.init.zeros_(module.bias)
+                elif isinstance(module, torch.nn.LayerNorm):
+                    module.reset_parameters()  # Ones and zeros: draws no random numbers.
         self.model_state_size = int(self.actor.observation_size)
         self.vehicles = vehicles
         schema_version = interface.observation_schema_version if interface else "v1"
@@ -365,12 +367,14 @@ class MAPPOPolicy(RouteController):
         if self._executor is not None:
             self._executor.on_route_apply_result(vehicle_id, requested_route, accepted, actual_route)
 
-    def _predict_action_logits(self, states):
+    def _predict_action_logits(self, states, action_masks=None):
         self.actor.eval()
         state_array = np.asarray(states, dtype=np.float32)
         with torch.no_grad():
             state_tensor = torch.as_tensor(state_array, dtype=torch.float32, device=self.device)
-            return self.actor(state_tensor).detach().cpu().numpy()
+            valid = None if action_masks is None else torch.as_tensor(
+                np.asarray(action_masks) > 0.5, device=self.device)
+            return self.actor(state_tensor, valid).detach().cpu().numpy()
 
     def _next_decision_id(self):
         self._decision_seq += 1
@@ -1713,15 +1717,17 @@ class MAPPOPolicy(RouteController):
 
         Greedy (argmax) when self.deterministic, else sampled from the masked
         softmax so the fleet distributes across alternative routes.
+
+        Raises ValueError if no route is valid, as training does. Callers must not ask
+        for a choice between no candidates.
         """
-        logits = self._predict_action_logits(state)[0]
-        available = list(valid_route_indices)
-        if not available:
-            return 0, logits
+        action_mask = action_mask_from_valid_actions(self.route_k, list(valid_route_indices))
+        if not action_mask.any():
+            raise ValueError("An action mask allows no action, so there is no policy to evaluate")
+        logits = self._predict_action_logits(state, action_mask.reshape(1, -1))[0]
         prior_logits = residual_prior_logits(candidate_etas_s, self.route_k, self.model_config)
         if prior_logits is not None:
             logits = logits + prior_logits
-        action_mask = action_mask_from_valid_actions(self.route_k, available)
         masked = np.where(action_mask > 0.5, logits, -1.0e9)
         if self.deterministic:
             return int(np.argmax(masked)), masked

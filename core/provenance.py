@@ -156,15 +156,49 @@ def sha256_directory(path, ignore: Iterable[str] = ("__pycache__",)) -> str:
 # --------------------------------------------------------------------------
 # Isolated run directories
 # --------------------------------------------------------------------------
+OUTPUT_ROOT_VARIABLE = "PART_B_OUTPUT_ROOT"
+
+
+class OutputContainmentError(ValueError):
+    """An output path leads out of the directory that ``PART_B_OUTPUT_ROOT`` allows."""
+
+
+def require_contained_output(*paths) -> None:
+    """Call this immediately before a write. Does nothing unless ``PART_B_OUTPUT_ROOT`` is set.
+
+    Every path must be strictly inside that directory, and no symlink may be on the way, also
+    not one that stays inside. The variable holds a real path, so a root that has become a
+    symlink since is noticed too. Worker processes inherit the variable.
+    """
+    root = os.environ.get(OUTPUT_ROOT_VARIABLE)
+    if root is None:
+        return
+    if not os.path.isabs(root) or os.path.realpath(root) != root:
+        raise OutputContainmentError("{} must be a real absolute path, got {!r}".format(OUTPUT_ROOT_VARIABLE, root))
+    for path in paths:
+        real = os.path.realpath(path)
+        if real == root or os.path.commonpath([root, real]) != root:
+            raise OutputContainmentError("{} -> {} is outside of {}".format(path, real, root))
+        if os.path.abspath(path) != real:
+            raise OutputContainmentError("{} goes through a symlink to {}".format(path, real))
+
+
 def create_isolated_run_dir(base_dir, run_id: str) -> Path:
-    """Create ``base_dir/run_id``. An existing directory is an error, never reused."""
+    """Create ``base_dir/run_id``. An existing directory is an error, never reused.
+
+    With ``PART_B_OUTPUT_ROOT``, it must be inside, see ``require_contained_output``.
+    """
     run_id = str(run_id)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._=+-]*", run_id):
         raise ValueError("run_id must be a plain directory name, got {!r}".format(run_id))
+    require_contained_output(os.path.join(base_dir, run_id))  # Before resolve() hides a symlink.
     base = Path(base_dir).resolve()
-    base.mkdir(parents=True, exist_ok=True)
     run_dir = base / run_id
+    require_contained_output(run_dir)
+    base.mkdir(parents=True, exist_ok=True)
+    require_contained_output(run_dir)
     run_dir.mkdir(exist_ok=False)
+    require_contained_output(run_dir)
     return run_dir
 
 
@@ -173,6 +207,7 @@ def run_artifact_paths(run_dir) -> Dict[str, str]:
     names = {
         "trips": "trips.trips.xml",
         "routes": "routes.rou.xml",
+        "routes_alt": "routes.rou.alt.xml",  # Written by duarouter next to the routes.
         "sumocfg": "run.sumocfg",
         "tripinfo": "tripinfo.xml",
         "message_log": "sumo.message.log",

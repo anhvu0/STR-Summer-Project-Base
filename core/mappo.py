@@ -8,6 +8,7 @@ import os
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from torch import nn
 from torch.distributions import Categorical
 
@@ -19,6 +20,8 @@ POPART_MIN_STD = 1.0e-2
 # PopArt restarts Adam for the output layer when one update moves the standard
 # deviation, or the mean in units of it, by more than this fraction.
 POPART_RESET_FRACTION = 0.20
+# Route scorers: "mlp" rates each candidate alone, "attention" compares them (B2 of Part B).
+ACTOR_ARCHS = ("mlp", "attention")
 
 
 class RunningMeanStd:
@@ -134,6 +137,9 @@ class MAPPOConfig:
     actor_hidden_sizes: Tuple[int, ...] = (256, 128)
     critic_hidden_sizes: Tuple[int, ...] = (256, 128)
     route_candidate_feature_dim: int = 0
+    # One of ACTOR_ARCHS. Not part of ModelInterfaceConfig: both read the same observation.
+    # "attention" has a fixed size and ignores actor_hidden_sizes.
+    actor_arch: str = "mlp"
     # KL(old || new) after an epoch: above target_kl the actor stops for this update,
     # above max_kl_rollback that epoch of the actor is undone as well. None disables.
     max_kl_rollback: Optional[float] = 0.03
@@ -152,6 +158,8 @@ class MAPPOConfig:
     allow_unregularized_prior: bool = False
 
     def __post_init__(self):
+        if self.actor_arch not in ACTOR_ARCHS:
+            raise ValueError("actor_arch must be one of {}, got {!r}".format(ACTOR_ARCHS, self.actor_arch))
         if self.popart and not self.normalize_value_targets:
             raise ValueError("popart=True needs normalize_value_targets=True")
         if self.residual_prior_beta > 0 and self.residual_prior_kl_coef <= 0 and not self.allow_unregularized_prior:
@@ -230,6 +238,37 @@ def residual_prior_logits(
     return logits
 
 
+class CandidateAttentionScorer(nn.Module):
+    """Scores K candidates jointly. Permutation-equivariant: it knows no positions.
+
+    Candidates that are not ``valid`` influence no other score. In a row without a valid
+    one, all of them attend to each other, so the output stays finite and equivariant;
+    ``_masked_logits`` refuses such a row.
+    """
+
+    def __init__(self, input_size: int, width: int = 96, heads: int = 4, ff: int = 88):
+        super().__init__()
+        if width % heads:
+            raise ValueError("width must be divisible by heads")
+        self.heads = int(heads)
+        self.embed, self.norm1 = nn.Linear(int(input_size), width), nn.LayerNorm(width)
+        self.qkv, self.proj = nn.Linear(width, 3 * width), nn.Linear(width, width)
+        self.norm2 = nn.LayerNorm(width)
+        self.ff = nn.Sequential(nn.Linear(width, ff), nn.ReLU(), nn.Linear(ff, width))
+        self.out = nn.Linear(width, 1)
+
+    def forward(self, x: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+        """Scores [B, K] of candidates [B, K, input_size]. ``valid`` is boolean, [B, K]."""
+        batch, count, _ = x.shape
+        keys = valid | ~valid.any(dim=1, keepdim=True)
+        h = self.embed(x)
+        q, k, v = self.qkv(self.norm1(h)).view(batch, count, 3, self.heads, -1).permute(2, 0, 3, 1, 4)
+        attended = F.scaled_dot_product_attention(q, k, v, attn_mask=keys[:, None, None, :])
+        h = h + self.proj(attended.transpose(1, 2).reshape(batch, count, -1))
+        h = h + self.ff(self.norm2(h))
+        return self.out(h).squeeze(-1)
+
+
 class MAPPOActor(nn.Module):
     def __init__(
         self,
@@ -237,8 +276,14 @@ class MAPPOActor(nn.Module):
         action_size: int,
         hidden_sizes: Sequence[int],
         route_candidate_feature_dim: int = 0,
+        actor_arch: str = "mlp",
     ):
         super().__init__()
+        if actor_arch not in ACTOR_ARCHS:
+            raise ValueError("actor_arch must be one of {}, got {!r}".format(ACTOR_ARCHS, actor_arch))
+        if actor_arch == "attention" and int(route_candidate_feature_dim) <= 0:
+            raise ValueError("actor_arch='attention' needs route_candidate_feature_dim > 0")
+        self.actor_arch = str(actor_arch)
         self.observation_size = int(observation_size)
         self.action_size = int(action_size)
         self.route_candidate_feature_dim = max(int(route_candidate_feature_dim), 0)
@@ -255,14 +300,31 @@ class MAPPOActor(nn.Module):
                     )
                 )
             scorer_input_size = self.base_observation_size + self.route_candidate_feature_dim
-            self.candidate_scorer = _build_mlp(scorer_input_size, hidden_sizes, 1)
+            if self.actor_arch == "attention":
+                self.candidate_scorer = CandidateAttentionScorer(scorer_input_size)
+            else:
+                self.candidate_scorer = _build_mlp(scorer_input_size, hidden_sizes, 1)
             self.network = None
         else:
             self.base_observation_size = self.observation_size
             self.candidate_scorer = None
             self.network = _build_mlp(self.observation_size, hidden_sizes, self.action_size)
 
-    def forward(self, observations: torch.Tensor) -> torch.Tensor:
+    def _valid_candidates(self, route_features: torch.Tensor, valid: Optional[torch.Tensor]) -> torch.Tensor:
+        """``valid`` after checking it against the padding, which is all zeros."""
+        filled = (route_features != 0).any(dim=-1)
+        if valid is None:
+            return filled
+        valid = valid.reshape(filled.shape).to(dtype=torch.bool)
+        if bool(((valid != filled) & valid.any(dim=-1, keepdim=True)).any()):
+            raise ValueError("The action mask does not match the candidates in the observation")
+        return valid
+
+    def forward(self, observations: torch.Tensor, valid: Optional[torch.Tensor] = None) -> torch.Tensor:
+        """Logits of all actions. ``valid`` is the action mask; only attention reads it.
+
+        Without it, attention takes the candidates that are not padding.
+        """
         if self.candidate_scorer is None:
             return self.network(observations)
 
@@ -276,6 +338,8 @@ class MAPPOActor(nn.Module):
         )
         repeated_base = base.unsqueeze(1).expand(-1, self.action_size, -1)
         scorer_input = torch.cat((repeated_base, route_features), dim=-1)
+        if self.actor_arch == "attention":
+            return self.candidate_scorer(scorer_input, self._valid_candidates(route_features, valid))
         logits = self.candidate_scorer(
             scorer_input.reshape(batch_size * self.action_size, -1)
         )
@@ -319,6 +383,7 @@ class MAPPOTrainer:
             self.action_size,
             self.config.actor_hidden_sizes,
             route_candidate_feature_dim=self.config.route_candidate_feature_dim,
+            actor_arch=self.config.actor_arch,
         ).to(self.device)
         self.critic = MAPPOCritic(
             self.observation_size,
@@ -495,7 +560,7 @@ class MAPPOTrainer:
             observation_tensor = self._to_tensor(observation_array)
             central_tensor = self._to_tensor(central_array)
             action_mask_tensor = self._to_tensor(action_mask)
-            logits = self.actor(observation_tensor)
+            logits = self.actor(observation_tensor, action_mask_tensor > 0.5)
             if prior_logits is not None:
                 logits = logits + self._to_tensor(prior_logits).reshape(1, -1)
             masked_logits = _masked_logits(logits, action_mask_tensor)
@@ -705,7 +770,7 @@ class MAPPOTrainer:
     def _policy_logits(
         self, observations: torch.Tensor, action_masks: torch.Tensor, prior_logits: torch.Tensor,
     ) -> torch.Tensor:
-        return _masked_logits(self.actor(observations) + prior_logits, action_masks)
+        return _masked_logits(self.actor(observations, action_masks > 0.5) + prior_logits, action_masks)
 
     def _actor_losses(self, batch: Dict[str, torch.Tensor]) -> Tuple[torch.Tensor, Dict[str, float]]:
         """Actor loss on actor-eligible samples."""
@@ -945,8 +1010,20 @@ class MAPPOTrainer:
 
 
 def describe_checkpoint(path: str) -> Dict[str, Any]:
-    """Where a checkpoint comes from: hash, interface and, from its .meta.json, its evaluation."""
-    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    """Where a checkpoint comes from: hash, interface and, from its .meta.json, its evaluation.
+
+    ``stored_device`` is where its tensors were when it was saved. Optimizers keep a few on the CPU
+    even on a GPU, so it is "cpu" only if all were there. ``recipe_hash`` and ``promotable`` are None
+    if the training did not store them.
+    """
+    locations = set()
+
+    def on_cpu(storage, location):
+        locations.add(str(location))
+        return storage  # Read into main memory, whatever device it was on.
+
+    checkpoint = torch.load(path, map_location=on_cpu, weights_only=False)
+    training = checkpoint.get("training_provenance") or {}
     saved = checkpoint.get(RUN_CONFIG_KEY)
     meta: Dict[str, Any] = {}
     if os.path.exists(path + ".meta.json"):
@@ -966,11 +1043,15 @@ def describe_checkpoint(path: str) -> Dict[str, Any]:
         "live_eta": interface["live_eta"],
         "executor": interface["route_executor"],
         "updates": checkpoint.get("update_steps"),
+        "actor_arch": (checkpoint.get("config") or {}).get("actor_arch", "mlp"),  # Older files have only the MLP.
         "first_meaningful_branch": bool(interface.get("first_meaningful_branch", False)),
         "f3_cadence": bool(interface.get("f3_cadence", False)),
         "include_signal_delay": bool(interface.get("include_signal_delay", interface["live_eta"])),
         "interface_hash": None if saved is None else saved.get("interface_hash"),
         "training": checkpoint.get("training_provenance"),
+        "recipe_hash": training.get("recipe_hash"),
+        "stored_device": ",".join(sorted(locations - {"cpu"})) or "cpu",
+        "promotable": training.get("promotable"),
     }
 
 
@@ -1027,6 +1108,7 @@ def load_mappo_checkpoint(path: str, device: Optional[torch.device] = None):
         checkpoint["action_size"],
         config.actor_hidden_sizes,
         route_candidate_feature_dim=config.route_candidate_feature_dim,
+        actor_arch=config.actor_arch,
     ).to(runtime_device)
     critic = MAPPOCritic(
         checkpoint["state_size"],

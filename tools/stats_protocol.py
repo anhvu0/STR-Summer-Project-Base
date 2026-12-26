@@ -10,11 +10,16 @@ negative is better.
 """
 
 import argparse
+import fcntl
 import hashlib
 import json
 import math
+import os
 import random
+import secrets
+import tempfile
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import NormalDist
@@ -57,9 +62,33 @@ SEED_BLOCKS: Dict[str, SeedBlock] = {b.name: b for b in (
     SeedBlock("DEV-ext", 34000, 34999),
     SeedBlock("TEST", 40000, 44999),
 )}
+# Pattern 3 scenarios of stage S4 (T3_MIX, Plan v3). Kept apart from SEED_BLOCKS, whose blocks are for pattern 2.
+PATTERN3_SEED_POOLS: Dict[str, SeedBlock] = {b.name: b for b in (
+    SeedBlock("P3-TRAIN-H1", 25000, 26999),
+    SeedBlock("P3-TRAIN-H2", 27000, 27999),
+    SeedBlock("P3-TRAIN-H0", 28000, 28499),
+    SeedBlock("P3-PILOT-TRAIN-H1", 28500, 28749),
+    SeedBlock("P3-PILOT-TRAIN-H2", 28750, 28999),
+    SeedBlock("P3-SELECT-H1", 29000, 29099),
+    SeedBlock("P3-SELECT-H2", 29100, 29199),
+    SeedBlock("P3-SELECT-H0", 29200, 29299),
+    SeedBlock("P3-SPARE-1", 29300, 29399),  # No use is allowed for the spare ones.
+    SeedBlock("P3-PILOT-GATE-H1", 29400, 29449),
+    SeedBlock("P3-PILOT-GATE-H2", 29450, 29499),
+    SeedBlock("P3-SPARE-2", 29500, 29999),
+)}
 # Seeds that earlier work has already looked at.
 USED_SEED_RANGES: Tuple[Tuple[int, int], ...] = (
     (0, 149), (4010, 4019), (6000, 6029), (7000, 7399), (8000, 8199))
+# TEST seeds whose results are known. Nothing may use them again, whatever a lock file says.
+SPENT_TEST_RANGES: Tuple[Tuple[int, int], ...] = ((40000, 44999),)
+# Kept for the one confirmation campaign of Part B, which records its opening in PART_B_TEST_LOCK.
+# Always refused without the authorization of that campaign, see require_authorized_batches.
+RESERVED_TEST_RANGES: Tuple[Tuple[int, int], ...] = ((50000, 59999),)
+_CONFIGURATIONS = Path(__file__).resolve().parent.parent / "configurations"
+FROZEN_TEST_LOCK = _CONFIGURATIONS / "TEST_BLOCK_OPENED.json"  # Read-only for ever.
+PART_B_TEST_LOCK = _CONFIGURATIONS / "TEST_BLOCK_OPENED_PART_B.json"
+KNOWN_TEST_LOCKS: Tuple[Path, ...] = (FROZEN_TEST_LOCK, PART_B_TEST_LOCK)
 
 NATURAL = "natural"  # Quota filled in seed order with any stratum except X.
 DEFAULT_QUOTAS: Dict[str, Dict[str, int]] = {
@@ -72,9 +101,14 @@ DEFAULT_QUOTAS: Dict[str, Dict[str, int]] = {
 }
 
 
-def validate_seed_blocks(blocks: Iterable[SeedBlock] = tuple(SEED_BLOCKS.values())) -> None:
-    """Raise if two blocks overlap or a block contains a used seed."""
-    ranges = [(b.first, b.last, b.name) for b in blocks]
+def allocated_blocks() -> Tuple[SeedBlock, ...]:
+    """Every range that has a purpose, for pattern 2 and pattern 3."""
+    return (*SEED_BLOCKS.values(), *PATTERN3_SEED_POOLS.values())
+
+
+def validate_seed_blocks(blocks: Optional[Iterable[SeedBlock]] = None) -> None:
+    """Raise if two blocks overlap or a block contains a used seed. None: ``allocated_blocks()``."""
+    ranges = [(b.first, b.last, b.name) for b in (allocated_blocks() if blocks is None else blocks)]
     ranges += [(first, last, "used seeds") for first, last in USED_SEED_RANGES]
     ranges.sort()
     for (first, last, name), (next_first, _, next_name) in zip(ranges, ranges[1:]):
@@ -85,6 +119,7 @@ def validate_seed_blocks(blocks: Iterable[SeedBlock] = tuple(SEED_BLOCKS.values(
 
 
 def block_of_seed(seed: int) -> Optional[str]:
+    refuse_negative_seeds([int(seed)], "A seed block")
     return next((b.name for b in SEED_BLOCKS.values() if b.first <= int(seed) <= b.last), None)
 
 
@@ -92,12 +127,59 @@ class SeedProtocolError(ValueError):
     """A scenario seed is used for something its block does not allow."""
 
 
+def _in_ranges(seed: int, ranges: Iterable[Tuple[int, int]]) -> bool:
+    return any(first <= int(seed) <= last for first, last in ranges)
+
+
+def _overlaps(first: int, last: int, ranges: Iterable[Tuple[int, int]]) -> bool:
+    return any(first <= end and start <= last for start, end in ranges)
+
+
+def refuse_negative_seeds(seeds: Iterable[int], where: str) -> None:
+    """``random.Random(-N)`` is ``random.Random(N)``, so -N is the scenario of N under another name."""
+    negative = [s for s in seeds if s < 0]
+    if negative:
+        raise SeedProtocolError("{} must not use negative scenario seeds, got {}. They repeat the demand of the "
+                                "positive ones.".format(where, negative[:5]))
+
+
 def refuse_test_seeds(seeds: Iterable[int], where: str) -> None:
-    """Only ``eval_suite.py`` may open the TEST block, because it records the opening."""
-    found = [int(s) for s in seeds if block_of_seed(s) == "TEST"]
+    """Refuse negative seeds, the TEST block and all spent and reserved TEST seeds, without exception.
+
+    Only ``eval_suite.py`` may open a TEST block, because it records the opening.
+    """
+    seeds = [int(s) for s in seeds]
+    refuse_closed_test_seeds(seeds, where)
+    found = [s for s in seeds if block_of_seed(s) == "TEST"]
     if found:
         raise SeedProtocolError("{} must not use TEST seeds, got {}. Use eval_suite.py --open-test-block.".format(
             where, found[:5]))
+
+
+def refuse_closed_test_seeds(seeds: Iterable[int], where: str, authorization: Optional["CampaignAuthorization"] = None,
+                             batches: Sequence[Mapping[str, Any]] = (), whole_batches: bool = True) -> None:
+    """Refuse negative seeds and the TEST seeds that no option can open.
+
+    These are the spent ones, and the reserved ones without the ``authorization`` of a campaign
+    that contains exactly ``batches``, see ``require_authorized_batches``. That the seeds were
+    opened before is not enough. Seeds of any other TEST block are not checked here.
+    """
+    seeds = [int(s) for s in seeds]
+    refuse_negative_seeds(seeds, where)
+    spent = [s for s in seeds if _in_ranges(s, SPENT_TEST_RANGES)]
+    if spent:
+        raise SeedProtocolError("{} must not use TEST seeds that are spent, got {}. They can never be used "
+                                "again.".format(where, spent[:5]))
+    reserved = [s for s in seeds if _in_ranges(s, RESERVED_TEST_RANGES)]
+    if not reserved:
+        return
+    if authorization is None:
+        raise SeedProtocolError("{} must not use TEST seeds reserved for the confirmation of Part B, got {}".format(
+            where, reserved[:5]))
+    require_authorized_batches(authorization, batches, where, whole_batches)
+    covered = {s for batch in batches for s in batch["scenarios"]}
+    if not set(seeds) <= covered:
+        raise SeedProtocolError("{}: reserved TEST seeds outside the authorized batches".format(where))
 
 
 def require_scenarios(seeds: Sequence[int], block: str, classify: Callable[[int], "ScenarioInfo"],
@@ -135,6 +217,142 @@ def training_permutation(roster: Sequence[int], training_seed: int) -> Tuple[int
     return tuple(int(roster[i]) for i in rng.permutation(len(roster)))
 
 
+# --------------------------------------------------------------------------
+# Pattern 3 pools and evaluation sets of stage S4
+# --------------------------------------------------------------------------
+def require_pool(seeds: Iterable[int], pool_name: str) -> Tuple[int, ...]:
+    """The seeds, if all are different and in this pool of ``PATTERN3_SEED_POOLS``."""
+    seeds = tuple(int(s) for s in seeds)
+    refuse_test_seeds(seeds, "Pool {}".format(pool_name))
+    if pool_name not in PATTERN3_SEED_POOLS:
+        raise SeedProtocolError("Unknown pattern 3 pool {!r}".format(pool_name))
+    if pool_name.startswith("P3-SPARE"):
+        raise SeedProtocolError("{} is not for any use".format(pool_name))
+    if not seeds:
+        raise SeedProtocolError("No {} seeds given".format(pool_name))
+    outside = [s for s in seeds if s not in PATTERN3_SEED_POOLS[pool_name].seeds]
+    if outside:
+        raise SeedProtocolError("Seeds {} are not in {}".format(outside[:5], pool_name))
+    if len(set(seeds)) != len(seeds):
+        raise SeedProtocolError("Duplicate {} seeds".format(pool_name))
+    return seeds
+
+
+def pattern3_permutation(pool_name: str, training_seed: int) -> Tuple[int, ...]:
+    """The order in which one training seed visits a pattern 3 training pool."""
+    from core.provenance import derive_stream_seed
+    if "TRAIN" not in pool_name:
+        raise SeedProtocolError("{} is not a training pool".format(pool_name))
+    pool = require_pool(PATTERN3_SEED_POOLS[pool_name].seeds if pool_name in PATTERN3_SEED_POOLS else (), pool_name)
+    rng = np.random.default_rng(derive_stream_seed(int(training_seed), "p3-roster:" + pool_name))
+    return tuple(pool[i] for i in rng.permutation(len(pool)))
+
+
+class EvaluationSet(NamedTuple):
+    """Scenarios of one S4 evaluation: all of ``first`` to ``last``, or a frozen list inside that range."""
+    name: str
+    purpose: str  # The only purpose of tools/part_b_eval.py that may use it.
+    first: int
+    last: int
+    listed_as: Optional[str] = None  # Key in runs_part_b/seed_sets.json.
+    quota: Optional[Mapping[str, int]] = None  # Instead of a list: the first ones of each stratum.
+    regime: Optional[str] = None  # None: any regime of pattern 3, or pattern 2.
+
+
+_P2_QUOTA = {STRATUM_L_2F: 27, STRATUM_L_1F: 13, STRATUM_M: 60}
+S4_SEED_SETS: Dict[str, EvaluationSet] = {s.name: s for s in (
+    EvaluationSet("S4-PILOT-GATE-H1", "s4_pilot", 29400, 29419, regime="H1"),
+    EvaluationSet("S4-PILOT-GATE-H2", "s4_pilot", 29450, 29469, regime="H2"),
+    EvaluationSet("S4-SCREEN-P3", "s4_screen", 33200, 33239),
+    EvaluationSet("S4-SCREEN-P2A", "s4_screen", 32000, 32153, "VAL_COMPARE"),
+    EvaluationSet("S4-SCREEN-P2B", "s4_screen", 32400, 32515, "P2_300_REP"),
+    EvaluationSet("S4-RETRY-P3", "s4_retry", 33040, 33079),
+    EvaluationSet("S4-RETRY-P2", "s4_retry", 33700, 33850, "B2_REP"),
+    EvaluationSet("S4-CONFIRM-P3", "s4_confirm", 33240, 33299),
+    EvaluationSet("S4-CONFIRM-P2", "s4_confirm", 33400, 33538, quota=_P2_QUOTA),
+)}
+P2_SEED_LISTS = Path(__file__).resolve().parent.parent / "runs_part_b" / "seed_sets.json"
+# Only an S4 seed set may use these. The two lists of P2A and P2B also belong to earlier stages.
+_S4_ONLY = ("S4-SCREEN-P3", "S4-RETRY-P3", "S4-RETRY-P2", "S4-CONFIRM-P3", "S4-CONFIRM-P2")
+
+
+def resolve_seed_set(name: str, seed_lists: Optional[Mapping[str, Sequence[int]]] = None,
+                     classify: Optional[Callable[[int], "ScenarioInfo"]] = None) -> Tuple[int, ...]:
+    """The seeds of an S4 evaluation set in ascending order, after checking them.
+
+    ``seed_lists`` are those of ``runs_part_b/seed_sets.json``, which is read by default for a
+    set that needs it. ``classify`` is needed for S4-CONFIRM-P2, and checks the strata of the
+    other pattern 2 sets if given.
+    """
+    if name not in S4_SEED_SETS:
+        raise SeedProtocolError("Unknown S4 seed set {!r}, expected one of {}".format(name, sorted(S4_SEED_SETS)))
+    chosen = S4_SEED_SETS[name]
+    seeds: Sequence[int] = range(chosen.first, chosen.last + 1)  # S4-CONFIRM-P2 is a part of this.
+    if chosen.listed_as:
+        if seed_lists is None:
+            try:
+                seed_lists = json.loads(P2_SEED_LISTS.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as error:
+                raise SeedProtocolError("{} needs the lists in {}: {!r}".format(name, P2_SEED_LISTS, error))
+        if chosen.listed_as not in seed_lists:
+            raise SeedProtocolError("{}: there is no list {}".format(name, chosen.listed_as))
+        seeds = sorted(int(s) for s in seed_lists[chosen.listed_as])
+    # Before the classifier, which must not see a seed that this set may not use.
+    refuse_test_seeds(seeds, name)
+    if len(set(seeds)) != len(seeds):
+        raise SeedProtocolError("Duplicate {} seeds".format(name))
+    if chosen.regime:
+        return require_pool(seeds, "P3-PILOT-GATE-" + chosen.regime)
+    outside = [s for s in seeds if not chosen.first <= s <= chosen.last or block_of_seed(s) != "VAL-compare"]
+    if outside:
+        raise SeedProtocolError("{}: seeds {} are outside of {}-{} in VAL-compare".format(
+            name, outside[:5], chosen.first, chosen.last))
+    if chosen.listed_as:
+        if len(seeds) != sum(_P2_QUOTA.values()):
+            raise SeedProtocolError("{} has {} seeds, expected {}".format(name, len(seeds), sum(_P2_QUOTA.values())))
+        if classify is not None and Counter(classify(s).stratum for s in seeds) != _P2_QUOTA:
+            raise SeedProtocolError("{} does not have the strata {}".format(name, _P2_QUOTA))
+    elif chosen.quota:
+        if classify is None:
+            raise SeedProtocolError("{} needs the classifier of the map".format(name))
+        left, found = dict(chosen.quota), []
+        for seed in seeds:
+            stratum = classify(seed).stratum
+            if left.get(stratum, 0) > 0:
+                left[stratum] -= 1
+                found.append(seed)
+        if any(left.values()):
+            raise SeedProtocolError("{} has too few seeds, still missing {}".format(name, left))
+        seeds = found
+    return tuple(seeds)
+
+
+def validate_s4_seed_sets(seed_lists: Optional[Mapping[str, Sequence[int]]] = None,
+                          classify: Optional[Callable[[int], "ScenarioInfo"]] = None) -> Dict[str, Tuple[int, ...]]:
+    """Resolve every S4 set and check that no two share a seed.
+
+    Without ``classify``, S4-CONFIRM-P2 counts with its whole range and is not in the result.
+    """
+    sets = {name: resolve_seed_set(name, seed_lists, classify) for name, chosen in S4_SEED_SETS.items()
+            if classify is not None or not chosen.quota}
+    ranges = {name: range(s.first, s.last + 1) for name, s in S4_SEED_SETS.items() if name not in sets}
+    owner: Dict[int, str] = {}
+    for name, seeds in {**sets, **ranges}.items():
+        for seed in seeds:
+            if owner.setdefault(seed, name) != name:
+                raise SeedProtocolError("Seed {} is in {} and in {}".format(seed, owner[seed], name))
+    return sets
+
+
+def refuse_s4_seeds(seeds: Iterable[int], where: str) -> None:
+    """Refuse the pattern 3 pools and the evaluation ranges that only S4 may use."""
+    for seed in map(int, seeds):
+        found = [b.name for b in PATTERN3_SEED_POOLS.values() if seed in b.seeds]
+        found += [name for name in _S4_ONLY if S4_SEED_SETS[name].first <= seed <= S4_SEED_SETS[name].last]
+        if found:
+            raise SeedProtocolError("{} must not use seed {}, which is kept for {}".format(where, seed, found[0]))
+
+
 def stratified_mean(values: Iterable[Tuple[str, float]], weights: Mapping[str, float] = NYC_WEIGHTS,
                     renormalize_missing: bool = False) -> float:
     """Weighted mean of (stratum, value) pairs: the point estimate of the primary endpoint."""
@@ -159,39 +377,332 @@ def opened_test_blocks(path) -> List[Dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))["openings"] if path.exists() else []
 
 
-def validate_new_test_block(first: int, last: int) -> SeedBlock:
-    """A replacement TEST block: outside every known block and every used seed."""
+def _refuse_opened(first: int, last: int, extra_lock=None) -> None:
+    """Refuse seeds that any known lock file, or ``extra_lock``, records as opened."""
+    paths = {Path(p).resolve() for p in (*KNOWN_TEST_LOCKS, *([extra_lock] if extra_lock else []))}
+    for path in sorted(paths):
+        for old in opened_test_blocks(path):
+            if _overlaps(first, last, [(old["first"], old["last"])]):
+                raise SeedProtocolError(
+                    "Seeds {}-{} were already opened at {} (see {}). A second look needs a new seed block.".format(
+                        old["first"], old["last"], old["opened_at"], path))
+
+
+# --------------------------------------------------------------------------
+# Authorization of the reserved TEST seeds
+# --------------------------------------------------------------------------
+class CampaignAuthorization(NamedTuple):
+    """What the runs of an opened campaign must present. No command-line option creates one.
+
+    ``secret`` exists only in the process that opened the campaign: the lock file has its hash.
+    """
+    campaign_id: str
+    digest: str
+    secret: str = ""
+
+    def __repr__(self) -> str:  # The secret must not reach a log.
+        return "CampaignAuthorization({!r}, {!r})".format(self.campaign_id, self.digest)
+
+
+def campaign_digest(campaign: Mapping[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(campaign, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def authorization_of(entry: Mapping[str, Any]) -> CampaignAuthorization:
+    """The authorization that belongs to what ``record_test_opening`` returned.
+
+    An entry that was read from the lock file is refused, because it has no secret.
+    """
+    if not entry.get("authorization_secret"):
+        raise SeedProtocolError("Reserved TEST seeds are authorized only by what record_test_opening returned, not by "
+                                "an entry of the lock file")
+    return CampaignAuthorization(
+        entry["campaign"]["campaign_id"], entry["campaign_digest"], entry["authorization_secret"])
+
+
+def _check_campaign(campaign: Any, first: int, last: int) -> Dict[str, Any]:
+    """A campaign is ``{"campaign_id", "batches"}``, with batches from ``eval_suite.campaign_batches``."""
+    if not isinstance(campaign, Mapping) or set(campaign) != {"campaign_id", "batches"}:
+        raise SeedProtocolError("Reserved TEST seeds need an explicit campaign with its ID and batches")
+    if not isinstance(campaign["campaign_id"], str) or not campaign["campaign_id"] or not campaign["batches"]:
+        raise SeedProtocolError("A campaign needs an ID and at least one batch")
+    for batch in campaign["batches"]:
+        if set(batch) != {"settings", "scenarios", "run_ids"} or not {
+                "arm", "pattern", "checkpoint_sha256"} <= set(batch["settings"]):
+            raise SeedProtocolError("A batch needs its scenarios, run IDs, arm, pattern and checkpoint SHA-256")
+        scenarios = batch["scenarios"]
+        if not scenarios or list(scenarios) != sorted(set(scenarios)):
+            raise SeedProtocolError("The scenarios of a batch must be distinct and in ascending order")
+        if len(set(batch["run_ids"])) != len(batch["run_ids"]) or len(batch["run_ids"]) != len(scenarios):
+            raise SeedProtocolError("Reserved TEST seeds: a batch needs a run ID of its own for each scenario")
+        if scenarios[0] < first or scenarios[-1] > last:
+            raise SeedProtocolError("The campaign has scenarios outside of the block {}-{}".format(first, last))
+    settings = [json.dumps(batch["settings"], sort_keys=True) for batch in campaign["batches"]]
+    if len(set(settings)) != len(settings):
+        raise SeedProtocolError("Two batches of the campaign have the same settings")
+    return json.loads(json.dumps(campaign, allow_nan=False))  # As it will be read from the lock file.
+
+
+def require_authorized_batches(authorization: CampaignAuthorization, batches: Sequence[Mapping[str, Any]],
+                               where: str, whole_batches: bool = True) -> None:
+    """Check runs against the campaign that ``PART_B_TEST_LOCK`` records for this authorization.
+
+    ``batches`` must describe the runs that are about to start, with hashes of the files as
+    they are now. Each needs a recorded batch with the same settings and the same runs (scenario
+    and run ID), or some of them if not ``whole_batches``: a worker process has only one run. It does not
+    get the secret either, but must claim its run with a token, see ``claim_authorized_run``.
+    """
+    def refuse(reason):
+        raise SeedProtocolError("{}: reserved TEST seeds are not authorized: {}".format(where, reason))
+
+    if not isinstance(authorization, CampaignAuthorization):
+        refuse("no campaign authorization, got a {}".format(type(authorization).__name__))
+    entries = [e for e in opened_test_blocks(PART_B_TEST_LOCK)
+               if (e.get("campaign") or {}).get("campaign_id") == authorization.campaign_id]
+    if len(entries) != 1:
+        refuse("campaign {!r} is recorded {} times in {}".format(
+            authorization.campaign_id, len(entries), PART_B_TEST_LOCK))
+    entry, = entries
+    campaign = _check_campaign(entry["campaign"], entry["first"], entry["last"])
+    if not authorization.digest == entry.get("campaign_digest") == campaign_digest(campaign):
+        refuse("the digest is not that of campaign {!r}".format(authorization.campaign_id))
+    if whole_batches and _sha256(authorization.secret) != entry.get("authorization_sha256"):
+        refuse("the authorization was not made by the opening of campaign {!r}".format(authorization.campaign_id))
+    if not batches:
+        refuse("the runs are not described")
+    recorded = {json.dumps(b["settings"], sort_keys=True): b for b in campaign["batches"]}
+    for batch in batches:
+        known = recorded.get(json.dumps(batch["settings"], sort_keys=True))
+        if known is None:
+            refuse("arm {arm}, pattern {pattern}, checkpoint {checkpoint_sha256} with these settings is not in "
+                   "the campaign".format(**batch["settings"]))
+        runs, planned = (list(zip(b["scenarios"], b["run_ids"])) for b in (batch, known))
+        same = runs == planned if whole_batches else set(runs) <= set(planned)
+        if not same or not len(runs) == len(batch["scenarios"]) == len(batch["run_ids"]):
+            refuse("the scenarios or run IDs of arm {} are not those of the campaign".format(batch["settings"]["arm"]))
+
+
+def is_reserved_test_seed(seed: int) -> bool:
+    return _in_ranges(seed, RESERVED_TEST_RANGES)
+
+
+@contextmanager
+def _campaign_entry(lock_path, authorization: CampaignAuthorization):
+    """The entry of a campaign in ``PART_B_TEST_LOCK``. Changes are saved if the block succeeds."""
+    path = Path(lock_path).resolve()
+    if path != Path(PART_B_TEST_LOCK).resolve():
+        raise SeedProtocolError("Reserved TEST seeds must be recorded in {}".format(PART_B_TEST_LOCK))
+    _refuse_frozen_lock(path)
+    if not isinstance(authorization, CampaignAuthorization) or not path.exists():
+        raise SeedProtocolError("Reserved TEST seeds are not authorized: no recorded campaign")
+    with _exclusive_lock(path):
+        openings = opened_test_blocks(path)
+        found = [e for e in openings if (e.get("campaign") or {}).get("campaign_id") == authorization.campaign_id]
+        if len(found) != 1:
+            raise SeedProtocolError("Reserved TEST seeds are not authorized: campaign {!r} is recorded {} times".format(
+                authorization.campaign_id, len(found)))
+        yield found[0]
+        _write_atomically(path, json.dumps({"openings": openings}, indent=1))
+
+
+def _batch_digests(entry: Mapping[str, Any], batches: Sequence[Mapping[str, Any]]) -> List[str]:
+    """Digests of the recorded batches with the settings of ``batches``."""
+    recorded = {json.dumps(b["settings"], sort_keys=True): campaign_digest(b) for b in entry["campaign"]["batches"]}
+    return [recorded[json.dumps(batch["settings"], sort_keys=True)] for batch in batches]
+
+
+def consume_authorized_batch(lock_path, authorization: CampaignAuthorization,
+                             batches: Optional[Sequence[Mapping[str, Any]]] = None) -> Dict[str, str]:
+    """Use up batches of the campaign, by default all, and return ``{run_id: token}``.
+
+    A batch can be consumed once, whatever becomes of its runs. Either all ``batches`` are
+    consumed or none. Every run has a token of its own, and its worker must get only that one.
+    The lock file has only the hash of each token, next to the run it belongs to, so nobody can
+    get a token from there. Unused tokens end with ``close_consumed_batches``.
+    """
+    from datetime import datetime, timezone
+    with _campaign_entry(lock_path, authorization) as entry:
+        batches = entry["campaign"]["batches"] if batches is None else batches
+        require_authorized_batches(authorization, batches, "consume_authorized_batch")
+        digests, consumed = _batch_digests(entry, batches), entry.setdefault("consumed_batches", [])
+        repeated = sorted({b["digest"] for b in consumed} & set(digests))
+        if repeated:
+            raise SeedProtocolError("Reserved TEST seeds: {} of these batches were already consumed, e.g. {}. A batch "
+                                    "runs only once.".format(len(repeated), repeated[0]))
+        run_ids = [run_id for batch in batches for run_id in batch["run_ids"]]
+        if len(set(run_ids)) != len(run_ids):  # Two bundles of A4*, for example.
+            raise SeedProtocolError("Reserved TEST seeds: two of these batches have the same run IDs. Consume them in "
+                                    "separate calls.")
+        tokens = {run_id: secrets.token_hex(16) for run_id in run_ids}
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        consumed += [{
+            "digest": digest, "consumed_at": now, "closed_at": None,
+            "runs": [{"run_id": run_id, "scenario_seed": seed, "token_sha256": _sha256(tokens[run_id]),
+                      "claimed_at": None} for seed, run_id in zip(batch["scenarios"], batch["run_ids"])],
+        } for batch, digest in zip(batches, digests)]
+    return tokens
+
+
+def claim_authorized_run(lock_path, authorization: CampaignAuthorization, token: Optional[str],
+                         batches: Sequence[Mapping[str, Any]]) -> None:
+    """Called by a worker for its one run, just before it starts. This uses up its token.
+
+    ``batches`` describe exactly one run. The token must be the one that was made for the same
+    campaign, batch, run ID and scenario: that of another run of the batch is refused.
+    """
+    from datetime import datetime, timezone
+    with _campaign_entry(lock_path, authorization) as entry:
+        require_authorized_batches(authorization, batches, "claim_authorized_run", whole_batches=False)
+        if len(batches) != 1 or len(batches[0]["scenarios"]) != 1:
+            raise SeedProtocolError("Reserved TEST seeds: a token is for exactly one run")
+        (digest,), (seed,), (run_id,) = (
+            _batch_digests(entry, batches), batches[0]["scenarios"], batches[0]["run_ids"])
+        found = [run for batch in entry.get("consumed_batches", ())
+                 if batch["digest"] == digest and batch["closed_at"] is None
+                 for run in batch["runs"] if (run["run_id"], run["scenario_seed"]) == (run_id, seed)]
+        if not token or len(found) != 1 or found[0]["token_sha256"] != _sha256(token):
+            raise SeedProtocolError("Reserved TEST seeds: this process has no active token for run {}. Only run_many "
+                                    "starts such runs, and every run has a token of its own.".format(run_id))
+        if found[0]["claimed_at"] is not None:
+            raise SeedProtocolError("Reserved TEST seeds: run {} was already started".format(run_id))
+        found[0]["claimed_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def close_consumed_batches(lock_path, authorization: CampaignAuthorization, tokens: Iterable[str]) -> None:
+    """End the batches of ``tokens`` when all workers are done.
+
+    This needs all tokens of a batch, so a worker cannot end the runs of the others.
+    """
+    from datetime import datetime, timezone
+    hashes = {_sha256(token) for token in tokens}
+    with _campaign_entry(lock_path, authorization) as entry:
+        for batch in entry.get("consumed_batches", ()):
+            if batch["closed_at"] is None and {run["token_sha256"] for run in batch["runs"]} <= hashes:
+                batch["closed_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _refuse_second_campaign(first: int, last: int) -> None:
+    """Part B has one confirmation. Another one is refused even if its reserved seeds are still unused."""
+    if not _overlaps(first, last, RESERVED_TEST_RANGES):
+        return
+    for path in KNOWN_TEST_LOCKS:
+        for old in opened_test_blocks(path):
+            if _overlaps(old["first"], old["last"], RESERVED_TEST_RANGES):
+                raise SeedProtocolError(
+                    "Part B has only one confirmation campaign on reserved TEST seeds, and seeds {}-{} were already "
+                    "opened at {} (see {})".format(old["first"], old["last"], old["opened_at"], path))
+
+
+def _refuse_reserved(first: int, last: int, campaign: Optional[Mapping[str, Any]]) -> None:
+    if _overlaps(first, last, RESERVED_TEST_RANGES) and campaign is None:
+        raise SeedProtocolError("Seeds {}-{} are reserved for the authorized confirmation of Part B".format(
+            first, last))
+
+
+def validate_new_test_block(first: int, last: int, campaign: Optional[Mapping[str, Any]] = None,
+                            lock_path=None) -> SeedBlock:
+    """A replacement TEST block: outside every known block, every used seed and every opening.
+
+    Reserved seeds need a ``campaign``, which no command-line option can pass.
+    """
     block = SeedBlock("TEST-{}-{}".format(first, last), int(first), int(last))
-    validate_seed_blocks([*SEED_BLOCKS.values(), block])
+    refuse_negative_seeds((block.first, block.last), "A TEST block")
+    validate_seed_blocks([*allocated_blocks(), block])
+    _refuse_reserved(block.first, block.last, campaign)
+    if campaign is not None:
+        _check_campaign(campaign, block.first, block.last)
+    _refuse_second_campaign(block.first, block.last)
+    _refuse_opened(block.first, block.last, lock_path)
     return block
 
 
-def record_test_opening(path, block: SeedBlock, details: Mapping[str, Any]) -> Dict[str, Any]:
+def _refuse_frozen_lock(path: Path) -> None:
+    """``path`` must not lead to the frozen lock file, also not by a symlink or a hard link."""
+    frozen = Path(FROZEN_TEST_LOCK)
+    if path.resolve() == frozen.resolve() or (path.exists() and frozen.exists() and path.samefile(frozen)):
+        raise SeedProtocolError("configurations/TEST_BLOCK_OPENED.json is frozen and read-only")
+
+
+@contextmanager
+def _exclusive_lock(path: Path):
+    """Only one process at a time may check and change ``path``. Its ``.lock`` file stays."""
+    descriptor = os.open(path.with_name(path.name + ".lock"), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o644)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(descriptor)  # Also releases the lock.
+
+
+def _write_atomically(path: Path, text: str) -> None:
+    """Readers see the old or the new file, never a part of it."""
+    temporary = tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=path.parent, prefix=path.name + ".", suffix=".tmp", delete=False)
+    try:
+        with temporary:
+            temporary.write(text)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+        os.chmod(temporary.name, path.stat().st_mode & 0o777 if path.exists() else 0o644)
+        os.replace(temporary.name, path)
+    except BaseException:
+        os.unlink(temporary.name)
+        raise
+
+
+def record_test_opening(path, block: SeedBlock, details: Mapping[str, Any],
+                        campaign: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
     """Record that ``block`` is being opened, before its first run. Refuses a second time.
 
     The record is never removed. More data after an opening needs a new seed block, see
-    ``validate_new_test_block``.
+    ``validate_new_test_block``. Openings in all ``KNOWN_TEST_LOCKS`` count, not only those
+    in ``path``. Spent seeds are refused whatever the files say, and so are seeds of
+    ``allocated_blocks()`` and used ones. Reserved seeds need a
+    ``campaign`` and are recorded in ``PART_B_TEST_LOCK`` only, at most once for all of them;
+    ``authorization_of`` gives what its runs must present. This works only with the returned entry,
+    whose secret is not in the file, so the process that opens a campaign must also run it.
+    ``FROZEN_TEST_LOCK`` is never written.
     """
     from datetime import datetime, timezone
     path = Path(path)
-    openings = opened_test_blocks(path)
-    for old in openings:
-        if block.first <= old["last"] and old["first"] <= block.last:
-            raise SeedProtocolError(
-                "Seeds {}-{} were already opened at {} (see {}). A second look needs a new seed block.".format(
-                    old["first"], old["last"], old["opened_at"], path))
+    _refuse_frozen_lock(path)  # First: nothing may be created next to it.
+    path = path.resolve()  # A symlink stays, and its target is replaced.
+    refuse_negative_seeds((block.first, block.last), "A TEST block")
+    if block.last < block.first:
+        raise SeedProtocolError("Empty TEST block {}-{}".format(block.first, block.last))
+    if _overlaps(block.first, block.last, SPENT_TEST_RANGES):
+        raise SeedProtocolError("Seeds {}-{} contain spent TEST seeds, which were already opened. A second look "
+                                "needs a new seed block.".format(block.first, block.last))
+    try:
+        validate_seed_blocks([*allocated_blocks(), block])
+    except ValueError as error:  # eval_suite.py reports only a SeedProtocolError.
+        raise SeedProtocolError("Seeds {}-{} cannot be a TEST block: {}".format(block.first, block.last, error))
+    _refuse_reserved(block.first, block.last, campaign)
+    if (_overlaps(block.first, block.last, RESERVED_TEST_RANGES)
+            and path != Path(PART_B_TEST_LOCK).resolve()):
+        raise SeedProtocolError("Reserved TEST seeds must be recorded in {}".format(PART_B_TEST_LOCK))
     entry = {"block": block.name, "first": block.first, "last": block.last,
              "opened_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "details": dict(details)}
+    secret = secrets.token_hex(16)
+    if campaign is not None:
+        campaign = _check_campaign(campaign, block.first, block.last)
+        entry.update(campaign=campaign, campaign_digest=campaign_digest(campaign),
+                     authorization_sha256=_sha256(secret), consumed_batches=[])
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps({"openings": openings + [entry]}, indent=1)
-    if openings:
-        temporary = path.with_name(path.name + ".new")
-        temporary.write_text(payload, encoding="utf-8")
-        temporary.replace(path)
-    else:
-        with open(path, "x", encoding="utf-8") as handle:  # Fails if another process was first.
-            handle.write(payload)
-    return entry
+    with _exclusive_lock(path):  # Around the check and the write, so that two processes cannot both pass.
+        _refuse_frozen_lock(path)
+        _refuse_second_campaign(block.first, block.last)
+        _refuse_opened(block.first, block.last, path)
+        openings = opened_test_blocks(path)
+        if campaign is not None and any(
+                (old.get("campaign") or {}).get("campaign_id") == campaign["campaign_id"] for old in openings):
+            raise SeedProtocolError("Campaign {!r} was already opened".format(campaign["campaign_id"]))
+        _write_atomically(path, json.dumps({"openings": openings + [entry]}, indent=1))
+    return entry if campaign is None else dict(entry, authorization_secret=secret)
 
 
 def training_seed_pool(training_seed: int, size: int = 500) -> range:

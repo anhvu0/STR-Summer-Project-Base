@@ -40,6 +40,10 @@ from core.route_candidate_generator import (
     pack_route_candidate_features,
 )
 from core.coordination_throttle import ReservationField, ReservationFieldConfig
+from core.training_mixture import (
+    P3_PILOT_REGIMES, PresetError, S4_CONTROL_RUNS, load_s4_refs, require_s4_output, resolve_mixture,
+    validate_control_pipeline, validate_mixture_pipeline, validate_pilot_pipeline,
+)
 from tools.stats_protocol import GUARDRAIL_MARGINS, refuse_test_seeds
 
 if 'SUMO_HOME' in os.environ:
@@ -147,6 +151,10 @@ class RLTrainingPipeline:
         run_name=None,
         isolated_output_dir=None,
         overwrite=False,
+        p3_pilot=None,
+        s4_smoke=False,
+        mixture=None,
+        s4_refs_path=None,
     ):
         """
         Args:
@@ -197,7 +205,41 @@ class RLTrainingPipeline:
             overwrite: Let run() delete and replace the outputs of an earlier run. By default it
                 raises core.run_claim.OutputClaimError if any exist. It always does if the
                 other run is still going.
+            p3_pilot: "H1" or "H2": the pilot of stage S4 on this Pattern 3 regime, which sets
+                the load and allows no discarded episode. All other settings must be those of
+                core.training_mixture, and every output must be inside runs_part_b/.
+            s4_smoke: With p3_pilot: a run of two episodes that no evaluation accepts. With
+                mixture: the same with 16 episodes and two frozen evaluations.
+            mixture: "t3_mix_v1" or "t3_mix_v1b": train on the four regimes of this mixture of
+                stage S4. All settings must be those of core.training_mixture, except that no
+                episode may be discarded, which is set here. Outputs as for p3_pilot.
+            s4_refs_path: With mixture: the frozen reference costs that its checkpoints are
+                scored with. Default: runs_part_b/s4_refs.json.
         """
+        if s4_smoke and p3_pilot is None and mixture is None:
+            raise PresetError("s4_smoke needs p3_pilot or mixture")
+        if mixture is not None:
+            resolve_mixture(mixture, s4_smoke)
+            if p3_pilot is not None:
+                raise PresetError("p3_pilot and mixture exclude each other")
+            if route_executor != "matched":
+                raise PresetError("mixture needs route_executor='matched', got {!r}".format(route_executor))
+            max_discarded_episodes = 0
+        if p3_pilot is not None:
+            if p3_pilot not in P3_PILOT_REGIMES:
+                raise PresetError("p3_pilot must be one of {}, got {!r}".format(tuple(P3_PILOT_REGIMES), p3_pilot))
+            if route_executor != "matched":
+                raise PresetError("p3_pilot needs route_executor='matched', got {!r}".format(route_executor))
+            regime = P3_PILOT_REGIMES[p3_pilot]
+            target_pattern, num_target_vehicles = regime.pattern, regime.controlled
+            num_random_vehicles, max_discarded_episodes = regime.background, 0
+            spawn_interval = eval_spawn_interval = regime.spawn_interval
+        if run_name in S4_CONTROL_RUNS:
+            max_discarded_episodes = 0  # The gate refuses a control with a failed episode anyway.
+        self.p3_pilot = p3_pilot
+        self.s4_smoke = bool(s4_smoke)
+        self.mixture = mixture
+        self.s4_refs = None
         if reward_mode not in ("legacy", "clean"):
             raise ValueError("reward_mode must be 'legacy' or 'clean', got {!r}".format(reward_mode))
         self.reward_mode = reward_mode
@@ -560,12 +602,29 @@ class RLTrainingPipeline:
             "edge_density", "mean_density", "externality_penalty", "marginal_pressure",
             "terminal_outcome", "last_confirmed_edge", "destination", "in_arrived_ids", "in_teleport_ids",
         ]
+        if self.p3_pilot is not None:  # Again in CleanTrainingLoop: settings may change until then.
+            validate_pilot_pipeline(self)
+        elif self.mixture is not None:
+            self.s4_refs = load_s4_refs(s4_refs_path, validate_mixture_pipeline(self))
+        elif self.run_name in S4_CONTROL_RUNS:
+            validate_control_pipeline(self)
+        self._require_s4_outputs()
+
+    @property
+    def is_s4_run(self):
+        """Whether this is a run of stage S4: a pilot, a mixture or a fresh control of a mixture."""
+        return self.p3_pilot is not None or self.mixture is not None or self.run_name in S4_CONTROL_RUNS
+
+    def _require_s4_outputs(self):
+        """For an S4 run, check that everything it writes is inside runs_part_b/ without a symlink."""
+        if self.is_s4_run:
+            require_s4_output(*self._outputs, *self._claims)
 
     def run_identity(self):
         """What tells this run from others: map, arm, seed and ETA version."""
         identity = {
             "train_seed": int(self.run_seed or 0), "reward_mode": self.reward_mode,
-            "route_executor": self.route_executor,
+            "route_executor": self.route_executor, "actor_arch": self.mappo_config.actor_arch,
             "net_sha256": self.run_config.protocol.net_sha256,
             "eta_estimator_version": self.run_config.interface.eta_estimator_version,
         }
@@ -631,6 +690,9 @@ class RLTrainingPipeline:
         """Needs ``_run_lock``."""
         overwrite = self.overwrite if overwrite is None else bool(overwrite)
         self._plan_outputs()  # Again: the working directory, where the demand goes, may have changed.
+        self._require_s4_outputs()
+        if overwrite and self.is_s4_run:
+            raise PresetError("An S4 run never overwrites another one")
         self._active_claim = claim_outputs(
             self._claims, self._outputs, dict(self.run_identity(), pid=os.getpid()), overwrite,
             dir_outputs=self._directory_outputs)
@@ -2589,12 +2651,15 @@ class RLTrainingPipeline:
         with open(self.frozen_eval_metrics_csv_path, "a", newline="") as f:
             csv.DictWriter(f, fieldnames=fields).writerow(serializable_row)
 
-    def _save_best_frozen_checkpoint(self, episode, aggregate_summary, per_seed_rows):
-        score_key = self._frozen_eval_score_key(aggregate_summary)
+    def _save_best_frozen_checkpoint(self, episode, aggregate_summary, per_seed_rows, score_key=None):
+        """Keep the policy if its key is lower than the best so far. ``score_key`` replaces the default key."""
+        if score_key is None:
+            score_key = self._frozen_eval_score_key(aggregate_summary)
         improved = self._best_frozen_eval_key is None or score_key < self._best_frozen_eval_key
         if not improved:
             return False, score_key
 
+        self._require_s4_outputs()
         os.makedirs(os.path.dirname(self.best_model_output_path) or ".", exist_ok=True)
         self.trainer.save_checkpoint(self.best_model_output_path)
         metadata = {

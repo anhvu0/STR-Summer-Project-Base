@@ -12,8 +12,7 @@ import eval_suite
 from core.provenance import sha256_file
 from tools import generate_results_report as report
 from tools.stats_protocol import (
-    DEFAULT_QUOTAS, GUARDRAIL_MARGINS, SEED_BLOCKS, FrozenSeeds, ScenarioInfo, freeze_seeds, pattern2_classifier,
-    record_test_opening)
+    DEFAULT_QUOTAS, GUARDRAIL_MARGINS, SEED_BLOCKS, FrozenSeeds, ScenarioInfo, freeze_seeds, pattern2_classifier)
 
 REPO = Path(__file__).resolve().parent.parent
 ORIGINAL_CFG = REPO / "configurations/myconfig.sumocfg"
@@ -390,9 +389,12 @@ def payloads(pristine, tmp_path, monkeypatch):
     for path in map(Path, checkpoints):
         path.parent.mkdir(parents=True)
         path.write_text("weights of " + path.parent.name)
-    record_test_opening(tmp_path / "test_lock.json", SEED_BLOCKS["TEST"], {
-        "mode": "finalist", "arms": sorted({r["arm"] for r in results}), "runs": len(results),
-        "checkpoints": {path: sha256_file(path) for path in checkpoints}})
+    # Written by hand: the block is spent, so record_test_opening() refuses it.
+    block = SEED_BLOCKS["TEST"]
+    (tmp_path / "test_lock.json").write_text(json.dumps({"openings": [{
+        "block": block.name, "first": block.first, "last": block.last, "opened_at": "2026-12-25T00:00:00+00:00",
+        "details": {"mode": "finalist", "arms": sorted({r["arm"] for r in results}), "runs": len(results),
+                    "checkpoints": {path: sha256_file(path) for path in checkpoints}}}]}))
     monkeypatch.setattr(report, "describe_checkpoint", describe)
     return loaded
 

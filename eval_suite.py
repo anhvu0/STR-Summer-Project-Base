@@ -364,12 +364,56 @@ def pin_demand_net(runs: Sequence[RunSpec]) -> List[RunSpec]:
     return result
 
 
-def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
+def campaign_batches(runs: Sequence[RunSpec]) -> List[Dict[str, Any]]:
+    """What a TEST campaign authorizes: all settings of the runs, and the scenarios and run IDs for each.
+
+    Checkpoints and nets are given by the SHA-256 of the files as they are now, not by path.
+    """
+    from core.provenance import sha256_file
+    hashes: Dict[Optional[str], Optional[str]] = {None: None}
+
+    def digest(path):
+        if path not in hashes:
+            hashes[path] = sha256_file(path)
+        return hashes[path]
+
+    batches: Dict[str, Dict[str, Any]] = {}
+    for run in runs:
+        settings = asdict(run)
+        seed = settings.pop("scenario_seed")
+        settings.update(checkpoint_sha256=digest(settings.pop("checkpoint") or get_arm(run.arm).checkpoint),
+                        net_sha256=digest(settings.pop("net")), demand_net_sha256=digest(settings.pop("demand_net")))
+        batch = batches.setdefault(json.dumps(settings, sort_keys=True), {"settings": settings, "runs": []})
+        batch["runs"].append((seed, run.run_id))
+    return [{"settings": batch["settings"], "scenarios": [seed for seed, _ in sorted(batch["runs"])],
+             "run_ids": [run_id for _, run_id in sorted(batch["runs"])]} for _, batch in sorted(batches.items())]
+
+
+def refuse_unauthorized_seeds(runs: Sequence[RunSpec], where: str, authorization=None,
+                              whole_batches: bool = True) -> None:
+    """Refuse negative and spent seeds, and reserved ones unless these very runs are authorized."""
+    from tools.stats_protocol import refuse_closed_test_seeds
+    refuse_closed_test_seeds([run.scenario_seed for run in runs], where, authorization,
+                             campaign_batches(runs) if authorization is not None else (), whole_batches)
+
+
+def execute_run(run: RunSpec, run_dir, campaign_authorization=None, run_token: Optional[str] = None) -> Dict[str, Any]:
     """Simulate one run in this process. Use ``run_many`` unless you are a fresh process:
-    the backend must be chosen before anything imports TraCI."""
+    the backend must be chosen before anything imports TraCI.
+
+    Reserved TEST seeds need the ``CampaignAuthorization`` of a recorded campaign with this run,
+    and the ``run_token`` that ``run_many`` got for this very run. It works once."""
     from core.provenance import (
-        RunProvenance, TrajectoryHasher, derive_stream_seed, query_effective_options, resolve_traci_backend,
-        run_artifact_paths, seed_all_rngs, sha256_file, sumo_version, trip_ledger_sha256)
+        RunProvenance, TrajectoryHasher, derive_stream_seed, query_effective_options, require_contained_output,
+        resolve_traci_backend, run_artifact_paths, seed_all_rngs, sha256_file, sumo_version, trip_ledger_sha256)
+    from tools import stats_protocol
+    # Whoever started this process.
+    refuse_unauthorized_seeds([run], "execute_run", campaign_authorization, whole_batches=False)
+    outputs = [str(run_dir), *run_artifact_paths(run_dir).values(), os.path.join(str(run_dir), "result.json")]
+    require_contained_output(*outputs)  # Again before every later group of writes.
+    if stats_protocol.is_reserved_test_seed(run.scenario_seed):
+        stats_protocol.claim_authorized_run(
+            stats_protocol.PART_B_TEST_LOCK, campaign_authorization, run_token, campaign_batches([run]))
     started = time.perf_counter()
     run, = pin_demand_net([run])  # Again, in case a net was replaced since the campaign started.
     traci = resolve_traci_backend(run.backend, install=True)
@@ -386,6 +430,7 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     arm, paths = get_arm(run.arm), run_artifact_paths(run_dir)
     net = sumolib.net.readNet(run.net, withPrograms=True)
     demand_net = run.demand_net or run.net
+    require_contained_output(*outputs)
     generated = target_vehicles_generator(demand_net).generate_vehicles(
         run.controlled, run.background, run.pattern, None, demand_net, spawn_interval=run.spawn_interval,
         seed=run.scenario_seed, run_dir=str(run_dir), full_initial_route=arm.matched, exclude_same_edge=True,
@@ -423,6 +468,7 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     config = effective_run_config(
         arm, run, controller.controller if run.calibrate else controller, protocol)
     binary = sumolib.checkBinary("sumo")
+    require_contained_output(*outputs)
     command = [
         binary, "-c", build_runtime_sumocfg(SUMOCFG, True, paths["sumocfg"], paths["routes"]), "--net-file",
         os.path.abspath(run.net), "--no-step-log", "--no-warnings", "--seed", str(sumo_seed),
@@ -440,6 +486,7 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
     finally:
         traci.close()  # Also writes the end of tripinfo.
     ledger.reconcile(paths["tripinfo"], [paths["error_log"], paths["message_log"]])
+    require_contained_output(*outputs)
     ledger.save(paths["ledger"])
     ledger.journal.save(paths["journal"])
 
@@ -456,15 +503,16 @@ def execute_run(run: RunSpec, run_dir) -> Dict[str, Any]:
         "interface_hash_by_eta_version": {
             version: replace(interface, eta_estimator_version=version).interface_hash()
             for version in (OLD_VERSION, NEW_VERSION)}}
-    RunProvenance.build(
+    provenance = RunProvenance.build(
         traci, sumo_version(binary), command, options, files=files,
         run_config=config, seeds=seeds, trajectory_hasher=hasher, ledger_sha256=ledger_sha256,
         extra={"arm": asdict(arm), "run": run.to_dict(), "rules": rules,
                "run_config": {  # In full, except for the edge embeddings, which the hash covers.
                    "interface": {k: v for k, v in config.interface.to_dict().items() if k != "edge_embeddings"},
                    "protocol": config.protocol.to_dict()},
-               "manifest_sha256": manifest.manifest_hash(), **demand_hashes, **interface_hashes},
-    ).save(paths["provenance"])
+               "manifest_sha256": manifest.manifest_hash(), **demand_hashes, **interface_hashes})
+    require_contained_output(*outputs)
+    provenance.save(paths["provenance"])
 
     result = dict(
         run.identity(), stratum=manifest.scenario_stratum, manifest_sha256=manifest.manifest_hash(),
@@ -543,18 +591,28 @@ def _is_continuation(route: Sequence[str], later: Sequence[str]) -> bool:
 # --------------------------------------------------------------------------
 # Many runs
 # --------------------------------------------------------------------------
-def _run_in_subprocess(run: RunSpec, output_dir: Path, timeout: Optional[float]) -> Dict[str, Any]:
-    from core.provenance import create_isolated_run_dir
+RUN_TOKEN_VARIABLE = "STR_CAMPAIGN_RUN_TOKEN"  # Only in the environment of workers with reserved TEST seeds.
+
+
+def _run_in_subprocess(run: RunSpec, output_dir: Path, timeout: Optional[float],
+                       campaign_authorization=None, run_token: Optional[str] = None) -> Dict[str, Any]:
+    from core.provenance import create_isolated_run_dir, require_contained_output
     run_dir = create_isolated_run_dir(output_dir, run.run_id)
     env = dict(os.environ, PYTHONHASHSEED=str(run.hash_seed), OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     env["PYTHONPATH"] = os.pathsep.join([str(REPO)] + [p for p in [os.environ.get("PYTHONPATH")] if p])
     if "SUMO_HOME" in env:
         env["SUMO_HOME"] = os.path.abspath(env["SUMO_HOME"])
+    command = [sys.executable, str(REPO / "eval_suite.py"), "--worker", json.dumps(run.to_dict()), str(run_dir)]
+    env.pop(RUN_TOKEN_VARIABLE, None)
+    if campaign_authorization is not None:  # The worker checks it again. Other users can see its arguments.
+        command.append(json.dumps(campaign_authorization._replace(secret="")))
+        if run_token is not None:
+            env[RUN_TOKEN_VARIABLE] = run_token
+    require_contained_output(run_dir / "worker.log")
     with open(run_dir / "worker.log", "w", encoding="utf-8") as log:
         try:
             code = subprocess.run(
-                [sys.executable, str(REPO / "eval_suite.py"), "--worker", json.dumps(run.to_dict()), str(run_dir)],
-                cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout).returncode
+                command, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=timeout).returncode
         except subprocess.TimeoutExpired:
             code = "timeout"
     result_path = run_dir / "result.json"
@@ -565,14 +623,20 @@ def _run_in_subprocess(run: RunSpec, output_dir: Path, timeout: Optional[float])
 
 
 def run_many(runs: Sequence[RunSpec], output_dir, workers: int = 1, timeout: Optional[float] = None,
-             progress=None, test_block_opened: bool = False) -> List[Dict[str, Any]]:
+             progress=None, test_block_opened: bool = False, campaign_authorization=None) -> List[Dict[str, Any]]:
     """Run every spec in its own process. Results keep the order of ``runs``.
 
     A failed worker gives a result with ``problems`` and ``error`` and does not stop
     the others. Directories are never reused, so use a new ``output_dir`` each time.
-    TEST seeds need ``test_block_opened``, which ``main`` sets after recording it.
+    TEST seeds need ``test_block_opened``, which ``main`` sets after recording it. Spent
+    and negative ones are refused even then. Reserved ones also need the
+    ``CampaignAuthorization`` of a recorded campaign whose batches are exactly these runs.
+    That consumes the batches: they can never be started again, even if runs fail.
     """
+    from core.provenance import require_contained_output
+    from tools import stats_protocol
     from tools.stats_protocol import refuse_test_seeds
+    refuse_unauthorized_seeds(runs, "run_many", campaign_authorization)
     if not test_block_opened:
         refuse_test_seeds([run.scenario_seed for run in runs], "run_many")
     runs = pin_demand_net(runs)
@@ -581,16 +645,29 @@ def run_many(runs: Sequence[RunSpec], output_dir, workers: int = 1, timeout: Opt
         raise ValueError("Duplicate runs: {}".format([i for i, n in ids.items() if n > 1][:3]))
     for run in runs:
         get_arm(run.arm)
+    require_contained_output(output_dir)  # Before resolve() hides a symlink.
     output_dir = Path(output_dir).resolve()
+    run_tokens: Dict[str, str] = {}
+    if any(stats_protocol.is_reserved_test_seed(run.scenario_seed) for run in runs):
+        if any(os.path.lexists(output_dir / run.run_id) for run in runs):  # This must not cost the batches.
+            raise FileExistsError("{} already has directories of these runs".format(output_dir))
+        # The last step before the first worker.
+        run_tokens = stats_protocol.consume_authorized_batch(
+            stats_protocol.PART_B_TEST_LOCK, campaign_authorization, campaign_batches(runs))
 
     def job(run):
-        result = _run_in_subprocess(run, output_dir, timeout)
+        result = _run_in_subprocess(run, output_dir, timeout, campaign_authorization, run_tokens.get(run.run_id))
         if progress is not None:
             progress(result)
         return result
 
-    with ThreadPoolExecutor(max(int(workers), 1)) as pool:
-        return list(pool.map(job, runs))
+    try:
+        with ThreadPoolExecutor(max(int(workers), 1)) as pool:
+            return list(pool.map(job, runs))
+    finally:
+        if run_tokens:
+            stats_protocol.close_consumed_batches(
+                stats_protocol.PART_B_TEST_LOCK, campaign_authorization, run_tokens.values())
 
 
 def check_results(results: Sequence[Mapping[str, Any]]) -> List[str]:
@@ -792,18 +869,74 @@ def write_outputs(output_dir, results: Sequence[Mapping[str, Any]], report: Mapp
 # --------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------
-def describe_finalist(paths: Sequence[str], train_seeds: Optional[Sequence[int]] = None) -> Dict[str, Any]:
-    """Check that the checkpoints are one configuration trained with different seeds.
+def _legacy_recipe(info: Mapping[str, Any]) -> Dict[str, Any]:
+    """What a checkpoint without a recipe hash says of its training, except for the training seed."""
+    import torch
+    from core.mappo import MAPPOConfig
+    checkpoint = torch.load(info["path"], map_location="cpu", weights_only=False)
+    training = info["training"] or {}
+    return {"PPO config": asdict(MAPPOConfig.from_checkpoint(checkpoint.get("config"))),
+            **{name: training.get(name) for name in ("reward_mode", "run_name", "frozen_eval_seeds")}}
 
-    Returns its bundle, its signal-delay setting and ``{training seed: path}``.
+
+def _require_one_recipe(infos: Sequence[Mapping[str, Any]]) -> None:
+    """The checkpoints differ only in their training seed: equal recipe hashes, or equal old records."""
+    hashes = {info.get("recipe_hash") for info in infos}
+    if len(hashes) > 1:
+        raise SystemExit("The finalist checkpoints {}".format(
+            "mix trainings with and without a recipe hash" if None in hashes else "have different recipe hashes"))
+    if len(infos) > 1 and hashes == {None}:
+        first, *others = map(_legacy_recipe, infos)
+        wrong = sorted({name for other in others for name in first if other[name] != first[name]})
+        if wrong:
+            raise SystemExit("The finalist checkpoints were trained differently: {} differs".format(", ".join(wrong)))
+
+
+def _require_promotable(info: Mapping[str, Any], allow_non_promotable: bool) -> None:
+    """Refuse a smoke run, a pilot and a mixture whose training is not proven complete.
+
+    Older trainings do not store ``promotable`` and are accepted.
+    """
+    from core import training_mixture as tm
+    path, training = info["path"], info["training"] or {}
+    mixture = training.get("mixture") or training.get("s4_mixture")
+    if training.get("s4_smoke"):
+        raise SystemExit("{} is not promotable: a smoke run made it".format(path))
+    if mixture is None:
+        if training.get("promotable", True) is True or (allow_non_promotable and training.get("p3_pilot")):
+            return
+        raise SystemExit("{} is not promotable{}".format(
+            path, ": it is a policy of the S4 pilot. Only purpose s4_pilot may evaluate it"
+            if training.get("p3_pilot") else ""))
+    if training.get("promotable") is not True:
+        raise SystemExit("{} is not promotable: a smoke run of a mixture made it".format(path))
+    try:
+        record = tm.load_completion(path, training)
+        episodes = tm.resolve_mixture(mixture).episodes
+    except (tm.MixtureIntegrityError, tm.PresetError) as error:
+        raise SystemExit(str(error))
+    if record["promotable"] is not True or record["completed_episodes"] != episodes:
+        raise SystemExit("{} is not promotable: its training did not complete the {} episodes of {}".format(
+            path, episodes, mixture))
+
+
+def describe_finalist(paths: Sequence[str], train_seeds: Optional[Sequence[int]] = None,
+                      allow_non_promotable: bool = False) -> Dict[str, Any]:
+    """Check that the checkpoints are one configuration trained with different seeds, and may be evaluated.
+
+    Returns its bundle, its signal-delay setting and ``{training seed: path}``. Only purpose s4_pilot
+    of tools/part_b_eval.py passes ``allow_non_promotable``, which accepts policies of the S4 pilot.
     """
     from core.mappo import describe_checkpoint
     infos = [describe_checkpoint(path) for path in paths]
+    for info in infos:
+        _require_promotable(info, allow_non_promotable)
     wrong = [i["path"] for i in infos if i["executor"] != "matched"]
     if wrong:
         raise SystemExit("Not trained on the matched executor: {}".format(wrong))
     if len({i["interface_hash"] for i in infos}) > 1:
         raise SystemExit("The finalist checkpoints have different settings")
+    _require_one_recipe(infos)
     if train_seeds is None:
         train_seeds = [(i["training"] or {}).get("train_seed") for i in infos]
         if None in train_seeds:
@@ -827,7 +960,9 @@ def test_block_of(args):
 def plan_runs(args) -> List[RunSpec]:
     """Turn command-line options into runs."""
     from tools.stats_protocol import (
-        DEFAULT_QUOTAS, PRIMARY_STRATA, STRATUM_L_2F, block_of_seed, freeze_seeds, pattern2_classifier)
+        DEFAULT_QUOTAS, PRIMARY_STRATA, STRATUM_L_2F, block_of_seed, freeze_seeds, pattern2_classifier,
+        refuse_negative_seeds)
+    refuse_negative_seeds(args.seeds or (), "eval_suite.py")
     default_arms = {"g0-smoke": SMOKE_ARMS, "dev-cal": CALIBRATION_ARMS, "finalist": FINALIST_ARMS,
                     "attribution": tuple(name for name in ARMS if name != "L*" or args.finalist_checkpoints),
                     }[args.mode]
@@ -936,7 +1071,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timeout", type=float, help="seconds per run")
     parser.add_argument("--output-dir", help="new directory; default: runs/<mode>_<time>")
     parser.add_argument("--open-test-block", action="store_true",
-                        help="use TEST seeds. Recorded in --test-lock before the first run and possible once")
+                        help="use TEST seeds. Recorded in --test-lock before the first run and possible once. Needs a "
+                             "--test-lock other than the default, which is frozen")
     parser.add_argument("--test-lock", default=TEST_LOCK, metavar="PATH", help="record of opened TEST blocks")
     parser.add_argument("--new-test-block", nargs=2, type=int, metavar=("FIRST", "LAST"),
                         help="replacement TEST block after the first was opened; must be unused so far")
@@ -976,7 +1112,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["--worker"]:
         run, run_dir = RunSpec(**json.loads(argv[1])), Path(argv[2])
-        result = execute_run(run, run_dir)
+        authorization = None
+        if len(argv) > 3:
+            from tools.stats_protocol import CampaignAuthorization
+            authorization = CampaignAuthorization(*json.loads(argv[3]))
+        result = execute_run(run, run_dir, authorization, os.environ.pop(RUN_TOKEN_VARIABLE, None))
+        from core.provenance import require_contained_output
+        require_contained_output(run_dir / "result.json")
         (run_dir / "result.json").write_text(json.dumps(result), encoding="utf-8")
         return 0
     args = build_parser().parse_args(argv)
