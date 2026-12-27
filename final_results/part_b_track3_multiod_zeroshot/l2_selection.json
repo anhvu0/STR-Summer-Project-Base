@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "purpose": "l2_selection",
+ "created_at": "2026-12-25T18:08:07+00:00",
+ "retained_regimes": [
+  "H0",
+  "H1",
+  "H2"
+ ],
+ "regimes": {
+  "H0": {
+   "controlled": 450,
+   "background": 150,
+   "spawn_interval": 0.5,
+   "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+   "reference": "A4*-F1F2",
+   "live_replanner_costs": {
+    "A4*-F1F2": 158.48422222222223,
+    "A4*-F1F2F3": 159.8493333333333,
+    "A4-G2": 160.24111111111114,
+    "A3": 160.909
+   },
+   "a0t_cost": 162.1878888888889,
+   "opportunity_delta_s": 3.7036666666666633,
+   "l2_dir": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/t3_l2_H0",
+   "seeds": [
+    30420,
+    30421,
+    30422,
+    30423,
+    30424,
+    30425,
+    30426,
+    30427,
+    30428,
+    30429,
+    30430,
+    30431,
+    30432,
+    30433,
+    30434,
+    30435,
+    30436,
+    30437,
+    30438,
+    30439
+   ],
+   "validation_sha256": "2b867d47748eab2605105beb0f9b864ca65ca357d52b4a4544c308ed5d8ba335"
+  },
+  "H1": {
+   "controlled": 1200,
+   "background": 150,
+   "spawn_interval": 0.1875,
+   "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+   "reference": "A3",
+   "live_replanner_costs": {
+    "A3": 295.3934166666667,
+    "A4*-F1F2F3": 295.6596666666667,
+    "A4*-F1F2": 318.74737500000003,
+    "A4-G2": 341.17895833333336
+   },
+   "a0t_cost": 367.96820833333334,
+   "opportunity_delta_s": 72.57479166666661,
+   "l2_dir": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/t3_l2_H1",
+   "seeds": [
+    30420,
+    30421,
+    30422,
+    30423,
+    30424,
+    30425,
+    30426,
+    30427,
+    30428,
+    30429,
+    30430,
+    30431,
+    30432,
+    30433,
+    30434,
+    30435,
+    30436,
+    30437,
+    30438,
+    30439
+   ],
+   "validation_sha256": "ebbf14cb0ca9a5a8d3ed4a099a364f727c75fc40cfec035bea577cd45746e59a"
+  },
+  "H2": {
+   "controlled": 1600,
+   "background": 300,
+   "spawn_interval": 0.28125,
+   "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+   "reference": "A4*-F1F2F3",
+   "live_replanner_costs": {
+    "A4*-F1F2F3": 309.9465,
+    "A3": 310.1146875,
+    "A4*-F1F2": 318.4308125,
+    "A4-G2": 377.941875
+   },
+   "a0t_cost": 541.59540625,
+   "opportunity_delta_s": 231.64890624999998,
+   "l2_dir": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/t3_l2_H2",
+   "seeds": [
+    30420,
+    30421,
+    30422,
+    30423,
+    30424,
+    30425,
+    30426,
+    30427,
+    30428,
+    30429,
+    30430,
+    30431,
+    30432,
+    30433,
+    30434,
+    30435,
+    30436,
+    30437,
+    30438,
+    30439
+   ],
+   "validation_sha256": "72aa2910dac7ed3bf44f69788b14739dfc65612bc1252bd12031a4cdf4021aa4"
+  }
+ },
+ "selection_sha256": "67a2485a5d01770a5bc194375b1e9a65ff2244697aa8b2a2a10064099ab3644c"
+}

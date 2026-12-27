@@ -1,0 +1,437 @@
+{
+  "description": "Authoritative paper-ready summary of Part B (Tracks 1-3) and Stage S4 (T3_MIX) on Fixed NYC.",
+  "fixed_nyc_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+  "track3_zeroshot": {
+    "decision": "B",
+    "regimes": {
+      "H0": {
+        "reference": "A4*-F1F2",
+        "estimate_s": 20.810844444444445,
+        "holm_interval_s": [
+          11.125660221291257,
+          30.496028667597628
+        ],
+        "p_holm": 0.0031366609622907856,
+        "guardrails": {
+          "stalled_veh_s": "PASSED",
+          "p90": "FAILED",
+          "bg_delay": "PASSED",
+          "teleports": "PASSED",
+          "unfinished": "PASSED"
+        }
+      },
+      "H1": {
+        "reference": "A3",
+        "estimate_s": 77.85547083333333,
+        "holm_interval_s": [
+          48.01516668606752,
+          107.69577498059914
+        ],
+        "p_holm": 0.0031366609622907856,
+        "guardrails": {
+          "stalled_veh_s": "NOT_ESTABLISHED",
+          "p90": "FAILED",
+          "bg_delay": "PASSED",
+          "teleports": "PASSED",
+          "unfinished": "PASSED"
+        }
+      },
+      "H2": {
+        "reference": "A4*-F1F2F3",
+        "estimate_s": 159.23347500000003,
+        "holm_interval_s": [
+          90.20648823513103,
+          228.26046176486898
+        ],
+        "p_holm": 0.0031366609622907856,
+        "guardrails": {
+          "stalled_veh_s": "FAILED",
+          "p90": "FAILED",
+          "bg_delay": "FAILED",
+          "teleports": "NOT_ESTABLISHED",
+          "unfinished": "PASSED"
+        }
+      }
+    }
+  },
+  "track1_g10_externality": {
+    "coverage": {
+      "status": "UNRESOLVED",
+      "reasons": [
+        "coverage only"
+      ],
+      "coverage": {
+        "status": "PASSED",
+        "avoidable_share": 0.8067514022407815,
+        "held_s": 784637,
+        "scenarios": 10
+      }
+    },
+    "verdict": null,
+    "beta_star": null,
+    "checks": null
+  },
+  "track2_val_compare": {
+    "P2_300_vs_P2_F1F2": {
+      "estimate": 0.1039389433210538,
+      "joint": [
+        -19.285977188441056,
+        19.493855075083165
+      ],
+      "p_value": 0.9836933062394824,
+      "bootstrap": [
+        -9.34770276877741,
+        8.738041623703786
+      ],
+      "seed_t": [
+        -19.285977188441056,
+        19.493855075083165
+      ],
+      "seed_df": 2,
+      "strata": {
+        "L_2f": 8.434567901234567,
+        "L_1f": -5.481386514719859,
+        "M": -1.8104197530864226
+      },
+      "scenarios": 100,
+      "clusters": {
+        "L_2f": 19,
+        "L_1f": 8,
+        "M": 47
+      },
+      "seed_means": {
+        "difference": {
+          "101": 0.053329983331484754,
+          "102": -7.676125160529859,
+          "103": 7.934612007161535
+        }
+      }
+    },
+    "B2_ATTN_vs_P2_F1F2": {
+      "estimate": -1.1702814988105588,
+      "joint": [
+        -34.24972833975235,
+        31.90916534213123
+      ],
+      "p_value": 0.8929831543158709,
+      "bootstrap": [
+        -15.302676341918918,
+        11.357111618328743
+      ],
+      "seed_t": [
+        -34.24972833975235,
+        31.90916534213123
+      ],
+      "seed_df": 2,
+      "strata": {
+        "L_2f": -5.369519890260628,
+        "L_1f": 7.453352326685633,
+        "M": -1.2091975308641976
+      },
+      "scenarios": 100,
+      "clusters": {
+        "L_2f": 19,
+        "L_1f": 8,
+        "M": 47
+      },
+      "seed_means": {
+        "difference": {
+          "101": 0.2677885475404279,
+          "102": -15.147219635729122,
+          "103": 11.368586591757019
+        }
+      }
+    }
+  },
+  "stage_s4_pilot": {
+    "decision": "CONTINUE",
+    "regimes": {
+      "H1": {
+        "mean_cost": 286.9552708333334,
+        "reference_cost": 284.69541666666674,
+        "mean_gap_s": 2.2598541666666634,
+        "gap_by_training_seed": {
+          "111": 0.8257916666666631,
+          "112": 3.693916666666664
+        },
+        "limit_s": 40.0,
+        "passed": true,
+        "reference": "A3",
+        "scenarios": 20,
+        "policies": [
+          {
+            "run_name": "S4_PILOT_H1_E78",
+            "p3_pilot": "H1",
+            "s4_smoke": false,
+            "episodes": 78,
+            "train_seed": 111,
+            "sha256": "29491c724b831a78e54ef2d8f171ae2a13ce3146847b4ee366a57c06a4229fb8",
+            "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed111/policy.pt",
+            "updates": 78
+          },
+          {
+            "run_name": "S4_PILOT_H1_E78",
+            "p3_pilot": "H1",
+            "s4_smoke": false,
+            "episodes": 78,
+            "train_seed": 112,
+            "sha256": "12da17f5b712de998fb04b48b07dd0caea2df4379fa385ad8482a34ce7715305",
+            "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed112/policy.pt",
+            "updates": 78
+          }
+        ],
+        "arm_costs": {
+          "L*": 286.9552708333334,
+          "A3": 284.69541666666674,
+          "A0t": 364.0035833333334
+        },
+        "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_gate_H1",
+        "evaluation_sha256": "09ae1d033c090d70d6e41bcf9aee9342c57af9f17208f6279cd8af71494b857b"
+      },
+      "H2": {
+        "mean_cost": 300.97159374999995,
+        "reference_cost": 314.41903125000005,
+        "mean_gap_s": -13.447437499999998,
+        "gap_by_training_seed": {
+          "113": -13.447437499999998
+        },
+        "limit_s": 120.0,
+        "passed": true,
+        "reference": "A3",
+        "scenarios": 20,
+        "policies": [
+          {
+            "run_name": "S4_PILOT_H2_E78",
+            "p3_pilot": "H2",
+            "s4_smoke": false,
+            "episodes": 78,
+            "train_seed": 113,
+            "sha256": "716b2ea88b7056069a1d40f5d4d13648b1b1763a8fcf15b580013e5fd01b9fd2",
+            "path": "runs_part_b/train/93ed94a7/S4_PILOT_H2_E78/seed113/policy.pt",
+            "updates": 78
+          }
+        ],
+        "arm_costs": {
+          "L*": 300.97159374999995,
+          "A3": 314.41903125000005,
+          "A0t": 622.0615625
+        },
+        "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_gate_H2",
+        "evaluation_sha256": "edd53b70f81d00c0e8062da742553ab9c26e1e6f6a61eb2c1591d1556528966f"
+      }
+    },
+    "context": [
+      {
+        "mean_cost": 381.03559722222224,
+        "reference_cost": 284.69541666666674,
+        "mean_gap_s": 96.34018055555556,
+        "gap_by_training_seed": {
+          "101": 137.029875,
+          "102": 98.47141666666668,
+          "103": 53.51925
+        },
+        "context": "P2_300",
+        "regime": "H1",
+        "policies": [
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 101,
+            "sha256": "a96f895c46936ce34e8c288cc014e2f801f21545590e8cb75c8a837c413568c0",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed101/policy.best.pt",
+            "updates": 300
+          },
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 102,
+            "sha256": "002e2a28aac64eb1a543b995c20ee79cda800585848fb81be6ba24612ad66cf9",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed102/policy.best.pt",
+            "updates": 300
+          },
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 103,
+            "sha256": "6b06099969c15104a7bdc1720ca0e79b4f3dbef3b6c9bf561c346ef447928816",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed103/policy.best.pt",
+            "updates": 100
+          }
+        ],
+        "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_P2_300_H1",
+        "evaluation_sha256": "bba8fed03ec26f3be679fa34160835654dff4c60a29cf688b9ce6cae32dbfe95"
+      },
+      {
+        "mean_cost": 486.39448958333344,
+        "reference_cost": 314.41903125000005,
+        "mean_gap_s": 171.97545833333334,
+        "gap_by_training_seed": {
+          "101": 210.48637500000004,
+          "102": 221.83390624999998,
+          "103": 83.60609375
+        },
+        "context": "P2_300",
+        "regime": "H2",
+        "policies": [
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 101,
+            "sha256": "a96f895c46936ce34e8c288cc014e2f801f21545590e8cb75c8a837c413568c0",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed101/policy.best.pt",
+            "updates": 300
+          },
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 102,
+            "sha256": "002e2a28aac64eb1a543b995c20ee79cda800585848fb81be6ba24612ad66cf9",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed102/policy.best.pt",
+            "updates": 300
+          },
+          {
+            "run_name": "P2_300",
+            "p3_pilot": null,
+            "s4_smoke": null,
+            "episodes": null,
+            "train_seed": 103,
+            "sha256": "6b06099969c15104a7bdc1720ca0e79b4f3dbef3b6c9bf561c346ef447928816",
+            "path": "runs_part_b/train/93ed94a7/P2_300/seed103/policy.best.pt",
+            "updates": 100
+          }
+        ],
+        "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_P2_300_H2",
+        "evaluation_sha256": "7d33a5cb82050af4a39b9fd8fe76296c23d29c996b0d29cb6d545701a82af204"
+      },
+      {
+        "mean_cost": 302.810578125,
+        "reference_cost": 314.41903125000005,
+        "mean_gap_s": -11.608453124999993,
+        "gap_by_training_seed": {
+          "111": -10.332156249999993,
+          "112": -12.884749999999993
+        },
+        "context": "H1_TRANSFER",
+        "regime": "H2",
+        "policies": [
+          {
+            "run_name": "S4_PILOT_H1_E78",
+            "p3_pilot": "H1",
+            "s4_smoke": false,
+            "episodes": 78,
+            "train_seed": 111,
+            "sha256": "29491c724b831a78e54ef2d8f171ae2a13ce3146847b4ee366a57c06a4229fb8",
+            "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed111/policy.pt",
+            "updates": 78
+          },
+          {
+            "run_name": "S4_PILOT_H1_E78",
+            "p3_pilot": "H1",
+            "s4_smoke": false,
+            "episodes": 78,
+            "train_seed": 112,
+            "sha256": "12da17f5b712de998fb04b48b07dd0caea2df4379fa385ad8482a34ce7715305",
+            "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed112/policy.pt",
+            "updates": 78
+          }
+        ],
+        "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_H1_on_H2",
+        "evaluation_sha256": "294be877620dc2e6e462acc33b4e3cf1c86f40e75c7e9fc544e2f7d7be65aeab"
+      }
+    ]
+  },
+  "stage_s4_screen_T3_MIX_V1": {
+    "decision": "RETRY_V1B",
+    "balance_ok": true,
+    "costs": {
+      "H0": {
+        "L*": 164.8465,
+        "control": 181.58896296296297,
+        "A4*-F1F2": 159.8825
+      },
+      "H1": {
+        "L*": 304.15422916666665,
+        "control": 380.4857847222222,
+        "A3": 292.4479166666667
+      },
+      "H2": {
+        "L*": 323.19080729166666,
+        "control": 491.488015625,
+        "A4*-F1F2F3": 304.551046875
+      },
+      "P2A": {
+        "L*": 507.66214367175644,
+        "control": 502.89832951550375,
+        "A4*-F1F2": 569.6040697083483,
+        "A3": 530.3403395778055,
+        "A4*-F1F2F3": 518.2202739615209
+      },
+      "P2B": {
+        "L*": 507.0265790413133,
+        "control": 500.73680273622085,
+        "A4*-F1F2": 548.2864234050603,
+        "A3": 510.0493785356245,
+        "A4*-F1F2F3": 511.66860907322905
+      }
+    },
+    "blockers": [
+      "S4: P2B vs A3, joint upper end"
+    ],
+    "criteria_passed": {
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": false,
+      "S5": true
+    }
+  },
+  "stage_s4_retry_T3_MIX_V1B": {
+    "decision": "STOP_SAFETY",
+    "balance_ok": true,
+    "costs": {
+      "H0": {
+        "L*": 165.77131481481484,
+        "control": 185.51696296296296,
+        "A4*-F1F2": 159.88094444444445
+      },
+      "H1": {
+        "L*": 307.16579861111114,
+        "control": 413.62584027777774,
+        "A3": 300.53045833333334
+      },
+      "H2": {
+        "L*": 334.7248333333333,
+        "control": 570.3194479166666,
+        "A4*-F1F2F3": 305.952625
+      },
+      "P2": {
+        "L*": 509.8017354193422,
+        "control": 506.43513149307705,
+        "A4*-F1F2": 560.2709671236568,
+        "A3": 517.3744366129037,
+        "A4*-F1F2F3": 512.6099462489846
+      }
+    },
+    "blockers": [
+      "S4: P2 vs A3, joint upper end",
+      "S5: H2 vs A4*-F1F2F3"
+    ],
+    "criteria_passed": {
+      "S1": true,
+      "S2": true,
+      "S3": true,
+      "S4": false,
+      "S5": false
+    }
+  }
+}

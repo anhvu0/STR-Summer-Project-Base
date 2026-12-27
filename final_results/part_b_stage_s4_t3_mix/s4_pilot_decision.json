@@ -1,0 +1,212 @@
+{
+ "valid": true,
+ "purpose": "s4_pilot",
+ "decision": "CONTINUE",
+ "final": true,
+ "second_h2_seed_needed": false,
+ "regimes": {
+  "H1": {
+   "mean_cost": 286.9552708333334,
+   "reference_cost": 284.69541666666674,
+   "mean_gap_s": 2.2598541666666634,
+   "gap_by_training_seed": {
+    "111": 0.8257916666666631,
+    "112": 3.693916666666664
+   },
+   "limit_s": 40.0,
+   "passed": true,
+   "reference": "A3",
+   "scenarios": 20,
+   "policies": [
+    {
+     "run_name": "S4_PILOT_H1_E78",
+     "p3_pilot": "H1",
+     "s4_smoke": false,
+     "episodes": 78,
+     "train_seed": 111,
+     "sha256": "29491c724b831a78e54ef2d8f171ae2a13ce3146847b4ee366a57c06a4229fb8",
+     "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed111/policy.pt",
+     "updates": 78
+    },
+    {
+     "run_name": "S4_PILOT_H1_E78",
+     "p3_pilot": "H1",
+     "s4_smoke": false,
+     "episodes": 78,
+     "train_seed": 112,
+     "sha256": "12da17f5b712de998fb04b48b07dd0caea2df4379fa385ad8482a34ce7715305",
+     "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed112/policy.pt",
+     "updates": 78
+    }
+   ],
+   "arm_costs": {
+    "L*": 286.9552708333334,
+    "A3": 284.69541666666674,
+    "A0t": 364.0035833333334
+   },
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_gate_H1",
+   "evaluation_sha256": "09ae1d033c090d70d6e41bcf9aee9342c57af9f17208f6279cd8af71494b857b"
+  },
+  "H2": {
+   "mean_cost": 300.97159374999995,
+   "reference_cost": 314.41903125000005,
+   "mean_gap_s": -13.447437499999998,
+   "gap_by_training_seed": {
+    "113": -13.447437499999998
+   },
+   "limit_s": 120.0,
+   "passed": true,
+   "reference": "A3",
+   "scenarios": 20,
+   "policies": [
+    {
+     "run_name": "S4_PILOT_H2_E78",
+     "p3_pilot": "H2",
+     "s4_smoke": false,
+     "episodes": 78,
+     "train_seed": 113,
+     "sha256": "716b2ea88b7056069a1d40f5d4d13648b1b1763a8fcf15b580013e5fd01b9fd2",
+     "path": "runs_part_b/train/93ed94a7/S4_PILOT_H2_E78/seed113/policy.pt",
+     "updates": 78
+    }
+   ],
+   "arm_costs": {
+    "L*": 300.97159374999995,
+    "A3": 314.41903125000005,
+    "A0t": 622.0615625
+   },
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_gate_H2",
+   "evaluation_sha256": "edd53b70f81d00c0e8062da742553ab9c26e1e6f6a61eb2c1591d1556528966f"
+  }
+ },
+ "context": [
+  {
+   "mean_cost": 381.03559722222224,
+   "reference_cost": 284.69541666666674,
+   "mean_gap_s": 96.34018055555556,
+   "gap_by_training_seed": {
+    "101": 137.029875,
+    "102": 98.47141666666668,
+    "103": 53.51925
+   },
+   "context": "P2_300",
+   "regime": "H1",
+   "policies": [
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 101,
+     "sha256": "a96f895c46936ce34e8c288cc014e2f801f21545590e8cb75c8a837c413568c0",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed101/policy.best.pt",
+     "updates": 300
+    },
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 102,
+     "sha256": "002e2a28aac64eb1a543b995c20ee79cda800585848fb81be6ba24612ad66cf9",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed102/policy.best.pt",
+     "updates": 300
+    },
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 103,
+     "sha256": "6b06099969c15104a7bdc1720ca0e79b4f3dbef3b6c9bf561c346ef447928816",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed103/policy.best.pt",
+     "updates": 100
+    }
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_P2_300_H1",
+   "evaluation_sha256": "bba8fed03ec26f3be679fa34160835654dff4c60a29cf688b9ce6cae32dbfe95"
+  },
+  {
+   "mean_cost": 486.39448958333344,
+   "reference_cost": 314.41903125000005,
+   "mean_gap_s": 171.97545833333334,
+   "gap_by_training_seed": {
+    "101": 210.48637500000004,
+    "102": 221.83390624999998,
+    "103": 83.60609375
+   },
+   "context": "P2_300",
+   "regime": "H2",
+   "policies": [
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 101,
+     "sha256": "a96f895c46936ce34e8c288cc014e2f801f21545590e8cb75c8a837c413568c0",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed101/policy.best.pt",
+     "updates": 300
+    },
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 102,
+     "sha256": "002e2a28aac64eb1a543b995c20ee79cda800585848fb81be6ba24612ad66cf9",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed102/policy.best.pt",
+     "updates": 300
+    },
+    {
+     "run_name": "P2_300",
+     "p3_pilot": null,
+     "s4_smoke": null,
+     "episodes": null,
+     "train_seed": 103,
+     "sha256": "6b06099969c15104a7bdc1720ca0e79b4f3dbef3b6c9bf561c346ef447928816",
+     "path": "runs_part_b/train/93ed94a7/P2_300/seed103/policy.best.pt",
+     "updates": 100
+    }
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_P2_300_H2",
+   "evaluation_sha256": "7d33a5cb82050af4a39b9fd8fe76296c23d29c996b0d29cb6d545701a82af204"
+  },
+  {
+   "mean_cost": 302.810578125,
+   "reference_cost": 314.41903125000005,
+   "mean_gap_s": -11.608453124999993,
+   "gap_by_training_seed": {
+    "111": -10.332156249999993,
+    "112": -12.884749999999993
+   },
+   "context": "H1_TRANSFER",
+   "regime": "H2",
+   "policies": [
+    {
+     "run_name": "S4_PILOT_H1_E78",
+     "p3_pilot": "H1",
+     "s4_smoke": false,
+     "episodes": 78,
+     "train_seed": 111,
+     "sha256": "29491c724b831a78e54ef2d8f171ae2a13ce3146847b4ee366a57c06a4229fb8",
+     "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed111/policy.pt",
+     "updates": 78
+    },
+    {
+     "run_name": "S4_PILOT_H1_E78",
+     "p3_pilot": "H1",
+     "s4_smoke": false,
+     "episodes": 78,
+     "train_seed": 112,
+     "sha256": "12da17f5b712de998fb04b48b07dd0caea2df4379fa385ad8482a34ce7715305",
+     "path": "runs_part_b/train/93ed94a7/S4_PILOT_H1_E78/seed112/policy.pt",
+     "updates": 78
+    }
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_pilot_ctx_H1_on_H2",
+   "evaluation_sha256": "294be877620dc2e6e462acc33b4e3cf1c86f40e75c7e9fc544e2f7d7be65aeab"
+  }
+ ],
+ "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+}

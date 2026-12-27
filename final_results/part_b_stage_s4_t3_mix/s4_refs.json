@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "purpose": "s4_refs",
+ "created_at": "2026-12-26T07:20:04+00:00",
+ "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+ "trip_ledger_sha256": "8d7c9afbc11b70d7c35162438f9d7e92d776d78ecd289401b4c07b9fe96d0832",
+ "references": {
+  "P2": {
+   "seeds": [
+    31000,
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31007,
+    31008,
+    31009,
+    31010,
+    31011,
+    31012,
+    31013,
+    31014,
+    31015,
+    31016,
+    31017,
+    31018,
+    31019,
+    31020,
+    31021,
+    31022,
+    31023,
+    31024,
+    31025,
+    31026,
+    31027,
+    31028,
+    31029,
+    31030,
+    31031,
+    31032,
+    31033,
+    31034,
+    31035,
+    31036,
+    31037,
+    31038,
+    31039
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_ref_P2",
+   "evaluation_sha256": "18d15a6f6e6097eedc51f3935450f6fae70b41baf83d94d5eedbff6c7369cef8",
+   "cost": 515.5214182475157,
+   "arm": "L*",
+   "policies": "P2_300",
+   "cost_by_training_seed": {
+    "101": 509.4312195121951,
+    "102": 511.3887082204155,
+    "103": 525.7443270099368
+   },
+   "checkpoints": {
+    "101": "a96f895c46936ce34e8c288cc014e2f801f21545590e8cb75c8a837c413568c0",
+    "102": "002e2a28aac64eb1a543b995c20ee79cda800585848fb81be6ba24612ad66cf9",
+    "103": "6b06099969c15104a7bdc1720ca0e79b4f3dbef3b6c9bf561c346ef447928816"
+   }
+  },
+  "H1": {
+   "seeds": [
+    29000,
+    29001,
+    29002,
+    29003,
+    29004,
+    29005,
+    29006,
+    29007,
+    29008,
+    29009,
+    29010,
+    29011,
+    29012,
+    29013,
+    29014,
+    29015
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_ref_H1",
+   "evaluation_sha256": "6bfba622db71cc7799e774196efb7eae40bb07ded2e4bd752fb789d1820116de",
+   "cost": 291.35869791666664,
+   "arm": "A3"
+  },
+  "H2": {
+   "seeds": [
+    29100,
+    29101,
+    29102,
+    29103,
+    29104,
+    29105,
+    29106,
+    29107,
+    29108,
+    29109,
+    29110,
+    29111,
+    29112,
+    29113,
+    29114,
+    29115
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_ref_H2",
+   "evaluation_sha256": "ec9e7ffad56dc26ec7c4312d9b65b2303fb1b2f4643f947ff9a591e77c790ca5",
+   "cost": 306.3558984375,
+   "arm": "A3"
+  },
+  "H0": {
+   "seeds": [
+    29200,
+    29201,
+    29202,
+    29203,
+    29204,
+    29205,
+    29206,
+    29207
+   ],
+   "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s4_ref_H0",
+   "evaluation_sha256": "256bfffe94eccb7cd8e85d0aa022f0d294169a21c242d368eeeeb93230a0ff04",
+   "cost": 156.95111111111112,
+   "arm": "A3"
+  }
+ },
+ "aggregation": {
+  "P2": "mean over training seeds of the cost weighted by stratum",
+  "P3": "plain mean"
+ },
+ "nyc_weights": {
+  "L_2f": 0.22764227642276422,
+  "L_1f": 0.11382113821138211,
+  "M": 0.6585365853658537
+ },
+ "refs_sha256": "3e9334a86dd22428ecbc04acf5ce8dade9f3af47bd6249095e1abd628bd27365"
+}

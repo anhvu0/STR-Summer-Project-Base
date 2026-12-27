@@ -1,0 +1,361 @@
+{
+ "directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s2a_dev_T1_NRB",
+ "valid": true,
+ "purpose": "dev_screen",
+ "regime": "P2_DEV",
+ "pattern": 2,
+ "controlled": 450,
+ "net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+ "runs": 200,
+ "live_replanner_costs": {},
+ "best_live_replanner": null,
+ "calibration": {
+  "L*": {
+   "runs": 200,
+   "counts": {
+    "controlled": {
+     "requested": 90000,
+     "routed": 90000,
+     "inserted": 90000,
+     "finished": 89999
+    },
+    "background": {
+     "requested": 30000,
+     "routed": 29044,
+     "inserted": 29044,
+     "finished": 29044
+    }
+   },
+   "clean_arrival_pct": 99.4011111111111,
+   "unfinished_pct": 0.001111111111107288,
+   "mean_cost": 516.0841333333333,
+   "mean_ff": 89.48249648624954,
+   "rho": 5.767431102155695,
+   "mean_insertion_delay": 10.610344444444445,
+   "insertion_delay_share": 0.020559330851567442,
+   "max_clean_arrival_s": 2288.0,
+   "p95_clean_arrival_s": 1283.0,
+   "peak_active_vehicles": 516
+  }
+ },
+ "inference_note": "With few training seeds, the t interval assumes that the effects of the seeds are roughly normal. A rare catastrophic seed breaks this: if a share p of all training runs fails, K seeds show none of them with probability (1-p)^K, and the intervals then cannot warn. The results hold for the trained policies that were evaluated; for the training algorithm they hold only under this assumption.",
+ "comparisons": [
+  {
+   "design": "learned_vs_learned_paired",
+   "not_inferential": [],
+   "primary": {
+    "estimate": 6.673057950313595,
+    "joint": [
+     -37.60741696350497,
+     50.953532864132164
+    ],
+    "p_value": 0.3063937738121564,
+    "bootstrap": [
+     -2.871262788283044,
+     20.985115494654075
+    ],
+    "seed_t": [
+     -37.60741696350497,
+     50.953532864132164
+    ],
+    "seed_df": 1,
+    "strata": {
+     "L_2f": 5.5548971193415655,
+     "L_1f": 58.67478632478632,
+     "M": -1.9283703703703703
+    },
+    "scenarios": 100,
+    "clusters": {
+     "L_2f": 15,
+     "L_1f": 8,
+     "M": 44
+    },
+    "seed_means": {
+     "difference": {
+      "101": 3.188108995591373,
+      "102": 10.15800690503582
+     }
+    }
+   },
+   "ts1": {
+    "estimate": 3.04912048039284,
+    "joint": [
+     -42.515330929817374,
+     48.61357189060305
+    ],
+    "p_value": 0.5773422657734226,
+    "bootstrap": [
+     -4.487330895041262,
+     15.908970017929972
+    ],
+    "seed_t": [
+     -42.515330929817374,
+     48.61357189060305
+    ],
+    "seed_df": 1,
+    "strata": {
+     "L_2f": -3.1074074074074,
+     "L_1f": 49.56683760683761,
+     "M": -2.8627962962962963
+    },
+    "scenarios": 100,
+    "clusters": {
+     "L_2f": 15,
+     "L_1f": 8,
+     "M": 44
+    },
+    "seed_means": {
+     "difference": {
+      "101": -0.5368796161181006,
+      "102": 6.635120576903779
+     }
+    }
+   },
+   "ts2": {
+    "estimate": 3.4957997320856373,
+    "joint": [
+     -42.567628151378436,
+     49.55922761554971
+    ],
+    "p_value": 0.5135486451354865,
+    "bootstrap": [
+     -4.2299678511596515,
+     16.73989939203281
+    ],
+    "seed_t": [
+     -42.567628151378436,
+     49.55922761554971
+    ],
+    "seed_df": 1,
+    "strata": {
+     "L_2f": -2.0209876543209897,
+     "L_1f": 50.77196581196581,
+     "M": -2.7683518518518553
+    },
+    "scenarios": 100,
+    "clusters": {
+     "L_2f": 15,
+     "L_1f": 8,
+     "M": 44
+    },
+    "seed_means": {
+     "difference": {
+      "101": -0.12947066453571077,
+      "102": 7.121070128706984
+     }
+    }
+   },
+   "guardrails": {
+    "stalled_veh_s": {
+     "estimate": -1632.1814762698941,
+     "joint": [
+      -19883.36617777988,
+      16619.00322524009
+     ],
+     "p_value": 0.4594372632946945,
+     "bootstrap": [
+      -6180.21436162568,
+      1676.0302958548812
+     ],
+     "seed_t": [
+      -19883.36617777988,
+      16619.00322524009
+     ],
+     "seed_df": 1,
+     "strata": {
+      "L_2f": -1058.7638888888937,
+      "L_1f": 8197.217307692305,
+      "M": -3529.3083333333357
+     },
+     "scenarios": 100,
+     "clusters": {
+      "L_2f": 15,
+      "L_1f": 8,
+      "M": 44
+     },
+     "seed_means": {
+      "difference": {
+       "101": -195.78208868969298,
+       "102": -3068.580863850096
+      }
+     },
+     "status": "NOT_ESTABLISHED",
+     "margin": 0.0,
+     "p_adjusted": 0.2723727627237276,
+     "bootstrap_passed": false,
+     "seed_t_passed": false,
+     "reference_factor": 1.05
+    },
+    "p90": {
+     "estimate": 2.3654556956894375,
+     "joint": [
+      -34.990463592365145,
+      39.72137498374401
+     ],
+     "p_value": 0.7967203279672033,
+     "bootstrap": [
+      -10.66732191580573,
+      19.89635031765485
+     ],
+     "seed_t": [
+      -34.990463592365145,
+      39.72137498374401
+     ],
+     "seed_df": 1,
+     "strata": {
+      "L_2f": 0.9351851851851999,
+      "L_1f": 57.784615384615385,
+      "M": -6.718750000000001
+     },
+     "scenarios": 100,
+     "clusters": {
+      "L_2f": 15,
+      "L_1f": 8,
+      "M": 44
+     },
+     "seed_means": {
+      "difference": {
+       "101": -0.5745189122831472,
+       "102": 5.305430303662021
+      }
+     },
+     "status": "NOT_ESTABLISHED",
+     "margin": 30.0,
+     "p_adjusted": 0.0110988901109889,
+     "bootstrap_passed": true,
+     "seed_t_passed": false,
+     "reference_factor": 1.0
+    },
+    "bg_delay": {
+     "estimate": 1.6288527698824433,
+     "joint": [
+      -33.823098145724565,
+      37.08080368548945
+     ],
+     "p_value": 0.6635999282005886,
+     "bootstrap": [
+      -4.642756962018278,
+      6.03083844310555
+     ],
+     "seed_t": [
+      -33.823098145724565,
+      37.08080368548945
+     ],
+     "seed_df": 1,
+     "strata": {
+      "L_2f": 5.898855093588976,
+      "L_1f": 0.6072644064121507,
+      "M": 0.3293734121639393
+     },
+     "scenarios": 100,
+     "clusters": {
+      "L_2f": 15,
+      "L_1f": 8,
+      "M": 44
+     },
+     "seed_means": {
+      "difference": {
+       "101": 4.418981817203312,
+       "102": -1.1612762774384247
+      }
+     },
+     "status": "NOT_ESTABLISHED",
+     "margin": 15.0,
+     "p_adjusted": 0.0004999500049995,
+     "bootstrap_passed": true,
+     "seed_t_passed": false,
+     "reference_factor": 1.0
+    },
+    "teleports": {
+     "estimate": 0.6700188775392026,
+     "joint": [
+      -0.07844583234160807,
+      1.4184835874200132
+     ],
+     "p_value": 0.05582559633771621,
+     "bootstrap": [
+      0.11123306233062334,
+      1.278681960316106
+     ],
+     "seed_t": [
+      -0.07844583234160807,
+      1.4184835874200132
+     ],
+     "seed_df": 1,
+     "strata": {
+      "L_2f": 1.6296296296296295,
+      "L_1f": 1.8076923076923077,
+      "M": 0.14166666666666666
+     },
+     "scenarios": 100,
+     "clusters": {
+      "L_2f": 15,
+      "L_1f": 8,
+      "M": 44
+     },
+     "seed_means": {
+      "difference": {
+       "101": 0.61111342737359,
+       "102": 0.7289243277048154
+      }
+     },
+     "status": "NOT_ESTABLISHED",
+     "margin": 1.0,
+     "p_adjusted": 0.2723727627237276,
+     "bootstrap_passed": false,
+     "seed_t_passed": false,
+     "reference_factor": 1.0
+    },
+    "unfinished": {
+     "estimate": 9.367994914517107e-06,
+     "joint": [
+      -0.0001096636664367806,
+      0.00012839965626581482
+     ],
+     "p_value": 1.0,
+     "bootstrap": [
+      0.0,
+      3.891320964491721e-05
+     ],
+     "seed_t": [
+      -0.0001096636664367806,
+      0.00012839965626581482
+     ],
+     "seed_df": 1,
+     "strata": {
+      "L_2f": 4.1152263374485864e-05,
+      "L_1f": 0.0,
+      "M": 0.0
+     },
+     "scenarios": 100,
+     "clusters": {
+      "L_2f": 15,
+      "L_1f": 8,
+      "M": 44
+     },
+     "seed_means": {
+      "difference": {
+       "101": 0.0,
+       "102": 1.8735989829034213e-05
+      }
+     },
+     "status": "PASSED",
+     "margin": 0.005,
+     "p_adjusted": 0.0004999500049995,
+     "bootstrap_passed": true,
+     "seed_t_passed": true,
+     "reference_factor": 1.0
+    }
+   },
+   "category": "UNRESOLVED",
+   "better": false,
+   "gate_passed": false,
+   "ts_sign_survives": true,
+   "all_guardrails_passed": false,
+   "any_guardrail_failed": false,
+   "candidate": "L*",
+   "reference": "L*",
+   "reference_directory": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_part_b/s2a_dev_ref"
+  }
+ ]
+}

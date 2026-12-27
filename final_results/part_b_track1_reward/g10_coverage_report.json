@@ -1,0 +1,12 @@
+{
+ "status": "UNRESOLVED",
+ "reasons": [
+  "coverage only"
+ ],
+ "coverage": {
+  "status": "PASSED",
+  "avoidable_share": 0.8067514022407815,
+  "held_s": 784637,
+  "scenarios": 10
+ }
+}

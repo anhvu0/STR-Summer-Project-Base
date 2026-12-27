@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "purpose": "s4_completion",
+ "mixture": "t3_mix_v1b",
+ "smoke": false,
+ "run_name": "T3_MIX_V1B",
+ "train_seed": 105,
+ "recipe_hash": "9327b88dbc2ac8558e256f4b349b4fa6b9179fd9b15683ac655e57c0ae5ef540",
+ "best_checkpoint_sha256": "d7c13f33cd62d1964418518e23873f22f20cb19ef38d082950d2a8fadbe7dbd4",
+ "completed_episodes": 312,
+ "regime_counts": {
+  "H1": 78,
+  "P2": 156,
+  "H2": 39,
+  "H0": 39
+ },
+ "update_counts": {
+  "H1": 78,
+  "P2": 156,
+  "H2": 39,
+  "H0": 39
+ },
+ "dropped_transitions": 0,
+ "accepted_actor_steps_by_regime": {
+  "H1": 936,
+  "P2": 2278,
+  "H2": 312,
+  "H0": 476
+ },
+ "p2_accepted_step_share": 0.5692153923038481,
+ "balance_ok": true,
+ "promotable": true
+}
