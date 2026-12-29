@@ -1,0 +1,94 @@
+{
+ "checkpoint2_amendment": {
+  "approved": true,
+  "approved_by": "user_checkpoint_2_recalibrated",
+  "approved_date": "2026-12-29",
+  "items": {
+   "item1_map_b_d3_fr_len_xn": "Waive Map B D3 FR-len yielding_teleport on 1-lane bridge XN approach C_E1_E1H5toE1H4 (tp-OFF unfinished=0, matched FR-time events=0).",
+   "item3_heavy_d4_d5_static_fr_and_gridlock_q20": "Hard-zero FR wrong-lane and Q20 gating applies to D0-D3; residual heavy D4-D5 static FR wrong-lane/jam inspections, already-failed legacy A4-G2(\u00b1sd) D4 jam_teleport controller inspections, heavy D4-D5 non-collision UNEXPLAINED events, and heavy D5 Q20 overlaps are documented and waived.",
+   "item5a_map_b_385_links": "Accept shipped Stage-1 Map B 385 links (385/385 covered in D0 vs 386 in Plan v3 Section 5.4)."
+  },
+  "recalibrations": {
+   "d4_load": "Recalibrated heavy multi-O/D D4 from I3 (1200/150, dt=0.1875s) to I2 (800/150, dt=0.28125s), matched against Fixed NYC I2.",
+   "d5_load": "Recalibrated heavy single-sink D5 from R2 (450/150, dt=0.50s) to R0 (225/150, dt=1.0s), matched against Fixed NYC R0.",
+   "map_b_d6_capacities": "Recalibrated Map B D6 from isolated MM-0.5 single-crossing capacities to simultaneous full-network crossing capacities (2,280 veh/h: XB 480/480, XN 240/240, BY 480/360).",
+   "nyc_gate_limits": "Regenerated from all 4,250 cached Fixed NYC runs with independent per-cell/per-arm bootstrap RNG streams and split A4*-F1F2 / A4*-F1F2F3 labels (v1 historical copy preserved)."
+  }
+ },
+ "mm05_prototype_report_sha256": "b7702acc454368225ffd83d60ab45c14046b56bc74917e6205e4426a9a6fc22d",
+ "nyc_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+ "publication_stage": "stage2_complete",
+ "qualified": true,
+ "qualify_multimap_sha256": "3f6550e6d3c22f676682fd0b6497afb935f6b8cf7d3648601346dbba39e5e3e2",
+ "schema_version": 1,
+ "stage1": {
+  "map_a_v1": {
+   "files": {
+    "map_a_arterial_grid.build_report.json": {
+     "bytes": 10300,
+     "sha256": "676c5e985f82d3c352543465e22ece2a01f884275ff3c6a90fdf656740ef22ff"
+    },
+    "map_a_arterial_grid.net.xml": {
+     "bytes": 442076,
+     "sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704"
+    },
+    "map_a_arterial_grid.offsets.json": {
+     "bytes": 61609,
+     "sha256": "0ebaeafa769159af62ee6ca16a88fb4442f89edc6e2b2a087d2962e610e89cb9"
+    },
+    "map_a_arterial_grid.svg": {
+     "bytes": 57144,
+     "sha256": "498a9f6417c35e6b755d4bd340cb2356c9b68f937a4aeabd21bb4bdba101c92a"
+    }
+   },
+   "map": "A",
+   "name": "arterial_grid",
+   "stem": "map_a_arterial_grid"
+  },
+  "map_b_v1": {
+   "files": {
+    "map_b_river_bridges.build_report.json": {
+     "bytes": 10858,
+     "sha256": "4ba7ba02d6f4d50ce8a1ecc56b3408d9f30b5682397556b5512a68b1b8d7ac0d"
+    },
+    "map_b_river_bridges.net.xml": {
+     "bytes": 368750,
+     "sha256": "ce05d105d131356a252a9472c4389120fbcd91a8873752642cf00fdd79a08f2c"
+    },
+    "map_b_river_bridges.offsets.json": {
+     "bytes": 49152,
+     "sha256": "f46d5d43ec98a9d69d1d26ed943ec80460f657dddc5c3f25134ecc890f2cbdec"
+    },
+    "map_b_river_bridges.svg": {
+     "bytes": 51101,
+     "sha256": "bd3a2b58f6865b5a1ebbee013ee7d3c23a07ca2b5c81f87582d59440121c0038"
+    }
+   },
+   "map": "B",
+   "name": "river_bridges",
+   "stem": "map_b_river_bridges"
+  }
+ },
+ "stage2": {
+  "map_a_arterial_grid.heatmap.svg": {
+   "bytes": 63029,
+   "sha256": "4d78f7056e510ed6f5a9fd187d115118513235837f610cc553938d551e84c7ff"
+  },
+  "map_a_arterial_grid.qualification_report.json": {
+   "bytes": 752564,
+   "sha256": "51558a63e9c2380e44a1ebf1645a492d1d47a2f77439ef28a1acf31f9582566a"
+  },
+  "map_b_river_bridges.heatmap.svg": {
+   "bytes": 55387,
+   "sha256": "53b8ce1cbf4d7b294e87b2e49bbcb88411a1a03b676f96346a946a13185c21aa"
+  },
+  "map_b_river_bridges.qualification_report.json": {
+   "bytes": 1298274,
+   "sha256": "caa402684e5c98e11e0433b447aab1819a889409c619f0e452f599baabe124c2"
+  },
+  "nyc_gate_limits.json": {
+   "bytes": 249366,
+   "sha256": "cd6df176cb0d3b0a9a60b9349fe8f2033f163dfdb34db72e68ca7a0a2e33df38"
+  }
+ }
+}

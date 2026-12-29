@@ -1,0 +1,3415 @@
+{
+ "arterial_loop": {
+  "length_m": 2550.0,
+  "residual_over_two_cycles_s": 3.59,
+  "seconds_at_posted_speed": 183.59
+ },
+ "cycle_s": 90,
+ "lines": [
+  {
+   "direction": "east",
+   "epoch_s": 0.0,
+   "name": "H2",
+   "priority": "arterial",
+   "seconds_at_posted_speed": 74.154068,
+   "stops": [
+    {
+     "green_start_s": 0.0,
+     "sets_offset": true,
+     "signal": "V2H2",
+     "travel_s": 13.678906
+    },
+    {
+     "green_start_s": 11.519078,
+     "sets_offset": true,
+     "signal": "V3H2",
+     "travel_s": 25.197984
+    },
+    {
+     "green_start_s": 23.038157,
+     "sets_offset": true,
+     "signal": "V4H2",
+     "travel_s": 36.717063
+    },
+    {
+     "green_start_s": 34.557235,
+     "sets_offset": true,
+     "signal": "V5H2",
+     "travel_s": 48.236141
+    },
+    {
+     "green_start_s": 46.076314,
+     "sets_offset": true,
+     "signal": "V6H2",
+     "travel_s": 59.75522
+    },
+    {
+     "green_start_s": 60.475162,
+     "sets_offset": true,
+     "signal": "V7H2",
+     "travel_s": 74.154068
+    }
+   ]
+  },
+  {
+   "direction": "west",
+   "epoch_s": 0.0,
+   "name": "H6",
+   "priority": "arterial",
+   "seconds_at_posted_speed": 74.154068,
+   "stops": [
+    {
+     "green_start_s": 0.0,
+     "sets_offset": true,
+     "signal": "V6H6",
+     "travel_s": 14.398848
+    },
+    {
+     "green_start_s": 11.519078,
+     "sets_offset": true,
+     "signal": "V5H6",
+     "travel_s": 25.917927
+    },
+    {
+     "green_start_s": 23.038157,
+     "sets_offset": true,
+     "signal": "V4H6",
+     "travel_s": 37.437005
+    },
+    {
+     "green_start_s": 34.557235,
+     "sets_offset": true,
+     "signal": "V3H6",
+     "travel_s": 48.956084
+    },
+    {
+     "green_start_s": 46.076314,
+     "sets_offset": true,
+     "signal": "V2H6",
+     "travel_s": 60.475162
+    },
+    {
+     "green_start_s": 59.75522,
+     "sets_offset": true,
+     "signal": "V1H6",
+     "travel_s": 74.154068
+    }
+   ]
+  },
+  {
+   "direction": "north",
+   "epoch_s": 45.0,
+   "name": "V2",
+   "priority": "arterial",
+   "seconds_at_posted_speed": 71.99424,
+   "stops": [
+    {
+     "green_start_s": 45.0,
+     "sets_offset": false,
+     "signal": "V2H2",
+     "travel_s": 12.958963
+    },
+    {
+     "green_start_s": 56.159107,
+     "sets_offset": true,
+     "signal": "V2H3",
+     "travel_s": 24.118071
+    },
+    {
+     "green_start_s": 67.678186,
+     "sets_offset": true,
+     "signal": "V2H4",
+     "travel_s": 35.637149
+    },
+    {
+     "green_start_s": 79.197264,
+     "sets_offset": true,
+     "signal": "V2H5",
+     "travel_s": 47.156228
+    },
+    {
+     "green_start_s": 1.076314,
+     "sets_offset": false,
+     "signal": "V2H6",
+     "travel_s": 58.675306
+    },
+    {
+     "green_start_s": 14.395248,
+     "sets_offset": true,
+     "signal": "V2H7",
+     "travel_s": 71.99424
+    }
+   ]
+  },
+  {
+   "direction": "south",
+   "epoch_s": 45.0,
+   "name": "V6",
+   "priority": "arterial",
+   "seconds_at_posted_speed": 71.99424,
+   "stops": [
+    {
+     "green_start_s": 45.0,
+     "sets_offset": false,
+     "signal": "V6H6",
+     "travel_s": 13.318934
+    },
+    {
+     "green_start_s": 56.519078,
+     "sets_offset": true,
+     "signal": "V6H5",
+     "travel_s": 24.838013
+    },
+    {
+     "green_start_s": 68.038157,
+     "sets_offset": true,
+     "signal": "V6H4",
+     "travel_s": 36.357091
+    },
+    {
+     "green_start_s": 79.557235,
+     "sets_offset": true,
+     "signal": "V6H3",
+     "travel_s": 47.87617
+    },
+    {
+     "green_start_s": 1.076314,
+     "sets_offset": false,
+     "signal": "V6H2",
+     "travel_s": 59.035277
+    },
+    {
+     "green_start_s": 14.035277,
+     "sets_offset": true,
+     "signal": "V6H1",
+     "travel_s": 71.99424
+    }
+   ]
+  },
+  {
+   "direction": "east",
+   "epoch_s": 26.678186,
+   "name": "H4",
+   "priority": "collector",
+   "seconds_at_posted_speed": 92.128801,
+   "stops": [
+    {
+     "green_start_s": 26.678186,
+     "sets_offset": false,
+     "signal": "V2H4",
+     "travel_s": 16.994633
+    },
+    {
+     "green_start_s": 40.989456,
+     "sets_offset": true,
+     "signal": "V3H4",
+     "travel_s": 31.305903
+    },
+    {
+     "green_start_s": 55.300726,
+     "sets_offset": true,
+     "signal": "V4H4",
+     "travel_s": 45.617174
+    },
+    {
+     "green_start_s": 69.611996,
+     "sets_offset": true,
+     "signal": "V5H4",
+     "travel_s": 59.928444
+    },
+    {
+     "green_start_s": 27.038157,
+     "sets_offset": false,
+     "signal": "V6H4",
+     "travel_s": 74.239714
+    },
+    {
+     "green_start_s": 44.927245,
+     "sets_offset": true,
+     "signal": "V7H4",
+     "travel_s": 92.128801
+    }
+   ]
+  },
+  {
+   "direction": "north",
+   "epoch_s": 72.038157,
+   "name": "V4",
+   "priority": "collector",
+   "seconds_at_posted_speed": 89.445438,
+   "stops": [
+    {
+     "green_start_s": 72.038157,
+     "sets_offset": false,
+     "signal": "V4H2",
+     "travel_s": 16.100179
+    },
+    {
+     "green_start_s": 85.9022,
+     "sets_offset": true,
+     "signal": "V4H3",
+     "travel_s": 29.964222
+    },
+    {
+     "green_start_s": 10.300726,
+     "sets_offset": false,
+     "signal": "V4H4",
+     "travel_s": 44.275492
+    },
+    {
+     "green_start_s": 24.611996,
+     "sets_offset": true,
+     "signal": "V4H5",
+     "travel_s": 58.586762
+    },
+    {
+     "green_start_s": 72.038157,
+     "sets_offset": false,
+     "signal": "V4H6",
+     "travel_s": 72.898032
+    },
+    {
+     "green_start_s": 88.585563,
+     "sets_offset": true,
+     "signal": "V4H7",
+     "travel_s": 89.445438
+    }
+   ]
+  },
+  {
+   "direction": "counterclockwise",
+   "epoch_s": 5.310875,
+   "name": "perimeter",
+   "priority": "perimeter",
+   "seconds_at_posted_speed": 357.800438,
+   "stops": [
+    {
+     "green_start_s": 5.310875,
+     "sets_offset": true,
+     "signal": "V2H1",
+     "travel_s": 16.326128
+    },
+    {
+     "green_start_s": 19.622145,
+     "sets_offset": true,
+     "signal": "V3H1",
+     "travel_s": 30.637398
+    },
+    {
+     "green_start_s": 33.933415,
+     "sets_offset": true,
+     "signal": "V4H1",
+     "travel_s": 44.948668
+    },
+    {
+     "green_start_s": 48.244685,
+     "sets_offset": true,
+     "signal": "V5H1",
+     "travel_s": 59.259938
+    },
+    {
+     "green_start_s": 51.035277,
+     "sets_offset": false,
+     "signal": "V6H1",
+     "travel_s": 73.571209
+    },
+    {
+     "green_start_s": 7.475162,
+     "sets_offset": false,
+     "signal": "V7H2",
+     "travel_s": 106.223465
+    },
+    {
+     "green_start_s": 21.339205,
+     "sets_offset": true,
+     "signal": "V7H3",
+     "travel_s": 120.087508
+    },
+    {
+     "green_start_s": 77.927245,
+     "sets_offset": false,
+     "signal": "V7H4",
+     "travel_s": 134.398778
+    },
+    {
+     "green_start_s": 2.238515,
+     "sets_offset": true,
+     "signal": "V7H5",
+     "travel_s": 148.710048
+    },
+    {
+     "green_start_s": 16.549785,
+     "sets_offset": true,
+     "signal": "V7H6",
+     "travel_s": 163.021318
+    },
+    {
+     "green_start_s": 49.649268,
+     "sets_offset": true,
+     "signal": "V6H7",
+     "travel_s": 196.120801
+    },
+    {
+     "green_start_s": 63.960538,
+     "sets_offset": true,
+     "signal": "V5H7",
+     "travel_s": 210.432072
+    },
+    {
+     "green_start_s": 31.585563,
+     "sets_offset": false,
+     "signal": "V4H7",
+     "travel_s": 224.743342
+    },
+    {
+     "green_start_s": 45.896833,
+     "sets_offset": true,
+     "signal": "V3H7",
+     "travel_s": 239.054612
+    },
+    {
+     "green_start_s": 51.395248,
+     "sets_offset": false,
+     "signal": "V2H7",
+     "travel_s": 253.365882
+    },
+    {
+     "green_start_s": 6.75522,
+     "sets_offset": false,
+     "signal": "V1H6",
+     "travel_s": 285.570911
+    },
+    {
+     "green_start_s": 21.06649,
+     "sets_offset": true,
+     "signal": "V1H5",
+     "travel_s": 299.882181
+    },
+    {
+     "green_start_s": 35.37776,
+     "sets_offset": true,
+     "signal": "V1H4",
+     "travel_s": 314.193451
+    },
+    {
+     "green_start_s": 49.68903,
+     "sets_offset": true,
+     "signal": "V1H3",
+     "travel_s": 328.504721
+    },
+    {
+     "green_start_s": 63.553073,
+     "sets_offset": true,
+     "signal": "V1H2",
+     "travel_s": 342.368764
+    }
+   ]
+  }
+ ],
+ "map": "arterial_grid",
+ "policy": "progression",
+ "priorities": [
+  "arterial",
+  "collector",
+  "perimeter"
+ ],
+ "rule": "Lines are processed by priority: arterial, bridge row (map A: inner collectors), riverfront, perimeter; horizontal before vertical. A signal belongs to the first line that has a reference movement there. Its reference green starts when a vehicle arrives that left the previous signal of the line at the start of that signal's green for the line and drove at the posted speed between the centers of the junctions. Signals before the first one that a line of higher priority has set are counted back from it. If there is none, the first signal has its reference green at 0 s. The reference movement goes from road to road along the line. Where a line ends at a T-junction, it is the stem, which has one green for both turns; where it starts at one, the line has no movement there. All sums use unrounded offsets, which are rounded once, half up, to whole seconds modulo 90.",
+ "schema_version": 1,
+ "signals": {
+  "V1H2": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "perimeter",
+   "observed_green_onset_s": 64,
+   "observed_program_start_s": 64,
+   "offset": 64,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 64,
+   "priority": "perimeter",
+   "raw_offset_s": 63.553073,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V1_V1H3toV1H2",
+    "links": [
+     0
+    ],
+    "to_edge": "C_V1_V1H2toV1H1",
+    "turn": "s"
+   },
+   "synchronized_with": "V1H3",
+   "template": "T1"
+  },
+  "V1H3": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 50,
+   "observed_program_start_s": 50,
+   "offset": 50,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 50,
+   "priority": "perimeter",
+   "raw_offset_s": 49.68903,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V1_V1H4toV1H3",
+    "links": [
+     0
+    ],
+    "to_edge": "C_V1_V1H3toV1H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V1H4",
+   "template": "T3"
+  },
+  "V1H4": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    31,
+    14,
+    27
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T2",
+   "line": "perimeter",
+   "observed_green_onset_s": 35,
+   "observed_program_start_s": 35,
+   "offset": 35,
+   "phases": [
+    {
+     "duration_s": 31,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 27,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 35,
+   "priority": "perimeter",
+   "raw_offset_s": 35.37776,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V1_V1H5toV1H4",
+    "links": [
+     0
+    ],
+    "to_edge": "C_V1_V1H4toV1H3",
+    "turn": "s"
+   },
+   "synchronized_with": "V1H5",
+   "template": "T2"
+  },
+  "V1H5": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 21,
+   "observed_program_start_s": 21,
+   "offset": 21,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 21,
+   "priority": "perimeter",
+   "raw_offset_s": 21.06649,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V1_V1H6toV1H5",
+    "links": [
+     0
+    ],
+    "to_edge": "C_V1_V1H5toV1H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V1H6",
+   "template": "T3"
+  },
+  "V1H6": {
+   "direction": "west",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "H6",
+   "observed_green_onset_s": 60,
+   "observed_program_start_s": 7,
+   "offset": 7,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 60,
+   "priority": "arterial",
+   "raw_offset_s": 6.75522,
+   "reference_green_start_in_program_s": 53,
+   "reference_movement": {
+    "from_edge": "A_H6_V2H6toV1H6",
+    "links": [
+     3
+    ],
+    "to_edge": "C_V1_V1H6toV1H7",
+    "turn": "r"
+   },
+   "synchronized_with": "V2H6",
+   "template": "T1"
+  },
+  "V2H1": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "perimeter",
+   "observed_green_onset_s": 5,
+   "observed_program_start_s": 5,
+   "offset": 5,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "rrrGGGGrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyGrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrGrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 5,
+   "priority": "perimeter",
+   "raw_offset_s": 5.310875,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H1_V1H1toV2H1",
+    "links": [
+     6
+    ],
+    "to_edge": "C_H1_V2H1toV3H1",
+    "turn": "s"
+   },
+   "synchronized_with": "V1H2",
+   "template": "T1"
+  },
+  "V2H2": {
+   "direction": "east",
+   "greens_s": [
+    22,
+    11,
+    22,
+    11
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxA",
+   "line": "H2",
+   "observed_green_onset_s": 0,
+   "observed_program_start_s": 0,
+   "offset": 0,
+   "phases": [
+    {
+     "duration_s": 22,
+     "state": "rrrrGGGrrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrrrrrGrrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryrrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 22,
+     "state": "GGGrrrrrGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrryyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrGrrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 0,
+   "priority": "arterial",
+   "raw_offset_s": 0.0,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H2_V1H2toV2H2",
+    "links": [
+     13,
+     14
+    ],
+    "to_edge": "A_H2_V2H2toV3H2",
+    "turn": "s"
+   },
+   "synchronized_with": null,
+   "template": "X1"
+  },
+  "V2H3": {
+   "direction": "north",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "V2",
+   "observed_green_onset_s": 56,
+   "observed_program_start_s": 56,
+   "offset": 56,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrGGGrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 56,
+   "priority": "arterial",
+   "raw_offset_s": 56.159107,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V2_V2H2toV2H3",
+    "links": [
+     8,
+     9
+    ],
+    "to_edge": "A_V2_V2H3toV2H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H2",
+   "template": "X3"
+  },
+  "V2H4": {
+   "direction": "north",
+   "greens_s": [
+    27,
+    10,
+    19,
+    10
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxC",
+   "line": "V2",
+   "observed_green_onset_s": 68,
+   "observed_program_start_s": 68,
+   "offset": 68,
+   "phases": [
+    {
+     "duration_s": 27,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 19,
+     "state": "rrrrGGrrrrrGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyrrrrryyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 68,
+   "priority": "arterial",
+   "raw_offset_s": 67.678186,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V2_V2H3toV2H4",
+    "links": [
+     8,
+     9
+    ],
+    "to_edge": "A_V2_V2H4toV2H5",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H3",
+   "template": "X2"
+  },
+  "V2H5": {
+   "direction": "north",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "V2",
+   "observed_green_onset_s": 79,
+   "observed_program_start_s": 79,
+   "offset": 79,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrGGGrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 79,
+   "priority": "arterial",
+   "raw_offset_s": 79.197264,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V2_V2H4toV2H5",
+    "links": [
+     8,
+     9
+    ],
+    "to_edge": "A_V2_V2H5toV2H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H4",
+   "template": "X3"
+  },
+  "V2H6": {
+   "direction": "west",
+   "greens_s": [
+    22,
+    11,
+    22,
+    11
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxA",
+   "line": "H6",
+   "observed_green_onset_s": 46,
+   "observed_program_start_s": 46,
+   "offset": 46,
+   "phases": [
+    {
+     "duration_s": 22,
+     "state": "rrrrGGGrrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrrrrrGrrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryrrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 22,
+     "state": "GGGrrrrrGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrryyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrGrrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 46,
+   "priority": "arterial",
+   "raw_offset_s": 46.076314,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H6_V3H6toV2H6",
+    "links": [
+     5,
+     6
+    ],
+    "to_edge": "A_H6_V2H6toV1H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V3H6",
+   "template": "X1"
+  },
+  "V2H7": {
+   "direction": "north",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "V2",
+   "observed_green_onset_s": 14,
+   "observed_program_start_s": 51,
+   "offset": 51,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 14,
+   "priority": "arterial",
+   "raw_offset_s": 51.395248,
+   "reference_green_start_in_program_s": 53,
+   "reference_movement": {
+    "from_edge": "A_V2_V2H6toV2H7",
+    "links": [
+     3
+    ],
+    "to_edge": "C_H7_V2H7toV3H7",
+    "turn": "r"
+   },
+   "synchronized_with": "V2H6",
+   "template": "T1"
+  },
+  "V3H1": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 20,
+   "observed_program_start_s": 20,
+   "offset": 20,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "rrrGGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrGr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrrrrGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "GGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 20,
+   "priority": "perimeter",
+   "raw_offset_s": 19.622145,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H1_V2H1toV3H1",
+    "links": [
+     6
+    ],
+    "to_edge": "C_H1_V3H1toV4H1",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H1",
+   "template": "T3"
+  },
+  "V3H2": {
+   "direction": "east",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "H2",
+   "observed_green_onset_s": 12,
+   "observed_program_start_s": 12,
+   "offset": 12,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "GGGrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 12,
+   "priority": "arterial",
+   "raw_offset_s": 11.519078,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H2_V2H2toV3H2",
+    "links": [
+     11,
+     12
+    ],
+    "to_edge": "A_H2_V3H2toV4H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H2",
+   "template": "X3"
+  },
+  "V3H4": {
+   "direction": "east",
+   "greens_s": [
+    20,
+    20,
+    13,
+    13
+   ],
+   "intergreen_s": 6,
+   "junction_type": "CxL",
+   "line": "H4",
+   "observed_green_onset_s": 41,
+   "observed_program_start_s": 15,
+   "offset": 15,
+   "phases": [
+    {
+     "duration_s": 20,
+     "state": "rrrGGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 20,
+     "state": "rrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 41,
+   "priority": "collector",
+   "raw_offset_s": 14.989456,
+   "reference_green_start_in_program_s": 26,
+   "reference_movement": {
+    "from_edge": "C_H4_V2H4toV3H4",
+    "links": [
+     10
+    ],
+    "to_edge": "C_H4_V3H4toV4H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V2H4",
+   "template": "X4-split"
+  },
+  "V3H6": {
+   "direction": "west",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "H6",
+   "observed_green_onset_s": 35,
+   "observed_program_start_s": 35,
+   "offset": 35,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "GGGrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 35,
+   "priority": "arterial",
+   "raw_offset_s": 34.557235,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H6_V4H6toV3H6",
+    "links": [
+     4,
+     5
+    ],
+    "to_edge": "A_H6_V3H6toV2H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H6",
+   "template": "X3"
+  },
+  "V3H7": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 46,
+   "observed_program_start_s": 46,
+   "offset": 46,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 46,
+   "priority": "perimeter",
+   "raw_offset_s": 45.896833,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H7_V4H7toV3H7",
+    "links": [
+     0
+    ],
+    "to_edge": "C_H7_V3H7toV2H7",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H7",
+   "template": "T3"
+  },
+  "V4H1": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    31,
+    14,
+    27
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T2",
+   "line": "perimeter",
+   "observed_green_onset_s": 34,
+   "observed_program_start_s": 34,
+   "offset": 34,
+   "phases": [
+    {
+     "duration_s": 31,
+     "state": "rrrGGGGrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyGrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrGrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 27,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 34,
+   "priority": "perimeter",
+   "raw_offset_s": 33.933415,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H1_V3H1toV4H1",
+    "links": [
+     6
+    ],
+    "to_edge": "C_H1_V4H1toV5H1",
+    "turn": "s"
+   },
+   "synchronized_with": "V3H1",
+   "template": "T2"
+  },
+  "V4H2": {
+   "direction": "east",
+   "greens_s": [
+    27,
+    10,
+    19,
+    10
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxC",
+   "line": "H2",
+   "observed_green_onset_s": 23,
+   "observed_program_start_s": 23,
+   "offset": 23,
+   "phases": [
+    {
+     "duration_s": 27,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 19,
+     "state": "GGrrrrrGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrryyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrGrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 23,
+   "priority": "arterial",
+   "raw_offset_s": 23.038157,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H2_V3H2toV4H2",
+    "links": [
+     11,
+     12
+    ],
+    "to_edge": "A_H2_V4H2toV5H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V3H2",
+   "template": "X2"
+  },
+  "V4H3": {
+   "direction": "north",
+   "greens_s": [
+    20,
+    20,
+    13,
+    13
+   ],
+   "intergreen_s": 6,
+   "junction_type": "CxL",
+   "line": "V4",
+   "observed_green_onset_s": 86,
+   "observed_program_start_s": 60,
+   "offset": 60,
+   "phases": [
+    {
+     "duration_s": 20,
+     "state": "GGGrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 20,
+     "state": "rrrrrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrGGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 86,
+   "priority": "collector",
+   "raw_offset_s": 59.9022,
+   "reference_green_start_in_program_s": 26,
+   "reference_movement": {
+    "from_edge": "C_V4_V4H2toV4H3",
+    "links": [
+     7
+    ],
+    "to_edge": "C_V4_V4H3toV4H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H2",
+   "template": "X4-split"
+  },
+  "V4H4": {
+   "direction": "east",
+   "greens_s": [
+    22,
+    11,
+    22,
+    11
+   ],
+   "intergreen_s": 6,
+   "junction_type": "CxC",
+   "line": "H4",
+   "observed_green_onset_s": 55,
+   "observed_program_start_s": 55,
+   "offset": 55,
+   "phases": [
+    {
+     "duration_s": 22,
+     "state": "rrrGGrrrrGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyrrrryyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrrrGrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrryrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 22,
+     "state": "GGrrrrGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrryyrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrGrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryrrrrryrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 55,
+   "priority": "collector",
+   "raw_offset_s": 55.300726,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H4_V3H4toV4H4",
+    "links": [
+     10
+    ],
+    "to_edge": "C_H4_V4H4toV5H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V3H4",
+   "template": "X1"
+  },
+  "V4H5": {
+   "direction": "north",
+   "greens_s": [
+    20,
+    20,
+    13,
+    13
+   ],
+   "intergreen_s": 6,
+   "junction_type": "CxL",
+   "line": "V4",
+   "observed_green_onset_s": 25,
+   "observed_program_start_s": 89,
+   "offset": 89,
+   "phases": [
+    {
+     "duration_s": 20,
+     "state": "GGGrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 20,
+     "state": "rrrrrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrGGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 25,
+   "priority": "collector",
+   "raw_offset_s": 88.611996,
+   "reference_green_start_in_program_s": 26,
+   "reference_movement": {
+    "from_edge": "C_V4_V4H4toV4H5",
+    "links": [
+     7
+    ],
+    "to_edge": "C_V4_V4H5toV4H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H4",
+   "template": "X4-split"
+  },
+  "V4H6": {
+   "direction": "west",
+   "greens_s": [
+    27,
+    10,
+    19,
+    10
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxC",
+   "line": "H6",
+   "observed_green_onset_s": 23,
+   "observed_program_start_s": 23,
+   "offset": 23,
+   "phases": [
+    {
+     "duration_s": 27,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 19,
+     "state": "GGrrrrrGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrryyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrGrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 23,
+   "priority": "arterial",
+   "raw_offset_s": 23.038157,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H6_V5H6toV4H6",
+    "links": [
+     4,
+     5
+    ],
+    "to_edge": "A_H6_V4H6toV3H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V5H6",
+   "template": "X2"
+  },
+  "V4H7": {
+   "direction": "north",
+   "greens_s": [
+    31,
+    14,
+    27
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T2",
+   "line": "V4",
+   "observed_green_onset_s": 89,
+   "observed_program_start_s": 32,
+   "offset": 32,
+   "phases": [
+    {
+     "duration_s": 31,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 27,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 89,
+   "priority": "collector",
+   "raw_offset_s": 31.585563,
+   "reference_green_start_in_program_s": 57,
+   "reference_movement": {
+    "from_edge": "C_V4_V4H6toV4H7",
+    "links": [
+     3
+    ],
+    "to_edge": "C_H7_V4H7toV5H7",
+    "turn": "r"
+   },
+   "synchronized_with": "V4H6",
+   "template": "T2"
+  },
+  "V5H1": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 48,
+   "observed_program_start_s": 48,
+   "offset": 48,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "rrrGGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrGr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrrrrGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "GGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 48,
+   "priority": "perimeter",
+   "raw_offset_s": 48.244685,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H1_V4H1toV5H1",
+    "links": [
+     6
+    ],
+    "to_edge": "C_H1_V5H1toV6H1",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H1",
+   "template": "T3"
+  },
+  "V5H2": {
+   "direction": "east",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "H2",
+   "observed_green_onset_s": 35,
+   "observed_program_start_s": 35,
+   "offset": 35,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "GGGrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 35,
+   "priority": "arterial",
+   "raw_offset_s": 34.557235,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H2_V4H2toV5H2",
+    "links": [
+     11,
+     12
+    ],
+    "to_edge": "A_H2_V5H2toV6H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H2",
+   "template": "X3"
+  },
+  "V5H4": {
+   "direction": "east",
+   "greens_s": [
+    20,
+    20,
+    13,
+    13
+   ],
+   "intergreen_s": 6,
+   "junction_type": "CxL",
+   "line": "H4",
+   "observed_green_onset_s": 70,
+   "observed_program_start_s": 44,
+   "offset": 44,
+   "phases": [
+    {
+     "duration_s": 20,
+     "state": "rrrGGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 20,
+     "state": "rrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 70,
+   "priority": "collector",
+   "raw_offset_s": 43.611996,
+   "reference_green_start_in_program_s": 26,
+   "reference_movement": {
+    "from_edge": "C_H4_V4H4toV5H4",
+    "links": [
+     10
+    ],
+    "to_edge": "C_H4_V5H4toV6H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V4H4",
+   "template": "X4-split"
+  },
+  "V5H6": {
+   "direction": "west",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "H6",
+   "observed_green_onset_s": 12,
+   "observed_program_start_s": 12,
+   "offset": 12,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrrryyyr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "GGGrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 12,
+   "priority": "arterial",
+   "raw_offset_s": 11.519078,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H6_V6H6toV5H6",
+    "links": [
+     4,
+     5
+    ],
+    "to_edge": "A_H6_V5H6toV4H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V6H6",
+   "template": "X3"
+  },
+  "V5H7": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 64,
+   "observed_program_start_s": 64,
+   "offset": 64,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "GGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 64,
+   "priority": "perimeter",
+   "raw_offset_s": 63.960538,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H7_V6H7toV5H7",
+    "links": [
+     0
+    ],
+    "to_edge": "C_H7_V5H7toV4H7",
+    "turn": "s"
+   },
+   "synchronized_with": "V6H7",
+   "template": "T3"
+  },
+  "V6H1": {
+   "direction": "south",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "V6",
+   "observed_green_onset_s": 14,
+   "observed_program_start_s": 51,
+   "offset": 51,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "rrrGGGGrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyGrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrGrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 14,
+   "priority": "arterial",
+   "raw_offset_s": 51.035277,
+   "reference_green_start_in_program_s": 53,
+   "reference_movement": {
+    "from_edge": "A_V6_V6H2toV6H1",
+    "links": [
+     0
+    ],
+    "to_edge": "C_H1_V6H1toV5H1",
+    "turn": "r"
+   },
+   "synchronized_with": "V6H2",
+   "template": "T1"
+  },
+  "V6H2": {
+   "direction": "east",
+   "greens_s": [
+    22,
+    11,
+    22,
+    11
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxA",
+   "line": "H2",
+   "observed_green_onset_s": 46,
+   "observed_program_start_s": 46,
+   "offset": 46,
+   "phases": [
+    {
+     "duration_s": 22,
+     "state": "rrrrGGGrrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrrrrrGrrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryrrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 22,
+     "state": "GGGrrrrrGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrryyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrGrrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 46,
+   "priority": "arterial",
+   "raw_offset_s": 46.076314,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H2_V5H2toV6H2",
+    "links": [
+     13,
+     14
+    ],
+    "to_edge": "A_H2_V6H2toV7H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V5H2",
+   "template": "X1"
+  },
+  "V6H3": {
+   "direction": "south",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "V6",
+   "observed_green_onset_s": 80,
+   "observed_program_start_s": 80,
+   "offset": 80,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrGGGrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 80,
+   "priority": "arterial",
+   "raw_offset_s": 79.557235,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V6_V6H4toV6H3",
+    "links": [
+     1,
+     2
+    ],
+    "to_edge": "A_V6_V6H3toV6H2",
+    "turn": "s"
+   },
+   "synchronized_with": "V6H4",
+   "template": "X3"
+  },
+  "V6H4": {
+   "direction": "south",
+   "greens_s": [
+    27,
+    10,
+    19,
+    10
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxC",
+   "line": "V6",
+   "observed_green_onset_s": 68,
+   "observed_program_start_s": 68,
+   "offset": 68,
+   "phases": [
+    {
+     "duration_s": 27,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 19,
+     "state": "rrrrGGrrrrrGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyrrrrryyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrGrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 68,
+   "priority": "arterial",
+   "raw_offset_s": 68.038157,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V6_V6H5toV6H4",
+    "links": [
+     1,
+     2
+    ],
+    "to_edge": "A_V6_V6H4toV6H3",
+    "turn": "s"
+   },
+   "synchronized_with": "V6H5",
+   "template": "X2"
+  },
+  "V6H5": {
+   "direction": "south",
+   "greens_s": [
+    30,
+    12,
+    10,
+    10
+   ],
+   "intergreen_s": 7,
+   "junction_type": "AxL",
+   "line": "V6",
+   "observed_green_onset_s": 57,
+   "observed_program_start_s": 57,
+   "offset": 57,
+   "phases": [
+    {
+     "duration_s": 30,
+     "state": "GGGrrrrGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrryyyrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 12,
+     "state": "rrrGrrrrrrGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrryrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrGGGrrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 10,
+     "state": "rrrrrrrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 57,
+   "priority": "arterial",
+   "raw_offset_s": 56.519078,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_V6_V6H6toV6H5",
+    "links": [
+     1,
+     2
+    ],
+    "to_edge": "A_V6_V6H5toV6H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V6H6",
+   "template": "X3"
+  },
+  "V6H6": {
+   "direction": "west",
+   "greens_s": [
+    22,
+    11,
+    22,
+    11
+   ],
+   "intergreen_s": 6,
+   "junction_type": "AxA",
+   "line": "H6",
+   "observed_green_onset_s": 0,
+   "observed_program_start_s": 0,
+   "offset": 0,
+   "phases": [
+    {
+     "duration_s": 22,
+     "state": "rrrrGGGrrrrrGGGr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrryyyrrrrryyyr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrrrrrGrrrrrrrG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrryrrrrrrry"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 22,
+     "state": "GGGrrrrrGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrryyyrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    },
+    {
+     "duration_s": 11,
+     "state": "rrrGrrrrrrrGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryrrrrrrryrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 0,
+   "priority": "arterial",
+   "raw_offset_s": 0.0,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "A_H6_V7H6toV6H6",
+    "links": [
+     5,
+     6
+    ],
+    "to_edge": "A_H6_V6H6toV5H6",
+    "turn": "s"
+   },
+   "synchronized_with": null,
+   "template": "X1"
+  },
+  "V6H7": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "perimeter",
+   "observed_green_onset_s": 50,
+   "observed_program_start_s": 50,
+   "offset": 50,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "Grrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "Grrrrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "GGGrrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyrrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 50,
+   "priority": "perimeter",
+   "raw_offset_s": 49.649268,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_H7_V7H7toV6H7",
+    "links": [
+     0
+    ],
+    "to_edge": "C_H7_V6H7toV5H7",
+    "turn": "s"
+   },
+   "synchronized_with": "V7H6",
+   "template": "T1"
+  },
+  "V7H2": {
+   "direction": "east",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "H2",
+   "observed_green_onset_s": 60,
+   "observed_program_start_s": 7,
+   "offset": 7,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyGrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrGrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 60,
+   "priority": "arterial",
+   "raw_offset_s": 7.475162,
+   "reference_green_start_in_program_s": 53,
+   "reference_movement": {
+    "from_edge": "A_H2_V6H2toV7H2",
+    "links": [
+     6
+    ],
+    "to_edge": "C_V7_V7H2toV7H1",
+    "turn": "r"
+   },
+   "synchronized_with": "V6H2",
+   "template": "T1"
+  },
+  "V7H3": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 21,
+   "observed_program_start_s": 21,
+   "offset": 21,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrGrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 21,
+   "priority": "perimeter",
+   "raw_offset_s": 21.339205,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V7_V7H2toV7H3",
+    "links": [
+     3
+    ],
+    "to_edge": "C_V7_V7H3toV7H4",
+    "turn": "s"
+   },
+   "synchronized_with": "V7H2",
+   "template": "T3"
+  },
+  "V7H4": {
+   "direction": "east",
+   "greens_s": [
+    31,
+    14,
+    27
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T2",
+   "line": "H4",
+   "observed_green_onset_s": 45,
+   "observed_program_start_s": 78,
+   "offset": 78,
+   "phases": [
+    {
+     "duration_s": 31,
+     "state": "GGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrGrrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 27,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 45,
+   "priority": "collector",
+   "raw_offset_s": 77.927245,
+   "reference_green_start_in_program_s": 57,
+   "reference_movement": {
+    "from_edge": "C_H4_V6H4toV7H4",
+    "links": [
+     6
+    ],
+    "to_edge": "C_V7_V7H4toV7H3",
+    "turn": "r"
+   },
+   "synchronized_with": "V6H4",
+   "template": "T2"
+  },
+  "V7H5": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    41,
+    14,
+    17
+   ],
+   "intergreen_s": 6,
+   "junction_type": "T3",
+   "line": "perimeter",
+   "observed_green_onset_s": 2,
+   "observed_program_start_s": 2,
+   "offset": 2,
+   "phases": [
+    {
+     "duration_s": 41,
+     "state": "GGGGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyGrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrGrrrr"
+    },
+    {
+     "duration_s": 14,
+     "state": "rrrGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    },
+    {
+     "duration_s": 17,
+     "state": "rrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrryyy"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 2,
+   "priority": "perimeter",
+   "raw_offset_s": 2.238515,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V7_V7H4toV7H5",
+    "links": [
+     3
+    ],
+    "to_edge": "C_V7_V7H5toV7H6",
+    "turn": "s"
+   },
+   "synchronized_with": "V7H4",
+   "template": "T3"
+  },
+  "V7H6": {
+   "direction": "counterclockwise",
+   "greens_s": [
+    26,
+    13,
+    30
+   ],
+   "intergreen_s": 7,
+   "junction_type": "T1",
+   "line": "perimeter",
+   "observed_green_onset_s": 17,
+   "observed_program_start_s": 17,
+   "offset": 17,
+   "phases": [
+    {
+     "duration_s": 26,
+     "state": "GGGGrrrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "yyyGrrrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrGrrrrr"
+    },
+    {
+     "duration_s": 13,
+     "state": "rrrGGGrrr"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrryyyrrr"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    },
+    {
+     "duration_s": 30,
+     "state": "rrrrrrGGG"
+    },
+    {
+     "duration_s": 3,
+     "state": "rrrrrryyy"
+    },
+    {
+     "duration_s": 4,
+     "state": "rrrrrrrrr"
+    }
+   ],
+   "planned_green_onset_s": 17,
+   "priority": "perimeter",
+   "raw_offset_s": 16.549785,
+   "reference_green_start_in_program_s": 0,
+   "reference_movement": {
+    "from_edge": "C_V7_V7H5toV7H6",
+    "links": [
+     3
+    ],
+    "to_edge": "C_V7_V7H6toV7H7",
+    "turn": "s"
+   },
+   "synchronized_with": "V7H5",
+   "template": "T1"
+  }
+ }
+}

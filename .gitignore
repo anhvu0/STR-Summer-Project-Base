@@ -41,3 +41,5 @@ __pycache__/
 #  story visually obvious.
 runs_deliverable_new_NYC/
 runs_part_b/
+configurations/.build_multimap/
+runs_multimap/

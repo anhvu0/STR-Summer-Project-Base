@@ -1,0 +1,456 @@
+{
+ "double_build_identical": true,
+ "files": {
+  "map_a_arterial_grid.net.xml": {
+   "bytes": 442076,
+   "sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704"
+  },
+  "map_a_arterial_grid.offsets.json": {
+   "bytes": 61609,
+   "sha256": "0ebaeafa769159af62ee6ca16a88fb4442f89edc6e2b2a087d2962e610e89cb9"
+  },
+  "map_a_arterial_grid.svg": {
+   "bytes": 57144,
+   "sha256": "498a9f6417c35e6b755d4bd340cb2356c9b68f937a4aeabd21bb4bdba101c92a"
+  }
+ },
+ "map": "A",
+ "name": "arterial_grid",
+ "netconvert_flags": [
+  "--offset.disable-normalization",
+  "true",
+  "--no-turnarounds",
+  "true",
+  "--geometry.min-radius.fix.railways",
+  "false",
+  "--geometry.avoid-overlap",
+  "false",
+  "--geometry.max-grade.fix",
+  "false",
+  "--junctions.corner-detail",
+  "5",
+  "--junctions.limit-turn-speed",
+  "5.5",
+  "--roundabouts.guess",
+  "false",
+  "--tls.guess",
+  "false",
+  "--tls.guess-signals",
+  "false",
+  "--junctions.join",
+  "false",
+  "--output.street-names",
+  "true",
+  "--output.original-names",
+  "true",
+  "--aggregate-warnings",
+  "-1"
+ ],
+ "offset_policy": "progression",
+ "schema_version": 1,
+ "scripts": {
+  "core/demand_manifest.py": "0255017d70d857650abae1880e70cc7b5901b24f80a62f3bcf4c5c29dab67cb2",
+  "tools/audit_map.py": "dee6b99a7c07f78bb378ef6056701d8119642e20cc5b4c15640bfade694cec36",
+  "tools/audit_multimap.py": "8ab2735ed0e2b1f2ac0a640fd7e6ab8f3df8929ce6e52938875c35ecec66de4d",
+  "tools/build_fixed_nyc_map.py": "07b8abe0ebc49675fd463bb9fcb53a9fc514a3c8dfabe7340b92158ac7f23d02",
+  "tools/build_multimap_nets.py": "9a2f042b2b77b450ac48e38786bd0eb2ebfeb9e206c6026ece9cf3bb28bca4af",
+  "tools/multimap_geometry.py": "f07b1862bbaa32fa901681730a5ad2b7613c8b1e6a21ea3ed57ffc646eff8501",
+  "tools/prototype_junctions.py": "e8f0ef8cf9ba4b768fa82cc0c17011f75bc7b02cb8a330f77eb00605c114e834"
+ },
+ "signals": {
+  "count": 41,
+  "live_green_onsets_as_planned": 41,
+  "locked_all_red_s": {
+   "AxA": 3,
+   "AxC": 3,
+   "AxL": 4,
+   "CxC": 3,
+   "CxL": 3,
+   "T1": 4,
+   "T2": 3,
+   "T2-BY-east": 3,
+   "T2-BY-west": 3,
+   "T3": 3,
+   "X5-B": 3,
+   "X5-N": 3
+  }
+ },
+ "stage": "MM-1/MM-2, stage 1 of the publication",
+ "static_gate": {
+  "checks": {
+   "S1": {
+    "details": {
+     "lanes": 336
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "every lane has an exit"
+   },
+   "S10": {
+    "details": {
+     "shortest_drawn_m": 134.2,
+     "shortest_m": 134.2
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no road below 120 m"
+   },
+   "S11": {
+    "details": {
+     "curved_edge": 0.007,
+     "curved_lane_arc": 0.032,
+     "straight": 0.0
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "declared and drawn lengths agree"
+   },
+   "S12": {
+    "details": {
+     "pairs_by_shifts": {
+      "0": 472,
+      "1": 264,
+      "2": 88
+     }
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "at most two lane changes to every movement"
+   },
+   "S13": {
+    "details": {
+     "pairs_by_class": {
+      "adjacent_parallel": 1494,
+      "crossing": 720,
+      "merging": 184,
+      "same_source_diverging": 192
+     },
+     "side_by_side_foes_never_green_together": 84,
+     "smallest_opposing_left_distance_m": 3.92
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no conflicting greens"
+   },
+   "S14": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "signal links complete, no permissive green"
+   },
+   "S15": {
+    "details": {
+     "shortest_yellow_s": 3.0
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "at least 3 s of yellow after every green"
+   },
+   "S16": {
+    "details": {
+     "AxA": {
+      "smallest_margin_s": 1,
+      "transitions": 320
+     },
+     "AxC": {
+      "smallest_margin_s": 1,
+      "transitions": 224
+     },
+     "AxL": {
+      "smallest_margin_s": 0,
+      "transitions": 512
+     },
+     "CxC": {
+      "smallest_margin_s": 1,
+      "transitions": 40
+     },
+     "CxL": {
+      "smallest_margin_s": 0,
+      "transitions": 192
+     },
+     "T1": {
+      "smallest_margin_s": 0,
+      "transitions": 224
+     },
+     "T2": {
+      "smallest_margin_s": 0,
+      "transitions": 120
+     },
+     "T3": {
+      "smallest_margin_s": 0,
+      "transitions": 176
+     }
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "discrete clearance between all phases"
+   },
+   "S17": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "every approach served, no idle red"
+   },
+   "S18": {
+    "details": {
+     "cycle_s": 90,
+     "offsets_compared": true
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "90 s cycle, locked phases and offsets"
+   },
+   "S19": {
+    "details": {
+     "directed_od_pairs": 28056
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "strongly connected"
+   },
+   "S2": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "every lane has a feeder"
+   },
+   "S20": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no destination in stratum X"
+   },
+   "S21": {
+    "details": {
+     "L_1f": 16,
+     "L_2f": 32,
+     "M": 120,
+     "X": 0
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "strata as planned"
+   },
+   "S22": {
+    "details": {
+     "duarouter": true,
+     "trips": 336,
+     "trips_by_stratum": {
+      "L_1f": 32,
+      "L_2f": 64,
+      "M": 240
+     }
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no message from SUMO and duarouter"
+   },
+   "S23": {
+    "details": {
+     "internal_lanes": 496,
+     "shortest_m": 1.0
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "internal lanes have a length and a valid speed"
+   },
+   "S24": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "lanes ordered right, straight, left"
+   },
+   "S25": {
+    "details": {
+     "chains": 2008,
+     "most_lane_changes_on_a_road": 2
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "reachability over two junctions"
+   },
+   "S26": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "keepClear is on everywhere"
+   },
+   "S27": {
+    "details": {
+     "largest_mismatch_deg": 0.706,
+     "smallest_diverter_gap_m": 11.03
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "bends without a kink, diverters apart"
+   },
+   "S28": {
+    "details": {
+     "priority": 12,
+     "traffic_light": 41
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "node types and positions, none unregulated"
+   },
+   "S29": {
+    "details": {
+     "links": 496,
+     "tolerance_m": 0.02
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "vehicles stay on the road"
+   },
+   "S3": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no two lanes of a movement merge"
+   },
+   "S4": {
+    "details": {
+     "count": 12,
+     "landings": [
+      "A_H2_V3H2toV2H2_1->A_H2_V2H2toV1H2_1",
+      "A_H2_V5H2toV6H2_1->A_H2_V6H2toV7H2_1",
+      "A_H6_V3H6toV2H6_1->A_H6_V2H6toV1H6_1",
+      "A_H6_V5H6toV6H6_1->A_H6_V6H6toV7H6_1",
+      "A_V2_V2H3toV2H2_1->A_V2_V2H2toV2H1_1",
+      "A_V2_V2H5toV2H6_1->A_V2_V2H6toV2H7_1",
+      "A_V6_V6H3toV6H2_1->A_V6_V6H2toV6H1_1",
+      "A_V6_V6H5toV6H6_1->A_V6_V6H6toV6H7_1",
+      "C_H1_V6H1toV7H1_1->C_V7_V7H1toV7H2_1",
+      "C_H7_V2H7toV1H7_1->C_V1_V1H7toV1H6_1",
+      "C_V1_V1H2toV1H1_1->C_H1_V1H1toV2H1_1",
+      "C_V7_V7H6toV7H7_1->C_H7_V7H7toV6H7_1"
+     ]
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "left-only landings as planned"
+   },
+   "S5": {
+    "details": {
+     "A": 48,
+     "C": 72,
+     "L": 48
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "ends, lanes and speeds of every road"
+   },
+   "S6": {
+    "details": {
+     "two_way_roads": 84
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "every road has its reverse"
+   },
+   "S7": {
+    "details": {
+     "edges": 168,
+     "lanes": 336,
+     "links": 496,
+     "movements": 396,
+     "nodes": 53,
+     "signals": 41
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "links and totals as planned"
+   },
+   "S8": {
+    "details": {
+     "l": 156,
+     "r": 124,
+     "s": 216
+    },
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "one target per direction, only r, s and l"
+   },
+   "S9": {
+    "details": null,
+    "incomplete": false,
+    "ok": true,
+    "problems": [],
+    "title": "no U-turns and dead ends"
+   }
+  },
+  "incomplete": false,
+  "ok": true,
+  "summary": {
+   "edges": 168,
+   "failed": [],
+   "lanes": 336,
+   "links": 496,
+   "map": "arterial_grid",
+   "movements": 396,
+   "net_sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704",
+   "nodes": 53,
+   "passed": 29,
+   "signals": 41,
+   "total": 29
+  }
+ },
+ "tools": {
+  "duarouter": {
+   "sha256": "1dc26b74948c3dfe8c83cf4d5379f7baca6b0b180290ddb3ce10d9d72f4e94cf",
+   "version": "1.27.0"
+  },
+  "libsumo": {
+   "sha256_of_file_hashes": "d791a3ce33b079e3025e4f5ce6595c1c63e924585d42d51d195d5a4fb78f17ca",
+   "version": "1.27.0"
+  },
+  "netconvert": {
+   "sha256": "fa5becff8dfde612a1069572e2f263c1f75215e09952e01ebeb7a4fb406a1757",
+   "version": "1.27.0"
+  },
+  "randomTrips.py": {
+   "sha256": "50b7f7617516a6e10a2de405592e115fa4d1a2918b3bde00ab7c326fcd1ecd7a",
+   "version": "copy in the repository, used for background trips"
+  },
+  "randomTrips.py of SUMO": {
+   "sha256": "e6d794ef1bce059b46ef65121d5e47a2df35603afa113015483dce74ae2ec01c",
+   "version": "1.27.0"
+  },
+  "sumo": {
+   "sha256": "571ec197df7b54a8ae1df4651fed3f218aa49b70eb003831e8b1cc3db51fa1f8",
+   "version": "1.27.0"
+  },
+  "sumolib": {
+   "sha256_of_file_hashes": "14da7ca161b5cec3e35e3324f5e4043aba6d3d49bfc1b1d040b4ac9023ca7d07",
+   "version": "1.27.0"
+  }
+ }
+}
