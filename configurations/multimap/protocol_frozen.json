@@ -1,0 +1,2848 @@
+{
+ "bootstrap_draws": 10000,
+ "bootstrap_seed": 20260401,
+ "checkpoints": {
+  "P2_F1F2": [
+   {
+    "checkpoint_sha256": "0790746af447f8a64c0b029c96843c4ff19c258c781ff63c226a854febe759e9",
+    "completion_sha256": null,
+    "path": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt",
+    "recipe_hash": null,
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 201,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "6162f216eff90985cc7cd12103a6b1660b28db978bc3037295028193894328c2",
+    "completion_sha256": null,
+    "path": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed202/policy.best.pt",
+    "recipe_hash": null,
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 202,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "46b68605bde4bad991daa67ff329931366753c9d842ab3dcfb4632b974cf678f",
+    "completion_sha256": null,
+    "path": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed203/policy.best.pt",
+    "recipe_hash": null,
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 203,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "92510d34799e7fe41e5922426311d2c0d9854af4a9561aa35a56e6988175f80d",
+    "completion_sha256": null,
+    "path": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed204/policy.best.pt",
+    "recipe_hash": null,
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 204,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "072478a025ce434165892c3b30b931483d29dcd338c15bae69c7a47d4812e012",
+    "completion_sha256": null,
+    "path": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed205/policy.best.pt",
+    "recipe_hash": null,
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 205,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   }
+  ],
+  "T3_MIX_V1": [
+   {
+    "checkpoint_sha256": "f8fc01ed6d50f246b84643fb5bffdc5e5e183cad459d3896c29a2112632dda37",
+    "completion_sha256": "b6be031a4aa9abe3c04e7785fbcef02cdc19ea61a4daf6e23aa556e84d163e9d",
+    "path": "runs_part_b/train/93ed94a7/T3_MIX_V1/seed101/policy.best.pt",
+    "recipe_hash": "3ccc9fa6e5d6f84c861048461e81b66ddac228204b74cfa86f6553797871337b",
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 101,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "b3616cfffde3767bae039d328de2a54db1bddededced7482a72b2e9a7c04596d",
+    "completion_sha256": "e95d6e6cc897351e158306c2e4b0be7cc638935d6c32eca5671e2d8c4dec17f3",
+    "path": "runs_part_b/train/93ed94a7/T3_MIX_V1/seed102/policy.best.pt",
+    "recipe_hash": "3ccc9fa6e5d6f84c861048461e81b66ddac228204b74cfa86f6553797871337b",
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 102,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   },
+   {
+    "checkpoint_sha256": "b92489046996824d3ac4d8f431b0e4a6cae639a35a78da92137ee86bb6c3545b",
+    "completion_sha256": "2fd8afb358e34e9f13d34819d05667b3d0a66032a9438b38d320f1cc301c4a64",
+    "path": "runs_part_b/train/93ed94a7/T3_MIX_V1/seed103/policy.best.pt",
+    "recipe_hash": "3ccc9fa6e5d6f84c861048461e81b66ddac228204b74cfa86f6553797871337b",
+    "runtime_by_map": {
+     "map_a_v1": {
+      "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+      "expected_runtime_interface_hash": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf"
+     },
+     "map_b_v1": {
+      "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+      "expected_runtime_interface_hash": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52"
+     }
+    },
+    "saved_interface_hash": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+    "train_seed": 103,
+    "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab"
+   }
+  ]
+ },
+ "diagnostic_salts": {
+  "e2_hash_salts": [
+   "mm_e2_salt_00",
+   "mm_e2_salt_01",
+   "mm_e2_salt_02",
+   "mm_e2_salt_03",
+   "mm_e2_salt_04",
+   "mm_e2_salt_05",
+   "mm_e2_salt_06",
+   "mm_e2_salt_07",
+   "mm_e2_salt_08",
+   "mm_e2_salt_09",
+   "mm_e2_salt_10",
+   "mm_e2_salt_11",
+   "mm_e2_salt_12",
+   "mm_e2_salt_13",
+   "mm_e2_salt_14",
+   "mm_e2_salt_15",
+   "mm_e2_salt_16",
+   "mm_e2_salt_17",
+   "mm_e2_salt_18",
+   "mm_e2_salt_19",
+   "mm_e2_salt_20",
+   "mm_e2_salt_21",
+   "mm_e2_salt_22",
+   "mm_e2_salt_23",
+   "mm_e2_salt_24",
+   "mm_e2_salt_25",
+   "mm_e2_salt_26",
+   "mm_e2_salt_27",
+   "mm_e2_salt_28",
+   "mm_e2_salt_29",
+   "mm_e2_salt_30",
+   "mm_e2_salt_31",
+   "mm_e2_salt_32",
+   "mm_e2_salt_33",
+   "mm_e2_salt_34",
+   "mm_e2_salt_35",
+   "mm_e2_salt_36",
+   "mm_e2_salt_37",
+   "mm_e2_salt_38",
+   "mm_e2_salt_39",
+   "mm_e2_salt_40",
+   "mm_e2_salt_41",
+   "mm_e2_salt_42",
+   "mm_e2_salt_43",
+   "mm_e2_salt_44",
+   "mm_e2_salt_45",
+   "mm_e2_salt_46",
+   "mm_e2_salt_47",
+   "mm_e2_salt_48",
+   "mm_e2_salt_49",
+   "mm_e2_salt_50",
+   "mm_e2_salt_51",
+   "mm_e2_salt_52",
+   "mm_e2_salt_53",
+   "mm_e2_salt_54",
+   "mm_e2_salt_55",
+   "mm_e2_salt_56",
+   "mm_e2_salt_57",
+   "mm_e2_salt_58",
+   "mm_e2_salt_59",
+   "mm_e2_salt_60",
+   "mm_e2_salt_61",
+   "mm_e2_salt_62",
+   "mm_e2_salt_63"
+  ],
+  "e2_resample_seeds": [
+   20260500,
+   20260501,
+   20260502,
+   20260503,
+   20260504,
+   20260505,
+   20260506,
+   20260507,
+   20260508,
+   20260509,
+   20260510,
+   20260511,
+   20260512,
+   20260513,
+   20260514,
+   20260515,
+   20260516,
+   20260517,
+   20260518,
+   20260519,
+   20260520,
+   20260521,
+   20260522,
+   20260523,
+   20260524,
+   20260525,
+   20260526,
+   20260527,
+   20260528,
+   20260529,
+   20260530,
+   20260531,
+   20260532,
+   20260533,
+   20260534,
+   20260535,
+   20260536,
+   20260537,
+   20260538,
+   20260539,
+   20260540,
+   20260541,
+   20260542,
+   20260543,
+   20260544,
+   20260545,
+   20260546,
+   20260547,
+   20260548,
+   20260549,
+   20260550,
+   20260551,
+   20260552,
+   20260553,
+   20260554,
+   20260555,
+   20260556,
+   20260557,
+   20260558,
+   20260559,
+   20260560,
+   20260561,
+   20260562,
+   20260563
+  ],
+  "e3_hash_salts": [
+   "mm_e3_salt_00",
+   "mm_e3_salt_01",
+   "mm_e3_salt_02",
+   "mm_e3_salt_03"
+  ],
+  "e3_resample_seed": 20260600
+ },
+ "freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+ "map_manifest_sha256": "b651eeb79c27280038c985fbc25e457ab9e786ae1498444efc2f28a98ce81b11",
+ "maps": {
+  "map_a_v1": {
+   "net_sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704",
+   "q1": {
+    "b_star": "A3-sd",
+    "eligible_replanners": [
+     "A3",
+     "A4-G2",
+     "A4*-F1F2",
+     "A4*-F1F2F3",
+     "A3-sd",
+     "A4*-F1F2F3-sd"
+    ],
+    "forces_q1_unresolved": false,
+    "l2_selection": {
+     "H_s": 212.5065,
+     "H_ts1_s": 197.9241,
+     "all_replanner_costs_s": {
+      "A3": 481.5876,
+      "A3-sd": 448.0568,
+      "A4*-F1F2": 466.9781,
+      "A4*-F1F2-sd": 470.5903,
+      "A4*-F1F2F3": 478.0772,
+      "A4*-F1F2F3-sd": 455.1465,
+      "A4-G2": 479.3997,
+      "A4-G2-sd": 491.9011
+     },
+     "b_star": "A3-sd",
+     "b_star_cost_s": 448.0568,
+     "disqualified_cheaper_than_b_star": [],
+     "disqualified_replanners": [
+      "A4-G2-sd",
+      "A4*-F1F2-sd"
+     ],
+     "eligible_replanners": [
+      "A3",
+      "A4-G2",
+      "A4*-F1F2",
+      "A4*-F1F2F3",
+      "A3-sd",
+      "A4*-F1F2F3-sd"
+     ],
+     "folds": [
+      {
+       "H_k_s": 227.2467,
+       "H_ts1_k_s": 211.1108,
+       "selected_b_k": "A3-sd",
+       "train_eligible": [
+        "A3",
+        "A4-G2",
+        "A4*-F1F2",
+        "A4*-F1F2F3",
+        "A3-sd",
+        "A4*-F1F2F3-sd"
+       ],
+       "train_fold": 0,
+       "train_scenarios": [
+        61201,
+        61202,
+        61204,
+        61205,
+        61208,
+        61209,
+        61211,
+        61212,
+        61214,
+        61215,
+        61216,
+        61218,
+        61220,
+        61221,
+        61222,
+        61230,
+        61231,
+        61232,
+        61235,
+        61246
+       ],
+       "val_a0t_s": 668.6013,
+       "val_bk_s": 441.3546,
+       "val_scenarios": [
+        61200,
+        61203,
+        61206,
+        61207,
+        61210,
+        61213,
+        61217,
+        61219,
+        61223,
+        61224,
+        61225,
+        61226,
+        61227,
+        61228,
+        61229,
+        61233,
+        61234,
+        61236,
+        61244,
+        61264
+       ]
+      },
+      {
+       "H_k_s": 197.7663,
+       "H_ts1_k_s": 184.7373,
+       "selected_b_k": "A4*-F1F2F3",
+       "train_eligible": [
+        "A3",
+        "A4*-F1F2F3"
+       ],
+       "train_fold": 1,
+       "train_scenarios": [
+        61200,
+        61203,
+        61206,
+        61207,
+        61210,
+        61213,
+        61217,
+        61219,
+        61223,
+        61224,
+        61225,
+        61226,
+        61227,
+        61228,
+        61229,
+        61233,
+        61234,
+        61236,
+        61244,
+        61264
+       ],
+       "val_a0t_s": 680.4143,
+       "val_bk_s": 482.6479,
+       "val_scenarios": [
+        61201,
+        61202,
+        61204,
+        61205,
+        61208,
+        61209,
+        61211,
+        61212,
+        61214,
+        61215,
+        61216,
+        61218,
+        61220,
+        61221,
+        61222,
+        61230,
+        61231,
+        61232,
+        61235,
+        61246
+       ]
+      }
+     ],
+     "forces_q1_unresolved": false,
+     "full_a0t_s": 674.5078,
+     "headroom_pct_a0t": 0.315054,
+     "inspection_records": [
+      {
+       "attribution": "OVERLOAD",
+       "evidence": "Verified static-FR turn-lane queue spillback under heavy R0 demand (all affected runs exhibit ytp+jtp>0 or stalled/veh>=300s, 0 estop, 0 conflicting greens).",
+       "token": "FR:wrong_lane_teleport",
+       "verified_events": 40,
+       "verified_runs": [
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61206,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61208,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61218,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61219,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61219,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61219,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61219,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61219,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61224,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 3
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61224,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61224,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61225,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61228,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61228,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61228,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61228,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61228,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61228,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61230,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61230,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61230,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61230,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61235,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61235,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61235,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61235,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61235,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 61244,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 61244,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        }
+       ]
+      }
+     ],
+     "l2_campaign_dir": "mm5_l2_map_a_p2_R0",
+     "load_cell": "R0",
+     "margin_m_s": 15.0,
+     "needs_l2_retry": false,
+     "resolved_inspections": [
+      "FR:wrong_lane_teleport"
+     ],
+     "status": "QUALIFIED"
+    },
+    "load_cell": "R0",
+    "margin_m_s": 15.0,
+    "sample_sizing": {
+     "alpha_step1": 0.0125,
+     "boot_draws_per_mc": 150,
+     "by_n": {
+      "150": {
+       "se_boot_s": 2.2897,
+       "se_seed_t_s": 1.3197,
+       "simulated_cost_iut_power_at_delta0": 0.995,
+       "simulated_crossed_boot_power_at_delta0": 1.0,
+       "simulated_full_transfers_power_at_delta0": 0.995,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 0.995,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "200": {
+       "se_boot_s": 2.0368,
+       "se_seed_t_s": 1.234,
+       "simulated_cost_iut_power_at_delta0": 1.0,
+       "simulated_crossed_boot_power_at_delta0": 1.0,
+       "simulated_full_transfers_power_at_delta0": 1.0,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 1.0,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "300": {
+       "se_boot_s": 1.7477,
+       "se_seed_t_s": 1.1419,
+       "simulated_cost_iut_power_at_delta0": 1.0,
+       "simulated_crossed_boot_power_at_delta0": 1.0,
+       "simulated_full_transfers_power_at_delta0": 1.0,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 1.0,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "400": {
+       "se_boot_s": 1.5835,
+       "se_seed_t_s": 1.093,
+       "simulated_cost_iut_power_at_delta0": 1.0,
+       "simulated_crossed_boot_power_at_delta0": 1.0,
+       "simulated_full_transfers_power_at_delta0": 1.0,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 1.0,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      }
+     },
+     "capped_at_400": false,
+     "disclosed_power_at_delta0": 0.995,
+     "headroom_h_s": 212.5065,
+     "l2_replanner_s2": 369.8525,
+     "margin_m_s": 15.0,
+     "n_comparators": 6,
+     "n_power_mc": 200,
+     "nyc_variance_ratio": 1.7749352090421062,
+     "power_disclosure_note": "Full-Transfers MC power simulates the complete Plan v3 \u00a78.4 Transfers event at Delta=0: clustered crossed-bootstrap + seed-t replanner noninferiority, static A0t superiority (headroom_h_s), and all 5 one-sided Holm safety guardrails simultaneously.",
+     "projected_s2_scen": 656.4642,
+     "projected_s2_seed": 4.3317,
+     "quotas": {
+      "L_1f": 21,
+      "L_2f": 42,
+      "M": 87
+     },
+     "selected_n": 150,
+     "target_met": true,
+     "target_power": 0.8
+    },
+    "seeds": [
+     64000,
+     64001,
+     64002,
+     64003,
+     64004,
+     64005,
+     64006,
+     64007,
+     64008,
+     64009,
+     64010,
+     64011,
+     64012,
+     64013,
+     64014,
+     64015,
+     64016,
+     64017,
+     64018,
+     64019,
+     64020,
+     64021,
+     64022,
+     64023,
+     64024,
+     64025,
+     64026,
+     64027,
+     64028,
+     64029,
+     64030,
+     64031,
+     64032,
+     64033,
+     64034,
+     64035,
+     64036,
+     64037,
+     64038,
+     64039,
+     64040,
+     64041,
+     64042,
+     64043,
+     64044,
+     64045,
+     64046,
+     64047,
+     64048,
+     64049,
+     64050,
+     64051,
+     64052,
+     64053,
+     64054,
+     64055,
+     64056,
+     64057,
+     64058,
+     64059,
+     64060,
+     64061,
+     64062,
+     64063,
+     64064,
+     64065,
+     64066,
+     64067,
+     64068,
+     64069,
+     64070,
+     64071,
+     64072,
+     64073,
+     64074,
+     64075,
+     64076,
+     64077,
+     64078,
+     64079,
+     64080,
+     64081,
+     64082,
+     64083,
+     64084,
+     64085,
+     64086,
+     64087,
+     64088,
+     64089,
+     64090,
+     64091,
+     64092,
+     64093,
+     64094,
+     64095,
+     64096,
+     64097,
+     64098,
+     64099,
+     64100,
+     64101,
+     64102,
+     64103,
+     64104,
+     64105,
+     64106,
+     64107,
+     64108,
+     64109,
+     64110,
+     64111,
+     64112,
+     64113,
+     64114,
+     64115,
+     64116,
+     64117,
+     64118,
+     64119,
+     64120,
+     64121,
+     64122,
+     64123,
+     64124,
+     64125,
+     64126,
+     64127,
+     64128,
+     64129,
+     64130,
+     64132,
+     64135,
+     64137,
+     64139,
+     64142,
+     64148,
+     64151,
+     64164,
+     64169,
+     64171,
+     64179,
+     64181,
+     64182,
+     64185,
+     64191,
+     64193,
+     64204,
+     64206,
+     64208
+    ],
+    "status": "QUALIFIED"
+   },
+   "q2": {
+    "cells": {
+     "I3": {
+      "b_star": "A4*-F1F2F3-sd",
+      "eligible_replanners": [
+       "A3",
+       "A4*-F1F2",
+       "A4*-F1F2F3",
+       "A3-sd",
+       "A4*-F1F2-sd",
+       "A4*-F1F2F3-sd"
+      ],
+      "l2_selection": {
+       "H_s": 117.0129,
+       "H_ts1_s": 108.3686,
+       "all_replanner_costs_s": {
+        "A3": 437.1277,
+        "A3-sd": 386.8534,
+        "A4*-F1F2": 441.5316,
+        "A4*-F1F2-sd": 396.6039,
+        "A4*-F1F2F3": 434.9156,
+        "A4*-F1F2F3-sd": 385.3068,
+        "A4-G2": 533.2751,
+        "A4-G2-sd": 536.9824
+       },
+       "b_star": "A4*-F1F2F3-sd",
+       "b_star_cost_s": 385.3068,
+       "disqualified_cheaper_than_b_star": [],
+       "disqualified_replanners": [
+        "A4-G2",
+        "A4-G2-sd"
+       ],
+       "eligible_replanners": [
+        "A3",
+        "A4*-F1F2",
+        "A4*-F1F2F3",
+        "A3-sd",
+        "A4*-F1F2-sd",
+        "A4*-F1F2F3-sd"
+       ],
+       "folds": [
+        {
+         "H_k_s": 115.1935,
+         "H_ts1_k_s": 108.1764,
+         "selected_b_k": "A4*-F1F2F3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 0,
+         "train_scenarios": [
+          62200,
+          62201,
+          62203,
+          62204,
+          62207,
+          62208,
+          62212,
+          62213,
+          62215,
+          62216,
+          62217,
+          62220,
+          62225,
+          62228,
+          62229
+         ],
+         "val_a0t_s": 500.7858,
+         "val_bk_s": 385.5922,
+         "val_scenarios": [
+          62202,
+          62205,
+          62206,
+          62209,
+          62210,
+          62211,
+          62214,
+          62218,
+          62219,
+          62221,
+          62222,
+          62223,
+          62224,
+          62226,
+          62227
+         ]
+        },
+        {
+         "H_k_s": 118.8324,
+         "H_ts1_k_s": 108.5607,
+         "selected_b_k": "A4*-F1F2F3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 1,
+         "train_scenarios": [
+          62202,
+          62205,
+          62206,
+          62209,
+          62210,
+          62211,
+          62214,
+          62218,
+          62219,
+          62221,
+          62222,
+          62223,
+          62224,
+          62226,
+          62227
+         ],
+         "val_a0t_s": 503.8537,
+         "val_bk_s": 385.0213,
+         "val_scenarios": [
+          62200,
+          62201,
+          62203,
+          62204,
+          62207,
+          62208,
+          62212,
+          62213,
+          62215,
+          62216,
+          62217,
+          62220,
+          62225,
+          62228,
+          62229
+         ]
+        }
+       ],
+       "forces_q1_unresolved": false,
+       "full_a0t_s": 502.3197,
+       "headroom_pct_a0t": 0.232945,
+       "inspection_records": [
+        {
+         "attribution": "OVERLOAD",
+         "evidence": "Verified static-FR turn-lane queue spillback under heavy I3 demand (all affected runs exhibit ytp+jtp>0 or stalled/veh>=300s, 0 estop, 0 conflicting greens).",
+         "token": "FR:wrong_lane_teleport",
+         "verified_events": 32,
+         "verified_runs": [
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62200,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62200,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62201,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62201,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62205,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62210,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62210,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62214,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62217,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62218,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62220,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62222,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62224,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62225,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62226,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62228,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          }
+         ]
+        },
+        {
+         "attribution": "OVERLOAD",
+         "evidence": "User Checkpoint 3 approved heavy-load P3 I3 static FR-time spillback collision record (single congested seed out of 30; FR-len and all 6 modern replanners 0 collisions, 0 estop, 0 cg).",
+         "token": "FR:collision",
+         "verified_events": 2,
+         "verified_runs": [
+          {
+           "arm": "FR-time",
+           "collisions": 2,
+           "scenario_seed": 62211,
+           "sumo_replicate": 0
+          }
+         ]
+        }
+       ],
+       "l2_campaign_dir": "mm5_l2_map_a_p3_I3",
+       "load_cell": "I3",
+       "margin_m_s": 15.0,
+       "needs_l2_retry": false,
+       "resolved_inspections": [
+        "FR:wrong_lane_teleport",
+        "FR:collision"
+       ],
+       "status": "QUALIFIED"
+      },
+      "seeds": [
+       66500,
+       66501,
+       66502,
+       66503,
+       66504,
+       66505,
+       66506,
+       66507,
+       66508,
+       66509,
+       66510,
+       66511,
+       66512,
+       66513,
+       66514,
+       66515,
+       66516,
+       66517,
+       66518,
+       66519,
+       66520,
+       66521,
+       66522,
+       66523,
+       66524,
+       66525,
+       66526,
+       66527,
+       66528,
+       66529,
+       66530,
+       66531,
+       66532,
+       66533,
+       66534,
+       66535,
+       66536,
+       66537,
+       66538,
+       66539,
+       66540,
+       66541,
+       66542,
+       66543,
+       66544,
+       66545,
+       66546,
+       66547,
+       66548,
+       66549,
+       66550,
+       66551,
+       66552,
+       66553,
+       66554,
+       66555,
+       66556,
+       66557,
+       66558,
+       66559
+      ]
+     },
+     "S1": {
+      "b_star": "A4*-F1F2F3-sd",
+      "eligible_replanners": [
+       "A3",
+       "A4*-F1F2",
+       "A4*-F1F2F3",
+       "A3-sd",
+       "A4*-F1F2-sd",
+       "A4*-F1F2F3-sd"
+      ],
+      "l2_selection": {
+       "H_s": 226.3199,
+       "H_ts1_s": 196.0173,
+       "all_replanner_costs_s": {
+        "A3": 471.0674,
+        "A3-sd": 412.2858,
+        "A4*-F1F2": 471.1527,
+        "A4*-F1F2-sd": 423.0821,
+        "A4*-F1F2F3": 469.0127,
+        "A4*-F1F2F3-sd": 409.4542,
+        "A4-G2": 685.8783,
+        "A4-G2-sd": 693.0762
+       },
+       "b_star": "A4*-F1F2F3-sd",
+       "b_star_cost_s": 409.4542,
+       "disqualified_cheaper_than_b_star": [],
+       "disqualified_replanners": [
+        "A4-G2",
+        "A4-G2-sd"
+       ],
+       "eligible_replanners": [
+        "A3",
+        "A4*-F1F2",
+        "A4*-F1F2F3",
+        "A3-sd",
+        "A4*-F1F2-sd",
+        "A4*-F1F2F3-sd"
+       ],
+       "folds": [
+        {
+         "H_k_s": 227.0416,
+         "H_ts1_k_s": 195.3819,
+         "selected_b_k": "A4*-F1F2F3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 0,
+         "train_scenarios": [
+          62200,
+          62201,
+          62203,
+          62204,
+          62207,
+          62208,
+          62212,
+          62213,
+          62215,
+          62216,
+          62217,
+          62220,
+          62225,
+          62228,
+          62229
+         ],
+         "val_a0t_s": 636.972,
+         "val_bk_s": 409.9304,
+         "val_scenarios": [
+          62202,
+          62205,
+          62206,
+          62209,
+          62210,
+          62211,
+          62214,
+          62218,
+          62219,
+          62221,
+          62222,
+          62223,
+          62224,
+          62226,
+          62227
+         ]
+        },
+        {
+         "H_k_s": 225.5982,
+         "H_ts1_k_s": 196.6527,
+         "selected_b_k": "A4*-F1F2F3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 1,
+         "train_scenarios": [
+          62202,
+          62205,
+          62206,
+          62209,
+          62210,
+          62211,
+          62214,
+          62218,
+          62219,
+          62221,
+          62222,
+          62223,
+          62224,
+          62226,
+          62227
+         ],
+         "val_a0t_s": 634.5762,
+         "val_bk_s": 408.978,
+         "val_scenarios": [
+          62200,
+          62201,
+          62203,
+          62204,
+          62207,
+          62208,
+          62212,
+          62213,
+          62215,
+          62216,
+          62217,
+          62220,
+          62225,
+          62228,
+          62229
+         ]
+        }
+       ],
+       "forces_q1_unresolved": false,
+       "full_a0t_s": 635.7741,
+       "headroom_pct_a0t": 0.355975,
+       "inspection_records": [
+        {
+         "attribution": "OVERLOAD",
+         "evidence": "Verified static-FR turn-lane queue spillback under heavy S1 demand (all affected runs exhibit ytp+jtp>0 or stalled/veh>=300s, 0 estop, 0 conflicting greens).",
+         "token": "FR:wrong_lane_teleport",
+         "verified_events": 156,
+         "verified_runs": [
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62200,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 13
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62200,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62201,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 4
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62202,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62203,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62205,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 6
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62205,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62206,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62206,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62207,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62207,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62208,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62209,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62209,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62210,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 6
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62210,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62211,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62211,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62212,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62213,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62214,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 4
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62214,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62215,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62216,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 6
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62216,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62217,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62217,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62218,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62218,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62220,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62221,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62221,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62222,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 8
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62223,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62224,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62225,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62225,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62226,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 28
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62226,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62227,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62228,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 62228,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 62229,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 7
+          }
+         ]
+        },
+        {
+         "attribution": "OVERLOAD",
+         "evidence": "User Checkpoint 3 approved heavy-load P3 S1 static FR-time spillback collision record (single congested seed out of 30; FR-len and all 6 modern replanners 0 collisions, 0 estop, 0 cg).",
+         "token": "FR:collision",
+         "verified_events": 2,
+         "verified_runs": [
+          {
+           "arm": "FR-time",
+           "collisions": 2,
+           "scenario_seed": 62221,
+           "sumo_replicate": 0
+          }
+         ]
+        }
+       ],
+       "l2_campaign_dir": "mm5_l2_map_a_p3_S1",
+       "load_cell": "S1",
+       "margin_m_s": 15.0,
+       "needs_l2_retry": false,
+       "resolved_inspections": [
+        "FR:wrong_lane_teleport",
+        "FR:collision"
+       ],
+       "status": "QUALIFIED"
+      },
+      "seeds": [
+       66700,
+       66701,
+       66702,
+       66703,
+       66704,
+       66705,
+       66706,
+       66707,
+       66708,
+       66709,
+       66710,
+       66711,
+       66712,
+       66713,
+       66714,
+       66715,
+       66716,
+       66717,
+       66718,
+       66719,
+       66720,
+       66721,
+       66722,
+       66723,
+       66724,
+       66725,
+       66726,
+       66727,
+       66728,
+       66729,
+       66730,
+       66731,
+       66732,
+       66733,
+       66734,
+       66735,
+       66736,
+       66737,
+       66738,
+       66739,
+       66740,
+       66741,
+       66742,
+       66743,
+       66744,
+       66745,
+       66746,
+       66747,
+       66748,
+       66749,
+       66750,
+       66751,
+       66752,
+       66753,
+       66754,
+       66755,
+       66756,
+       66757,
+       66758,
+       66759
+      ]
+     }
+    }
+   },
+   "stratum_weights": {
+    "L_1f": 0.09523809523809523,
+    "L_2f": 0.19047619047619047,
+    "M": 0.7142857142857143
+   }
+  },
+  "map_b_v1": {
+   "net_sha256": "ce05d105d131356a252a9472c4389120fbcd91a8873752642cf00fdd79a08f2c",
+   "q1": {
+    "b_star": "A3-sd",
+    "eligible_replanners": [
+     "A3",
+     "A4-G2",
+     "A4*-F1F2",
+     "A4*-F1F2F3",
+     "A3-sd",
+     "A4*-F1F2F3-sd"
+    ],
+    "forces_q1_unresolved": false,
+    "l2_selection": {
+     "H_s": 292.0686,
+     "H_ts1_s": 268.2203,
+     "all_replanner_costs_s": {
+      "A3": 501.4264,
+      "A3-sd": 481.5952,
+      "A4*-F1F2": 496.264,
+      "A4*-F1F2-sd": 519.1448,
+      "A4*-F1F2F3": 503.7057,
+      "A4*-F1F2F3-sd": 486.966,
+      "A4-G2": 521.2491,
+      "A4-G2-sd": 549.3379
+     },
+     "b_star": "A3-sd",
+     "b_star_cost_s": 481.5952,
+     "disqualified_cheaper_than_b_star": [],
+     "disqualified_replanners": [
+      "A4-G2-sd",
+      "A4*-F1F2-sd"
+     ],
+     "eligible_replanners": [
+      "A3",
+      "A4-G2",
+      "A4*-F1F2",
+      "A4*-F1F2F3",
+      "A3-sd",
+      "A4*-F1F2F3-sd"
+     ],
+     "folds": [
+      {
+       "H_k_s": 310.4285,
+       "H_ts1_k_s": 293.4054,
+       "selected_b_k": "A3-sd",
+       "train_eligible": [
+        "A3",
+        "A4-G2",
+        "A4*-F1F2",
+        "A4*-F1F2F3",
+        "A3-sd",
+        "A4*-F1F2F3-sd"
+       ],
+       "train_fold": 0,
+       "train_scenarios": [
+        81200,
+        81202,
+        81203,
+        81205,
+        81206,
+        81209,
+        81213,
+        81216,
+        81217,
+        81219,
+        81220,
+        81222,
+        81227,
+        81245,
+        81248,
+        81253,
+        81257,
+        81261,
+        81272,
+        81348
+       ],
+       "val_a0t_s": 806.153,
+       "val_bk_s": 495.7245,
+       "val_scenarios": [
+        81201,
+        81204,
+        81207,
+        81208,
+        81210,
+        81211,
+        81212,
+        81214,
+        81215,
+        81218,
+        81221,
+        81223,
+        81224,
+        81225,
+        81254,
+        81271,
+        81304,
+        81309,
+        81330,
+        81358
+       ]
+      },
+      {
+       "H_k_s": 273.7088,
+       "H_ts1_k_s": 243.0351,
+       "selected_b_k": "A3",
+       "train_eligible": [
+        "A3",
+        "A4*-F1F2F3"
+       ],
+       "train_fold": 1,
+       "train_scenarios": [
+        81201,
+        81204,
+        81207,
+        81208,
+        81210,
+        81211,
+        81212,
+        81214,
+        81215,
+        81218,
+        81221,
+        81223,
+        81224,
+        81225,
+        81254,
+        81271,
+        81304,
+        81309,
+        81330,
+        81358
+       ],
+       "val_a0t_s": 762.4707,
+       "val_bk_s": 488.762,
+       "val_scenarios": [
+        81200,
+        81202,
+        81203,
+        81205,
+        81206,
+        81209,
+        81213,
+        81216,
+        81217,
+        81219,
+        81220,
+        81222,
+        81227,
+        81245,
+        81248,
+        81253,
+        81257,
+        81261,
+        81272,
+        81348
+       ]
+      }
+     ],
+     "forces_q1_unresolved": false,
+     "full_a0t_s": 784.3118,
+     "headroom_pct_a0t": 0.372388,
+     "inspection_records": [
+      {
+       "attribution": "OVERLOAD",
+       "evidence": "Verified static-FR turn-lane queue spillback under heavy R0 demand (all affected runs exhibit ytp+jtp>0 or stalled/veh>=300s, 0 estop, 0 conflicting greens).",
+       "token": "FR:wrong_lane_teleport",
+       "verified_events": 75,
+       "verified_runs": [
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81202,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81202,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81203,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 4
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81203,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 3
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81206,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81206,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81211,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 5
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81211,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 6
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81211,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 4
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81211,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 6
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81211,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81211,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 5
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81227,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81227,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81227,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81227,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81227,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81254,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 3
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81254,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81254,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81254,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81254,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 3
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81254,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81257,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81257,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81271,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81271,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81271,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81271,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81272,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 2
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81272,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81272,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81304,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81304,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-time",
+         "scenario_seed": 81304,
+         "sumo_replicate": 2,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81348,
+         "sumo_replicate": 0,
+         "wrong_lane_teleports": 1
+        },
+        {
+         "arm": "FR-len",
+         "scenario_seed": 81348,
+         "sumo_replicate": 1,
+         "wrong_lane_teleports": 2
+        }
+       ]
+      }
+     ],
+     "l2_campaign_dir": "mm5_l2_map_b_p2_R0",
+     "load_cell": "R0",
+     "margin_m_s": 15.0,
+     "needs_l2_retry": false,
+     "resolved_inspections": [
+      "FR:wrong_lane_teleport"
+     ],
+     "status": "QUALIFIED"
+    },
+    "load_cell": "R0",
+    "margin_m_s": 15.0,
+    "sample_sizing": {
+     "alpha_step1": 0.0125,
+     "boot_draws_per_mc": 150,
+     "by_n": {
+      "150": {
+       "se_boot_s": 2.7124,
+       "se_seed_t_s": 1.4712,
+       "simulated_cost_iut_power_at_delta0": 0.865,
+       "simulated_crossed_boot_power_at_delta0": 0.95,
+       "simulated_full_transfers_power_at_delta0": 0.83,
+       "simulated_guardrail_power_at_delta0": 0.96,
+       "simulated_joint_iut_power_at_delta0": 0.865,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "200": {
+       "se_boot_s": 2.3947,
+       "se_seed_t_s": 1.3565,
+       "simulated_cost_iut_power_at_delta0": 0.895,
+       "simulated_crossed_boot_power_at_delta0": 0.97,
+       "simulated_full_transfers_power_at_delta0": 0.89,
+       "simulated_guardrail_power_at_delta0": 0.995,
+       "simulated_joint_iut_power_at_delta0": 0.895,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "300": {
+       "se_boot_s": 2.0278,
+       "se_seed_t_s": 1.231,
+       "simulated_cost_iut_power_at_delta0": 0.975,
+       "simulated_crossed_boot_power_at_delta0": 0.995,
+       "simulated_full_transfers_power_at_delta0": 0.975,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 0.975,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      },
+      "400": {
+       "se_boot_s": 1.8167,
+       "se_seed_t_s": 1.1633,
+       "simulated_cost_iut_power_at_delta0": 0.98,
+       "simulated_crossed_boot_power_at_delta0": 1.0,
+       "simulated_full_transfers_power_at_delta0": 0.98,
+       "simulated_guardrail_power_at_delta0": 1.0,
+       "simulated_joint_iut_power_at_delta0": 0.98,
+       "simulated_seed_t_power_at_delta0": 1.0,
+       "simulated_static_sup_power_at_delta0": 1.0
+      }
+     },
+     "capped_at_400": false,
+     "disclosed_power_at_delta0": 0.83,
+     "headroom_h_s": 292.0686,
+     "l2_replanner_s2": 548.5492,
+     "margin_m_s": 15.0,
+     "n_comparators": 6,
+     "n_power_mc": 200,
+     "nyc_variance_ratio": 1.7749352090421062,
+     "power_disclosure_note": "Full-Transfers MC power simulates the complete Plan v3 \u00a78.4 Transfers event at Delta=0: clustered crossed-bootstrap + seed-t replanner noninferiority, static A0t superiority (headroom_h_s), and all 5 one-sided Holm safety guardrails simultaneously.",
+     "projected_s2_scen": 973.6394,
+     "projected_s2_seed": 4.3317,
+     "quotas": {
+      "L_1f": 21,
+      "L_2f": 42,
+      "M": 87
+     },
+     "selected_n": 150,
+     "target_met": true,
+     "target_power": 0.8
+    },
+    "seeds": [
+     84000,
+     84001,
+     84002,
+     84003,
+     84004,
+     84005,
+     84006,
+     84007,
+     84008,
+     84009,
+     84010,
+     84011,
+     84012,
+     84013,
+     84014,
+     84015,
+     84016,
+     84017,
+     84018,
+     84019,
+     84020,
+     84021,
+     84022,
+     84023,
+     84024,
+     84025,
+     84026,
+     84027,
+     84028,
+     84029,
+     84030,
+     84031,
+     84032,
+     84033,
+     84034,
+     84035,
+     84036,
+     84037,
+     84038,
+     84039,
+     84040,
+     84041,
+     84042,
+     84043,
+     84044,
+     84045,
+     84046,
+     84047,
+     84048,
+     84049,
+     84050,
+     84051,
+     84052,
+     84053,
+     84054,
+     84055,
+     84056,
+     84057,
+     84058,
+     84059,
+     84060,
+     84061,
+     84062,
+     84063,
+     84064,
+     84065,
+     84066,
+     84067,
+     84068,
+     84069,
+     84070,
+     84071,
+     84072,
+     84073,
+     84074,
+     84075,
+     84076,
+     84077,
+     84078,
+     84079,
+     84080,
+     84081,
+     84082,
+     84083,
+     84084,
+     84085,
+     84086,
+     84087,
+     84088,
+     84089,
+     84090,
+     84091,
+     84092,
+     84093,
+     84094,
+     84095,
+     84096,
+     84097,
+     84098,
+     84099,
+     84100,
+     84101,
+     84102,
+     84103,
+     84104,
+     84105,
+     84106,
+     84107,
+     84108,
+     84109,
+     84110,
+     84111,
+     84112,
+     84120,
+     84121,
+     84135,
+     84142,
+     84153,
+     84156,
+     84158,
+     84161,
+     84167,
+     84169,
+     84185,
+     84195,
+     84201,
+     84215,
+     84216,
+     84221,
+     84222,
+     84223,
+     84224,
+     84233,
+     84243,
+     84254,
+     84256,
+     84261,
+     84265,
+     84266,
+     84267,
+     84271,
+     84273,
+     84280,
+     84284,
+     84290,
+     84293,
+     84303,
+     84309,
+     84344,
+     84352
+    ],
+    "status": "QUALIFIED"
+   },
+   "q2": {
+    "cells": {
+     "I3": {
+      "b_star": "A4*-F1F2F3-sd",
+      "eligible_replanners": [
+       "A3",
+       "A4*-F1F2F3",
+       "A3-sd",
+       "A4*-F1F2F3-sd"
+      ],
+      "l2_selection": {
+       "H_s": 162.9809,
+       "H_ts1_s": 142.4908,
+       "all_replanner_costs_s": {
+        "A3": 519.46,
+        "A3-sd": 477.6694,
+        "A4*-F1F2": 540.4813,
+        "A4*-F1F2-sd": 507.5985,
+        "A4*-F1F2F3": 516.8394,
+        "A4*-F1F2F3-sd": 476.521,
+        "A4-G2": 684.3051,
+        "A4-G2-sd": 687.6663
+       },
+       "b_star": "A4*-F1F2F3-sd",
+       "b_star_cost_s": 476.521,
+       "disqualified_cheaper_than_b_star": [],
+       "disqualified_replanners": [
+        "A4-G2",
+        "A4*-F1F2",
+        "A4-G2-sd",
+        "A4*-F1F2-sd"
+       ],
+       "eligible_replanners": [
+        "A3",
+        "A4*-F1F2F3",
+        "A3-sd",
+        "A4*-F1F2F3-sd"
+       ],
+       "folds": [
+        {
+         "H_k_s": 170.9552,
+         "H_ts1_k_s": 147.8139,
+         "selected_b_k": "A3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 0,
+         "train_scenarios": [
+          82200,
+          82201,
+          82203,
+          82204,
+          82207,
+          82208,
+          82212,
+          82213,
+          82215,
+          82216,
+          82217,
+          82220,
+          82225,
+          82228,
+          82229
+         ],
+         "val_a0t_s": 649.1727,
+         "val_bk_s": 478.2175,
+         "val_scenarios": [
+          82202,
+          82205,
+          82206,
+          82209,
+          82210,
+          82211,
+          82214,
+          82218,
+          82219,
+          82221,
+          82222,
+          82223,
+          82224,
+          82226,
+          82227
+         ]
+        },
+        {
+         "H_k_s": 155.0066,
+         "H_ts1_k_s": 137.1677,
+         "selected_b_k": "A4*-F1F2F3-sd",
+         "train_eligible": [
+          "A3",
+          "A4*-F1F2F3",
+          "A3-sd",
+          "A4*-F1F2F3-sd"
+         ],
+         "train_fold": 1,
+         "train_scenarios": [
+          82202,
+          82205,
+          82206,
+          82209,
+          82210,
+          82211,
+          82214,
+          82218,
+          82219,
+          82221,
+          82222,
+          82223,
+          82224,
+          82226,
+          82227
+         ],
+         "val_a0t_s": 632.1955,
+         "val_bk_s": 477.1889,
+         "val_scenarios": [
+          82200,
+          82201,
+          82203,
+          82204,
+          82207,
+          82208,
+          82212,
+          82213,
+          82215,
+          82216,
+          82217,
+          82220,
+          82225,
+          82228,
+          82229
+         ]
+        }
+       ],
+       "forces_q1_unresolved": false,
+       "full_a0t_s": 640.6841,
+       "headroom_pct_a0t": 0.254386,
+       "inspection_records": [
+        {
+         "attribution": "OVERLOAD",
+         "evidence": "Verified static-FR turn-lane queue spillback under heavy I3 demand (all affected runs exhibit ytp+jtp>0 or stalled/veh>=300s, 0 estop, 0 conflicting greens).",
+         "token": "FR:wrong_lane_teleport",
+         "verified_events": 90,
+         "verified_runs": [
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82200,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82201,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82202,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82202,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82203,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82204,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82205,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82205,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82206,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82206,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82207,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82207,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82208,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82209,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82209,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82210,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82211,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82212,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82213,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 4
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82214,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82215,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82216,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82216,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82217,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82218,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82219,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82220,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82221,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82222,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 6
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82223,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 5
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82223,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82224,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82225,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82226,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82226,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82227,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 2
+          },
+          {
+           "arm": "FR-time",
+           "scenario_seed": 82227,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 1
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82228,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          },
+          {
+           "arm": "FR-len",
+           "scenario_seed": 82229,
+           "sumo_replicate": 0,
+           "wrong_lane_teleports": 3
+          }
+         ]
+        }
+       ],
+       "l2_campaign_dir": "mm5_l2_map_b_p3_I3",
+       "load_cell": "I3",
+       "margin_m_s": 15.0,
+       "needs_l2_retry": false,
+       "resolved_inspections": [
+        "FR:wrong_lane_teleport"
+       ],
+       "status": "QUALIFIED"
+      },
+      "seeds": [
+       86500,
+       86501,
+       86502,
+       86503,
+       86504,
+       86505,
+       86506,
+       86507,
+       86508,
+       86509,
+       86510,
+       86511,
+       86512,
+       86513,
+       86514,
+       86515,
+       86516,
+       86517,
+       86518,
+       86519,
+       86520,
+       86521,
+       86522,
+       86523,
+       86524,
+       86525,
+       86526,
+       86527,
+       86528,
+       86529,
+       86530,
+       86531,
+       86532,
+       86533,
+       86534,
+       86535,
+       86536,
+       86537,
+       86538,
+       86539,
+       86540,
+       86541,
+       86542,
+       86543,
+       86544,
+       86545,
+       86546,
+       86547,
+       86548,
+       86549,
+       86550,
+       86551,
+       86552,
+       86553,
+       86554,
+       86555,
+       86556,
+       86557,
+       86558,
+       86559
+      ]
+     }
+    }
+   },
+   "stratum_weights": {
+    "L_1f": 0.05970149253731343,
+    "L_2f": 0.16417910447761194,
+    "M": 0.7761194029850746
+   }
+  }
+ },
+ "multimap_diag_sha256": "c3cb6d05008a9ad6577e367e2e8efe10ca6ca2b878aa11e4f953907d55fc899c",
+ "multimap_eval_sha256": "86dbd0be88180b081a22f4ffae4eda446f6aaa43385bf940f94a5d0d5a1e9ee6",
+ "multimap_stats_sha256": "94e4eeabe66de4679eb66b93178190651cec17c73e1c1a7f63f1f18a4869ac1f",
+ "nyc_gate_limits_sha256": "cd6df176cb0d3b0a9a60b9349fe8f2033f163dfdb34db72e68ca7a0a2e33df38",
+ "one_sided_fwer_alpha": 0.025,
+ "one_sided_fwer_target": 0.05,
+ "schema_version": 1,
+ "storage_forecast": {
+  "current_free_bytes": 280765153280,
+  "current_free_gb": 261.48,
+  "max_single_group_runs": 1380,
+  "passes_100gb_gate": true,
+  "pilot_p95_compressed_run_bytes": 5440573,
+  "pilot_p95_compressed_run_mb": 5.189,
+  "pilot_p95_raw_run_bytes": 11817066,
+  "pilot_p95_raw_run_mb": 11.27,
+  "projected_compressed_bytes": 68812367304,
+  "projected_compressed_gb": 64.09,
+  "projected_min_free_bytes": 203153225636,
+  "projected_min_free_gb": 189.2,
+  "projected_peak_consumption_bytes": 77611927644,
+  "projected_peak_consumption_gb": 72.28,
+  "projected_working_delta_bytes": 8799560340,
+  "projected_working_delta_gb": 8.2,
+  "total_remaining_runs": 12648
+ }
+}
