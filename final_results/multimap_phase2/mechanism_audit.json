@@ -1,0 +1,259 @@
+{
+ "audit_c_actor_sensitivity": {
+  "fixed_nyc": {
+   "smoke_P2_F1F2_off": {
+    "action_flips": 0,
+    "choice_decisions": 294,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.01664550434702969
+   },
+   "smoke_P2_F1F2_sd": {
+    "action_flips": 0,
+    "choice_decisions": 294,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.01610819049192225
+   }
+  },
+  "map_a_v1": {
+   "smoke_P2_F1F2_off": {
+    "action_flips": 0,
+    "choice_decisions": 296,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.02790640163820589
+   },
+   "smoke_P2_F1F2_sd": {
+    "action_flips": 0,
+    "choice_decisions": 296,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.026824962132220232
+   }
+  },
+  "map_b_v1": {
+   "smoke_P2_F1F2_off": {
+    "action_flips": 0,
+    "choice_decisions": 299,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.0269712283880291
+   },
+   "smoke_P2_F1F2_sd": {
+    "action_flips": 0,
+    "choice_decisions": 299,
+    "flip_rate": 0.0,
+    "mean_logit_l2_shift": 0.025889454171198565
+   }
+  }
+ },
+ "checkpoint_source": "smoke",
+ "input_shift": {
+  "map_a_v1_off": {
+   "flagged_count": 9,
+   "flagged_features": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "is_baseline",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm"
+   ],
+   "key_features": {
+    "eta_ff_delta_log": {
+     "flagged": true,
+     "oor": 0.036667,
+     "std_w1": 0.397218
+    },
+    "eta_live_delta_log": {
+     "flagged": true,
+     "oor": 0.036667,
+     "std_w1": 0.397218
+    },
+    "eta_live_log": {
+     "flagged": true,
+     "oor": 0.0,
+     "std_w1": 0.528573
+    },
+    "green_share": {
+     "flagged": true,
+     "oor": 0.776667,
+     "std_w1": 1.062116
+    },
+    "length_norm": {
+     "flagged": true,
+     "oor": 0.006667,
+     "std_w1": 0.64785
+    }
+   },
+   "severe_length_baseline_shift": true
+  },
+  "map_a_v1_sd": {
+   "flagged_count": 9,
+   "flagged_features": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "is_baseline",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm"
+   ],
+   "key_features": {
+    "eta_ff_delta_log": {
+     "flagged": true,
+     "oor": 0.03,
+     "std_w1": 0.397778
+    },
+    "eta_live_delta_log": {
+     "flagged": true,
+     "oor": 0.133333,
+     "std_w1": 0.30122
+    },
+    "eta_live_log": {
+     "flagged": true,
+     "oor": 0.06,
+     "std_w1": 0.405443
+    },
+    "green_share": {
+     "flagged": true,
+     "oor": 0.776667,
+     "std_w1": 1.060878
+    },
+    "length_norm": {
+     "flagged": true,
+     "oor": 0.006667,
+     "std_w1": 0.647866
+    }
+   },
+   "severe_length_baseline_shift": true
+  },
+  "map_b_v1_off": {
+   "flagged_count": 10,
+   "flagged_features": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "is_baseline",
+    "overlap_with_current",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm"
+   ],
+   "key_features": {
+    "eta_ff_delta_log": {
+     "flagged": true,
+     "oor": 0.053333,
+     "std_w1": 0.46577
+    },
+    "eta_live_delta_log": {
+     "flagged": true,
+     "oor": 0.053333,
+     "std_w1": 0.46577
+    },
+    "eta_live_log": {
+     "flagged": true,
+     "oor": 0.0,
+     "std_w1": 0.349634
+    },
+    "green_share": {
+     "flagged": true,
+     "oor": 0.723333,
+     "std_w1": 0.975676
+    },
+    "length_norm": {
+     "flagged": true,
+     "oor": 0.003333,
+     "std_w1": 0.337877
+    }
+   },
+   "severe_length_baseline_shift": true
+  },
+  "map_b_v1_sd": {
+   "flagged_count": 10,
+   "flagged_features": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "is_baseline",
+    "overlap_with_current",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm"
+   ],
+   "key_features": {
+    "eta_ff_delta_log": {
+     "flagged": true,
+     "oor": 0.04,
+     "std_w1": 0.45007
+    },
+    "eta_live_delta_log": {
+     "flagged": true,
+     "oor": 0.063333,
+     "std_w1": 0.159511
+    },
+    "eta_live_log": {
+     "flagged": true,
+     "oor": 0.01,
+     "std_w1": 0.330858
+    },
+    "green_share": {
+     "flagged": true,
+     "oor": 0.72,
+     "std_w1": 0.973239
+    },
+    "length_norm": {
+     "flagged": true,
+     "oor": 0.003333,
+     "std_w1": 0.321133
+    }
+   },
+   "severe_length_baseline_shift": true
+  }
+ },
+ "ok": true,
+ "per_map": {
+  "fixed_nyc": {
+   "audit_a_eta_diff_max_s": 230.40000000000023,
+   "audit_a_eta_diff_mean_s": 126.76078814187724,
+   "audit_a_eta_diff_p50_s": 128.00000000000003,
+   "audit_a_eta_diff_p90_s": 179.20000000000007,
+   "audit_a_fixed_route_eta_delta_changed": 294,
+   "audit_b_candidate_count_changed": 6,
+   "audit_b_candidate_membership_changed": 7,
+   "audit_b_candidate_order_only_changed": 21,
+   "audit_b_live_shortest_changed": 37,
+   "od_pairs_evaluated": 300
+  },
+  "map_a_v1": {
+   "audit_a_eta_diff_max_s": 327.33333333333337,
+   "audit_a_eta_diff_mean_s": 175.4599496351115,
+   "audit_a_eta_diff_p50_s": 173.78333333333342,
+   "audit_a_eta_diff_p90_s": 252.9055555555556,
+   "audit_a_fixed_route_eta_delta_changed": 296,
+   "audit_b_candidate_count_changed": 2,
+   "audit_b_candidate_membership_changed": 39,
+   "audit_b_candidate_order_only_changed": 49,
+   "audit_b_live_shortest_changed": 107,
+   "od_pairs_evaluated": 300
+  },
+  "map_b_v1": {
+   "audit_a_eta_diff_max_s": 306.30555555555543,
+   "audit_a_eta_diff_mean_s": 161.74826388888889,
+   "audit_a_eta_diff_p50_s": 163.7888888888889,
+   "audit_a_eta_diff_p90_s": 226.54444444444442,
+   "audit_a_fixed_route_eta_delta_changed": 299,
+   "audit_b_candidate_count_changed": 5,
+   "audit_b_candidate_membership_changed": 41,
+   "audit_b_candidate_order_only_changed": 32,
+   "audit_b_live_shortest_changed": 94,
+   "od_pairs_evaluated": 300
+  }
+ },
+ "schema_version": 1
+}

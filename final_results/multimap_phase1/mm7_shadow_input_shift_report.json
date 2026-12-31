@@ -1,0 +1,5176 @@
+{
+ "comparisons": {
+  "map_a_v1_p2_R0": {
+   "features": [
+    {
+     "category": "continuous",
+     "feature": "eta_ff_delta_log",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.010732,
+      "ref_mean": 0.116779,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.277633
+      ],
+      "standardized_wasserstein": 0.245624,
+      "target_mean": 0.115439,
+      "target_n": 8945,
+      "wasserstein_1d": 0.019738
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.02709,
+      "ref_mean": 0.135968,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.39033
+      ],
+      "standardized_wasserstein": 0.227641,
+      "target_mean": 0.122639,
+      "target_n": 32263,
+      "wasserstein_1d": 0.029926
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.002005,
+      "ref_mean": 0.11567,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.000615,
+       0.253745
+      ],
+      "standardized_wasserstein": 0.187068,
+      "target_mean": 0.113929,
+      "target_n": 4489,
+      "wasserstein_1d": 0.009983
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "length_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000335,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.144596,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.01241,
+       0.272587
+      ],
+      "standardized_wasserstein": 0.328401,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.138296,
+      "target_n": 8945,
+      "wasserstein_1d": 0.019487
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.16342,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.016443,
+       0.339298
+      ],
+      "standardized_wasserstein": 0.327795,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.144883,
+      "target_n": 32263,
+      "wasserstein_1d": 0.023701
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.138796,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.060269,
+       0.233506
+      ],
+      "standardized_wasserstein": 0.266795,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.134867,
+      "target_n": 4489,
+      "wasserstein_1d": 0.008974
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.023589,
+      "ref_mean": 0.351756,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.072639,
+       0.593991
+      ],
+      "standardized_wasserstein": 0.811085,
+      "target_mean": 0.429522,
+      "target_n": 8945,
+      "wasserstein_1d": 0.077765
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.007315,
+      "ref_mean": 0.376341,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.082296,
+       0.706569
+      ],
+      "standardized_wasserstein": 0.639153,
+      "target_mean": 0.440688,
+      "target_n": 32263,
+      "wasserstein_1d": 0.064347
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.139898,
+      "ref_mean": 0.339136,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.181286,
+       0.499403
+      ],
+      "standardized_wasserstein": 1.178147,
+      "target_mean": 0.413589,
+      "target_n": 4489,
+      "wasserstein_1d": 0.074453
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_delta_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.074902,
+      "ref_mean": 0.115716,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.323119,
+       0.358564
+      ],
+      "standardized_wasserstein": 0.58925,
+      "target_mean": 0.067841,
+      "target_n": 8945,
+      "wasserstein_1d": 0.069482
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.010693,
+      "ref_mean": 0.13206,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.572258,
+       0.647034
+      ],
+      "standardized_wasserstein": 0.466675,
+      "target_mean": 0.069069,
+      "target_n": 32263,
+      "wasserstein_1d": 0.087067
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.06438,
+      "ref_mean": 0.119276,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.134069,
+       0.297239
+      ],
+      "standardized_wasserstein": 0.536056,
+      "target_mean": 0.088314,
+      "target_n": 4489,
+      "wasserstein_1d": 0.040567
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_mean",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004584,
+      "ref_at_lower_clip_share": 0.005679,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.161782,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.503193
+      ],
+      "standardized_wasserstein": 0.701778,
+      "target_at_lower_clip_share": 0.021017,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.09382,
+      "target_n": 8945,
+      "wasserstein_1d": 0.067962
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00124,
+      "ref_at_lower_clip_share": 0.009867,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.146183,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.532501
+      ],
+      "standardized_wasserstein": 0.564012,
+      "target_at_lower_clip_share": 0.044075,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.086095,
+      "target_n": 32263,
+      "wasserstein_1d": 0.060089
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.037425,
+      "ref_at_lower_clip_share": 0.002283,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.152613,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.003065,
+       0.385794
+      ],
+      "standardized_wasserstein": 0.908762,
+      "target_at_lower_clip_share": 0.017153,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.08419,
+      "target_n": 4489,
+      "wasserstein_1d": 0.068423
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_max",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.002571,
+      "ref_at_lower_clip_share": 0.005679,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.384526,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.935517
+      ],
+      "standardized_wasserstein": 0.705639,
+      "target_at_lower_clip_share": 0.021017,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.239958,
+      "target_n": 8945,
+      "wasserstein_1d": 0.144595
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000682,
+      "ref_at_lower_clip_share": 0.009867,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.392347,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       1.038781
+      ],
+      "standardized_wasserstein": 0.652597,
+      "target_at_lower_clip_share": 0.044075,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.237305,
+      "target_n": 32263,
+      "wasserstein_1d": 0.155044
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.037202,
+      "ref_at_lower_clip_share": 0.002283,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.351956,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.014715,
+       0.792564
+      ],
+      "standardized_wasserstein": 0.821499,
+      "target_at_lower_clip_share": 0.017153,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.212741,
+      "target_n": 4489,
+      "wasserstein_1d": 0.139215
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_first",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.003354,
+      "ref_at_lower_clip_share": 0.1574,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.124785,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.82945
+      ],
+      "standardized_wasserstein": 0.441058,
+      "target_at_lower_clip_share": 0.188485,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.058992,
+      "target_n": 8945,
+      "wasserstein_1d": 0.06596
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000961,
+      "ref_at_lower_clip_share": 0.370855,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.106928,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.860451
+      ],
+      "standardized_wasserstein": 0.377896,
+      "target_at_lower_clip_share": 0.498063,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.047502,
+      "target_n": 32263,
+      "wasserstein_1d": 0.059433
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004901,
+      "ref_at_lower_clip_share": 0.033562,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.115525,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.442645
+      ],
+      "standardized_wasserstein": 0.721768,
+      "target_at_lower_clip_share": 0.094008,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.053295,
+      "target_n": 4489,
+      "wasserstein_1d": 0.062417
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "movement_queue_ratio",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000447,
+      "ref_at_lower_clip_share": 0.17147,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.258524,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       1.033985
+      ],
+      "standardized_wasserstein": 0.083686,
+      "target_at_lower_clip_share": 0.109223,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.252607,
+      "target_n": 8945,
+      "wasserstein_1d": 0.02177
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.217923,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.273403,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       1.162791
+      ],
+      "standardized_wasserstein": 0.084529,
+      "target_at_lower_clip_share": 0.16443,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.258766,
+      "target_n": 32263,
+      "wasserstein_1d": 0.026799
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.069863,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.226654,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.798582
+      ],
+      "standardized_wasserstein": 0.10983,
+      "target_at_lower_clip_share": 0.069058,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.215233,
+      "target_n": 4489,
+      "wasserstein_1d": 0.020869
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "mean_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.006596,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.042821,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.057011,
+       0.241543
+      ],
+      "standardized_wasserstein": 0.188221,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.03395,
+      "target_n": 8945,
+      "wasserstein_1d": 0.0099
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.006075,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.048415,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.104236,
+       0.363084
+      ],
+      "standardized_wasserstein": 0.170365,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.036215,
+      "target_n": 32263,
+      "wasserstein_1d": 0.013061
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.003342,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.038779,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.028824,
+       0.16089
+      ],
+      "standardized_wasserstein": 0.29767,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.028826,
+      "target_n": 4489,
+      "wasserstein_1d": 0.010296
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "first_edge_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.010509,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.037628,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.079706,
+       0.470283
+      ],
+      "standardized_wasserstein": 0.137706,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.046609,
+      "target_n": 8945,
+      "wasserstein_1d": 0.011308
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.008865,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.040085,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.096845,
+       0.726457
+      ],
+      "standardized_wasserstein": 0.114415,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.048811,
+      "target_n": 32263,
+      "wasserstein_1d": 0.013295
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.011138,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.039702,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.045626,
+       0.272413
+      ],
+      "standardized_wasserstein": 0.082395,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.039179,
+      "target_n": 4489,
+      "wasserstein_1d": 0.004444
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "is_baseline",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.114237,
+      "ref_n": 11798,
+      "ref_positive_rate": 0.429133,
+      "target_n": 8945,
+      "target_positive_rate": 0.314897
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.064144,
+      "ref_n": 34558,
+      "ref_positive_rate": 0.341397,
+      "target_n": 32263,
+      "target_positive_rate": 0.277253
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.120012,
+      "ref_n": 4380,
+      "ref_positive_rate": 0.431393,
+      "target_n": 4489,
+      "target_positive_rate": 0.311381
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "overlap_with_current",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.01308,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.146381,
+      "ref_mean": 0.590046,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.300044,
+       1.0
+      ],
+      "standardized_wasserstein": 0.335202,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.056344,
+      "target_mean": 0.52514,
+      "target_n": 8945,
+      "wasserstein_1d": 0.064906
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.338532,
+      "ref_mean": 0.529381,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.024158,
+       1.0
+      ],
+      "standardized_wasserstein": 0.10389,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.263553,
+      "target_mean": 0.499214,
+      "target_n": 32263,
+      "wasserstein_1d": 0.037473
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.015148,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.588889,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.339097,
+       0.832584
+      ],
+      "standardized_wasserstein": 0.541318,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.52673,
+      "target_n": 4489,
+      "wasserstein_1d": 0.062185
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "contains_uturn",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.044796,
+      "ref_n": 11798,
+      "ref_positive_rate": 0.044796,
+      "target_n": 8945,
+      "target_positive_rate": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.051363,
+      "ref_n": 34558,
+      "ref_positive_rate": 0.051363,
+      "target_n": 32263,
+      "target_positive_rate": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.049913,
+      "ref_n": 4380,
+      "ref_positive_rate": 0.049913,
+      "target_n": 4489,
+      "target_positive_rate": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shifts_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.71741,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043782,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.375
+      ],
+      "standardized_wasserstein": 0.604981,
+      "target_at_lower_clip_share": 0.376635,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.091951,
+      "target_n": 8945,
+      "wasserstein_1d": 0.049092
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.850859,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.050263,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.5
+      ],
+      "standardized_wasserstein": 0.364251,
+      "target_at_lower_clip_share": 0.696153,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.097093,
+      "target_n": 32263,
+      "wasserstein_1d": 0.046829
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.012475,
+      "ref_at_lower_clip_share": 0.450913,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043269,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.25
+      ],
+      "standardized_wasserstein": 0.834496,
+      "target_at_lower_clip_share": 0.238138,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.087908,
+      "target_n": 4489,
+      "wasserstein_1d": 0.044754
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shift_margin_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.22097,
+      "ref_mean": 0.547143,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.05201,
+       1.0
+      ],
+      "standardized_wasserstein": 1.541396,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.981778,
+      "target_mean": 0.999335,
+      "target_n": 8945,
+      "wasserstein_1d": 0.452192
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.232103,
+      "ref_mean": 0.561382,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.058764,
+       1.0
+      ],
+      "standardized_wasserstein": 1.504864,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.989121,
+      "target_mean": 0.999279,
+      "target_n": 32263,
+      "wasserstein_1d": 0.437896
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.093379,
+      "ref_mean": 0.574934,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.202066,
+       1.0
+      ],
+      "standardized_wasserstein": 2.116825,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.963689,
+      "target_mean": 0.99922,
+      "target_n": 4489,
+      "wasserstein_1d": 0.424286
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_next_green_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.161431,
+      "ref_at_lower_clip_share": 0.624597,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.055467,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.426824,
+      "target_at_lower_clip_share": 0.194634,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.254761,
+      "target_n": 8945,
+      "wasserstein_1d": 0.199294
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.211202,
+      "ref_at_lower_clip_share": 0.596273,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.06132,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.414522,
+      "target_at_lower_clip_share": 0.278492,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.268791,
+      "target_n": 32263,
+      "wasserstein_1d": 0.207471
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.089998,
+      "ref_at_lower_clip_share": 0.3,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.058141,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 2.054204,
+      "target_at_lower_clip_share": 0.06438,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.264209,
+      "target_n": 4489,
+      "wasserstein_1d": 0.206068
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "green_share",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.880157,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.237583,
+      "ref_mean": 0.598862,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.455556,
+       1.0
+      ],
+      "standardized_wasserstein": 1.308942,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.071884,
+      "target_mean": 0.300727,
+      "target_n": 8945,
+      "wasserstein_1d": 0.298135
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.887766,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.218589,
+      "ref_mean": 0.582989,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.43956,
+       1.0
+      ],
+      "standardized_wasserstein": 1.445558,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.028237,
+      "target_mean": 0.264134,
+      "target_n": 32263,
+      "wasserstein_1d": 0.318855
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.875696,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.038356,
+      "ref_mean": 0.585559,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.458333,
+       1.0
+      ],
+      "standardized_wasserstein": 2.124674,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.287129,
+      "target_n": 4489,
+      "wasserstein_1d": 0.29843
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_next2",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 8945,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 32263,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 4489,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_max",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 8945,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 32263,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 4489,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "missing_or_quality_flag",
+     "feature": "eta_quality_problem",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.000142,
+      "ref_n": 11798,
+      "ref_nonzero_rate": 0.020936,
+      "target_n": 8945,
+      "target_nonzero_rate": 0.020794
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.001156,
+      "ref_n": 34558,
+      "ref_nonzero_rate": 0.009462,
+      "target_n": 32263,
+      "target_nonzero_rate": 0.008307
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.002128,
+      "ref_n": 4380,
+      "ref_nonzero_rate": 0.041781,
+      "target_n": 4489,
+      "target_nonzero_rate": 0.039652
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "serving_lane_count_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.015511,
+      "ref_mean": 0.462215,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 1.088261,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.239857,
+      "target_n": 8945,
+      "wasserstein_1d": 0.222359
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.018317,
+      "ref_mean": 0.449268,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 0.827527,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.240033,
+      "target_n": 32263,
+      "wasserstein_1d": 0.209234
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.442148,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.2,
+       0.75
+      ],
+      "standardized_wasserstein": 1.588512,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.238001,
+      "target_n": 4489,
+      "wasserstein_1d": 0.204147
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_cap",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.080715,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.94216,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.822496,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.468306,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.926253,
+      "target_n": 8945,
+      "wasserstein_1d": 0.017751
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.074916,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.948399,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.829196,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.552382,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.930744,
+      "target_n": 32263,
+      "wasserstein_1d": 0.018762
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.037648,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.947294,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.83604,
+       0.99625
+      ],
+      "standardized_wasserstein": 0.317288,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.939773,
+      "target_n": 4489,
+      "wasserstein_1d": 0.008983
+     }
+    }
+   ],
+   "flagged_features": [
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "is_baseline",
+    "overlap_with_current",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "priority_feature_order": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "mean_jam_relief",
+    "first_edge_jam_relief",
+    "is_baseline",
+    "overlap_with_current",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "reserved_load_next2",
+    "reserved_load_max",
+    "eta_quality_problem",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "schema_version": 1,
+   "severe_length_baseline_shift": false,
+   "valid_candidate_count": {
+    "nyc_mean": 2.9291,
+    "nyc_padding_rate": 0.2677,
+    "target_mean": 3.6068,
+    "target_padding_rate": 0.0983
+   }
+  },
+  "map_a_v1_p3_I3": {
+   "features": [
+    {
+     "category": "continuous",
+     "feature": "eta_ff_delta_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.019469,
+      "ref_mean": 0.117213,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.266494
+      ],
+      "standardized_wasserstein": 0.331196,
+      "target_mean": 0.103439,
+      "target_n": 44893,
+      "wasserstein_1d": 0.025291
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.046742,
+      "ref_mean": 0.13545,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.388436
+      ],
+      "standardized_wasserstein": 0.26783,
+      "target_mean": 0.106175,
+      "target_n": 162168,
+      "wasserstein_1d": 0.034583
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.004544,
+      "ref_mean": 0.116888,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.000615,
+       0.253952
+      ],
+      "standardized_wasserstein": 0.252861,
+      "target_mean": 0.104698,
+      "target_n": 23987,
+      "wasserstein_1d": 0.013082
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "length_norm",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001203,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.13484,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.007046,
+       0.256405
+      ],
+      "standardized_wasserstein": 0.269509,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.14001,
+      "target_n": 44893,
+      "wasserstein_1d": 0.015367
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000623,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.152391,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.009603,
+       0.319168
+      ],
+      "standardized_wasserstein": 0.301919,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.145153,
+      "target_n": 162168,
+      "wasserstein_1d": 0.021303
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 4.2e-05,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.130409,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.052327,
+       0.212993
+      ],
+      "standardized_wasserstein": 0.293047,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.136173,
+      "target_n": 23987,
+      "wasserstein_1d": 0.009474
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 6.7e-05,
+      "ref_mean": 0.383644,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.036459,
+       0.740224
+      ],
+      "standardized_wasserstein": 0.56377,
+      "target_mean": 0.457901,
+      "target_n": 44893,
+      "wasserstein_1d": 0.078087
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 2.5e-05,
+      "ref_mean": 0.415126,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0518,
+       0.834003
+      ],
+      "standardized_wasserstein": 0.405184,
+      "target_mean": 0.46669,
+      "target_n": 162168,
+      "wasserstein_1d": 0.061325
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.003585,
+      "ref_mean": 0.371155,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.172167,
+       0.627628
+      ],
+      "standardized_wasserstein": 0.893977,
+      "target_mean": 0.449818,
+      "target_n": 23987,
+      "wasserstein_1d": 0.078978
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_delta_log",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.009601,
+      "ref_mean": 0.155129,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.389526,
+       0.533157
+      ],
+      "standardized_wasserstein": 0.258163,
+      "target_mean": 0.120175,
+      "target_n": 44893,
+      "wasserstein_1d": 0.04007
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.002787,
+      "ref_mean": 0.174415,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.616435,
+       0.806409
+      ],
+      "standardized_wasserstein": 0.249507,
+      "target_mean": 0.11826,
+      "target_n": 162168,
+      "wasserstein_1d": 0.061963
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.032518,
+      "ref_mean": 0.158638,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.120346,
+       0.431204
+      ],
+      "standardized_wasserstein": 0.260985,
+      "target_mean": 0.138077,
+      "target_n": 23987,
+      "wasserstein_1d": 0.025631
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_mean",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001381,
+      "ref_at_lower_clip_share": 0.025357,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.206165,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.744734
+      ],
+      "standardized_wasserstein": 0.658084,
+      "target_at_lower_clip_share": 0.010603,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.112882,
+      "target_n": 44893,
+      "wasserstein_1d": 0.093376
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000493,
+      "ref_at_lower_clip_share": 0.016414,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.20753,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.73046
+      ],
+      "standardized_wasserstein": 0.678704,
+      "target_at_lower_clip_share": 0.023439,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.109938,
+      "target_n": 162168,
+      "wasserstein_1d": 0.097592
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.025806,
+      "ref_at_lower_clip_share": 0.00051,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.203045,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.012239,
+       0.582542
+      ],
+      "standardized_wasserstein": 0.858035,
+      "target_at_lower_clip_share": 0.003043,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.11116,
+      "target_n": 23987,
+      "wasserstein_1d": 0.091885
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_max",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000156,
+      "ref_at_lower_clip_share": 0.025357,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.503673,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       1.037185
+      ],
+      "standardized_wasserstein": 0.82247,
+      "target_at_lower_clip_share": 0.010603,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.266484,
+      "target_n": 44893,
+      "wasserstein_1d": 0.237599
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.016414,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.539475,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       1.102659
+      ],
+      "standardized_wasserstein": 0.864463,
+      "target_at_lower_clip_share": 0.023439,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.267646,
+      "target_n": 162168,
+      "wasserstein_1d": 0.271829
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.032559,
+      "ref_at_lower_clip_share": 0.00051,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.48392,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.044798,
+       0.969758
+      ],
+      "standardized_wasserstein": 1.109757,
+      "target_at_lower_clip_share": 0.003043,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.258243,
+      "target_n": 23987,
+      "wasserstein_1d": 0.225677
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_first",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000735,
+      "ref_at_lower_clip_share": 0.098522,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.203987,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.945894
+      ],
+      "standardized_wasserstein": 0.492334,
+      "target_at_lower_clip_share": 0.062281,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.108271,
+      "target_n": 44893,
+      "wasserstein_1d": 0.096343
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000111,
+      "ref_at_lower_clip_share": 0.163786,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.206665,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.998434
+      ],
+      "standardized_wasserstein": 0.460554,
+      "target_at_lower_clip_share": 0.205472,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.104347,
+      "target_n": 162168,
+      "wasserstein_1d": 0.102319
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.009175,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.199513,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.637658
+      ],
+      "standardized_wasserstein": 0.761459,
+      "target_at_lower_clip_share": 0.019386,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.105652,
+      "target_n": 23987,
+      "wasserstein_1d": 0.093861
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "movement_queue_ratio",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.165442,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.385162,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       1.229256
+      ],
+      "standardized_wasserstein": 0.500071,
+      "target_at_lower_clip_share": 0.073931,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.235386,
+      "target_n": 44893,
+      "wasserstein_1d": 0.166502
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.182348,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.428753,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       1.382913
+      ],
+      "standardized_wasserstein": 0.49789,
+      "target_at_lower_clip_share": 0.127282,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.242117,
+      "target_n": 162168,
+      "wasserstein_1d": 0.194411
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.031561,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.359024,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.975467
+      ],
+      "standardized_wasserstein": 0.584216,
+      "target_at_lower_clip_share": 0.037604,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.226366,
+      "target_n": 23987,
+      "wasserstein_1d": 0.133668
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "mean_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001604,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.008715,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.132331,
+       0.174066
+      ],
+      "standardized_wasserstein": 0.216655,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.008393,
+      "target_n": 44893,
+      "wasserstein_1d": 0.010376
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000869,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.012017,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.217301,
+       0.274536
+      ],
+      "standardized_wasserstein": 0.196267,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.009182,
+      "target_n": 162168,
+      "wasserstein_1d": 0.013401
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000875,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.007094,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.108526,
+       0.126825
+      ],
+      "standardized_wasserstein": 0.244825,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.00706,
+      "target_n": 23987,
+      "wasserstein_1d": 0.009055
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "first_edge_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.002294,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.009823,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.425456,
+       0.415053
+      ],
+      "standardized_wasserstein": 0.147636,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.011876,
+      "target_n": 44893,
+      "wasserstein_1d": 0.01526
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001073,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.015237,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.64716,
+       0.779022
+      ],
+      "standardized_wasserstein": 0.149895,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.013266,
+      "target_n": 162168,
+      "wasserstein_1d": 0.023215
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001501,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0082,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.323068,
+       0.265557
+      ],
+      "standardized_wasserstein": 0.145866,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.009922,
+      "target_n": 23987,
+      "wasserstein_1d": 0.011572
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "is_baseline",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.128518,
+      "ref_n": 58129,
+      "ref_positive_rate": 0.430405,
+      "target_n": 44893,
+      "target_positive_rate": 0.301886
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.069001,
+      "ref_n": 168085,
+      "ref_positive_rate": 0.345831,
+      "target_n": 162168,
+      "target_positive_rate": 0.27683
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.126907,
+      "ref_n": 23542,
+      "ref_positive_rate": 0.427256,
+      "target_n": 23987,
+      "target_positive_rate": 0.300349
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "overlap_with_current",
+     "flagged": true,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004834,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.139276,
+      "ref_mean": 0.579414,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.291164,
+       1.0
+      ],
+      "standardized_wasserstein": 0.272587,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.027933,
+      "target_mean": 0.528787,
+      "target_n": 44893,
+      "wasserstein_1d": 0.051997
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.343154,
+      "ref_mean": 0.522957,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.01228,
+       1.0
+      ],
+      "standardized_wasserstein": 0.122149,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.267494,
+      "target_mean": 0.515147,
+      "target_n": 162168,
+      "wasserstein_1d": 0.045054
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004002,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.575896,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.327753,
+       0.843738
+      ],
+      "standardized_wasserstein": 0.424074,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.528302,
+      "target_n": 23987,
+      "wasserstein_1d": 0.049589
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "contains_uturn",
+     "flagged": true,
+     "per_decision": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.049919,
+      "ref_n": 58129,
+      "ref_positive_rate": 0.049919,
+      "target_n": 44893,
+      "target_positive_rate": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.058625,
+      "ref_n": 168085,
+      "ref_positive_rate": 0.058625,
+      "target_n": 162168,
+      "target_positive_rate": 0.0
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.057565,
+      "ref_n": 23542,
+      "ref_positive_rate": 0.057565,
+      "target_n": 23987,
+      "target_positive_rate": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shifts_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 2.2e-05,
+      "ref_at_lower_clip_share": 0.713637,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.042453,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.375
+      ],
+      "standardized_wasserstein": 0.654037,
+      "target_at_lower_clip_share": 0.36489,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.092943,
+      "target_n": 44893,
+      "wasserstein_1d": 0.051231
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.857108,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.047974,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.5
+      ],
+      "standardized_wasserstein": 0.377563,
+      "target_at_lower_clip_share": 0.694144,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.09546,
+      "target_n": 162168,
+      "wasserstein_1d": 0.047485
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.009672,
+      "ref_at_lower_clip_share": 0.457608,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043014,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.25
+      ],
+      "standardized_wasserstein": 0.840524,
+      "target_at_lower_clip_share": 0.225539,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.088887,
+      "target_n": 23987,
+      "wasserstein_1d": 0.045993
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shift_margin_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.235545,
+      "ref_mean": 0.551637,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.03298,
+       1.0
+      ],
+      "standardized_wasserstein": 1.493231,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.975364,
+      "target_mean": 0.999124,
+      "target_n": 44893,
+      "wasserstein_1d": 0.447488
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.254675,
+      "ref_mean": 0.572371,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.03812,
+       1.0
+      ],
+      "standardized_wasserstein": 1.43059,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.985472,
+      "target_mean": 0.999053,
+      "target_n": 162168,
+      "wasserstein_1d": 0.426683
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.099184,
+      "ref_mean": 0.57928,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.191308,
+       1.0
+      ],
+      "standardized_wasserstein": 2.04391,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.953892,
+      "target_mean": 0.999054,
+      "target_n": 23987,
+      "wasserstein_1d": 0.419774
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_next_green_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.152184,
+      "ref_at_lower_clip_share": 0.648145,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.041541,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.767491,
+      "target_at_lower_clip_share": 0.189116,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.248994,
+      "target_n": 44893,
+      "wasserstein_1d": 0.207453
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.197197,
+      "ref_at_lower_clip_share": 0.635,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043436,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.788922,
+      "target_at_lower_clip_share": 0.298499,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.257823,
+      "target_n": 162168,
+      "wasserstein_1d": 0.214387
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.098678,
+      "ref_at_lower_clip_share": 0.356809,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043903,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.517213
+      ],
+      "standardized_wasserstein": 2.449865,
+      "target_at_lower_clip_share": 0.066453,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.259905,
+      "target_n": 23987,
+      "wasserstein_1d": 0.216002
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "green_share",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.888513,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.251716,
+      "ref_mean": 0.606852,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.45,
+       1.0
+      ],
+      "standardized_wasserstein": 1.365697,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.046644,
+      "target_mean": 0.289767,
+      "target_n": 44893,
+      "wasserstein_1d": 0.317085
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.867804,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.228557,
+      "ref_mean": 0.588372,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.43956,
+       1.0
+      ],
+      "standardized_wasserstein": 1.429877,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.022538,
+      "target_mean": 0.267987,
+      "target_n": 162168,
+      "wasserstein_1d": 0.320385
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.914787,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.050675,
+      "ref_mean": 0.593506,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.458333,
+       1.0
+      ],
+      "standardized_wasserstein": 2.096591,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.275899,
+      "target_n": 23987,
+      "wasserstein_1d": 0.317607
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_next2",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 44893,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 162168,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 23987,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_max",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 44893,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 162168,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 23987,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "missing_or_quality_flag",
+     "feature": "eta_quality_problem",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.103351,
+      "ref_n": 58129,
+      "ref_nonzero_rate": 0.113575,
+      "target_n": 44893,
+      "target_nonzero_rate": 0.010224
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.050779,
+      "ref_n": 168085,
+      "ref_nonzero_rate": 0.054639,
+      "target_n": 162168,
+      "target_nonzero_rate": 0.00386
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.189887,
+      "ref_n": 23542,
+      "ref_nonzero_rate": 0.208606,
+      "target_n": 23987,
+      "target_nonzero_rate": 0.018718
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "serving_lane_count_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.014124,
+      "ref_mean": 0.462406,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 1.073165,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.243209,
+      "target_n": 44893,
+      "wasserstein_1d": 0.219197
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.017229,
+      "ref_mean": 0.447625,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 0.807688,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.241842,
+      "target_n": 162168,
+      "wasserstein_1d": 0.205783
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.441673,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.2,
+       0.75
+      ],
+      "standardized_wasserstein": 1.540151,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.240713,
+      "target_n": 23987,
+      "wasserstein_1d": 0.200961
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_cap",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.032054,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.930917,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.80066,
+       0.99825
+      ],
+      "standardized_wasserstein": 0.142909,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.930602,
+      "target_n": 44893,
+      "wasserstein_1d": 0.00663
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.030666,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.935712,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.80475,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.136422,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.933719,
+      "target_n": 162168,
+      "wasserstein_1d": 0.006174
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.016092,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.938821,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.827676,
+       0.997
+      ],
+      "standardized_wasserstein": 0.058337,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.940083,
+      "target_n": 23987,
+      "wasserstein_1d": 0.002087
+     }
+    }
+   ],
+   "flagged_features": [
+    "eta_ff_delta_log",
+    "eta_live_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "is_baseline",
+    "overlap_with_current",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "eta_quality_problem",
+    "serving_lane_count_norm"
+   ],
+   "priority_feature_order": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "mean_jam_relief",
+    "first_edge_jam_relief",
+    "is_baseline",
+    "overlap_with_current",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "reserved_load_next2",
+    "reserved_load_max",
+    "eta_quality_problem",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "schema_version": 1,
+   "severe_length_baseline_shift": true,
+   "valid_candidate_count": {
+    "nyc_mean": 2.8916,
+    "nyc_padding_rate": 0.2771,
+    "target_mean": 3.6123,
+    "target_padding_rate": 0.0969
+   }
+  },
+  "map_b_v1_p2_R0": {
+   "features": [
+    {
+     "category": "continuous",
+     "feature": "eta_ff_delta_log",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.020558,
+      "ref_mean": 0.116779,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.277633
+      ],
+      "standardized_wasserstein": 0.229224,
+      "target_mean": 0.117182,
+      "target_n": 9388,
+      "wasserstein_1d": 0.01842
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.037276,
+      "ref_mean": 0.135968,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.39033
+      ],
+      "standardized_wasserstein": 0.191611,
+      "target_mean": 0.12439,
+      "target_n": 33131,
+      "wasserstein_1d": 0.025189
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.010903,
+      "ref_mean": 0.11567,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.000615,
+       0.253745
+      ],
+      "standardized_wasserstein": 0.189148,
+      "target_mean": 0.114167,
+      "target_n": 4494,
+      "wasserstein_1d": 0.010094
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "length_norm",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.018428,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.144596,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.01241,
+       0.272587
+      ],
+      "standardized_wasserstein": 0.211075,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.152562,
+      "target_n": 9388,
+      "wasserstein_1d": 0.012525
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.009236,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.16342,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.016443,
+       0.339298
+      ],
+      "standardized_wasserstein": 0.164291,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.160725,
+      "target_n": 33131,
+      "wasserstein_1d": 0.011879
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00267,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.138796,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.060269,
+       0.233506
+      ],
+      "standardized_wasserstein": 0.227088,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.146297,
+      "target_n": 4494,
+      "wasserstein_1d": 0.007639
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.059438,
+      "ref_mean": 0.351756,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.072639,
+       0.593991
+      ],
+      "standardized_wasserstein": 1.058621,
+      "target_mean": 0.453255,
+      "target_n": 9388,
+      "wasserstein_1d": 0.101499
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.014548,
+      "ref_mean": 0.376341,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.082296,
+       0.706569
+      ],
+      "standardized_wasserstein": 0.881414,
+      "target_mean": 0.465078,
+      "target_n": 33131,
+      "wasserstein_1d": 0.088737
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.223186,
+      "ref_mean": 0.339136,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.181286,
+       0.499403
+      ],
+      "standardized_wasserstein": 1.487477,
+      "target_mean": 0.433137,
+      "target_n": 4494,
+      "wasserstein_1d": 0.094001
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_delta_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.107904,
+      "ref_mean": 0.115716,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.323119,
+       0.358564
+      ],
+      "standardized_wasserstein": 0.786928,
+      "target_mean": 0.046861,
+      "target_n": 9388,
+      "wasserstein_1d": 0.092792
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.022336,
+      "ref_mean": 0.13206,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.572258,
+       0.647034
+      ],
+      "standardized_wasserstein": 0.628808,
+      "target_mean": 0.043466,
+      "target_n": 33131,
+      "wasserstein_1d": 0.117316
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.103916,
+      "ref_mean": 0.119276,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.134069,
+       0.297239
+      ],
+      "standardized_wasserstein": 0.747909,
+      "target_mean": 0.073773,
+      "target_n": 4494,
+      "wasserstein_1d": 0.0566
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_mean",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.003089,
+      "ref_at_lower_clip_share": 0.005679,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.161782,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.503193
+      ],
+      "standardized_wasserstein": 0.568006,
+      "target_at_lower_clip_share": 0.015126,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.106792,
+      "target_n": 9388,
+      "wasserstein_1d": 0.055007
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004075,
+      "ref_at_lower_clip_share": 0.009867,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.146183,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.532501
+      ],
+      "standardized_wasserstein": 0.42761,
+      "target_at_lower_clip_share": 0.034771,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.100834,
+      "target_n": 33131,
+      "wasserstein_1d": 0.045557
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.03093,
+      "ref_at_lower_clip_share": 0.002283,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.152613,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.003065,
+       0.385794
+      ],
+      "standardized_wasserstein": 0.766826,
+      "target_at_lower_clip_share": 0.012461,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.094877,
+      "target_n": 4494,
+      "wasserstein_1d": 0.057736
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_max",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00458,
+      "ref_at_lower_clip_share": 0.005679,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.384526,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.935517
+      ],
+      "standardized_wasserstein": 0.535749,
+      "target_at_lower_clip_share": 0.015126,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.274744,
+      "target_n": 9388,
+      "wasserstein_1d": 0.109782
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.009867,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.392347,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       1.038781
+      ],
+      "standardized_wasserstein": 0.497151,
+      "target_at_lower_clip_share": 0.034771,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.274234,
+      "target_n": 33131,
+      "wasserstein_1d": 0.118113
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.034268,
+      "ref_at_lower_clip_share": 0.002283,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.351956,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.014715,
+       0.792564
+      ],
+      "standardized_wasserstein": 0.662187,
+      "target_at_lower_clip_share": 0.012461,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.239769,
+      "target_n": 4494,
+      "wasserstein_1d": 0.112217
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_first",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000107,
+      "ref_at_lower_clip_share": 0.1574,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.124785,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.82945
+      ],
+      "standardized_wasserstein": 0.408454,
+      "target_at_lower_clip_share": 0.166063,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.063701,
+      "target_n": 9388,
+      "wasserstein_1d": 0.061085
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001238,
+      "ref_at_lower_clip_share": 0.370855,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.106928,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.860451
+      ],
+      "standardized_wasserstein": 0.319464,
+      "target_at_lower_clip_share": 0.449458,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.056687,
+      "target_n": 33131,
+      "wasserstein_1d": 0.050243
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000223,
+      "ref_at_lower_clip_share": 0.033562,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.115525,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.442645
+      ],
+      "standardized_wasserstein": 0.672073,
+      "target_at_lower_clip_share": 0.078104,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.057406,
+      "target_n": 4494,
+      "wasserstein_1d": 0.05812
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "movement_queue_ratio",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.17147,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.258524,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       1.033985
+      ],
+      "standardized_wasserstein": 0.162968,
+      "target_at_lower_clip_share": 0.090648,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.280116,
+      "target_n": 9388,
+      "wasserstein_1d": 0.042394
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.217923,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.273403,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       1.162791
+      ],
+      "standardized_wasserstein": 0.114966,
+      "target_at_lower_clip_share": 0.137907,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.285151,
+      "target_n": 33131,
+      "wasserstein_1d": 0.036448
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000445,
+      "ref_at_lower_clip_share": 0.069863,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.226654,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.798582
+      ],
+      "standardized_wasserstein": 0.204423,
+      "target_at_lower_clip_share": 0.054295,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.235672,
+      "target_n": 4494,
+      "wasserstein_1d": 0.038843
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "mean_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.015658,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.042821,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.057011,
+       0.241543
+      ],
+      "standardized_wasserstein": 0.083077,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.04213,
+      "target_n": 9388,
+      "wasserstein_1d": 0.00437
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.009266,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.048415,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.104236,
+       0.363084
+      ],
+      "standardized_wasserstein": 0.050157,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.044963,
+      "target_n": 33131,
+      "wasserstein_1d": 0.003845
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.010458,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.038779,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.028824,
+       0.16089
+      ],
+      "standardized_wasserstein": 0.113469,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.034869,
+      "target_n": 4494,
+      "wasserstein_1d": 0.003925
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "first_edge_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.021304,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.037628,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       -0.079706,
+       0.470283
+      ],
+      "standardized_wasserstein": 0.233471,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.053127,
+      "target_n": 9388,
+      "wasserstein_1d": 0.019172
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.01817,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.040085,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       -0.096845,
+       0.726457
+      ],
+      "standardized_wasserstein": 0.163527,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.055514,
+      "target_n": 33131,
+      "wasserstein_1d": 0.019002
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.020917,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.039702,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       -0.045626,
+       0.272413
+      ],
+      "standardized_wasserstein": 0.161697,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.044654,
+      "target_n": 4494,
+      "wasserstein_1d": 0.008721
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "is_baseline",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.110881,
+      "ref_n": 11798,
+      "ref_positive_rate": 0.429133,
+      "target_n": 9388,
+      "target_positive_rate": 0.318252
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.058037,
+      "ref_n": 34558,
+      "ref_positive_rate": 0.341397,
+      "target_n": 33131,
+      "target_positive_rate": 0.28336
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.114495,
+      "ref_n": 4380,
+      "ref_positive_rate": 0.431393,
+      "target_n": 4494,
+      "target_positive_rate": 0.316898
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "overlap_with_current",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.015552,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.146381,
+      "ref_mean": 0.590046,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.300044,
+       1.0
+      ],
+      "standardized_wasserstein": 0.332474,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.043566,
+      "target_mean": 0.525668,
+      "target_n": 9388,
+      "wasserstein_1d": 0.064378
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.338532,
+      "ref_mean": 0.529381,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.024158,
+       1.0
+      ],
+      "standardized_wasserstein": 0.090174,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.262866,
+      "target_mean": 0.501761,
+      "target_n": 33131,
+      "wasserstein_1d": 0.032525
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.010681,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.588889,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.339097,
+       0.832584
+      ],
+      "standardized_wasserstein": 0.532849,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.52782,
+      "target_n": 4494,
+      "wasserstein_1d": 0.061212
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "contains_uturn",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.044796,
+      "ref_n": 11798,
+      "ref_positive_rate": 0.044796,
+      "target_n": 9388,
+      "target_positive_rate": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.051363,
+      "ref_n": 34558,
+      "ref_positive_rate": 0.051363,
+      "target_n": 33131,
+      "target_positive_rate": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.049913,
+      "ref_n": 4380,
+      "ref_positive_rate": 0.049913,
+      "target_n": 4494,
+      "target_positive_rate": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shifts_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.71741,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043782,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.375
+      ],
+      "standardized_wasserstein": 0.481953,
+      "target_at_lower_clip_share": 0.398487,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.079829,
+      "target_n": 9388,
+      "wasserstein_1d": 0.039109
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.850859,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.050263,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.5
+      ],
+      "standardized_wasserstein": 0.280422,
+      "target_at_lower_clip_share": 0.710603,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.084339,
+      "target_n": 33131,
+      "wasserstein_1d": 0.036052
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.005785,
+      "ref_at_lower_clip_share": 0.450913,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043269,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.25
+      ],
+      "standardized_wasserstein": 0.672158,
+      "target_at_lower_clip_share": 0.210058,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.07923,
+      "target_n": 4494,
+      "wasserstein_1d": 0.036048
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shift_margin_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.22097,
+      "ref_mean": 0.547143,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.05201,
+       1.0
+      ],
+      "standardized_wasserstein": 1.542675,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.987218,
+      "target_mean": 0.99971,
+      "target_n": 9388,
+      "wasserstein_1d": 0.452567
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.232103,
+      "ref_mean": 0.561382,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.058764,
+       1.0
+      ],
+      "standardized_wasserstein": 1.506227,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.993148,
+      "target_mean": 0.999675,
+      "target_n": 33131,
+      "wasserstein_1d": 0.438293
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.093379,
+      "ref_mean": 0.574934,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.202066,
+       1.0
+      ],
+      "standardized_wasserstein": 2.11898,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.973298,
+      "target_mean": 0.999652,
+      "target_n": 4494,
+      "wasserstein_1d": 0.424718
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_next_green_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.160737,
+      "ref_at_lower_clip_share": 0.624597,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.055467,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.338145,
+      "target_at_lower_clip_share": 0.250213,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.242374,
+      "target_n": 9388,
+      "wasserstein_1d": 0.186907
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.197338,
+      "ref_at_lower_clip_share": 0.596273,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.06132,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.333495,
+      "target_at_lower_clip_share": 0.300051,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.256906,
+      "target_n": 33131,
+      "wasserstein_1d": 0.195587
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.087005,
+      "ref_at_lower_clip_share": 0.3,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.058141,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.937556,
+      "target_at_lower_clip_share": 0.080774,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.252507,
+      "target_n": 4494,
+      "wasserstein_1d": 0.194366
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "green_share",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.810396,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.237583,
+      "ref_mean": 0.598862,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.455556,
+       1.0
+      ],
+      "standardized_wasserstein": 1.17123,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.088091,
+      "target_mean": 0.332093,
+      "target_n": 9388,
+      "wasserstein_1d": 0.266768
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.817724,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.218589,
+      "ref_mean": 0.582989,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.43956,
+       1.0
+      ],
+      "standardized_wasserstein": 1.28807,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.049289,
+      "target_mean": 0.298872,
+      "target_n": 33131,
+      "wasserstein_1d": 0.284117
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.844459,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.038356,
+      "ref_mean": 0.585559,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.458333,
+       1.0
+      ],
+      "standardized_wasserstein": 1.941466,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.312862,
+      "target_n": 4494,
+      "wasserstein_1d": 0.272697
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_next2",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 9388,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 33131,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 4494,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_max",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 9388,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 33131,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 4494,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "missing_or_quality_flag",
+     "feature": "eta_quality_problem",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": 0.003138,
+      "ref_n": 11798,
+      "ref_nonzero_rate": 0.020936,
+      "target_n": 9388,
+      "target_nonzero_rate": 0.024073
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.001856,
+      "ref_n": 34558,
+      "ref_nonzero_rate": 0.009462,
+      "target_n": 33131,
+      "target_nonzero_rate": 0.007606
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": 0.005616,
+      "ref_n": 4380,
+      "ref_nonzero_rate": 0.041781,
+      "target_n": 4494,
+      "target_nonzero_rate": 0.047397
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "serving_lane_count_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.015511,
+      "ref_mean": 0.462215,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 1.052267,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.247211,
+      "target_n": 9388,
+      "wasserstein_1d": 0.215004
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.018317,
+      "ref_mean": 0.449268,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 0.808541,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.244834,
+      "target_n": 33131,
+      "wasserstein_1d": 0.204434
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.442148,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.2,
+       0.75
+      ],
+      "standardized_wasserstein": 1.544451,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.243663,
+      "target_n": 4494,
+      "wasserstein_1d": 0.198485
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_cap",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.101193,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.94216,
+      "ref_n": 11798,
+      "ref_q005_q995": [
+       0.822496,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.609086,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.920342,
+      "target_n": 9388,
+      "wasserstein_1d": 0.023087
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.099635,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.948399,
+      "ref_n": 34558,
+      "ref_q005_q995": [
+       0.829196,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.702556,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.925258,
+      "target_n": 33131,
+      "wasserstein_1d": 0.023862
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.034935,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.947294,
+      "ref_n": 4380,
+      "ref_q005_q995": [
+       0.83604,
+       0.99625
+      ],
+      "standardized_wasserstein": 0.447848,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.935771,
+      "target_n": 4494,
+      "wasserstein_1d": 0.012679
+     }
+    }
+   ],
+   "flagged_features": [
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "is_baseline",
+    "overlap_with_current",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "priority_feature_order": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "mean_jam_relief",
+    "first_edge_jam_relief",
+    "is_baseline",
+    "overlap_with_current",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "reserved_load_next2",
+    "reserved_load_max",
+    "eta_quality_problem",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "schema_version": 1,
+   "severe_length_baseline_shift": false,
+   "valid_candidate_count": {
+    "nyc_mean": 2.9291,
+    "nyc_padding_rate": 0.2677,
+    "target_mean": 3.5291,
+    "target_padding_rate": 0.1177
+   }
+  },
+  "map_b_v1_p3_I3": {
+   "features": [
+    {
+     "category": "continuous",
+     "feature": "eta_ff_delta_log",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.027068,
+      "ref_mean": 0.117213,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.266494
+      ],
+      "standardized_wasserstein": 0.298576,
+      "target_mean": 0.10406,
+      "target_n": 45331,
+      "wasserstein_1d": 0.0228
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.055003,
+      "ref_mean": 0.13545,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.388436
+      ],
+      "standardized_wasserstein": 0.241547,
+      "target_mean": 0.10708,
+      "target_n": 159556,
+      "wasserstein_1d": 0.03119
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.009763,
+      "ref_mean": 0.116888,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.000615,
+       0.253952
+      ],
+      "standardized_wasserstein": 0.245618,
+      "target_mean": 0.104395,
+      "target_n": 23968,
+      "wasserstein_1d": 0.012707
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "length_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.016192,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.13484,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.007046,
+       0.256405
+      ],
+      "standardized_wasserstein": 0.323711,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.153298,
+      "target_n": 45331,
+      "wasserstein_1d": 0.018457
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.006612,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.152391,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.009603,
+       0.319168
+      ],
+      "standardized_wasserstein": 0.195932,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.159974,
+      "target_n": 159556,
+      "wasserstein_1d": 0.013825
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.013977,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.130409,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.052327,
+       0.212993
+      ],
+      "standardized_wasserstein": 0.514383,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.147038,
+      "target_n": 23968,
+      "wasserstein_1d": 0.016629
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.001059,
+      "ref_mean": 0.383644,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.036459,
+       0.740224
+      ],
+      "standardized_wasserstein": 0.685034,
+      "target_mean": 0.477611,
+      "target_n": 45331,
+      "wasserstein_1d": 0.094883
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.000959,
+      "ref_mean": 0.415126,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0518,
+       0.834003
+      ],
+      "standardized_wasserstein": 0.51788,
+      "target_mean": 0.489997,
+      "target_n": 159556,
+      "wasserstein_1d": 0.078382
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.013017,
+      "ref_mean": 0.371155,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.172167,
+       0.627628
+      ],
+      "standardized_wasserstein": 1.083336,
+      "target_mean": 0.46679,
+      "target_n": 23968,
+      "wasserstein_1d": 0.095707
+     }
+    },
+    {
+     "category": "continuous",
+     "feature": "eta_live_delta_log",
+     "flagged": true,
+     "per_decision": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.011648,
+      "ref_mean": 0.155129,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.389526,
+       0.533157
+      ],
+      "standardized_wasserstein": 0.27333,
+      "target_mean": 0.117293,
+      "target_n": 45331,
+      "wasserstein_1d": 0.042424
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "continuous",
+      "out_of_range_share": 0.005164,
+      "ref_mean": 0.174415,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.616435,
+       0.806409
+      ],
+      "standardized_wasserstein": 0.276353,
+      "target_mean": 0.113719,
+      "target_n": 159556,
+      "wasserstein_1d": 0.06863
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "continuous",
+      "out_of_range_share": 0.040804,
+      "ref_mean": 0.158638,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.120346,
+       0.431204
+      ],
+      "standardized_wasserstein": 0.310129,
+      "target_mean": 0.13857,
+      "target_n": 23968,
+      "wasserstein_1d": 0.030457
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_mean",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00139,
+      "ref_at_lower_clip_share": 0.025357,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.206165,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.744734
+      ],
+      "standardized_wasserstein": 0.509599,
+      "target_at_lower_clip_share": 0.012817,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.133929,
+      "target_n": 45331,
+      "wasserstein_1d": 0.072307
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.001003,
+      "ref_at_lower_clip_share": 0.016414,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.20753,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.73046
+      ],
+      "standardized_wasserstein": 0.515649,
+      "target_at_lower_clip_share": 0.024969,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.133384,
+      "target_n": 159556,
+      "wasserstein_1d": 0.074146
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.022613,
+      "ref_at_lower_clip_share": 0.00051,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.203045,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.012239,
+       0.582542
+      ],
+      "standardized_wasserstein": 0.662614,
+      "target_at_lower_clip_share": 0.002754,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.132087,
+      "target_n": 23968,
+      "wasserstein_1d": 0.070958
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_max",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000463,
+      "ref_at_lower_clip_share": 0.025357,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.503673,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       1.037185
+      ],
+      "standardized_wasserstein": 0.625331,
+      "target_at_lower_clip_share": 0.012817,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.323346,
+      "target_n": 45331,
+      "wasserstein_1d": 0.180648
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.016414,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.539475,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       1.102659
+      ],
+      "standardized_wasserstein": 0.670214,
+      "target_at_lower_clip_share": 0.024969,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.328727,
+      "target_n": 159556,
+      "wasserstein_1d": 0.210748
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.031083,
+      "ref_at_lower_clip_share": 0.00051,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.48392,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.044798,
+       0.969758
+      ],
+      "standardized_wasserstein": 0.853984,
+      "target_at_lower_clip_share": 0.002754,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.310256,
+      "target_n": 23968,
+      "wasserstein_1d": 0.173664
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "jam_fraction_first",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000706,
+      "ref_at_lower_clip_share": 0.098522,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.203987,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.945894
+      ],
+      "standardized_wasserstein": 0.358939,
+      "target_at_lower_clip_share": 0.079261,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.134029,
+      "target_n": 45331,
+      "wasserstein_1d": 0.07024
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0001,
+      "ref_at_lower_clip_share": 0.163786,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.206665,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.998434
+      ],
+      "standardized_wasserstein": 0.32456,
+      "target_at_lower_clip_share": 0.19019,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.13456,
+      "target_n": 159556,
+      "wasserstein_1d": 0.072106
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.000292,
+      "ref_at_lower_clip_share": 0.009175,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.199513,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.637658
+      ],
+      "standardized_wasserstein": 0.548604,
+      "target_at_lower_clip_share": 0.017231,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.131889,
+      "target_n": 23968,
+      "wasserstein_1d": 0.067623
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "movement_queue_ratio",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.165442,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.385162,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       1.229256
+      ],
+      "standardized_wasserstein": 0.361508,
+      "target_at_lower_clip_share": 0.080673,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.279536,
+      "target_n": 45331,
+      "wasserstein_1d": 0.120367
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.182348,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.428753,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       1.382913
+      ],
+      "standardized_wasserstein": 0.376033,
+      "target_at_lower_clip_share": 0.131678,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.289716,
+      "target_n": 159556,
+      "wasserstein_1d": 0.14683
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 8.3e-05,
+      "ref_at_lower_clip_share": 0.031561,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.359024,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.975467
+      ],
+      "standardized_wasserstein": 0.407898,
+      "target_at_lower_clip_share": 0.038635,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.26686,
+      "target_n": 23968,
+      "wasserstein_1d": 0.093327
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "mean_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00825,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.008715,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.132331,
+       0.174066
+      ],
+      "standardized_wasserstein": 0.09396,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.011293,
+      "target_n": 45331,
+      "wasserstein_1d": 0.0045
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.005465,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.012017,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.217301,
+       0.274536
+      ],
+      "standardized_wasserstein": 0.093487,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.012843,
+      "target_n": 159556,
+      "wasserstein_1d": 0.006383
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.00338,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.007094,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.108526,
+       0.126825
+      ],
+      "standardized_wasserstein": 0.104154,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.008079,
+      "target_n": 23968,
+      "wasserstein_1d": 0.003852
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "first_edge_jam_relief",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.011317,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.009823,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       -0.425456,
+       0.415053
+      ],
+      "standardized_wasserstein": 0.145845,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.018804,
+      "target_n": 45331,
+      "wasserstein_1d": 0.015075
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.006343,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.015237,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       -0.64716,
+       0.779022
+      ],
+      "standardized_wasserstein": 0.101312,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.021352,
+      "target_n": 159556,
+      "wasserstein_1d": 0.015691
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.005466,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0082,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       -0.323068,
+       0.265557
+      ],
+      "standardized_wasserstein": 0.080322,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.013462,
+      "target_n": 23968,
+      "wasserstein_1d": 0.006372
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "is_baseline",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.117025,
+      "ref_n": 58129,
+      "ref_positive_rate": 0.430405,
+      "target_n": 45331,
+      "target_positive_rate": 0.31338
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.061724,
+      "ref_n": 168085,
+      "ref_positive_rate": 0.345831,
+      "target_n": 159556,
+      "target_positive_rate": 0.284107
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.114758,
+      "ref_n": 23542,
+      "ref_positive_rate": 0.427256,
+      "target_n": 23968,
+      "target_positive_rate": 0.312498
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "overlap_with_current",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.004213,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.139276,
+      "ref_mean": 0.579414,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.291164,
+       1.0
+      ],
+      "standardized_wasserstein": 0.204415,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.030972,
+      "target_mean": 0.548352,
+      "target_n": 45331,
+      "wasserstein_1d": 0.038993
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.343154,
+      "ref_mean": 0.522957,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.01228,
+       1.0
+      ],
+      "standardized_wasserstein": 0.142708,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.271033,
+      "target_mean": 0.533441,
+      "target_n": 159556,
+      "wasserstein_1d": 0.052637
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.008553,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.575896,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.327753,
+       0.843738
+      ],
+      "standardized_wasserstein": 0.297148,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.546507,
+      "target_n": 23968,
+      "wasserstein_1d": 0.034747
+     }
+    },
+    {
+     "category": "mask_or_binary",
+     "feature": "contains_uturn",
+     "flagged": true,
+     "per_decision": {
+      "flagged": false,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.049919,
+      "ref_n": 58129,
+      "ref_positive_rate": 0.049919,
+      "target_n": 45331,
+      "target_positive_rate": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.058625,
+      "ref_n": 168085,
+      "ref_positive_rate": 0.058625,
+      "target_n": 159556,
+      "target_positive_rate": 0.0
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "binary_or_mask",
+      "rate_diff": -0.057565,
+      "ref_n": 23542,
+      "ref_positive_rate": 0.057565,
+      "target_n": 23968,
+      "target_positive_rate": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shifts_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 4.4e-05,
+      "ref_at_lower_clip_share": 0.713637,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.042453,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.375
+      ],
+      "standardized_wasserstein": 0.526673,
+      "target_at_lower_clip_share": 0.386601,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.08221,
+      "target_n": 45331,
+      "wasserstein_1d": 0.041255
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.857108,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.047974,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.5
+      ],
+      "standardized_wasserstein": 0.293313,
+      "target_at_lower_clip_share": 0.709907,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.084685,
+      "target_n": 159556,
+      "wasserstein_1d": 0.036889
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.005466,
+      "ref_at_lower_clip_share": 0.457608,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043014,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.25
+      ],
+      "standardized_wasserstein": 0.701013,
+      "target_at_lower_clip_share": 0.21754,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.081239,
+      "target_n": 23968,
+      "wasserstein_1d": 0.038359
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "lane_shift_margin_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.235545,
+      "ref_mean": 0.551637,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.03298,
+       1.0
+      ],
+      "standardized_wasserstein": 1.494958,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.984823,
+      "target_mean": 0.999642,
+      "target_n": 45331,
+      "wasserstein_1d": 0.448005
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.254675,
+      "ref_mean": 0.572371,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.03812,
+       1.0
+      ],
+      "standardized_wasserstein": 1.432449,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.992404,
+      "target_mean": 0.999608,
+      "target_n": 159556,
+      "wasserstein_1d": 0.427237
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.099184,
+      "ref_mean": 0.57928,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.191308,
+       1.0
+      ],
+      "standardized_wasserstein": 2.046476,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.971295,
+      "target_mean": 0.999581,
+      "target_n": 23968,
+      "wasserstein_1d": 0.420301
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_next_green_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.156493,
+      "ref_at_lower_clip_share": 0.648145,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.041541,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.703138,
+      "target_at_lower_clip_share": 0.255851,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.241441,
+      "target_n": 45331,
+      "wasserstein_1d": 0.1999
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.19412,
+      "ref_at_lower_clip_share": 0.635,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043436,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.522222
+      ],
+      "standardized_wasserstein": 1.75219,
+      "target_at_lower_clip_share": 0.319487,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.253421,
+      "target_n": 159556,
+      "wasserstein_1d": 0.209985
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.103555,
+      "ref_at_lower_clip_share": 0.356809,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.043903,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.517213
+      ],
+      "standardized_wasserstein": 2.382724,
+      "target_at_lower_clip_share": 0.088451,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.253985,
+      "target_n": 23968,
+      "wasserstein_1d": 0.210082
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "green_share",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.820895,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.251716,
+      "ref_mean": 0.606852,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.45,
+       1.0
+      ],
+      "standardized_wasserstein": 1.209448,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.078269,
+      "target_mean": 0.326044,
+      "target_n": 45331,
+      "wasserstein_1d": 0.280808
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.812292,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.228557,
+      "ref_mean": 0.588372,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.43956,
+       1.0
+      ],
+      "standardized_wasserstein": 1.282888,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.05002,
+      "target_mean": 0.300922,
+      "target_n": 159556,
+      "wasserstein_1d": 0.28745
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.862066,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.050675,
+      "ref_mean": 0.593506,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.458333,
+       1.0
+      ],
+      "standardized_wasserstein": 1.897501,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.306059,
+      "target_n": 23968,
+      "wasserstein_1d": 0.287448
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_next2",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 45331,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 159556,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 23968,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "reserved_load_max",
+     "flagged": false,
+     "per_decision": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 45331,
+      "wasserstein_1d": 0.0
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 159556,
+      "wasserstein_1d": 0.0
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 1.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.0,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.0,
+       0.0
+      ],
+      "standardized_wasserstein": 0.0,
+      "target_at_lower_clip_share": 1.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.0,
+      "target_n": 23968,
+      "wasserstein_1d": 0.0
+     }
+    },
+    {
+     "category": "missing_or_quality_flag",
+     "feature": "eta_quality_problem",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.082029,
+      "ref_n": 58129,
+      "ref_nonzero_rate": 0.113575,
+      "target_n": 45331,
+      "target_nonzero_rate": 0.031546
+     },
+     "per_valid_candidate_slot": {
+      "flagged": false,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.042361,
+      "ref_n": 168085,
+      "ref_nonzero_rate": 0.054639,
+      "target_n": 159556,
+      "target_nonzero_rate": 0.012278
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "missing_or_quality_flag",
+      "nonzero_rate_diff": -0.150987,
+      "ref_n": 23542,
+      "ref_nonzero_rate": 0.208606,
+      "target_n": 23968,
+      "target_nonzero_rate": 0.057618
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "serving_lane_count_norm",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.014124,
+      "ref_mean": 0.462406,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 1.035963,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.250808,
+      "target_n": 45331,
+      "wasserstein_1d": 0.211598
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.017229,
+      "ref_mean": 0.447625,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.2,
+       1.0
+      ],
+      "standardized_wasserstein": 0.788026,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.246851,
+      "target_n": 159556,
+      "wasserstein_1d": 0.200773
+     },
+     "per_vehicle": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.0,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.441673,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.2,
+       0.75
+      ],
+      "standardized_wasserstein": 1.495338,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.24656,
+      "target_n": 23968,
+      "wasserstein_1d": 0.195114
+     }
+    },
+    {
+     "category": "clipped_continuous",
+     "feature": "time_to_cap",
+     "flagged": true,
+     "per_decision": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.105314,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.930917,
+      "ref_n": 58129,
+      "ref_q005_q995": [
+       0.80066,
+       0.99825
+      ],
+      "standardized_wasserstein": 0.417432,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.916188,
+      "target_n": 45331,
+      "wasserstein_1d": 0.019367
+     },
+     "per_valid_candidate_slot": {
+      "flagged": true,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.100165,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.935712,
+      "ref_n": 168085,
+      "ref_q005_q995": [
+       0.80475,
+       0.9985
+      ],
+      "standardized_wasserstein": 0.397955,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.920892,
+      "target_n": 159556,
+      "wasserstein_1d": 0.018011
+     },
+     "per_vehicle": {
+      "flagged": false,
+      "kind": "clipped_continuous",
+      "out_of_range_share": 0.037175,
+      "ref_at_lower_clip_share": 0.0,
+      "ref_at_upper_clip_share": 0.0,
+      "ref_mean": 0.938821,
+      "ref_n": 23542,
+      "ref_q005_q995": [
+       0.827676,
+       0.997
+      ],
+      "standardized_wasserstein": 0.249892,
+      "target_at_lower_clip_share": 0.0,
+      "target_at_upper_clip_share": 0.0,
+      "target_mean": 0.931009,
+      "target_n": 23968,
+      "wasserstein_1d": 0.00894
+     }
+    }
+   ],
+   "flagged_features": [
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "is_baseline",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "eta_quality_problem",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "priority_feature_order": [
+    "eta_ff_delta_log",
+    "length_norm",
+    "eta_live_log",
+    "eta_live_delta_log",
+    "jam_fraction_mean",
+    "jam_fraction_max",
+    "jam_fraction_first",
+    "movement_queue_ratio",
+    "mean_jam_relief",
+    "first_edge_jam_relief",
+    "is_baseline",
+    "overlap_with_current",
+    "contains_uturn",
+    "lane_shifts_norm",
+    "lane_shift_margin_norm",
+    "time_to_next_green_norm",
+    "green_share",
+    "reserved_load_next2",
+    "reserved_load_max",
+    "eta_quality_problem",
+    "serving_lane_count_norm",
+    "time_to_cap"
+   ],
+   "schema_version": 1,
+   "severe_length_baseline_shift": false,
+   "valid_candidate_count": {
+    "nyc_mean": 2.8916,
+    "nyc_padding_rate": 0.2771,
+    "target_mean": 3.5198,
+    "target_padding_rate": 0.1201
+   }
+  }
+ },
+ "equivalence_verification": {
+  "atol": 1e-06,
+  "compared_decisions": 462,
+  "max_abs_diff": 0.0,
+  "ok": true,
+  "skipped_decisions": 0,
+  "trajectory_hash": "741178b0622fa0f318a008a5d9bc30050cd43aa3e849c5bc2dd213d126e44a94",
+  "trajectory_identical": true
+ },
+ "schema_version": 1
+}

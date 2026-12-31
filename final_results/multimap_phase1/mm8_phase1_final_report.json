@@ -1,0 +1,283 @@
+{
+ "artifacts": {
+  "e1_weights_report": "runs_multimap/mm4_e1_weights.json",
+  "e2_offline_replay_report": "runs_multimap/mm7_e2_offline_replay_report.json",
+  "e3_exploratory_report": "runs_multimap/mm7_e3_exploratory_report.json",
+  "map_b_bridge_report": "runs_multimap/mm6_map_b_bridge_report.json",
+  "protocol_frozen": "/home/anh/Code/STR/STR-Summer-Project-Base/configurations/multimap/protocol_frozen.json",
+  "q1_confirmatory_report": "runs_multimap/mm6_q1_confirmatory_report.json",
+  "q2_descriptive_report": "runs_multimap/mm6_q2_descriptive_report.json",
+  "shadow_input_shift_report": "runs_multimap/mm7_shadow_input_shift_report.json"
+ },
+ "diagnostics_summary": {
+  "e1": {
+   "P2_F1F2": {
+    "max_ratio": 0.958787,
+    "mean_ratio": 0.942776,
+    "min_ratio": 0.918339
+   },
+   "T3_MIX_V1": {
+    "max_ratio": 0.981274,
+    "mean_ratio": 0.958724,
+    "min_ratio": 0.925293
+   }
+  },
+  "e2": {
+   "fixed_nyc": {
+    "summary_choice_flip_rate_mean": {
+     "hash_salts_64": 0.0423,
+     "nyc_balanced_64": 0.04045,
+     "zero": 0.029209
+    },
+    "summary_logit_l2_shift_mean": 0.526147
+   },
+   "map_a_v1": {
+    "summary_choice_flip_rate_mean": {
+     "hash_salts_64": 0.034281,
+     "nyc_balanced_64": 0.032438,
+     "zero": 0.023787
+    },
+    "summary_logit_l2_shift_mean": 0.54971
+   },
+   "map_b_v1": {
+    "summary_choice_flip_rate_mean": {
+     "hash_salts_64": 0.031841,
+     "nyc_balanced_64": 0.030965,
+     "zero": 0.023514
+    },
+    "summary_logit_l2_shift_mean": 0.563569
+   }
+  },
+  "e3": {
+   "map_a": {
+    "max_paired_improvement_s": 0.1221,
+    "noise_floor_spread_s": 1.2906,
+    "safety_totals": {
+     "collisions": 0,
+     "live_conflicting_greens": 0,
+     "runs_verified": 1500
+    },
+    "salt_spread_s": 0.7274,
+    "unperturbed_mean_cost_s": 508.8683,
+    "verdict": "UNKNOWN"
+   },
+   "map_b": {
+    "max_paired_improvement_s": 1.0504,
+    "noise_floor_spread_s": 0.9937,
+    "safety_totals": {
+     "collisions": 0,
+     "live_conflicting_greens": 0,
+     "runs_verified": 1500
+    },
+    "salt_spread_s": 0.2521,
+    "unperturbed_mean_cost_s": 532.0784,
+    "verdict": "UNKNOWN"
+   }
+  },
+  "shadow_equivalence_ok": true,
+  "shadow_severe_length_baseline_shift": {
+   "map_a_v1_p2_R0": false,
+   "map_a_v1_p3_I3": true,
+   "map_b_v1_p2_R0": false,
+   "map_b_v1_p3_I3": false
+  }
+ },
+ "freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+ "phase2_decision": {
+  "pair_reading": "SAFETY_OR_INVALID_HALT_ON_ONE_OR_BOTH_MAPS",
+  "per_map_actions": {
+   "map_a": {
+    "e3_verdict": "UNKNOWN",
+    "reason": "No code-dependence, cadence-only, or severe length-baseline shift trigger; probe native headroom before joint training (advance only if >=50% gap closure)",
+    "recommendation": "PHASE_2C_NATIVE_TRAINING_PROBE_FIRST"
+   },
+   "map_b": {
+    "reason": "Map map_b halted by Step 1 gate (regime_status=QUALIFIED, safety_outcome=FAILED, invalidated=False)",
+    "recommendation": "HALT_ROOT_CAUSE_INVESTIGATION"
+   }
+  },
+  "per_map_status": {
+   "map_a": "DEFICIT",
+   "map_b": "HALT_SAFETY_OR_INVALID"
+  },
+  "q2_descriptive_overlay": [
+   {
+    "ci_95": [
+     22.58800075231481,
+     41.42116128472222
+    ],
+    "difference_of_gaps_s": 31.68803935185184,
+    "load_cell": "I3",
+    "map": "map_a",
+    "nyc_matched_cell": "H1",
+    "q2_gap_exceeds_nyc_significantly": true,
+    "regime_context_candidate": false
+   },
+   {
+    "ci_95": [
+     15.809097135416662,
+     50.60890182291664
+    ],
+    "difference_of_gaps_s": 33.01428125000001,
+    "load_cell": "S1",
+    "map": "map_a",
+    "nyc_matched_cell": "H2",
+    "q2_gap_exceeds_nyc_significantly": true,
+    "regime_context_candidate": false
+   },
+   {
+    "ci_95": [
+     22.20750867446438,
+     43.67854461805555
+    ],
+    "difference_of_gaps_s": 32.92485879629629,
+    "load_cell": "I3",
+    "map": "map_b",
+    "nyc_matched_cell": "H1",
+    "q2_gap_exceeds_nyc_significantly": true,
+    "regime_context_candidate": false
+   }
+  ],
+  "schema_version": 1
+ },
+ "q1_confirmatory_summary": {
+  "map_a": {
+   "b_star": "A3-sd",
+   "candidate_safety_ok": true,
+   "cost_outcome": "SLOWER_SIZE_UNCLEAR",
+   "gap_vs_a0t_s": -263.4235443306314,
+   "gap_vs_a3_s": -5.939706541790832,
+   "gap_vs_a4_f1f2_s": 1.4125019243968304,
+   "gap_vs_a4_f1f2f3_s": -7.765311532190569,
+   "gap_vs_b_star_fixed_ci_95": [
+    13.187258497760158,
+    23.710809736605036
+   ],
+   "gap_vs_b_star_recipe_ci_95": [
+    12.961908714069247,
+    24.209613210892293
+   ],
+   "gap_vs_b_star_s": 18.561952696617162,
+   "guardrails_vs_b_star_status": "NOT_ESTABLISHED",
+   "iut_noninferiority_p": 0.9777204639485858,
+   "margin_m_s": 15.0,
+   "r_worst": "A3-sd",
+   "safety_outcome": "NOT_ESTABLISHED",
+   "transfers": false
+  },
+  "map_b": {
+   "b_star": "A3-sd",
+   "candidate_safety_ok": true,
+   "cost_outcome": "MATERIAL_DEFICIT",
+   "gap_vs_a0t_s": -286.029246865472,
+   "gap_vs_a3_s": 2.785377476783204,
+   "gap_vs_a4_f1f2_s": 1.9357140624191582,
+   "gap_vs_a4_f1f2f3_s": 1.4791763532274775,
+   "gap_vs_b_star_fixed_ci_95": [
+    16.61642352342204,
+    33.755084618035184
+   ],
+   "gap_vs_b_star_recipe_ci_95": [
+    16.341093299697448,
+    34.00762944283471
+   ],
+   "gap_vs_b_star_s": 25.052183911676792,
+   "guardrails_vs_b_star_status": "FAILED",
+   "iut_noninferiority_p": 0.99907238271435,
+   "margin_m_s": 15.0,
+   "r_worst": "A3-sd",
+   "safety_outcome": "FAILED",
+   "transfers": false
+  }
+ },
+ "q2_descriptive_summary": {
+  "map_a_I3": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_ok": true,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     22.58800075231481,
+     41.42116128472222
+    ],
+    "difference_of_gaps_s": 31.68803935185184,
+    "joint_ci_95": [
+     22.58800075231481,
+     41.42116128472222
+    ],
+    "new_map_gap_s": 43.394351851851845,
+    "nyc_home_gap_s": 11.706312500000001,
+    "nyc_matched_cell": "H1",
+    "nyc_reference_arm": "A3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     24.819962684266695,
+     38.55611601943699
+    ]
+   },
+   "gap_vs_a0t_s": -71.62670370370371,
+   "gap_vs_a3_s": -10.142842592592595,
+   "gap_vs_a4_f1f2_s": -12.924106481481486,
+   "gap_vs_b_star_s": 43.394351851851845,
+   "guardrails_status": "FAILED"
+  },
+  "map_a_S1": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_ok": true,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     15.809097135416662,
+     50.60890182291664
+    ],
+    "difference_of_gaps_s": 33.01428125000001,
+    "joint_ci_95": [
+     15.809097135416662,
+     50.60890182291664
+    ],
+    "new_map_gap_s": 51.65404166666667,
+    "nyc_home_gap_s": 18.639760416666665,
+    "nyc_matched_cell": "H2",
+    "nyc_reference_arm": "A4*-F1F2F3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     16.348346671314594,
+     49.68021582868541
+    ]
+   },
+   "gap_vs_a0t_s": -170.30427083333333,
+   "gap_vs_a3_s": -9.3253125,
+   "gap_vs_a4_f1f2_s": -8.908843749999999,
+   "gap_vs_b_star_s": 51.65404166666667,
+   "guardrails_status": "FAILED"
+  },
+  "map_b_I3": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_ok": false,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     23.24786354166666,
+     43.67854461805555
+    ],
+    "difference_of_gaps_s": 32.92485879629629,
+    "joint_ci_95": [
+     22.20750867446438,
+     43.67854461805555
+    ],
+    "new_map_gap_s": 44.631171296296294,
+    "nyc_home_gap_s": 11.706312500000001,
+    "nyc_matched_cell": "H1",
+    "nyc_reference_arm": "A3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     22.20750867446438,
+     43.642208918128205
+    ]
+   },
+   "gap_vs_a0t_s": -114.07402314814813,
+   "gap_vs_a3_s": 1.122504629629627,
+   "gap_vs_a4_f1f2_s": -20.620023148148146,
+   "gap_vs_b_star_s": 44.631171296296294,
+   "guardrails_status": "FAILED"
+  }
+ },
+ "schema_version": 1
+}

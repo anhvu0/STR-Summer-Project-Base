@@ -1,0 +1,25 @@
+{
+ "complete_for_claims": true,
+ "conditional_completeness_ok": true,
+ "manifest_sha256": "c447d8010105a1022862e901b279de67785adf140ef9fe9f00af7e6ba4682638",
+ "ok": true,
+ "protected_state": {
+  "archive_total": 76,
+  "archive_verified": 76,
+  "execute_source_sha256": "c28828a9927004d8bb89929882fcac1bc309e0a87cfe221bb0a5993ca085d78c",
+  "ext_inventory_entries": 449455,
+  "ext_inventory_path": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_multimap/phase2/v3/protocol/protected_inventory.json.gz",
+  "ext_inventory_violations": 0,
+  "ok": true,
+  "orig_inventory_entries": 435647,
+  "orig_inventory_violations": 0,
+  "phase1_freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d"
+ },
+ "protocol_sha256": "ddce74cb4ca2b21bb98799833c3c61733bdf8d76821c9c6ea2b6dff61fb5b811",
+ "retention_rebuilt_matches_saved": true,
+ "schema_version": 1,
+ "stage_reached": "P2-2",
+ "terminal_complete": true,
+ "transfer_rebuilt_matches_saved": true,
+ "verified_utc": "2026-12-31T13:43:47.981620+00:00"
+}

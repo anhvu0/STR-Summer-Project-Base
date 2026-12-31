@@ -1,0 +1,2964 @@
+{
+ "freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+ "maps": {
+  "fixed_nyc": {
+   "checkpoints": {
+    "seed201": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt",
+     "checkpoint_sha256": "0790746af447f8a64c0b029c96843c4ff19c258c781ff63c226a854febe759e9",
+     "choice_decisions": 6558,
+     "decisions_total": 7308,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03919600203200818,
+         0.0489990016031653
+        ],
+        "clusters": 10,
+        "mean": 0.04437132252326218
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.04121923952326945,
+         0.0475454449555645
+        ],
+        "clusters": 2184,
+        "mean": 0.04437132252326218
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.04315765080071072,
+         0.0547562025728556
+        ],
+        "clusters": 10,
+        "mean": 0.04944581046050625
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.045986128949012654,
+         0.053377687317523334
+        ],
+        "clusters": 2184,
+        "mean": 0.04944581046050625
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.7004038951444037,
+         0.7569734624356242
+        ],
+        "clusters": 10,
+        "mean": 0.7245352542147174
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7178977013484342,
+         0.7310287516417712
+        ],
+        "clusters": 2184,
+        "mean": 0.7245352542147174
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.037219,
+       0.051861
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03615912654295374,
+         0.04570752549789857
+        ],
+        "clusters": 10,
+        "mean": 0.04150417350848385
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.038324827321733416,
+         0.04464802979813636
+        ],
+        "clusters": 2184,
+        "mean": 0.04150417350848385
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.04015752978387183,
+         0.05122274680017549
+        ],
+        "clusters": 10,
+        "mean": 0.046250762427569383
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.04278717255801611,
+         0.049906585429593225
+        ],
+        "clusters": 2184,
+        "mean": 0.046250762427569383
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.670992871965722,
+         0.722545110730864
+        ],
+        "clusters": 10,
+        "mean": 0.6944139457655338
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.6885864554430671,
+         0.7005829307355195
+        ],
+        "clusters": 2184,
+        "mean": 0.6944139457655338
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.035988,
+       0.047893
+      ],
+      "target_map_edges": 132,
+      "vector_collision_count_max": 0,
+      "vector_collision_count_min": 0
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.023653646272608134,
+         0.03224922521931281
+        ],
+        "clusters": 10,
+        "mean": 0.02887246852764094
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.025311168744641694,
+         0.03260035271629272
+        ],
+        "clusters": 2184,
+        "mean": 0.02887246852764094
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.026174710774906764,
+         0.03742643322813935
+        ],
+        "clusters": 10,
+        "mean": 0.03217444342787435
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.028004602569717967,
+         0.03652058376149655
+        ],
+        "clusters": 2184,
+        "mean": 0.03217444342787435
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.47251242894706375,
+         0.5491643067797572
+        ],
+        "clusters": 10,
+        "mean": 0.5053230803289115
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.49677136208128925,
+         0.5136880713949822
+        ],
+        "clusters": 2184,
+        "mean": 0.5053230803289115
+       }
+      }
+     }
+    },
+    "seed202": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed202/policy.best.pt",
+     "checkpoint_sha256": "6162f216eff90985cc7cd12103a6b1660b28db978bc3037295028193894328c2",
+     "choice_decisions": 6824,
+     "decisions_total": 7577,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.023859985622744672,
+         0.030880997948941172
+        ],
+        "clusters": 10,
+        "mean": 0.027496865514055696
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.025081505604869537,
+         0.029855521773120612
+        ],
+        "clusters": 2184,
+        "mean": 0.027496865514055696
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.026194917649215207,
+         0.03423929450901155
+        ],
+        "clusters": 10,
+        "mean": 0.03053103018757327
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.027822035025855785,
+         0.03320686564011557
+        ],
+        "clusters": 2184,
+        "mean": 0.03053103018757327
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3730999893758134,
+         0.4205157973808478
+        ],
+        "clusters": 10,
+        "mean": 0.3964005219688858
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3930584601837774,
+         0.39976038932412394
+        ],
+        "clusters": 2184,
+        "mean": 0.3964005219688858
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.022832,
+       0.032863
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.023017741971688287,
+         0.030335000145129232
+        ],
+        "clusters": 10,
+        "mean": 0.02683903589811271
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02444958658560918,
+         0.029256760828777602
+        ],
+        "clusters": 2184,
+        "mean": 0.02683903589811271
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.025795543671756908,
+         0.033490569872958745
+        ],
+        "clusters": 10,
+        "mean": 0.029800611811254395
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02707798604920434,
+         0.03247148452563144
+        ],
+        "clusters": 2184,
+        "mean": 0.029800611811254395
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.35444185679530804,
+         0.39984484967860784
+        ],
+        "clusters": 10,
+        "mean": 0.37611656268828975
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3728583746048054,
+         0.37943121938885854
+        ],
+        "clusters": 2184,
+        "mean": 0.37611656268828975
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.023096,
+       0.032203
+      ],
+      "target_map_edges": 132,
+      "vector_collision_count_max": 0,
+      "vector_collision_count_min": 0
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.01555936335443737,
+         0.02209446833186367
+        ],
+        "clusters": 10,
+        "mean": 0.019004883199155338
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.01607582430567711,
+         0.021978095621038928
+        ],
+        "clusters": 2184,
+        "mean": 0.019004883199155338
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.01744992742263338,
+         0.024560135551900366
+        ],
+        "clusters": 10,
+        "mean": 0.021101992966002344
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.017827913353529744,
+         0.024615112507775424
+        ],
+        "clusters": 2184,
+        "mean": 0.021101992966002344
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.25546792379878946,
+         0.3047569792039006
+        ],
+        "clusters": 10,
+        "mean": 0.2786308366743735
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.27430623385959874,
+         0.2829220650901506
+        ],
+        "clusters": 2184,
+        "mean": 0.2786308366743735
+       }
+      }
+     }
+    },
+    "seed203": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed203/policy.best.pt",
+     "checkpoint_sha256": "46b68605bde4bad991daa67ff329931366753c9d842ab3dcfb4632b974cf678f",
+     "choice_decisions": 6543,
+     "decisions_total": 7323,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.043284282434530454,
+         0.053330597721927296
+        ],
+        "clusters": 10,
+        "mean": 0.048490202102963266
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.04529802392883416,
+         0.05190160755775988
+        ],
+        "clusters": 2183,
+        "mean": 0.048490202102963266
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.04746668166872912,
+         0.06007654388392341
+        ],
+        "clusters": 10,
+        "mean": 0.05427078557236741
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.050698568301336004,
+         0.05801045698589657
+        ],
+        "clusters": 2183,
+        "mean": 0.05427078557236741
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.598429442760688,
+         0.7176591904602176
+        ],
+        "clusters": 10,
+        "mean": 0.6474076932214846
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.6408843216908877,
+         0.6539072776091783
+        ],
+        "clusters": 2183,
+        "mean": 0.6474076932214846
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.037553,
+       0.05708
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.040628248818987286,
+         0.05161917113483231
+        ],
+        "clusters": 10,
+        "mean": 0.04635438003550457
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.04294897233170899,
+         0.04973879814043641
+        ],
+        "clusters": 2183,
+        "mean": 0.04635438003550457
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.04496018108527039,
+         0.05821281064343423
+        ],
+        "clusters": 10,
+        "mean": 0.05188034922818279
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.0482121515072663,
+         0.05566939740093168
+        ],
+        "clusters": 2183,
+        "mean": 0.05188034922818279
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.5836830048351737,
+         0.6871932452966767
+        ],
+        "clusters": 10,
+        "mean": 0.6271713680174018
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.620573728415662,
+         0.6335697854045982
+        ],
+        "clusters": 2183,
+        "mean": 0.6271713680174018
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.037826,
+       0.054622
+      ],
+      "target_map_edges": 132,
+      "vector_collision_count_max": 0,
+      "vector_collision_count_min": 0
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02831927343090785,
+         0.037556060146147305
+        ],
+        "clusters": 10,
+        "mean": 0.03331967772770723
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02945568982957033,
+         0.03758598226726769
+        ],
+        "clusters": 2183,
+        "mean": 0.03331967772770723
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03145368550977382,
+         0.04212699760375315
+        ],
+        "clusters": 10,
+        "mean": 0.037291762188598504
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03293932810967342,
+         0.04183109534457811
+        ],
+        "clusters": 2183,
+        "mean": 0.037291762188598504
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3921085164881286,
+         0.5336789934312277
+        ],
+        "clusters": 10,
+        "mean": 0.4494667726415756
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.44117065770187774,
+         0.4579007288986367
+        ],
+        "clusters": 2183,
+        "mean": 0.4494667726415756
+       }
+      }
+     }
+    },
+    "seed204": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed204/policy.best.pt",
+     "checkpoint_sha256": "92510d34799e7fe41e5922426311d2c0d9854af4a9561aa35a56e6988175f80d",
+     "choice_decisions": 6798,
+     "decisions_total": 7531,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.029212079071757494,
+         0.03824037302874834
+        ],
+        "clusters": 10,
+        "mean": 0.03394511021112734
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03115833500244347,
+         0.036822667844836766
+        ],
+        "clusters": 2184,
+        "mean": 0.03394511021112734
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03172692212506187,
+         0.04298128223671616
+        ],
+        "clusters": 10,
+        "mean": 0.03760526993233304
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.034481130670742224,
+         0.040759881428190675
+        ],
+        "clusters": 2184,
+        "mean": 0.03760526993233304
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3408347193495275,
+         0.3764472783369867
+        ],
+        "clusters": 10,
+        "mean": 0.3574523525495572
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.35458857828472834,
+         0.36036837490072493
+        ],
+        "clusters": 2184,
+        "mean": 0.3574523525495572
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.029611,
+       0.039304
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.027604815213920816,
+         0.03682482498964762
+        ],
+        "clusters": 10,
+        "mean": 0.03228530407648387
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.029422150238346278,
+         0.03534681464905512
+        ],
+        "clusters": 2184,
+        "mean": 0.03228530407648387
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.030182902825105128,
+         0.041269490671433776
+        ],
+        "clusters": 10,
+        "mean": 0.03576649382171227
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03266552942549507,
+         0.03894724825125168
+        ],
+        "clusters": 2184,
+        "mean": 0.03576649382171227
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.32488911896779493,
+         0.3568260927161214
+        ],
+        "clusters": 10,
+        "mean": 0.3399409415490458
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3370691201265451,
+         0.34270452852121686
+        ],
+        "clusters": 2184,
+        "mean": 0.3399409415490458
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.027088,
+       0.036516
+      ],
+      "target_map_edges": 132,
+      "vector_collision_count_max": 0,
+      "vector_collision_count_min": 0
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.019137490974290107,
+         0.02798993129900529
+        ],
+        "clusters": 10,
+        "mean": 0.024299561811180453
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.020655552477416364,
+         0.027804265710657097
+        ],
+        "clusters": 2184,
+        "mean": 0.024299561811180453
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02127554692113815,
+         0.0318677783295778
+        ],
+        "clusters": 10,
+        "mean": 0.026919682259488084
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.022962802249954527,
+         0.030803144047929144
+        ],
+        "clusters": 2184,
+        "mean": 0.026919682259488084
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.22050962049876036,
+         0.26382066247397046
+        ],
+        "clusters": 10,
+        "mean": 0.24015652052601824
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.2363540404526613,
+         0.2438320584458826
+        ],
+        "clusters": 2184,
+        "mean": 0.24015652052601824
+       }
+      }
+     }
+    },
+    "seed205": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed205/policy.best.pt",
+     "checkpoint_sha256": "072478a025ce434165892c3b30b931483d29dcd338c15bae69c7a47d4812e012",
+     "choice_decisions": 6408,
+     "decisions_total": 7220,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03049171380847894,
+         0.03973846274027152
+        ],
+        "clusters": 10,
+        "mean": 0.03518654778393352
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03237332070006869,
+         0.038123184566057254
+        ],
+        "clusters": 2184,
+        "mean": 0.03518654778393352
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03395900509021072,
+         0.04450954032416171
+        ],
+        "clusters": 10,
+        "mean": 0.03964526763420724
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.036230471372506345,
+         0.04294522513265453
+        ],
+        "clusters": 2184,
+        "mean": 0.03964526763420724
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.47060084656527373,
+         0.5341682460407744
+        ],
+        "clusters": 10,
+        "mean": 0.5049390402095775
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4999872803783504,
+         0.5101985541234315
+        ],
+        "clusters": 2184,
+        "mean": 0.5049390402095775
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.029086,
+       0.040028
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.0289456703620074,
+         0.03918678077445289
+        ],
+        "clusters": 10,
+        "mean": 0.03421485457063712
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03128473998761767,
+         0.037220595339733514
+        ],
+        "clusters": 2184,
+        "mean": 0.03421485457063712
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.0327018064321105,
+         0.044019828697190205
+        ],
+        "clusters": 10,
+        "mean": 0.03855044475655431
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03530925193745674,
+         0.04175965618933556
+        ],
+        "clusters": 2184,
+        "mean": 0.03855044475655431
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.4683224763674592,
+         0.5313134835187381
+        ],
+        "clusters": 10,
+        "mean": 0.5024059008126528
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4975955023514149,
+         0.507032457101307
+        ],
+        "clusters": 2184,
+        "mean": 0.5024059008126528
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.029778,
+       0.040166
+      ],
+      "target_map_edges": 132,
+      "vector_collision_count_max": 0,
+      "vector_collision_count_min": 0
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02041704274188772,
+         0.029633844815854
+        ],
+        "clusters": 10,
+        "mean": 0.025346260387811636
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.021828481655257054,
+         0.02895430650083524
+        ],
+        "clusters": 2184,
+        "mean": 0.025346260387811636
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.023025879133674893,
+         0.033598655152607494
+        ],
+        "clusters": 10,
+        "mean": 0.02855805243445693
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02456575535475923,
+         0.03260037929152029
+        ],
+        "clusters": 2184,
+        "mean": 0.02855805243445693
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.324750996975356,
+         0.39851296515274054
+        ],
+        "clusters": 10,
+        "mean": 0.3639386186734812
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3578523809216754,
+         0.37022077483699356
+        ],
+        "clusters": 2184,
+        "mean": 0.3639386186734812
+       }
+      }
+     }
+    }
+   },
+   "summary_choice_flip_rate_mean": {
+    "hash_salts_64": 0.0423,
+    "nyc_balanced_64": 0.04045,
+    "zero": 0.029209
+   },
+   "summary_logit_l2_shift_mean": 0.526147,
+   "target_edges": 132
+  },
+  "map_a_v1": {
+   "checkpoints": {
+    "seed201": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt",
+     "checkpoint_sha256": "0790746af447f8a64c0b029c96843c4ff19c258c781ff63c226a854febe759e9",
+     "choice_decisions": 4708,
+     "decisions_total": 4940,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03448800887830229,
+         0.04371874508015766
+        ],
+        "clusters": 10,
+        "mean": 0.03923646255060729
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03565778341805458,
+         0.042840208593029235
+        ],
+        "clusters": 2245,
+        "mean": 0.03923646255060729
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.0355969158668872,
+         0.04680523796516434
+        ],
+        "clusters": 10,
+        "mean": 0.04116995008496177
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03779965210402097,
+         0.045042765945775574
+        ],
+        "clusters": 2245,
+        "mean": 0.04116995008496177
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.7068853820021079,
+         0.7448794252891504
+        ],
+        "clusters": 10,
+        "mean": 0.7260698685018724
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7190868466195901,
+         0.7331664842060909
+        ],
+        "clusters": 2245,
+        "mean": 0.7260698685018724
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.032591,
+       0.048178
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03264344067096259,
+         0.040969635782627745
+        ],
+        "clusters": 10,
+        "mean": 0.03692117914979757
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.033405857835626065,
+         0.040495213782569046
+        ],
+        "clusters": 2245,
+        "mean": 0.03692117914979757
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03352564823709532,
+         0.0436210403521792
+        ],
+        "clusters": 10,
+        "mean": 0.038740574553950725
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03526518379702153,
+         0.04260979332382789
+        ],
+        "clusters": 2245,
+        "mean": 0.038740574553950725
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.6810627480967436,
+         0.7294654422266449
+        ],
+        "clusters": 10,
+        "mean": 0.7053780857437696
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.6984638422758318,
+         0.7122467329576686
+        ],
+        "clusters": 2245,
+        "mean": 0.7053780857437696
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.032591,
+       0.042713
+      ],
+      "target_map_edges": 168,
+      "vector_collision_count_max": 36,
+      "vector_collision_count_min": 36
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.020963010165405034,
+         0.027685904788457
+        ],
+        "clusters": 10,
+        "mean": 0.024493927125506073
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.020300794417692638,
+         0.02882885394386577
+        ],
+        "clusters": 2245,
+        "mean": 0.024493927125506073
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02162633093471978,
+         0.029490081307419348
+        ],
+        "clusters": 10,
+        "mean": 0.02570093457943925
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02111603629746213,
+         0.03031585667393757
+        ],
+        "clusters": 2245,
+        "mean": 0.02570093457943925
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.45961035988715987,
+         0.5111849351315535
+        ],
+        "clusters": 10,
+        "mean": 0.4843200949527821
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.475037766838086,
+         0.4933598130741108
+        ],
+        "clusters": 2245,
+        "mean": 0.4843200949527821
+       }
+      }
+     }
+    },
+    "seed202": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed202/policy.best.pt",
+     "checkpoint_sha256": "6162f216eff90985cc7cd12103a6b1660b28db978bc3037295028193894328c2",
+     "choice_decisions": 4775,
+     "decisions_total": 5003,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.018825416915671942,
+         0.023990391678843707
+        ],
+        "clusters": 10,
+        "mean": 0.021196657005796524
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.018598770258526465,
+         0.023925991238692827
+        ],
+        "clusters": 2245,
+        "mean": 0.021196657005796524
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.019475387135938424,
+         0.02531311238337126
+        ],
+        "clusters": 10,
+        "mean": 0.022208769633507854
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.01942457716932439,
+         0.025263933789699492
+        ],
+        "clusters": 2245,
+        "mean": 0.022208769633507854
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3921811450345598,
+         0.42466312976261444
+        ],
+        "clusters": 10,
+        "mean": 0.4082866440933931
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4042475509521223,
+         0.41222135725951903
+        ],
+        "clusters": 2245,
+        "mean": 0.4082866440933931
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.01739,
+       0.024385
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.018179282750778715,
+         0.023504354361598093
+        ],
+        "clusters": 10,
+        "mean": 0.02075629622226664
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.018220820280760355,
+         0.02344400456360192
+        ],
+        "clusters": 2245,
+        "mean": 0.02075629622226664
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.018974820697512912,
+         0.0249678564200496
+        ],
+        "clusters": 10,
+        "mean": 0.02174738219895288
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.01885572905208628,
+         0.024717180480257107
+        ],
+        "clusters": 2245,
+        "mean": 0.02174738219895288
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3780738301411127,
+         0.406261622674167
+        ],
+        "clusters": 10,
+        "mean": 0.3919654830024541
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3875819573296154,
+         0.39601730924881334
+        ],
+        "clusters": 2245,
+        "mean": 0.3919654830024541
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.017789,
+       0.023786
+      ],
+      "target_map_edges": 168,
+      "vector_collision_count_max": 36,
+      "vector_collision_count_min": 36
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.010775447373484702,
+         0.01824034716796288
+        ],
+        "clusters": 10,
+        "mean": 0.014391365180891465
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.011257818157877412,
+         0.017831820681481987
+        ],
+        "clusters": 2245,
+        "mean": 0.014391365180891465
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.011054134844121698,
+         0.019165042384201535
+        ],
+        "clusters": 10,
+        "mean": 0.015078534031413612
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.011770950299251053,
+         0.01855068488588835
+        ],
+        "clusters": 2245,
+        "mean": 0.015078534031413612
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.2567953858366757,
+         0.2978171494704934
+        ],
+        "clusters": 10,
+        "mean": 0.27447758984818826
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.2690708417102545,
+         0.28014709415063227
+        ],
+        "clusters": 2245,
+        "mean": 0.27447758984818826
+       }
+      }
+     }
+    },
+    "seed203": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed203/policy.best.pt",
+     "checkpoint_sha256": "46b68605bde4bad991daa67ff329931366753c9d842ab3dcfb4632b974cf678f",
+     "choice_decisions": 4452,
+     "decisions_total": 4686,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03440633332361375,
+         0.04345639162719869
+        ],
+        "clusters": 10,
+        "mean": 0.03922588561673069
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.0353897881641484,
+         0.04312299129672873
+        ],
+        "clusters": 2245,
+        "mean": 0.03922588561673069
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03537385653140935,
+         0.046349618553477016
+        ],
+        "clusters": 10,
+        "mean": 0.041287623539982034
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03720716244858814,
+         0.045575762386634334
+        ],
+        "clusters": 2245,
+        "mean": 0.041287623539982034
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.6952612462066466,
+         0.7691171664135454
+        ],
+        "clusters": 10,
+        "mean": 0.7336759417317531
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7257904117714904,
+         0.7417023863967882
+        ],
+        "clusters": 2245,
+        "mean": 0.7336759417317531
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.032224,
+       0.046948
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03191687292136828,
+         0.039494904421877544
+        ],
+        "clusters": 10,
+        "mean": 0.03587814767392232
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.032219238542785286,
+         0.039880858655719074
+        ],
+        "clusters": 2245,
+        "mean": 0.03587814767392232
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03269997392542787,
+         0.04268366997400829
+        ],
+        "clusters": 10,
+        "mean": 0.03776392632524708
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.0336889958500225,
+         0.04177916600743187
+        ],
+        "clusters": 2245,
+        "mean": 0.03776392632524708
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.6636057551573694,
+         0.7281489369719277
+        ],
+        "clusters": 10,
+        "mean": 0.6973694461037553
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.6891839285598826,
+         0.7050672738261036
+        ],
+        "clusters": 2245,
+        "mean": 0.6973694461037553
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.028809,
+       0.041187
+      ],
+      "target_map_edges": 168,
+      "vector_collision_count_max": 36,
+      "vector_collision_count_min": 36
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024600881327147515,
+         0.03396020903843416
+        ],
+        "clusters": 10,
+        "mean": 0.029449423815621
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.024727480686127783,
+         0.03432303159119338
+        ],
+        "clusters": 2245,
+        "mean": 0.029449423815621
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02533626348544718,
+         0.036621656544773215
+        ],
+        "clusters": 10,
+        "mean": 0.03099730458221024
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.025835023862551702,
+         0.0363399814221765
+        ],
+        "clusters": 2245,
+        "mean": 0.03099730458221024
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.4859853997598568,
+         0.5934666014841918
+        ],
+        "clusters": 10,
+        "mean": 0.5396167528370377
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.5286493784676763,
+         0.5506340217923825
+        ],
+        "clusters": 2245,
+        "mean": 0.5396167528370377
+       }
+      }
+     }
+    },
+    "seed204": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed204/policy.best.pt",
+     "checkpoint_sha256": "92510d34799e7fe41e5922426311d2c0d9854af4a9561aa35a56e6988175f80d",
+     "choice_decisions": 4832,
+     "decisions_total": 5038,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.030153367846223435,
+         0.03898276941259624
+        ],
+        "clusters": 10,
+        "mean": 0.03477012207225089
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.031194437059111565,
+         0.038505018613667286
+        ],
+        "clusters": 2245,
+        "mean": 0.03477012207225089
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.030673930353397664,
+         0.04149053858439624
+        ],
+        "clusters": 10,
+        "mean": 0.03625245757450331
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03248471811008463,
+         0.0402795672004741
+        ],
+        "clusters": 2245,
+        "mean": 0.03625245757450331
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.37802497273446356,
+         0.4072079598639313
+        ],
+        "clusters": 10,
+        "mean": 0.3921611450900712
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.38802272206902844,
+         0.3962213085060493
+        ],
+        "clusters": 2245,
+        "mean": 0.3921611450900712
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.028781,
+       0.0395
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.028466668714757018,
+         0.0379495387509327
+        ],
+        "clusters": 10,
+        "mean": 0.033228711790393016
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.029484986968067742,
+         0.03697010699803161
+        ],
+        "clusters": 2245,
+        "mean": 0.033228711790393016
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02927823767362902,
+         0.040169230916615575
+        ],
+        "clusters": 10,
+        "mean": 0.03464533319536424
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03087629160928396,
+         0.03835421729717879
+        ],
+        "clusters": 2245,
+        "mean": 0.03464533319536424
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3578692917360722,
+         0.3884519413302728
+        ],
+        "clusters": 10,
+        "mean": 0.3723153453543035
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.36837666426884325,
+         0.37629044077001184
+        ],
+        "clusters": 2245,
+        "mean": 0.3723153453543035
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.027789,
+       0.039897
+      ],
+      "target_map_edges": 168,
+      "vector_collision_count_max": 36,
+      "vector_collision_count_min": 36
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.021690089140517274,
+         0.03173411929579002
+        ],
+        "clusters": 10,
+        "mean": 0.026796347757046448
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.0222173348192925,
+         0.031374126274833984
+        ],
+        "clusters": 2245,
+        "mean": 0.026796347757046448
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.022540095361941917,
+         0.033381827998920116
+        ],
+        "clusters": 10,
+        "mean": 0.027938741721854305
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.023361467041766636,
+         0.03299310813777299
+        ],
+        "clusters": 2245,
+        "mean": 0.027938741721854305
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.2599663344740692,
+         0.29662878292745976
+        ],
+        "clusters": 10,
+        "mean": 0.2777328695994685
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.2724353732026428,
+         0.2828846970807779
+        ],
+        "clusters": 2245,
+        "mean": 0.2777328695994685
+       }
+      }
+     }
+    },
+    "seed205": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed205/policy.best.pt",
+     "checkpoint_sha256": "072478a025ce434165892c3b30b931483d29dcd338c15bae69c7a47d4812e012",
+     "choice_decisions": 4527,
+     "decisions_total": 4757,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.025588828495234573,
+         0.03291436050702054
+        ],
+        "clusters": 10,
+        "mean": 0.02900988017658188
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.025804512640114453,
+         0.03217596022650684
+        ],
+        "clusters": 2245,
+        "mean": 0.02900988017658188
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.026240352897475134,
+         0.035239510234907435
+        ],
+        "clusters": 10,
+        "mean": 0.030483764082173626
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.027194806783005385,
+         0.03402066090299107
+        ],
+        "clusters": 2245,
+        "mean": 0.030483764082173626
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.4723848516183663,
+         0.5045268055372517
+        ],
+        "clusters": 10,
+        "mean": 0.4883573063943233
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4831968718786634,
+         0.4932854030925474
+        ],
+        "clusters": 2245,
+        "mean": 0.4883573063943233
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.024595,
+       0.035316
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024148597202725837,
+         0.03186632691118757
+        ],
+        "clusters": 10,
+        "mean": 0.02787668173218415
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.024910823053409095,
+         0.03106597106210788
+        ],
+        "clusters": 2245,
+        "mean": 0.02787668173218415
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024787634513043423,
+         0.03410667905207196
+        ],
+        "clusters": 10,
+        "mean": 0.02929299204771372
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.026082500205793488,
+         0.032797508980533394
+        ],
+        "clusters": 2245,
+        "mean": 0.02929299204771372
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.46074663004078403,
+         0.49041274225375486
+        ],
+        "clusters": 10,
+        "mean": 0.47467435341647085
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4699020470720188,
+         0.47951613950278243
+        ],
+        "clusters": 2245,
+        "mean": 0.47467435341647085
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.023965,
+       0.033635
+      ],
+      "target_map_edges": 168,
+      "vector_collision_count_max": 36,
+      "vector_collision_count_min": 36
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.013121581679697862,
+         0.023455675532729387
+        ],
+        "clusters": 10,
+        "mean": 0.018288837502627706
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.014459165378715501,
+         0.022076259145902853
+        ],
+        "clusters": 2245,
+        "mean": 0.018288837502627706
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.013522422016336823,
+         0.025054753714137942
+        ],
+        "clusters": 10,
+        "mean": 0.019218025182239893
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.015360974553840724,
+         0.023392741213664768
+        ],
+        "clusters": 2245,
+        "mean": 0.019218025182239893
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3048768307214921,
+         0.34252419080967517
+        ],
+        "clusters": 10,
+        "mean": 0.32435621643224166
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3176146650702522,
+         0.33126131626517563
+        ],
+        "clusters": 2245,
+        "mean": 0.32435621643224166
+       }
+      }
+     }
+    }
+   },
+   "summary_choice_flip_rate_mean": {
+    "hash_salts_64": 0.034281,
+    "nyc_balanced_64": 0.032438,
+    "zero": 0.023787
+   },
+   "summary_logit_l2_shift_mean": 0.54971,
+   "target_edges": 168
+  },
+  "map_b_v1": {
+   "checkpoints": {
+    "seed201": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed201/policy.best.pt",
+     "checkpoint_sha256": "0790746af447f8a64c0b029c96843c4ff19c258c781ff63c226a854febe759e9",
+     "choice_decisions": 5046,
+     "decisions_total": 5243,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03406806821218318,
+         0.04231559660333651
+        ],
+        "clusters": 10,
+        "mean": 0.03848583826053786
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03483571061875122,
+         0.042265584715960175
+        ],
+        "clusters": 2250,
+        "mean": 0.03848583826053786
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03498447909641386,
+         0.04476769722650053
+        ],
+        "clusters": 10,
+        "mean": 0.03998835711454617
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03624992714803304,
+         0.04414963212985437
+        ],
+        "clusters": 2250,
+        "mean": 0.03998835711454617
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.7502849263948502,
+         0.8060181616525977
+        ],
+        "clusters": 10,
+        "mean": 0.777457405667257
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7683732824123186,
+         0.787230467298073
+        ],
+        "clusters": 2250,
+        "mean": 0.777457405667257
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.032233,
+       0.043868
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03289676751739493,
+         0.04158317350506584
+        ],
+        "clusters": 10,
+        "mean": 0.0374517213427427
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.033685032804263035,
+         0.041348464044859964
+        ],
+        "clusters": 2250,
+        "mean": 0.0374517213427427
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.03357340517336843,
+         0.04370684257125789
+        ],
+        "clusters": 10,
+        "mean": 0.03891386741973841
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03495961788671308,
+         0.04294255192428521
+        ],
+        "clusters": 2250,
+        "mean": 0.03891386741973841
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.7400792342622309,
+         0.7852683362013388
+        ],
+        "clusters": 10,
+        "mean": 0.7632505692875629
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7530439547975374,
+         0.7726216239962592
+        ],
+        "clusters": 2250,
+        "mean": 0.7632505692875629
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.032043,
+       0.048255
+      ],
+      "target_map_edges": 134,
+      "vector_collision_count_max": 2,
+      "vector_collision_count_min": 2
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02358388435391578,
+         0.033011801745884625
+        ],
+        "clusters": 10,
+        "mean": 0.02822811367537669
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.023862508592541676,
+         0.03296550923398313
+        ],
+        "clusters": 2250,
+        "mean": 0.02822811367537669
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024545839054882886,
+         0.03437668175146771
+        ],
+        "clusters": 10,
+        "mean": 0.02933016250495442
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02490600424791383,
+         0.034051489642673086
+        ],
+        "clusters": 2250,
+        "mean": 0.02933016250495442
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.544116140082739,
+         0.6084321008571434
+        ],
+        "clusters": 10,
+        "mean": 0.5741629875727792
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.5614951956360434,
+         0.5865563740448018
+        ],
+        "clusters": 2250,
+        "mean": 0.5741629875727792
+       }
+      }
+     }
+    },
+    "seed202": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed202/policy.best.pt",
+     "checkpoint_sha256": "6162f216eff90985cc7cd12103a6b1660b28db978bc3037295028193894328c2",
+     "choice_decisions": 5108,
+     "decisions_total": 5297,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.019478963950312567,
+         0.025811987019615207
+        ],
+        "clusters": 10,
+        "mean": 0.02258353785161412
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.019794165343227022,
+         0.025358289399009044
+        ],
+        "clusters": 2250,
+        "mean": 0.02258353785161412
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.020376907866661097,
+         0.026686206065583716
+        ],
+        "clusters": 10,
+        "mean": 0.02341914643696163
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.020526052807992492,
+         0.02633666746137527
+        ],
+        "clusters": 2250,
+        "mean": 0.02341914643696163
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.42406863316754806,
+         0.4628612939689474
+        ],
+        "clusters": 10,
+        "mean": 0.44200309744784705
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4363777805762616,
+         0.44755238726234764
+        ],
+        "clusters": 2250,
+        "mean": 0.44200309744784705
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.019823,
+       0.027563
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.01915821638193776,
+         0.025160467769158333
+        ],
+        "clusters": 10,
+        "mean": 0.02212042193694544
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.01938952156900351,
+         0.02505836591345025
+        ],
+        "clusters": 2250,
+        "mean": 0.02212042193694544
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.020098341578838438,
+         0.026161636677721173
+        ],
+        "clusters": 10,
+        "mean": 0.022938894870790916
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.020155328447643457,
+         0.02597476235010164
+        ],
+        "clusters": 2250,
+        "mean": 0.022938894870790916
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.41191943134045206,
+         0.4629583717721337
+        ],
+        "clusters": 10,
+        "mean": 0.4346615685658906
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.42907152693146056,
+         0.4405240052166212
+        ],
+        "clusters": 2250,
+        "mean": 0.4346615685658906
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.018879,
+       0.025675
+      ],
+      "target_map_edges": 134,
+      "vector_collision_count_max": 2,
+      "vector_collision_count_min": 2
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.014421088378389528,
+         0.019838251214411982
+        ],
+        "clusters": 10,
+        "mean": 0.01699074948083821
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.013794280080390381,
+         0.0206225308117915
+        ],
+        "clusters": 2250,
+        "mean": 0.01699074948083821
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.014824988659903197,
+         0.02082918037061884
+        ],
+        "clusters": 10,
+        "mean": 0.017619420516836334
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.013977535569147227,
+         0.02133448543272908
+        ],
+        "clusters": 2250,
+        "mean": 0.017619420516836334
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.30241226652454584,
+         0.3614621177152798
+        ],
+        "clusters": 10,
+        "mean": 0.3301374550036909
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3234922744025382,
+         0.3372207514269038
+        ],
+        "clusters": 2250,
+        "mean": 0.3301374550036909
+       }
+      }
+     }
+    },
+    "seed203": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed203/policy.best.pt",
+     "checkpoint_sha256": "46b68605bde4bad991daa67ff329931366753c9d842ab3dcfb4632b974cf678f",
+     "choice_decisions": 4821,
+     "decisions_total": 5003,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.031132816152514536,
+         0.03871008002109487
+        ],
+        "clusters": 10,
+        "mean": 0.03498213571856886
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.03152640475156895,
+         0.03874907104483558
+        ],
+        "clusters": 2250,
+        "mean": 0.03498213571856886
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.032091221677610915,
+         0.04033270193517154
+        ],
+        "clusters": 10,
+        "mean": 0.03630276394938809
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.032490110910635105,
+         0.0400556691112976
+        ],
+        "clusters": 2250,
+        "mean": 0.03630276394938809
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.6972105391874936,
+         0.7256910540561557
+        ],
+        "clusters": 10,
+        "mean": 0.7111551413827043
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.7028839994379895,
+         0.7196095399612754
+        ],
+        "clusters": 2250,
+        "mean": 0.7111551413827043
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.028183,
+       0.042175
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02912553449780942,
+         0.03726010359531359
+        ],
+        "clusters": 10,
+        "mean": 0.03306765940435739
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.029609301791837152,
+         0.036687402226946525
+        ],
+        "clusters": 2250,
+        "mean": 0.03306765940435739
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.029804704464436508,
+         0.03880426880229908
+        ],
+        "clusters": 10,
+        "mean": 0.0343160132752541
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.030698222130716452,
+         0.03801138807907597
+        ],
+        "clusters": 2250,
+        "mean": 0.0343160132752541
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.6741041073555472,
+         0.7137241185926579
+        ],
+        "clusters": 10,
+        "mean": 0.6930756203823281
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.6845437492390912,
+         0.7016724728568261
+        ],
+        "clusters": 2250,
+        "mean": 0.6930756203823281
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.027783,
+       0.039576
+      ],
+      "target_map_edges": 134,
+      "vector_collision_count_max": 2,
+      "vector_collision_count_min": 2
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.021980121569567454,
+         0.029619743880810977
+        ],
+        "clusters": 10,
+        "mean": 0.02578452928243054
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.021468335144452712,
+         0.0307390586739669
+        ],
+        "clusters": 2250,
+        "mean": 0.02578452928243054
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02246795896815098,
+         0.030545140945890066
+        ],
+        "clusters": 10,
+        "mean": 0.026757934038581208
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.022562225346135712,
+         0.03136686064587785
+        ],
+        "clusters": 2250,
+        "mean": 0.026757934038581208
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.5124773739105069,
+         0.5462840113371084
+        ],
+        "clusters": 10,
+        "mean": 0.5286755416581012
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.517652470095525,
+         0.5391460066031674
+        ],
+        "clusters": 2250,
+        "mean": 0.5286755416581012
+       }
+      }
+     }
+    },
+    "seed204": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed204/policy.best.pt",
+     "checkpoint_sha256": "92510d34799e7fe41e5922426311d2c0d9854af4a9561aa35a56e6988175f80d",
+     "choice_decisions": 5203,
+     "decisions_total": 5386,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.026032612277363473,
+         0.03314525422299603
+        ],
+        "clusters": 10,
+        "mean": 0.029729855180096548
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.026516455720825522,
+         0.03296375252019689
+        ],
+        "clusters": 2250,
+        "mean": 0.029729855180096548
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.026869770988591744,
+         0.034350852435212596
+        ],
+        "clusters": 10,
+        "mean": 0.0307755141264655
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.027431171649690805,
+         0.03434291019981748
+        ],
+        "clusters": 2250,
+        "mean": 0.0307755141264655
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.3769938981542584,
+         0.41955100833799064
+        ],
+        "clusters": 10,
+        "mean": 0.39627405348069417
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3916354999404008,
+         0.4006902901699432
+        ],
+        "clusters": 2250,
+        "mean": 0.39627405348069417
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.025251,
+       0.034905
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.0249194152757078,
+         0.03221372499039308
+        ],
+        "clusters": 10,
+        "mean": 0.028665173598217603
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02542546082417793,
+         0.03199119575722792
+        ],
+        "clusters": 2250,
+        "mean": 0.028665173598217603
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.025628810545084257,
+         0.0334531725159284
+        ],
+        "clusters": 10,
+        "mean": 0.029673385546799925
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.026464005023612965,
+         0.03323288878737259
+        ],
+        "clusters": 2250,
+        "mean": 0.029673385546799925
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.36382737297420065,
+         0.40132072729378077
+        ],
+        "clusters": 10,
+        "mean": 0.3814216034337975
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.37665473513079284,
+         0.3863249650883205
+        ],
+        "clusters": 2250,
+        "mean": 0.3814216034337975
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.025065,
+       0.033791
+      ],
+      "target_map_edges": 134,
+      "vector_collision_count_max": 2,
+      "vector_collision_count_min": 2
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.017772194726917517,
+         0.025700265491558457
+        ],
+        "clusters": 10,
+        "mean": 0.021908652060898627
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.018229296462420774,
+         0.0260073501696193
+        ],
+        "clusters": 2250,
+        "mean": 0.021908652060898627
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.01814193637156602,
+         0.026638627214075263
+        ],
+        "clusters": 10,
+        "mean": 0.022679223524889488
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.01885685680632677,
+         0.026707378369774964
+        ],
+        "clusters": 2250,
+        "mean": 0.022679223524889488
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.2656283117246159,
+         0.31818684453635215
+        ],
+        "clusters": 10,
+        "mean": 0.2898474209603009
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.28417256111344263,
+         0.2955268598284028
+        ],
+        "clusters": 2250,
+        "mean": 0.2898474209603009
+       }
+      }
+     }
+    },
+    "seed205": {
+     "baseline_replay_verification": {
+      "action_mismatches": 0,
+      "bit_exact_ok": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "caveat": "Offline replay measures actor choice sensitivity on fixed trajectories, not counterfactual trip cost.",
+     "checkpoint": "runs_deliverable_new_NYC/train/93ed94a7/P2_F1F2_confirm/seed205/policy.best.pt",
+     "checkpoint_sha256": "072478a025ce434165892c3b30b931483d29dcd338c15bae69c7a47d4812e012",
+     "choice_decisions": 4768,
+     "decisions_total": 4960,
+     "hash_salts": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024435141174295436,
+         0.030673038807447452
+        ],
+        "clusters": 10,
+        "mean": 0.02760521673387097
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02439233058650782,
+         0.030738363516894275
+        ],
+        "clusters": 2250,
+        "mean": 0.02760521673387097
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02547361307096103,
+         0.03172378098595442
+        ],
+        "clusters": 10,
+        "mean": 0.02871683619966443
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.025608029104637244,
+         0.031948245680859286
+        ],
+        "clusters": 2250,
+        "mean": 0.02871683619966443
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.4564616872863899,
+         0.5312591902291632
+        ],
+        "clusters": 10,
+        "mean": 0.4909554900669531
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4847085617073507,
+         0.4974581991983967
+        ],
+        "clusters": 2250,
+        "mean": 0.4909554900669531
+       }
+      },
+      "num_salts": 64,
+      "per_salt_flip_rate_range": [
+       0.021774,
+       0.033871
+      ]
+     },
+     "nyc_balanced_resamplings": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.024470643219812103,
+         0.031128023039272118
+        ],
+        "clusters": 10,
+        "mean": 0.027860383064516128
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.024793502461418385,
+         0.031146892261939514
+        ],
+        "clusters": 2250,
+        "mean": 0.027860383064516128
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.02582152043633616,
+         0.03190753805226293
+        ],
+        "clusters": 10,
+        "mean": 0.028982277684563757
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.02567161792826422,
+         0.032317184274811527
+        ],
+        "clusters": 2250,
+        "mean": 0.028982277684563757
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.460924901548072,
+         0.5356691171551123
+        ],
+        "clusters": 10,
+        "mean": 0.49358958532002123
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.4875272913063245,
+         0.49990217115841407
+        ],
+        "clusters": 2250,
+        "mean": 0.49358958532002123
+       }
+      },
+      "num_resamplings": 64,
+      "nyc_source_vectors": 132,
+      "per_resample_flip_rate_range": [
+       0.023185,
+       0.033468
+      ],
+      "target_map_edges": 134,
+      "vector_collision_count_max": 2,
+      "vector_collision_count_min": 2
+     },
+     "schema_version": 1,
+     "zero_baseline": {
+      "flip_rate_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.016735476360661087,
+         0.024056345949532414
+        ],
+        "clusters": 10,
+        "mean": 0.02036290322580645
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.016387673774538026,
+         0.024454166193302762
+        ],
+        "clusters": 2250,
+        "mean": 0.02036290322580645
+       }
+      },
+      "flip_rate_choice_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.0175008570742912,
+         0.02493982763835345
+        ],
+        "clusters": 10,
+        "mean": 0.02118288590604027
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.017219374541763467,
+         0.025336130542647377
+        ],
+        "clusters": 2250,
+        "mean": 0.02118288590604027
+       }
+      },
+      "logit_l2_shift_all_decisions": {
+       "scenario_clustered": {
+        "ci_95": [
+         0.30365741858955864,
+         0.401823023578018
+        ],
+        "clusters": 10,
+        "mean": 0.3501211561772394
+       },
+       "vehicle_clustered": {
+        "ci_95": [
+         0.3423582920242769,
+         0.3581429810847785
+        ],
+        "clusters": 2250,
+        "mean": 0.3501211561772394
+       }
+      }
+     }
+    }
+   },
+   "summary_choice_flip_rate_mean": {
+    "hash_salts_64": 0.031841,
+    "nyc_balanced_64": 0.030965,
+    "zero": 0.023514
+   },
+   "summary_logit_l2_shift_mean": 0.563569,
+   "target_edges": 134
+  }
+ },
+ "schema_version": 1
+}

@@ -1,0 +1,2422 @@
+{
+ "alpha_policy": {
+  "guardrail_alpha": 0.05,
+  "h1_alpha": 0.025,
+  "h2_alpha": 0.025,
+  "mode": "per_question_5pct_fwer",
+  "retention_alpha": 0.025,
+  "retention_margin_s": 10.0,
+  "transfer_margin_s": 15.0
+ },
+ "code_hashes": {
+  "execute_source_sha256": "c28828a9927004d8bb89929882fcac1bc309e0a87cfe221bb0a5993ca085d78c",
+  "phase2_py": "85ef6e20e19d3327548c0cbbe4a48c15b2d14c515b59fb2b3cd69b6e99da18a0",
+  "phase2_stats_py": "a8933fc6f7e4822f454bcce35dc02957cd08a44b640ed9859bbe203ef23920b3"
+ },
+ "expected_interface_hashes": {
+  "fixed_nyc_off": "a37228654d997d4d62f7649085ebdf1267b45ea5fadaaaf0d269bd5753c831fb",
+  "fixed_nyc_sd": "fe8073dbf31f302e116a3e6033c1319269500a00c82aa981d134b53284945f10",
+  "map_a_v1_off": "fc76f39c31d4c39c95293d10529b2f264e1ebcf5387675e320d73096bea2d3cf",
+  "map_a_v1_sd": "a3cff7a9893d815586d956cf740cb5033d02af3c9dec319137afa162b559438e",
+  "map_b_v1_off": "f41d69d8a04f049246828c8ea53739c409435ad0802c9d592d30f0d51051ab52",
+  "map_b_v1_sd": "518d5e3b6a21d4b868b8617243b3628a1ffabce2a4560d69ff883c4c09960443"
+ },
+ "frozen_utc": "2026-12-31T01:09:43.689053+00:00",
+ "networks": {
+  "fixed_nyc": {
+   "background": 150,
+   "controlled": 450,
+   "load_cell": "R2",
+   "path": "configurations/maps/simple_nyc_fixed.net.xml",
+   "sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+   "spawn_interval": 0.5
+  },
+  "map_a_v1": {
+   "background": 150,
+   "controlled": 225,
+   "load_cell": "R0",
+   "path": "configurations/multimap/map_a_arterial_grid.net.xml",
+   "sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704",
+   "spawn_interval": 1.0
+  },
+  "map_b_v1": {
+   "background": 150,
+   "controlled": 225,
+   "load_cell": "R0",
+   "path": "configurations/multimap/map_b_river_bridges.net.xml",
+   "sha256": "ce05d105d131356a252a9472c4389120fbcd91a8873752642cf00fdd79a08f2c",
+   "spawn_interval": 1.0
+  }
+ },
+ "phase2_version": "v3",
+ "preflight_summary": {
+  "draws": 2000,
+  "max_h1_fwer": 0.0375,
+  "max_h2_fwer": 0.0365,
+  "passed": true,
+  "trials": 2000,
+  "wall_seconds": 15.68
+ },
+ "prod_recipes": [
+  "P2_F1F2_sd",
+  "P2_F1F2_off"
+ ],
+ "prod_train_seeds": [
+  110001,
+  110002,
+  110003,
+  110004,
+  110005
+ ],
+ "protected_state": {
+  "archive_total": 76,
+  "archive_verified": 76,
+  "execute_source_sha256": "c28828a9927004d8bb89929882fcac1bc309e0a87cfe221bb0a5993ca085d78c",
+  "ext_inventory_entries": 449455,
+  "ext_inventory_path": "/home/anh/Code/STR/STR-Summer-Project-Base/runs_multimap/phase2/v3/protocol/protected_inventory.json.gz",
+  "ext_inventory_violations": 0,
+  "ok": true,
+  "orig_inventory_entries": 435647,
+  "orig_inventory_violations": 0,
+  "phase1_freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d"
+ },
+ "protocol_sha256": "ddce74cb4ca2b21bb98799833c3c61733bdf8d76821c9c6ea2b6dff61fb5b811",
+ "rosters": {
+  "fixed_nyc": {
+   "list_sha256": "f326f25b177744abbd43f6894f30a4f22032b0cdc31c2cc7025f5127e070d699",
+   "scenarios_meta": {
+    "120000": {
+     "destination": "1027130510#0",
+     "stratum": "M"
+    },
+    "120001": {
+     "destination": "1266830891#0",
+     "stratum": "M"
+    },
+    "120002": {
+     "destination": "1027130510#0",
+     "stratum": "M"
+    },
+    "120003": {
+     "destination": "396444294#0",
+     "stratum": "L_1f"
+    },
+    "120004": {
+     "destination": "465098285#0",
+     "stratum": "M"
+    },
+    "120005": {
+     "destination": "156994955#0",
+     "stratum": "L_2f"
+    },
+    "120006": {
+     "destination": "420598366#0",
+     "stratum": "M"
+    },
+    "120007": {
+     "destination": "465098290#0",
+     "stratum": "M"
+    },
+    "120008": {
+     "destination": "465098290#0",
+     "stratum": "M"
+    },
+    "120009": {
+     "destination": "110489637#0",
+     "stratum": "L_2f"
+    },
+    "120010": {
+     "destination": "846127259#0",
+     "stratum": "L_2f"
+    },
+    "120011": {
+     "destination": "156994961#4",
+     "stratum": "L_2f"
+    },
+    "120012": {
+     "destination": "5670297#0",
+     "stratum": "L_1f"
+    },
+    "120013": {
+     "destination": "1027181003#0",
+     "stratum": "M"
+    },
+    "120014": {
+     "destination": "1027130509#0",
+     "stratum": "M"
+    },
+    "120015": {
+     "destination": "5670297#0",
+     "stratum": "L_1f"
+    },
+    "120016": {
+     "destination": "420598339#0",
+     "stratum": "M"
+    },
+    "120017": {
+     "destination": "465098271#0",
+     "stratum": "M"
+    },
+    "120018": {
+     "destination": "963567034#0",
+     "stratum": "M"
+    },
+    "120019": {
+     "destination": "156994977#0",
+     "stratum": "M"
+    },
+    "120020": {
+     "destination": "465098271#0",
+     "stratum": "M"
+    },
+    "120021": {
+     "destination": "465098271#0",
+     "stratum": "M"
+    },
+    "120022": {
+     "destination": "1266830889#0",
+     "stratum": "M"
+    },
+    "120023": {
+     "destination": "939613202#0",
+     "stratum": "M"
+    },
+    "120024": {
+     "destination": "630828584#0",
+     "stratum": "L_2f"
+    },
+    "120025": {
+     "destination": "396444294#0",
+     "stratum": "L_1f"
+    },
+    "120026": {
+     "destination": "5672450#6",
+     "stratum": "L_2f"
+    },
+    "120027": {
+     "destination": "420598330#0",
+     "stratum": "M"
+    },
+    "120028": {
+     "destination": "852992111#3",
+     "stratum": "M"
+    },
+    "120029": {
+     "destination": "156994977#0",
+     "stratum": "M"
+    },
+    "120030": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120031": {
+     "destination": "127693383#0",
+     "stratum": "M"
+    },
+    "120032": {
+     "destination": "1027130513#0",
+     "stratum": "M"
+    },
+    "120033": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120034": {
+     "destination": "963575583#0",
+     "stratum": "M"
+    },
+    "120035": {
+     "destination": "1018454468#0",
+     "stratum": "L_1f"
+    },
+    "120036": {
+     "destination": "1027181003#0",
+     "stratum": "M"
+    },
+    "120037": {
+     "destination": "46490540#0",
+     "stratum": "M"
+    },
+    "120038": {
+     "destination": "420598366#0",
+     "stratum": "M"
+    },
+    "120039": {
+     "destination": "1018454469#0",
+     "stratum": "M"
+    },
+    "120040": {
+     "destination": "1027130512#0",
+     "stratum": "M"
+    },
+    "120041": {
+     "destination": "420598333#0",
+     "stratum": "M"
+    },
+    "120042": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120043": {
+     "destination": "1027130508#0",
+     "stratum": "M"
+    },
+    "120044": {
+     "destination": "420598327#0",
+     "stratum": "M"
+    },
+    "120045": {
+     "destination": "196117090#0",
+     "stratum": "M"
+    },
+    "120046": {
+     "destination": "5670836#0",
+     "stratum": "M"
+    },
+    "120047": {
+     "destination": "630828583#0",
+     "stratum": "M"
+    },
+    "120048": {
+     "destination": "852992111#3",
+     "stratum": "M"
+    },
+    "120049": {
+     "destination": "465098276#0",
+     "stratum": "M"
+    },
+    "120050": {
+     "destination": "813970416#4",
+     "stratum": "M"
+    },
+    "120051": {
+     "destination": "1021124545#0",
+     "stratum": "M"
+    },
+    "120052": {
+     "destination": "46490540#0",
+     "stratum": "M"
+    },
+    "120053": {
+     "destination": "350726028#0",
+     "stratum": "M"
+    },
+    "120054": {
+     "destination": "110489637#0",
+     "stratum": "L_2f"
+    },
+    "120055": {
+     "destination": "156994977#0",
+     "stratum": "M"
+    },
+    "120056": {
+     "destination": "954659191#0",
+     "stratum": "M"
+    },
+    "120057": {
+     "destination": "384178812#0",
+     "stratum": "M"
+    },
+    "120058": {
+     "destination": "-1088321123#1",
+     "stratum": "M"
+    },
+    "120059": {
+     "destination": "34080062#0",
+     "stratum": "L_2f"
+    },
+    "120060": {
+     "destination": "127693383#0",
+     "stratum": "M"
+    },
+    "120061": {
+     "destination": "1027130510#0",
+     "stratum": "M"
+    },
+    "120062": {
+     "destination": "1088321124#0",
+     "stratum": "M"
+    },
+    "120063": {
+     "destination": "1027130513#0",
+     "stratum": "M"
+    },
+    "120064": {
+     "destination": "465098271#0",
+     "stratum": "M"
+    },
+    "120065": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120066": {
+     "destination": "156994961#4",
+     "stratum": "L_2f"
+    },
+    "120067": {
+     "destination": "1027130512#0",
+     "stratum": "M"
+    },
+    "120068": {
+     "destination": "196117090#0",
+     "stratum": "M"
+    },
+    "120069": {
+     "destination": "963575583#0",
+     "stratum": "M"
+    },
+    "120070": {
+     "destination": "852992107#0",
+     "stratum": "M"
+    },
+    "120071": {
+     "destination": "852992111#3",
+     "stratum": "M"
+    },
+    "120072": {
+     "destination": "384178812#0",
+     "stratum": "M"
+    },
+    "120073": {
+     "destination": "1312939985#0",
+     "stratum": "M"
+    },
+    "120074": {
+     "destination": "458106346#0",
+     "stratum": "L_2f"
+    },
+    "120075": {
+     "destination": "420598335#0",
+     "stratum": "M"
+    },
+    "120076": {
+     "destination": "5672450#3",
+     "stratum": "L_1f"
+    },
+    "120077": {
+     "destination": "194923795#0",
+     "stratum": "L_2f"
+    },
+    "120078": {
+     "destination": "963575586#0",
+     "stratum": "M"
+    },
+    "120079": {
+     "destination": "396444295#0",
+     "stratum": "M"
+    },
+    "120080": {
+     "destination": "458106345#3",
+     "stratum": "L_2f"
+    },
+    "120081": {
+     "destination": "1268207914#0",
+     "stratum": "M"
+    },
+    "120082": {
+     "destination": "420598337#0",
+     "stratum": "M"
+    },
+    "120083": {
+     "destination": "1088321125#0",
+     "stratum": "L_2f"
+    },
+    "120084": {
+     "destination": "5672450#3",
+     "stratum": "L_1f"
+    },
+    "120085": {
+     "destination": "384178812#0",
+     "stratum": "M"
+    },
+    "120086": {
+     "destination": "194923795#3",
+     "stratum": "L_2f"
+    },
+    "120087": {
+     "destination": "986615539#0",
+     "stratum": "M"
+    },
+    "120088": {
+     "destination": "226041042#0",
+     "stratum": "M"
+    },
+    "120089": {
+     "destination": "963575587#0",
+     "stratum": "M"
+    },
+    "120090": {
+     "destination": "1027181004#0",
+     "stratum": "M"
+    },
+    "120091": {
+     "destination": "963567032#0",
+     "stratum": "M"
+    },
+    "120092": {
+     "destination": "1027130511#0",
+     "stratum": "M"
+    },
+    "120093": {
+     "destination": "396444293#0",
+     "stratum": "M"
+    },
+    "120094": {
+     "destination": "420598407#0",
+     "stratum": "M"
+    },
+    "120095": {
+     "destination": "852992102#0",
+     "stratum": "M"
+    },
+    "120096": {
+     "destination": "1027181004#0",
+     "stratum": "M"
+    },
+    "120097": {
+     "destination": "465098285#0",
+     "stratum": "M"
+    },
+    "120098": {
+     "destination": "-1088321123#1",
+     "stratum": "M"
+    },
+    "120099": {
+     "destination": "852992108#0",
+     "stratum": "M"
+    },
+    "120100": {
+     "destination": "852992108#0",
+     "stratum": "M"
+    },
+    "120101": {
+     "destination": "1027130511#0",
+     "stratum": "M"
+    },
+    "120102": {
+     "destination": "481403099#2",
+     "stratum": "L_2f"
+    },
+    "120103": {
+     "destination": "1027130507#0",
+     "stratum": "M"
+    },
+    "120104": {
+     "destination": "-384178812#3",
+     "stratum": "M"
+    },
+    "120105": {
+     "destination": "420598356#0",
+     "stratum": "M"
+    },
+    "120106": {
+     "destination": "813970416#4",
+     "stratum": "M"
+    },
+    "120107": {
+     "destination": "5672450#6",
+     "stratum": "L_2f"
+    },
+    "120108": {
+     "destination": "852992102#3",
+     "stratum": "M"
+    },
+    "120109": {
+     "destination": "156994955#0",
+     "stratum": "L_2f"
+    },
+    "120110": {
+     "destination": "194923812#3",
+     "stratum": "L_2f"
+    },
+    "120111": {
+     "destination": "852992111#3",
+     "stratum": "M"
+    },
+    "120112": {
+     "destination": "496993920#0",
+     "stratum": "L_1f"
+    },
+    "120113": {
+     "destination": "939613202#0",
+     "stratum": "M"
+    },
+    "120114": {
+     "destination": "813970416#4",
+     "stratum": "M"
+    },
+    "120115": {
+     "destination": "420598366#0",
+     "stratum": "M"
+    },
+    "120116": {
+     "destination": "420512231#0",
+     "stratum": "M"
+    },
+    "120117": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120120": {
+     "destination": "813970415#0",
+     "stratum": "L_2f"
+    },
+    "120122": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120123": {
+     "destination": "194923795#0",
+     "stratum": "L_2f"
+    },
+    "120124": {
+     "destination": "1312939984#3",
+     "stratum": "L_2f"
+    },
+    "120125": {
+     "destination": "481403099#2",
+     "stratum": "L_2f"
+    },
+    "120126": {
+     "destination": "34080062#0",
+     "stratum": "L_2f"
+    },
+    "120129": {
+     "destination": "110489637#0",
+     "stratum": "L_2f"
+    },
+    "120130": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120131": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120139": {
+     "destination": "1266830888#2",
+     "stratum": "L_2f"
+    },
+    "120143": {
+     "destination": "1018454468#0",
+     "stratum": "L_1f"
+    },
+    "120144": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120148": {
+     "destination": "1312939984#3",
+     "stratum": "L_2f"
+    },
+    "120149": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120152": {
+     "destination": "5672450#3",
+     "stratum": "L_1f"
+    },
+    "120158": {
+     "destination": "963567033#0",
+     "stratum": "L_2f"
+    },
+    "120172": {
+     "destination": "813970417#0",
+     "stratum": "L_2f"
+    },
+    "120173": {
+     "destination": "396444294#0",
+     "stratum": "L_1f"
+    },
+    "120182": {
+     "destination": "458106345#0",
+     "stratum": "L_2f"
+    },
+    "120183": {
+     "destination": "34080062#0",
+     "stratum": "L_2f"
+    },
+    "120187": {
+     "destination": "110489637#0",
+     "stratum": "L_2f"
+    },
+    "120190": {
+     "destination": "194923812#3",
+     "stratum": "L_2f"
+    },
+    "120191": {
+     "destination": "396444294#3",
+     "stratum": "L_2f"
+    },
+    "120192": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120193": {
+     "destination": "1266830888#2",
+     "stratum": "L_2f"
+    },
+    "120197": {
+     "destination": "968394454#3",
+     "stratum": "L_1f"
+    },
+    "120201": {
+     "destination": "348477348#5",
+     "stratum": "L_1f"
+    },
+    "120202": {
+     "destination": "813970417#0",
+     "stratum": "L_2f"
+    },
+    "120204": {
+     "destination": "5672450#3",
+     "stratum": "L_1f"
+    },
+    "120206": {
+     "destination": "194923812#0",
+     "stratum": "L_2f"
+    },
+    "120209": {
+     "destination": "458106345#3",
+     "stratum": "L_2f"
+    },
+    "120214": {
+     "destination": "22914181#0",
+     "stratum": "L_1f"
+    }
+   },
+   "seeds": [
+    120000,
+    120001,
+    120002,
+    120003,
+    120004,
+    120005,
+    120006,
+    120007,
+    120008,
+    120009,
+    120010,
+    120011,
+    120012,
+    120013,
+    120014,
+    120015,
+    120016,
+    120017,
+    120018,
+    120019,
+    120020,
+    120021,
+    120022,
+    120023,
+    120024,
+    120025,
+    120026,
+    120027,
+    120028,
+    120029,
+    120030,
+    120031,
+    120032,
+    120033,
+    120034,
+    120035,
+    120036,
+    120037,
+    120038,
+    120039,
+    120040,
+    120041,
+    120042,
+    120043,
+    120044,
+    120045,
+    120046,
+    120047,
+    120048,
+    120049,
+    120050,
+    120051,
+    120052,
+    120053,
+    120054,
+    120055,
+    120056,
+    120057,
+    120058,
+    120059,
+    120060,
+    120061,
+    120062,
+    120063,
+    120064,
+    120065,
+    120066,
+    120067,
+    120068,
+    120069,
+    120070,
+    120071,
+    120072,
+    120073,
+    120074,
+    120075,
+    120076,
+    120077,
+    120078,
+    120079,
+    120080,
+    120081,
+    120082,
+    120083,
+    120084,
+    120085,
+    120086,
+    120087,
+    120088,
+    120089,
+    120090,
+    120091,
+    120092,
+    120093,
+    120094,
+    120095,
+    120096,
+    120097,
+    120098,
+    120099,
+    120100,
+    120101,
+    120102,
+    120103,
+    120104,
+    120105,
+    120106,
+    120107,
+    120108,
+    120109,
+    120110,
+    120111,
+    120112,
+    120113,
+    120114,
+    120115,
+    120116,
+    120117,
+    120120,
+    120122,
+    120123,
+    120124,
+    120125,
+    120126,
+    120129,
+    120130,
+    120131,
+    120139,
+    120143,
+    120144,
+    120148,
+    120149,
+    120152,
+    120158,
+    120172,
+    120173,
+    120182,
+    120183,
+    120187,
+    120190,
+    120191,
+    120192,
+    120193,
+    120197,
+    120201,
+    120202,
+    120204,
+    120206,
+    120209,
+    120214
+   ],
+   "weights": {
+    "L_1f": 0.11382113821138211,
+    "L_2f": 0.22764227642276422,
+    "M": 0.6585365853658537
+   }
+  },
+  "map_a_v1": {
+   "list_sha256": "f6491928a37f4f1a097af7cd996e2cf99afda34fb0c12a27c6ea0a0a1de3d4de",
+   "scenarios_meta": {
+    "130000": {
+     "destination": "L_H3_V3H3NWtoV2H3",
+     "stratum": "L_1f"
+    },
+    "130001": {
+     "destination": "A_V6_V6H2toV6H1",
+     "stratum": "M"
+    },
+    "130002": {
+     "destination": "C_V1_V1H6toV1H5",
+     "stratum": "M"
+    },
+    "130003": {
+     "destination": "A_V6_V6H5toV6H4",
+     "stratum": "M"
+    },
+    "130004": {
+     "destination": "C_H1_V1H1toV2H1",
+     "stratum": "M"
+    },
+    "130005": {
+     "destination": "C_H4_V3H4toV4H4",
+     "stratum": "M"
+    },
+    "130006": {
+     "destination": "A_V2_V2H1toV2H2",
+     "stratum": "M"
+    },
+    "130007": {
+     "destination": "A_H6_V3H6toV2H6",
+     "stratum": "M"
+    },
+    "130008": {
+     "destination": "L_H5_V5H5EStoV6H5",
+     "stratum": "L_1f"
+    },
+    "130009": {
+     "destination": "C_H4_V5H4toV4H4",
+     "stratum": "M"
+    },
+    "130010": {
+     "destination": "C_H7_V5H7toV4H7",
+     "stratum": "M"
+    },
+    "130011": {
+     "destination": "L_V5_V5H7toV5H6",
+     "stratum": "L_2f"
+    },
+    "130012": {
+     "destination": "C_H4_V3H4toV2H4",
+     "stratum": "M"
+    },
+    "130013": {
+     "destination": "C_H4_V2H4toV1H4",
+     "stratum": "M"
+    },
+    "130014": {
+     "destination": "C_H1_V7H1toV6H1",
+     "stratum": "M"
+    },
+    "130015": {
+     "destination": "L_V5_V5H3SWtoV5H2",
+     "stratum": "L_1f"
+    },
+    "130016": {
+     "destination": "L_H3_V5H3SWtoV4H3",
+     "stratum": "L_1f"
+    },
+    "130017": {
+     "destination": "L_V3_V3H3EStoV3H2",
+     "stratum": "L_1f"
+    },
+    "130018": {
+     "destination": "A_V6_V6H2toV6H3",
+     "stratum": "M"
+    },
+    "130019": {
+     "destination": "A_H6_V6H6toV5H6",
+     "stratum": "M"
+    },
+    "130020": {
+     "destination": "A_H2_V6H2toV7H2",
+     "stratum": "M"
+    },
+    "130021": {
+     "destination": "A_V6_V6H6toV6H5",
+     "stratum": "M"
+    },
+    "130022": {
+     "destination": "A_V6_V6H1toV6H2",
+     "stratum": "M"
+    },
+    "130023": {
+     "destination": "L_V5_V5H5NWtoV5H6",
+     "stratum": "L_1f"
+    },
+    "130024": {
+     "destination": "C_H7_V1H7toV2H7",
+     "stratum": "M"
+    },
+    "130025": {
+     "destination": "L_H5_V2H5toV3H5SW",
+     "stratum": "L_2f"
+    },
+    "130026": {
+     "destination": "A_V2_V2H3toV2H2",
+     "stratum": "M"
+    },
+    "130027": {
+     "destination": "A_H2_V7H2toV6H2",
+     "stratum": "M"
+    },
+    "130028": {
+     "destination": "A_H2_V1H2toV2H2",
+     "stratum": "M"
+    },
+    "130029": {
+     "destination": "A_V6_V6H5toV6H6",
+     "stratum": "M"
+    },
+    "130030": {
+     "destination": "C_H7_V3H7toV4H7",
+     "stratum": "M"
+    },
+    "130031": {
+     "destination": "C_H1_V4H1toV5H1",
+     "stratum": "M"
+    },
+    "130032": {
+     "destination": "A_H2_V3H2toV2H2",
+     "stratum": "M"
+    },
+    "130033": {
+     "destination": "A_V6_V6H4toV6H5",
+     "stratum": "M"
+    },
+    "130034": {
+     "destination": "C_H7_V1H7toV2H7",
+     "stratum": "M"
+    },
+    "130035": {
+     "destination": "C_V1_V1H5toV1H4",
+     "stratum": "M"
+    },
+    "130036": {
+     "destination": "L_V3_V3H6toV3H7",
+     "stratum": "L_2f"
+    },
+    "130037": {
+     "destination": "L_H5_V2H5toV3H5SW",
+     "stratum": "L_2f"
+    },
+    "130038": {
+     "destination": "A_H2_V3H2toV2H2",
+     "stratum": "M"
+    },
+    "130039": {
+     "destination": "C_V4_V4H2toV4H1",
+     "stratum": "M"
+    },
+    "130040": {
+     "destination": "L_H3_V7H3toV6H3",
+     "stratum": "L_2f"
+    },
+    "130041": {
+     "destination": "A_V6_V6H6toV6H5",
+     "stratum": "M"
+    },
+    "130042": {
+     "destination": "A_V2_V2H7toV2H6",
+     "stratum": "M"
+    },
+    "130043": {
+     "destination": "C_V1_V1H4toV1H3",
+     "stratum": "M"
+    },
+    "130044": {
+     "destination": "A_H6_V3H6toV4H6",
+     "stratum": "M"
+    },
+    "130045": {
+     "destination": "L_V5_V5H2toV5H1",
+     "stratum": "L_2f"
+    },
+    "130046": {
+     "destination": "C_V1_V1H3toV1H4",
+     "stratum": "M"
+    },
+    "130047": {
+     "destination": "C_H4_V3H4toV4H4",
+     "stratum": "M"
+    },
+    "130048": {
+     "destination": "C_H1_V3H1toV2H1",
+     "stratum": "M"
+    },
+    "130049": {
+     "destination": "C_H1_V3H1toV4H1",
+     "stratum": "M"
+    },
+    "130050": {
+     "destination": "A_H2_V5H2toV4H2",
+     "stratum": "M"
+    },
+    "130051": {
+     "destination": "C_H1_V5H1toV4H1",
+     "stratum": "M"
+    },
+    "130052": {
+     "destination": "C_V4_V4H3toV4H2",
+     "stratum": "M"
+    },
+    "130053": {
+     "destination": "C_H7_V6H7toV5H7",
+     "stratum": "M"
+    },
+    "130054": {
+     "destination": "L_V5_V5H2toV5H1",
+     "stratum": "L_2f"
+    },
+    "130055": {
+     "destination": "C_H7_V2H7toV1H7",
+     "stratum": "M"
+    },
+    "130056": {
+     "destination": "L_V5_V5H6toV5H7",
+     "stratum": "L_2f"
+    },
+    "130057": {
+     "destination": "C_V1_V1H2toV1H3",
+     "stratum": "M"
+    },
+    "130058": {
+     "destination": "C_H4_V3H4toV2H4",
+     "stratum": "M"
+    },
+    "130059": {
+     "destination": "C_V7_V7H4toV7H3",
+     "stratum": "M"
+    },
+    "130060": {
+     "destination": "L_V5_V5H4toV5H5ES",
+     "stratum": "L_2f"
+    },
+    "130061": {
+     "destination": "C_V7_V7H4toV7H3",
+     "stratum": "M"
+    },
+    "130062": {
+     "destination": "C_V1_V1H5toV1H6",
+     "stratum": "M"
+    },
+    "130063": {
+     "destination": "C_V1_V1H7toV1H6",
+     "stratum": "M"
+    },
+    "130064": {
+     "destination": "C_V7_V7H4toV7H5",
+     "stratum": "M"
+    },
+    "130065": {
+     "destination": "C_H7_V4H7toV3H7",
+     "stratum": "M"
+    },
+    "130066": {
+     "destination": "L_V5_V5H3NEtoV5H4",
+     "stratum": "L_1f"
+    },
+    "130067": {
+     "destination": "C_H7_V3H7toV4H7",
+     "stratum": "M"
+    },
+    "130068": {
+     "destination": "C_H1_V2H1toV3H1",
+     "stratum": "M"
+    },
+    "130069": {
+     "destination": "L_H3_V6H3toV7H3",
+     "stratum": "L_2f"
+    },
+    "130070": {
+     "destination": "C_V4_V4H7toV4H6",
+     "stratum": "M"
+    },
+    "130071": {
+     "destination": "A_V6_V6H6toV6H5",
+     "stratum": "M"
+    },
+    "130072": {
+     "destination": "L_H3_V2H3toV3H3NW",
+     "stratum": "L_2f"
+    },
+    "130073": {
+     "destination": "L_H5_V2H5toV3H5SW",
+     "stratum": "L_2f"
+    },
+    "130074": {
+     "destination": "C_H1_V2H1toV1H1",
+     "stratum": "M"
+    },
+    "130075": {
+     "destination": "L_H3_V2H3toV3H3NW",
+     "stratum": "L_2f"
+    },
+    "130076": {
+     "destination": "C_V4_V4H7toV4H6",
+     "stratum": "M"
+    },
+    "130077": {
+     "destination": "A_V2_V2H7toV2H6",
+     "stratum": "M"
+    },
+    "130078": {
+     "destination": "A_V6_V6H3toV6H4",
+     "stratum": "M"
+    },
+    "130079": {
+     "destination": "A_H6_V4H6toV3H6",
+     "stratum": "M"
+    },
+    "130080": {
+     "destination": "C_V7_V7H5toV7H4",
+     "stratum": "M"
+    },
+    "130081": {
+     "destination": "L_V5_V5H4toV5H3NE",
+     "stratum": "L_2f"
+    },
+    "130082": {
+     "destination": "C_V7_V7H3toV7H4",
+     "stratum": "M"
+    },
+    "130083": {
+     "destination": "A_V2_V2H2toV2H1",
+     "stratum": "M"
+    },
+    "130084": {
+     "destination": "A_H6_V4H6toV5H6",
+     "stratum": "M"
+    },
+    "130085": {
+     "destination": "C_V7_V7H1toV7H2",
+     "stratum": "M"
+    },
+    "130086": {
+     "destination": "C_V4_V4H3toV4H2",
+     "stratum": "M"
+    },
+    "130087": {
+     "destination": "C_V1_V1H2toV1H3",
+     "stratum": "M"
+    },
+    "130088": {
+     "destination": "C_H1_V6H1toV5H1",
+     "stratum": "M"
+    },
+    "130089": {
+     "destination": "C_V4_V4H7toV4H6",
+     "stratum": "M"
+    },
+    "130090": {
+     "destination": "A_V2_V2H3toV2H2",
+     "stratum": "M"
+    },
+    "130091": {
+     "destination": "A_H2_V6H2toV7H2",
+     "stratum": "M"
+    },
+    "130092": {
+     "destination": "C_V7_V7H4toV7H3",
+     "stratum": "M"
+    },
+    "130093": {
+     "destination": "A_V6_V6H6toV6H5",
+     "stratum": "M"
+    },
+    "130094": {
+     "destination": "L_H3_V3H3NWtoV2H3",
+     "stratum": "L_1f"
+    },
+    "130095": {
+     "destination": "A_V6_V6H6toV6H5",
+     "stratum": "M"
+    },
+    "130096": {
+     "destination": "L_V5_V5H4toV5H5ES",
+     "stratum": "L_2f"
+    },
+    "130097": {
+     "destination": "C_V4_V4H7toV4H6",
+     "stratum": "M"
+    },
+    "130098": {
+     "destination": "A_H6_V2H6toV1H6",
+     "stratum": "M"
+    },
+    "130099": {
+     "destination": "C_H1_V2H1toV3H1",
+     "stratum": "M"
+    },
+    "130100": {
+     "destination": "C_H4_V3H4toV4H4",
+     "stratum": "M"
+    },
+    "130101": {
+     "destination": "A_V6_V6H3toV6H2",
+     "stratum": "M"
+    },
+    "130102": {
+     "destination": "A_V6_V6H3toV6H4",
+     "stratum": "M"
+    },
+    "130103": {
+     "destination": "C_H1_V1H1toV2H1",
+     "stratum": "M"
+    },
+    "130104": {
+     "destination": "C_V4_V4H3toV4H4",
+     "stratum": "M"
+    },
+    "130105": {
+     "destination": "C_V7_V7H4toV7H5",
+     "stratum": "M"
+    },
+    "130106": {
+     "destination": "A_H6_V5H6toV4H6",
+     "stratum": "M"
+    },
+    "130107": {
+     "destination": "L_H5_V6H5toV5H5ES",
+     "stratum": "L_2f"
+    },
+    "130108": {
+     "destination": "A_H6_V2H6toV1H6",
+     "stratum": "M"
+    },
+    "130109": {
+     "destination": "L_V3_V3H3NWtoV3H4",
+     "stratum": "L_1f"
+    },
+    "130110": {
+     "destination": "A_H6_V6H6toV7H6",
+     "stratum": "M"
+    },
+    "130111": {
+     "destination": "A_V6_V6H2toV6H3",
+     "stratum": "M"
+    },
+    "130113": {
+     "destination": "L_V5_V5H2toV5H1",
+     "stratum": "L_2f"
+    },
+    "130115": {
+     "destination": "L_H5_V1H5toV2H5",
+     "stratum": "L_2f"
+    },
+    "130120": {
+     "destination": "L_V5_V5H1toV5H2",
+     "stratum": "L_2f"
+    },
+    "130122": {
+     "destination": "L_H3_V7H3toV6H3",
+     "stratum": "L_2f"
+    },
+    "130124": {
+     "destination": "L_V3_V3H4toV3H5SW",
+     "stratum": "L_2f"
+    },
+    "130125": {
+     "destination": "L_V5_V5H6toV5H5NW",
+     "stratum": "L_2f"
+    },
+    "130127": {
+     "destination": "L_V5_V5H6toV5H5NW",
+     "stratum": "L_2f"
+    },
+    "130129": {
+     "destination": "L_H3_V6H3toV5H3NE",
+     "stratum": "L_2f"
+    },
+    "130131": {
+     "destination": "L_H3_V6H3toV7H3",
+     "stratum": "L_2f"
+    },
+    "130133": {
+     "destination": "L_V5_V5H6toV5H7",
+     "stratum": "L_2f"
+    },
+    "130135": {
+     "destination": "L_H3_V5H3NEtoV6H3",
+     "stratum": "L_1f"
+    },
+    "130137": {
+     "destination": "L_V5_V5H2toV5H3SW",
+     "stratum": "L_2f"
+    },
+    "130141": {
+     "destination": "L_V3_V3H2toV3H3ES",
+     "stratum": "L_2f"
+    },
+    "130142": {
+     "destination": "L_H5_V4H5toV5H5NW",
+     "stratum": "L_2f"
+    },
+    "130143": {
+     "destination": "L_H5_V1H5toV2H5",
+     "stratum": "L_2f"
+    },
+    "130145": {
+     "destination": "L_H3_V4H3toV5H3SW",
+     "stratum": "L_2f"
+    },
+    "130153": {
+     "destination": "L_V3_V3H2toV3H1",
+     "stratum": "L_2f"
+    },
+    "130163": {
+     "destination": "L_H3_V6H3toV7H3",
+     "stratum": "L_2f"
+    },
+    "130165": {
+     "destination": "L_H5_V3H5NEtoV4H5",
+     "stratum": "L_1f"
+    },
+    "130168": {
+     "destination": "L_H3_V4H3toV3H3ES",
+     "stratum": "L_2f"
+    },
+    "130170": {
+     "destination": "L_V3_V3H5SWtoV3H4",
+     "stratum": "L_1f"
+    },
+    "130171": {
+     "destination": "L_V5_V5H5EStoV5H4",
+     "stratum": "L_1f"
+    },
+    "130172": {
+     "destination": "L_V3_V3H3NWtoV3H4",
+     "stratum": "L_1f"
+    },
+    "130176": {
+     "destination": "L_H5_V6H5toV7H5",
+     "stratum": "L_2f"
+    },
+    "130178": {
+     "destination": "L_H5_V3H5NEtoV4H5",
+     "stratum": "L_1f"
+    },
+    "130179": {
+     "destination": "L_V3_V3H3EStoV3H2",
+     "stratum": "L_1f"
+    },
+    "130186": {
+     "destination": "L_V3_V3H2toV3H1",
+     "stratum": "L_2f"
+    },
+    "130191": {
+     "destination": "L_H3_V3H3EStoV4H3",
+     "stratum": "L_1f"
+    },
+    "130192": {
+     "destination": "L_V5_V5H6toV5H7",
+     "stratum": "L_2f"
+    },
+    "130203": {
+     "destination": "L_H3_V2H3toV1H3",
+     "stratum": "L_2f"
+    },
+    "130207": {
+     "destination": "L_V3_V3H1toV3H2",
+     "stratum": "L_2f"
+    },
+    "130209": {
+     "destination": "L_V5_V5H6toV5H7",
+     "stratum": "L_2f"
+    },
+    "130211": {
+     "destination": "L_H3_V7H3toV6H3",
+     "stratum": "L_2f"
+    },
+    "130216": {
+     "destination": "L_V3_V3H4toV3H5SW",
+     "stratum": "L_2f"
+    },
+    "130221": {
+     "destination": "L_V3_V3H5NEtoV3H6",
+     "stratum": "L_1f"
+    },
+    "130233": {
+     "destination": "L_V5_V5H5EStoV5H4",
+     "stratum": "L_1f"
+    },
+    "130250": {
+     "destination": "L_V5_V5H3SWtoV5H2",
+     "stratum": "L_1f"
+    },
+    "130261": {
+     "destination": "L_V3_V3H5SWtoV3H4",
+     "stratum": "L_1f"
+    }
+   },
+   "seeds": [
+    130000,
+    130001,
+    130002,
+    130003,
+    130004,
+    130005,
+    130006,
+    130007,
+    130008,
+    130009,
+    130010,
+    130011,
+    130012,
+    130013,
+    130014,
+    130015,
+    130016,
+    130017,
+    130018,
+    130019,
+    130020,
+    130021,
+    130022,
+    130023,
+    130024,
+    130025,
+    130026,
+    130027,
+    130028,
+    130029,
+    130030,
+    130031,
+    130032,
+    130033,
+    130034,
+    130035,
+    130036,
+    130037,
+    130038,
+    130039,
+    130040,
+    130041,
+    130042,
+    130043,
+    130044,
+    130045,
+    130046,
+    130047,
+    130048,
+    130049,
+    130050,
+    130051,
+    130052,
+    130053,
+    130054,
+    130055,
+    130056,
+    130057,
+    130058,
+    130059,
+    130060,
+    130061,
+    130062,
+    130063,
+    130064,
+    130065,
+    130066,
+    130067,
+    130068,
+    130069,
+    130070,
+    130071,
+    130072,
+    130073,
+    130074,
+    130075,
+    130076,
+    130077,
+    130078,
+    130079,
+    130080,
+    130081,
+    130082,
+    130083,
+    130084,
+    130085,
+    130086,
+    130087,
+    130088,
+    130089,
+    130090,
+    130091,
+    130092,
+    130093,
+    130094,
+    130095,
+    130096,
+    130097,
+    130098,
+    130099,
+    130100,
+    130101,
+    130102,
+    130103,
+    130104,
+    130105,
+    130106,
+    130107,
+    130108,
+    130109,
+    130110,
+    130111,
+    130113,
+    130115,
+    130120,
+    130122,
+    130124,
+    130125,
+    130127,
+    130129,
+    130131,
+    130133,
+    130135,
+    130137,
+    130141,
+    130142,
+    130143,
+    130145,
+    130153,
+    130163,
+    130165,
+    130168,
+    130170,
+    130171,
+    130172,
+    130176,
+    130178,
+    130179,
+    130186,
+    130191,
+    130192,
+    130203,
+    130207,
+    130209,
+    130211,
+    130216,
+    130221,
+    130233,
+    130250,
+    130261
+   ],
+   "weights": {
+    "L_1f": 0.09523809523809523,
+    "L_2f": 0.19047619047619047,
+    "M": 0.7142857142857143
+   }
+  },
+  "map_b_v1": {
+   "list_sha256": "4b49a45cae967fd88dacfcd9360f3cff29c3a5158d4f843bda36941a9400650c",
+   "scenarios_meta": {
+    "140000": {
+     "destination": "C_H5_E1H5toE2H5",
+     "stratum": "M"
+    },
+    "140001": {
+     "destination": "L_H3_W3H3toW2H3NE",
+     "stratum": "L_2f"
+    },
+    "140002": {
+     "destination": "L_H3_E2H3toE1H3",
+     "stratum": "L_2f"
+    },
+    "140003": {
+     "destination": "L_W2_W2H2toW2H1",
+     "stratum": "L_2f"
+    },
+    "140004": {
+     "destination": "C_E4_E4H5toE4H4",
+     "stratum": "M"
+    },
+    "140005": {
+     "destination": "C_H1_E3H1toE2H1",
+     "stratum": "M"
+    },
+    "140006": {
+     "destination": "A_H2_W1H2toW2H2",
+     "stratum": "M"
+    },
+    "140007": {
+     "destination": "C_W4_W4H3toW4H2",
+     "stratum": "M"
+    },
+    "140008": {
+     "destination": "C_H4_E3H4toE2H4",
+     "stratum": "M"
+    },
+    "140009": {
+     "destination": "BY_BY_BYEtoBYW",
+     "stratum": "M"
+    },
+    "140010": {
+     "destination": "L_H3_W2H3NEtoW3H3",
+     "stratum": "L_1f"
+    },
+    "140011": {
+     "destination": "BY_BY_E1H5toBYE",
+     "stratum": "M"
+    },
+    "140012": {
+     "destination": "C_E1_E1H5toE1H4",
+     "stratum": "M"
+    },
+    "140013": {
+     "destination": "L_E3_E3H3EStoE3H2",
+     "stratum": "L_1f"
+    },
+    "140014": {
+     "destination": "L_E3_E3H5toE3H4",
+     "stratum": "L_2f"
+    },
+    "140015": {
+     "destination": "L_H3_E2H3toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140016": {
+     "destination": "L_E3_E3H5toE3H4",
+     "stratum": "L_2f"
+    },
+    "140017": {
+     "destination": "A_W3_W3H5toW3H4",
+     "stratum": "M"
+    },
+    "140018": {
+     "destination": "L_W2_W2H3NEtoW2H4",
+     "stratum": "L_1f"
+    },
+    "140019": {
+     "destination": "C_W4_W4H1toW4H2",
+     "stratum": "M"
+    },
+    "140020": {
+     "destination": "A_W3_W3H3toW3H4",
+     "stratum": "M"
+    },
+    "140021": {
+     "destination": "BY_BY_W4H5toBYW",
+     "stratum": "M"
+    },
+    "140022": {
+     "destination": "C_H5_E3H5toE4H5",
+     "stratum": "M"
+    },
+    "140023": {
+     "destination": "A_H2_E3H2toE2H2",
+     "stratum": "M"
+    },
+    "140024": {
+     "destination": "C_H4_E3H4toE4H4",
+     "stratum": "M"
+    },
+    "140025": {
+     "destination": "XN_H4_W4H4toE1H4",
+     "stratum": "L_2f"
+    },
+    "140026": {
+     "destination": "A_W3_W3H2toW3H1",
+     "stratum": "M"
+    },
+    "140027": {
+     "destination": "C_H1_E3H1toE4H1",
+     "stratum": "M"
+    },
+    "140028": {
+     "destination": "C_E4_E4H3toE4H4",
+     "stratum": "M"
+    },
+    "140029": {
+     "destination": "C_E1_E1H5toE1H4",
+     "stratum": "M"
+    },
+    "140030": {
+     "destination": "C_H1_W4H1toW3H1",
+     "stratum": "M"
+    },
+    "140031": {
+     "destination": "A_W3_W3H3toW3H4",
+     "stratum": "M"
+    },
+    "140032": {
+     "destination": "XN_H4_W4H4toE1H4",
+     "stratum": "L_2f"
+    },
+    "140033": {
+     "destination": "BY_BY_E1H5toBYE",
+     "stratum": "M"
+    },
+    "140034": {
+     "destination": "C_W4_W4H5toW4H4",
+     "stratum": "M"
+    },
+    "140035": {
+     "destination": "L_H3_E2H3toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140036": {
+     "destination": "XB_H2_E1H2toW4H2",
+     "stratum": "M"
+    },
+    "140037": {
+     "destination": "C_W4_W4H2toW4H3",
+     "stratum": "M"
+    },
+    "140038": {
+     "destination": "C_E4_E4H5toE4H4",
+     "stratum": "M"
+    },
+    "140039": {
+     "destination": "C_H4_W3H4toW2H4",
+     "stratum": "M"
+    },
+    "140040": {
+     "destination": "C_E1_E1H2toE1H1",
+     "stratum": "M"
+    },
+    "140041": {
+     "destination": "C_E1_E1H1toE1H2",
+     "stratum": "M"
+    },
+    "140042": {
+     "destination": "C_W4_W4H5toW4H4",
+     "stratum": "M"
+    },
+    "140043": {
+     "destination": "C_H4_W4H4toW3H4",
+     "stratum": "M"
+    },
+    "140044": {
+     "destination": "C_W4_W4H3toW4H2",
+     "stratum": "M"
+    },
+    "140045": {
+     "destination": "C_E4_E4H1toE4H2",
+     "stratum": "M"
+    },
+    "140046": {
+     "destination": "C_H5_E3H5toE2H5",
+     "stratum": "M"
+    },
+    "140047": {
+     "destination": "C_H1_W2H1toW1H1",
+     "stratum": "M"
+    },
+    "140048": {
+     "destination": "C_H1_W2H1toW1H1",
+     "stratum": "M"
+    },
+    "140049": {
+     "destination": "BY_BY_BYEtoBYW",
+     "stratum": "M"
+    },
+    "140050": {
+     "destination": "XN_H4_W4H4toE1H4",
+     "stratum": "L_2f"
+    },
+    "140051": {
+     "destination": "A_W3_W3H1toW3H2",
+     "stratum": "M"
+    },
+    "140052": {
+     "destination": "C_E1_E1H2toE1H1",
+     "stratum": "M"
+    },
+    "140053": {
+     "destination": "A_W3_W3H3toW3H4",
+     "stratum": "M"
+    },
+    "140054": {
+     "destination": "C_H1_W2H1toW1H1",
+     "stratum": "M"
+    },
+    "140055": {
+     "destination": "A_H2_W2H2toW3H2",
+     "stratum": "M"
+    },
+    "140056": {
+     "destination": "L_H3_E2H3toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140057": {
+     "destination": "C_H5_E2H5toE1H5",
+     "stratum": "M"
+    },
+    "140058": {
+     "destination": "C_H5_E3H5toE4H5",
+     "stratum": "M"
+    },
+    "140059": {
+     "destination": "L_H3_W4H3toW3H3",
+     "stratum": "L_2f"
+    },
+    "140060": {
+     "destination": "C_W1_W1H2toW1H3",
+     "stratum": "M"
+    },
+    "140061": {
+     "destination": "A_H2_E3H2toE2H2",
+     "stratum": "M"
+    },
+    "140062": {
+     "destination": "C_W4_W4H3toW4H2",
+     "stratum": "M"
+    },
+    "140063": {
+     "destination": "L_H3_W3H3toW4H3",
+     "stratum": "L_2f"
+    },
+    "140064": {
+     "destination": "C_E1_E1H1toE1H2",
+     "stratum": "M"
+    },
+    "140065": {
+     "destination": "C_H5_W2H5toW3H5",
+     "stratum": "M"
+    },
+    "140066": {
+     "destination": "C_E1_E1H4toE1H3",
+     "stratum": "M"
+    },
+    "140067": {
+     "destination": "C_H5_W3H5toW2H5",
+     "stratum": "M"
+    },
+    "140068": {
+     "destination": "A_E2_E2H4toE2H5",
+     "stratum": "M"
+    },
+    "140069": {
+     "destination": "A_H2_E1H2toE2H2",
+     "stratum": "M"
+    },
+    "140070": {
+     "destination": "A_E2_E2H3toE2H4",
+     "stratum": "M"
+    },
+    "140071": {
+     "destination": "C_E4_E4H4toE4H3",
+     "stratum": "M"
+    },
+    "140072": {
+     "destination": "L_E3_E3H2toE3H3ES",
+     "stratum": "L_2f"
+    },
+    "140073": {
+     "destination": "C_H1_E3H1toE2H1",
+     "stratum": "M"
+    },
+    "140074": {
+     "destination": "L_W2_W2H5toW2H4",
+     "stratum": "L_2f"
+    },
+    "140075": {
+     "destination": "L_H3_E3H3NWtoE2H3",
+     "stratum": "L_1f"
+    },
+    "140076": {
+     "destination": "A_H2_W4H2toW3H2",
+     "stratum": "M"
+    },
+    "140077": {
+     "destination": "C_E4_E4H3toE4H4",
+     "stratum": "M"
+    },
+    "140078": {
+     "destination": "L_W2_W2H3SWtoW2H2",
+     "stratum": "L_1f"
+    },
+    "140079": {
+     "destination": "L_E3_E3H2toE3H1",
+     "stratum": "L_2f"
+    },
+    "140080": {
+     "destination": "C_H4_E3H4toE2H4",
+     "stratum": "M"
+    },
+    "140081": {
+     "destination": "C_E1_E1H1toE1H2",
+     "stratum": "M"
+    },
+    "140082": {
+     "destination": "C_H4_W3H4toW2H4",
+     "stratum": "M"
+    },
+    "140083": {
+     "destination": "C_E4_E4H3toE4H4",
+     "stratum": "M"
+    },
+    "140084": {
+     "destination": "A_E2_E2H4toE2H3",
+     "stratum": "M"
+    },
+    "140085": {
+     "destination": "A_H2_E4H2toE3H2",
+     "stratum": "M"
+    },
+    "140086": {
+     "destination": "C_E4_E4H1toE4H2",
+     "stratum": "M"
+    },
+    "140087": {
+     "destination": "BY_BY_BYWtoW4H5",
+     "stratum": "M"
+    },
+    "140088": {
+     "destination": "C_H4_E1H4toE2H4",
+     "stratum": "M"
+    },
+    "140089": {
+     "destination": "L_H3_W2H3SWtoW1H3",
+     "stratum": "L_1f"
+    },
+    "140090": {
+     "destination": "C_W4_W4H2toW4H3",
+     "stratum": "M"
+    },
+    "140091": {
+     "destination": "C_W1_W1H2toW1H1",
+     "stratum": "M"
+    },
+    "140092": {
+     "destination": "C_E1_E1H4toE1H3",
+     "stratum": "M"
+    },
+    "140093": {
+     "destination": "C_H4_W2H4toW3H4",
+     "stratum": "M"
+    },
+    "140094": {
+     "destination": "C_W4_W4H2toW4H1",
+     "stratum": "M"
+    },
+    "140095": {
+     "destination": "C_H1_W3H1toW4H1",
+     "stratum": "M"
+    },
+    "140096": {
+     "destination": "BY_BY_BYEtoBYW",
+     "stratum": "M"
+    },
+    "140097": {
+     "destination": "C_E4_E4H3toE4H4",
+     "stratum": "M"
+    },
+    "140098": {
+     "destination": "L_E3_E3H4toE3H5",
+     "stratum": "L_2f"
+    },
+    "140099": {
+     "destination": "C_W1_W1H1toW1H2",
+     "stratum": "M"
+    },
+    "140100": {
+     "destination": "C_H4_W2H4toW3H4",
+     "stratum": "M"
+    },
+    "140101": {
+     "destination": "C_E4_E4H5toE4H4",
+     "stratum": "M"
+    },
+    "140102": {
+     "destination": "A_W3_W3H3toW3H4",
+     "stratum": "M"
+    },
+    "140103": {
+     "destination": "C_W4_W4H4toW4H3",
+     "stratum": "M"
+    },
+    "140104": {
+     "destination": "L_E3_E3H4toE3H5",
+     "stratum": "L_2f"
+    },
+    "140105": {
+     "destination": "C_W4_W4H2toW4H1",
+     "stratum": "M"
+    },
+    "140106": {
+     "destination": "C_H4_W4H4toW3H4",
+     "stratum": "M"
+    },
+    "140107": {
+     "destination": "XN_H4_E1H4toW4H4",
+     "stratum": "L_2f"
+    },
+    "140108": {
+     "destination": "C_H5_W4H5toW3H5",
+     "stratum": "M"
+    },
+    "140109": {
+     "destination": "A_H2_E3H2toE4H2",
+     "stratum": "M"
+    },
+    "140110": {
+     "destination": "C_H1_W4H1toW3H1",
+     "stratum": "M"
+    },
+    "140111": {
+     "destination": "A_E2_E2H4toE2H3",
+     "stratum": "M"
+    },
+    "140120": {
+     "destination": "L_H3_W2H3SWtoW1H3",
+     "stratum": "L_1f"
+    },
+    "140125": {
+     "destination": "L_E3_E3H1toE3H2",
+     "stratum": "L_2f"
+    },
+    "140129": {
+     "destination": "L_H3_W2H3NEtoW3H3",
+     "stratum": "L_1f"
+    },
+    "140130": {
+     "destination": "L_H3_E1H3toE2H3",
+     "stratum": "L_2f"
+    },
+    "140132": {
+     "destination": "L_W2_W2H2toW2H3SW",
+     "stratum": "L_2f"
+    },
+    "140135": {
+     "destination": "L_E3_E3H4toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140140": {
+     "destination": "L_W2_W2H2toW2H1",
+     "stratum": "L_2f"
+    },
+    "140153": {
+     "destination": "L_E3_E3H1toE3H2",
+     "stratum": "L_2f"
+    },
+    "140155": {
+     "destination": "L_E3_E3H4toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140156": {
+     "destination": "L_H3_W3H3toW4H3",
+     "stratum": "L_2f"
+    },
+    "140158": {
+     "destination": "L_W2_W2H3NEtoW2H4",
+     "stratum": "L_1f"
+    },
+    "140174": {
+     "destination": "L_H3_W3H3toW4H3",
+     "stratum": "L_2f"
+    },
+    "140177": {
+     "destination": "XN_H4_E1H4toW4H4",
+     "stratum": "L_2f"
+    },
+    "140192": {
+     "destination": "L_H3_E1H3toE2H3",
+     "stratum": "L_2f"
+    },
+    "140201": {
+     "destination": "L_W2_W2H4toW2H3NE",
+     "stratum": "L_2f"
+    },
+    "140205": {
+     "destination": "L_E3_E3H3EStoE3H2",
+     "stratum": "L_1f"
+    },
+    "140213": {
+     "destination": "L_H3_W1H3toW2H3SW",
+     "stratum": "L_2f"
+    },
+    "140219": {
+     "destination": "L_H3_E3H3EStoE4H3",
+     "stratum": "L_1f"
+    },
+    "140224": {
+     "destination": "L_W2_W2H2toW2H3SW",
+     "stratum": "L_2f"
+    },
+    "140226": {
+     "destination": "L_H3_W3H3toW2H3NE",
+     "stratum": "L_2f"
+    },
+    "140244": {
+     "destination": "L_H3_W2H3SWtoW1H3",
+     "stratum": "L_1f"
+    },
+    "140246": {
+     "destination": "L_E3_E3H4toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140252": {
+     "destination": "L_H3_E4H3toE3H3ES",
+     "stratum": "L_2f"
+    },
+    "140253": {
+     "destination": "L_W2_W2H3SWtoW2H2",
+     "stratum": "L_1f"
+    },
+    "140256": {
+     "destination": "L_E3_E3H3EStoE3H2",
+     "stratum": "L_1f"
+    },
+    "140257": {
+     "destination": "L_E3_E3H5toE3H4",
+     "stratum": "L_2f"
+    },
+    "140260": {
+     "destination": "L_E3_E3H3EStoE3H2",
+     "stratum": "L_1f"
+    },
+    "140270": {
+     "destination": "L_E3_E3H1toE3H2",
+     "stratum": "L_2f"
+    },
+    "140272": {
+     "destination": "L_H3_E3H3NWtoE2H3",
+     "stratum": "L_1f"
+    },
+    "140273": {
+     "destination": "XN_H4_W4H4toE1H4",
+     "stratum": "L_2f"
+    },
+    "140275": {
+     "destination": "L_H3_E1H3toE2H3",
+     "stratum": "L_2f"
+    },
+    "140276": {
+     "destination": "L_H3_E3H3NWtoE2H3",
+     "stratum": "L_1f"
+    },
+    "140277": {
+     "destination": "L_E3_E3H4toE3H5",
+     "stratum": "L_2f"
+    },
+    "140278": {
+     "destination": "L_H3_E2H3toE3H3NW",
+     "stratum": "L_2f"
+    },
+    "140285": {
+     "destination": "L_E3_E3H3NWtoE3H4",
+     "stratum": "L_1f"
+    },
+    "140290": {
+     "destination": "L_H3_W2H3NEtoW3H3",
+     "stratum": "L_1f"
+    },
+    "140292": {
+     "destination": "L_E3_E3H3EStoE3H2",
+     "stratum": "L_1f"
+    },
+    "140302": {
+     "destination": "L_E3_E3H3NWtoE3H4",
+     "stratum": "L_1f"
+    }
+   },
+   "seeds": [
+    140000,
+    140001,
+    140002,
+    140003,
+    140004,
+    140005,
+    140006,
+    140007,
+    140008,
+    140009,
+    140010,
+    140011,
+    140012,
+    140013,
+    140014,
+    140015,
+    140016,
+    140017,
+    140018,
+    140019,
+    140020,
+    140021,
+    140022,
+    140023,
+    140024,
+    140025,
+    140026,
+    140027,
+    140028,
+    140029,
+    140030,
+    140031,
+    140032,
+    140033,
+    140034,
+    140035,
+    140036,
+    140037,
+    140038,
+    140039,
+    140040,
+    140041,
+    140042,
+    140043,
+    140044,
+    140045,
+    140046,
+    140047,
+    140048,
+    140049,
+    140050,
+    140051,
+    140052,
+    140053,
+    140054,
+    140055,
+    140056,
+    140057,
+    140058,
+    140059,
+    140060,
+    140061,
+    140062,
+    140063,
+    140064,
+    140065,
+    140066,
+    140067,
+    140068,
+    140069,
+    140070,
+    140071,
+    140072,
+    140073,
+    140074,
+    140075,
+    140076,
+    140077,
+    140078,
+    140079,
+    140080,
+    140081,
+    140082,
+    140083,
+    140084,
+    140085,
+    140086,
+    140087,
+    140088,
+    140089,
+    140090,
+    140091,
+    140092,
+    140093,
+    140094,
+    140095,
+    140096,
+    140097,
+    140098,
+    140099,
+    140100,
+    140101,
+    140102,
+    140103,
+    140104,
+    140105,
+    140106,
+    140107,
+    140108,
+    140109,
+    140110,
+    140111,
+    140120,
+    140125,
+    140129,
+    140130,
+    140132,
+    140135,
+    140140,
+    140153,
+    140155,
+    140156,
+    140158,
+    140174,
+    140177,
+    140192,
+    140201,
+    140205,
+    140213,
+    140219,
+    140224,
+    140226,
+    140244,
+    140246,
+    140252,
+    140253,
+    140256,
+    140257,
+    140260,
+    140270,
+    140272,
+    140273,
+    140275,
+    140276,
+    140277,
+    140278,
+    140285,
+    140290,
+    140292,
+    140302
+   ],
+   "weights": {
+    "L_1f": 0.05970149253731343,
+    "L_2f": 0.16417910447761194,
+    "M": 0.7761194029850746
+   }
+  }
+ },
+ "schema_version": 1,
+ "smoke_summary": {
+  "audited_runs": 93,
+  "parity_max_diff": 0.0,
+  "smoke_incidents": [
+   {
+    "arm": "A0t",
+    "collider": "96",
+    "kind": "collision",
+    "lane": ":42435603_2_1",
+    "run_dir": "smoke/eval/fixed_nyc/A0t/attempt1/fixed-nyc_p2-0-smoke_R2_A0t_tp-on300_primary_s119000_r0_5fdfc160b8acb41b",
+    "run_id": "fixed-nyc_p2-0-smoke_R2_A0t_tp-on300_primary_s119000_r0_5fdfc160b8acb41b",
+    "scenario_seed": 119000,
+    "source_file": "collisions.xml",
+    "time": "232.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "484"
+   },
+   {
+    "arm": "L*",
+    "collider": "96",
+    "kind": "collision",
+    "lane": ":42435603_2_1",
+    "run_dir": "smoke/eval/fixed_nyc/P2_F1F2_off/attempt1/fixed-nyc_p2-0-smoke_R2_Lstar_F1F2_tp-on300_primary_s119000_r0_5b44f8a42a010816",
+    "run_id": "fixed-nyc_p2-0-smoke_R2_Lstar_F1F2_tp-on300_primary_s119000_r0_5b44f8a42a010816",
+    "scenario_seed": 119000,
+    "source_file": "collisions.xml",
+    "time": "233.00",
+    "train_seed": 110000,
+    "type": "junction",
+    "victim": "484"
+   },
+   {
+    "arm": "L*",
+    "collider": "484",
+    "kind": "collision",
+    "lane": ":42435603_0_0",
+    "run_dir": "smoke/eval/fixed_nyc/P2_F1F2_off/attempt1/fixed-nyc_p2-0-smoke_R2_Lstar_F1F2_tp-on300_primary_s119000_r0_5b44f8a42a010816",
+    "run_id": "fixed-nyc_p2-0-smoke_R2_Lstar_F1F2_tp-on300_primary_s119000_r0_5b44f8a42a010816",
+    "scenario_seed": 119000,
+    "source_file": "collisions.xml",
+    "time": "237.00",
+    "train_seed": 110000,
+    "type": "junction",
+    "victim": "96"
+   }
+  ],
+  "smoke_incidents_count": 3
+ }
+}

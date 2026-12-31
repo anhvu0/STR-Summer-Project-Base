@@ -1,0 +1,3711 @@
+{
+ "cells": {
+  "map_a_I3": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_detail": {
+    "families": {
+     "collision": {
+      "denominator": 243000,
+      "events": 0,
+      "limit_per_1k": 0.053512,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "emergency_braking": {
+      "denominator": 243000,
+      "events": 6,
+      "limit_per_1k": 2.323999,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.024691,
+      "zero_event_rule": false
+     },
+     "emergency_stop": {
+      "denominator": 243000,
+      "events": 0,
+      "limit_per_1k": 0.081696,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "jam_teleport": {
+      "denominator": 216000,
+      "events": 0,
+      "limit_per_1k": 0.157828,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "wrong_lane_teleport": {
+      "denominator": 216000,
+      "events": 0,
+      "limit_per_1k": 0.107323,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "yielding_teleport": {
+      "denominator": 216000,
+      "events": 24,
+      "limit_per_1k": 0.470328,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.111111,
+      "zero_event_rule": false
+     }
+    },
+    "gridlock_free": true,
+    "inspections": [],
+    "inspections_clear": true,
+    "live_conflicting_greens": 0,
+    "map_clean": true,
+    "map_defects_count": 0,
+    "max_unfinished_rate": 0.005,
+    "mean_clean_arrival_rate": 0.999889,
+    "mean_unfinished_rate": 0.0,
+    "min_clean_arrival_rate": 0.9945404040404041,
+    "ok": true,
+    "unexplained_events_count": 0,
+    "unresolved_inspections": [],
+    "within_nyc_limits": true
+   },
+   "candidate_safety_ok": true,
+   "comparisons": {
+    "A0t": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -71.62670370370371,
+      "fixed_checkpoint_ci_95": [
+       -76.2885400462963,
+       -67.02354606481482
+      ],
+      "one_sided_upper_95_fixed": -67.74492430555556,
+      "one_sided_upper_95_recipe": -62.14307107491098,
+      "recipe_boot_ci_95": [
+       -78.4135991898148,
+       -64.51124837962963
+      ],
+      "recipe_ci_95": [
+       -85.60101169096203,
+       -57.652395716445405
+      ],
+      "recipe_seed_t_ci_95": [
+       -85.60101169096203,
+       -57.652395716445405
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -77.09956944444447,
+       "102": -71.92030555555557,
+       "103": -65.86023611111112
+      },
+      "strata_means": {
+       "MULTI": -71.62670370370371
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -64.29233333333333,
+      "fixed_checkpoint_ci_95": [
+       -68.09256585648147,
+       -60.681850115740744
+      ],
+      "one_sided_upper_95_fixed": -61.24847523148148,
+      "one_sided_upper_95_recipe": -54.539593119348886,
+      "recipe_boot_ci_95": [
+       -70.58998113425928,
+       -57.69133333333334
+      ],
+      "recipe_ci_95": [
+       -78.66317632193268,
+       -49.92149034473398
+      ],
+      "recipe_seed_t_ci_95": [
+       -78.66317632193268,
+       -49.92149034473398
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -69.85291666666667,
+       "102": -64.7177638888889,
+       "103": -58.30631944444444
+      },
+      "strata_means": {
+       "MULTI": -64.29233333333333
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -65.02983333333333,
+      "fixed_checkpoint_ci_95": [
+       -68.93348472222222,
+       -61.226336458333336
+      ],
+      "one_sided_upper_95_fixed": -61.86185601851852,
+      "one_sided_upper_95_recipe": -55.30277662834824,
+      "recipe_boot_ci_95": [
+       -71.54716643518518,
+       -58.29612604166666
+      ],
+      "recipe_ci_95": [
+       -79.36283119665221,
+       -50.69683547001444
+      ],
+      "recipe_seed_t_ci_95": [
+       -79.36283119665221,
+       -50.69683547001444
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -70.58208333333332,
+       "102": -65.44276388888889,
+       "103": -59.06465277777777
+      },
+      "strata_means": {
+       "MULTI": -65.02983333333334
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -10.142842592592595,
+      "fixed_checkpoint_ci_95": [
+       -12.08658402777778,
+       -8.242942708333338
+      ],
+      "one_sided_upper_95_fixed": -8.558489351851858,
+      "one_sided_upper_95_recipe": -0.659209963799869,
+      "recipe_boot_ci_95": [
+       -15.585185763888896,
+       -4.637804282407414
+      ],
+      "recipe_ci_95": [
+       -24.117150579850886,
+       3.831465394665697
+      ],
+      "recipe_seed_t_ci_95": [
+       -24.117150579850886,
+       3.831465394665697
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -15.615708333333338,
+       "102": -10.436444444444447,
+       "103": -4.376375
+      },
+      "strata_means": {
+       "MULTI": -10.142842592592595
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -10.495583333333334,
+      "fixed_checkpoint_ci_95": [
+       -12.32381400462963,
+       -8.674901620370376
+      ],
+      "one_sided_upper_95_fixed": -8.971250231481484,
+      "one_sided_upper_95_recipe": -0.7428431193488958,
+      "recipe_boot_ci_95": [
+       -15.98368645833334,
+       -4.70340034722222
+      ],
+      "recipe_ci_95": [
+       -24.866426321932675,
+       3.8752596552660066
+      ],
+      "recipe_seed_t_ci_95": [
+       -24.866426321932675,
+       3.8752596552660066
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -16.05616666666667,
+       "102": -10.92101388888889,
+       "103": -4.509569444444446
+      },
+      "strata_means": {
+       "MULTI": -10.495583333333334
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -10.462250000000003,
+      "fixed_checkpoint_ci_95": [
+       -12.296048148148149,
+       -8.622930671296297
+      ],
+      "one_sided_upper_95_fixed": -8.902779629629634,
+      "one_sided_upper_95_recipe": -0.735193295014902,
+      "recipe_boot_ci_95": [
+       -15.993057638888887,
+       -4.876390624999998
+      ],
+      "recipe_ci_95": [
+       -24.79524786331891,
+       3.870747863318904
+      ],
+      "recipe_seed_t_ci_95": [
+       -24.79524786331891,
+       3.870747863318904
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -16.014500000000005,
+       "102": -10.875180555555556,
+       "103": -4.4970694444444455
+      },
+      "strata_means": {
+       "MULTI": -10.462250000000001
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 41.318560185185184,
+      "fixed_checkpoint_ci_95": [
+       39.41817175925926,
+       43.21087094907407
+      ],
+      "one_sided_upper_95_fixed": 42.91257245370371,
+      "one_sided_upper_95_recipe": 50.8021928139779,
+      "recipe_boot_ci_95": [
+       35.87462743055555,
+       46.89219201388889
+      ],
+      "recipe_ci_95": [
+       27.344252197926906,
+       55.29286817244346
+      ],
+      "recipe_seed_t_ci_95": [
+       27.344252197926906,
+       55.29286817244346
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 35.84569444444445,
+       "102": 41.02495833333333,
+       "103": 47.085027777777775
+      },
+      "strata_means": {
+       "MULTI": 41.318560185185184
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 41.05476388888889,
+      "fixed_checkpoint_ci_95": [
+       39.1967605324074,
+       42.938180324074075
+      ],
+      "one_sided_upper_95_fixed": 42.63700162037038,
+      "one_sided_upper_95_recipe": 50.807504102873324,
+      "recipe_boot_ci_95": [
+       35.52728263888889,
+       46.83653703703703
+      ],
+      "recipe_ci_95": [
+       26.683920900289557,
+       55.42560687748823
+      ],
+      "recipe_seed_t_ci_95": [
+       26.683920900289557,
+       55.42560687748823
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 35.49418055555556,
+       "102": 40.62933333333334,
+       "103": 47.04077777777778
+      },
+      "strata_means": {
+       "MULTI": 41.05476388888889
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 41.07976388888889,
+      "fixed_checkpoint_ci_95": [
+       39.275802662037044,
+       42.96391886574074
+      ],
+      "one_sided_upper_95_fixed": 42.65626203703704,
+      "one_sided_upper_95_recipe": 50.80682059387399,
+      "recipe_boot_ci_95": [
+       35.68567256944444,
+       46.992349999999995
+      ],
+      "recipe_ci_95": [
+       26.74676602556999,
+       55.41276175220779
+      ],
+      "recipe_seed_t_ci_95": [
+       26.74676602556999,
+       55.41276175220779
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 35.52751388888889,
+       "102": 40.666833333333344,
+       "103": 47.04494444444445
+      },
+      "strata_means": {
+       "MULTI": 41.07976388888889
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -12.924106481481486,
+      "fixed_checkpoint_ci_95": [
+       -15.691505555555555,
+       -10.273219328703709
+      ],
+      "one_sided_upper_95_fixed": -10.674412962962972,
+      "one_sided_upper_95_recipe": -3.4404738526887595,
+      "recipe_boot_ci_95": [
+       -18.57159814814815,
+       -7.073363541666675
+      ],
+      "recipe_ci_95": [
+       -26.89841446873978,
+       1.0502015057768066
+      ],
+      "recipe_seed_t_ci_95": [
+       -26.89841446873978,
+       1.0502015057768066
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -18.396972222222228,
+       "102": -13.217708333333338,
+       "103": -7.157638888888891
+      },
+      "strata_means": {
+       "MULTI": -12.924106481481486
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -12.095597222222224,
+      "fixed_checkpoint_ci_95": [
+       -14.37531030092593,
+       -9.887936921296303
+      ],
+      "one_sided_upper_95_fixed": -10.22761041666667,
+      "one_sided_upper_95_recipe": -2.342857008237786,
+      "recipe_boot_ci_95": [
+       -17.634521875,
+       -6.185817708333333
+      ],
+      "recipe_ci_95": [
+       -26.466440210821567,
+       2.2752457663771164
+      ],
+      "recipe_seed_t_ci_95": [
+       -26.466440210821567,
+       2.2752457663771164
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -17.656180555555558,
+       "102": -12.52102777777778,
+       "103": -6.109583333333335
+      },
+      "strata_means": {
+       "MULTI": -12.095597222222224
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -12.178930555555558,
+      "fixed_checkpoint_ci_95": [
+       -14.532714699074074,
+       -9.8532443287037
+      ],
+      "one_sided_upper_95_fixed": -10.248845833333341,
+      "one_sided_upper_95_recipe": -2.451873850570461,
+      "recipe_boot_ci_95": [
+       -17.742437847222224,
+       -6.217638888888897
+      ],
+      "recipe_ci_95": [
+       -26.51192841887446,
+       2.154067307763345
+      ],
+      "recipe_seed_t_ci_95": [
+       -26.51192841887446,
+       2.154067307763345
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -17.731180555555557,
+       "102": -12.591861111111113,
+       "103": -6.213750000000002
+      },
+      "strata_means": {
+       "MULTI": -12.178930555555558
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 31.98657407407407,
+      "fixed_checkpoint_ci_95": [
+       29.963247222222225,
+       33.98160706018518
+      ],
+      "one_sided_upper_95_fixed": 33.65765810185186,
+      "one_sided_upper_95_recipe": 41.47020670286679,
+      "recipe_boot_ci_95": [
+       26.550661342592594,
+       37.679053125
+      ],
+      "recipe_ci_95": [
+       18.012266086815785,
+       45.960882061332356
+      ],
+      "recipe_seed_t_ci_95": [
+       18.012266086815785,
+       45.960882061332356
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 26.513708333333334,
+       "102": 31.692972222222217,
+       "103": 37.75304166666667
+      },
+      "strata_means": {
+       "MULTI": 31.986574074074078
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 32.18573611111111,
+      "fixed_checkpoint_ci_95": [
+       30.229751273148153,
+       34.13817905092592
+      ],
+      "one_sided_upper_95_fixed": 33.81253217592593,
+      "one_sided_upper_95_recipe": 41.93847632509555,
+      "recipe_boot_ci_95": [
+       26.753130555555554,
+       37.99832847222222
+      ],
+      "recipe_ci_95": [
+       17.814893122511762,
+       46.55657909971046
+      ],
+      "recipe_seed_t_ci_95": [
+       17.814893122511762,
+       46.55657909971046
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 26.625152777777775,
+       "102": 31.760305555555554,
+       "103": 38.17175
+      },
+      "strata_means": {
+       "MULTI": 32.18573611111112
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 32.164902777777776,
+      "fixed_checkpoint_ci_95": [
+       30.17487361111111,
+       34.12336388888889
+      ],
+      "one_sided_upper_95_fixed": 33.80595740740741,
+      "one_sided_upper_95_recipe": 41.89195948276288,
+      "recipe_boot_ci_95": [
+       26.692071180555555,
+       37.95837777777778
+      ],
+      "recipe_ci_95": [
+       17.831904914458864,
+       46.49790064109669
+      ],
+      "recipe_seed_t_ci_95": [
+       17.831904914458864,
+       46.49790064109669
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 26.612652777777775,
+       "102": 31.75197222222222,
+       "103": 38.13008333333334
+      },
+      "strata_means": {
+       "MULTI": 32.16490277777778
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.16421759259259,
+      "fixed_checkpoint_ci_95": [
+       -9.30502523148148,
+       -5.032403472222219
+      ],
+      "one_sided_upper_95_fixed": -5.3908502314814815,
+      "one_sided_upper_95_recipe": 2.3194150362001382,
+      "recipe_boot_ci_95": [
+       -12.687449652777776,
+       -1.5204715277777756
+      ],
+      "recipe_ci_95": [
+       -21.138525579850885,
+       6.810090394665704
+      ],
+      "recipe_seed_t_ci_95": [
+       -21.138525579850885,
+       6.810090394665704
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -12.637083333333335,
+       "102": -7.457819444444443,
+       "103": -1.3977499999999963
+      },
+      "strata_means": {
+       "MULTI": -7.164217592592592
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.5169583333333305,
+      "fixed_checkpoint_ci_95": [
+       -9.572939699074068,
+       -5.4535626157407435
+      ],
+      "one_sided_upper_95_fixed": -5.7769956018518505,
+      "one_sided_upper_95_recipe": 2.235781880651108,
+      "recipe_boot_ci_95": [
+       -13.117058680555552,
+       -1.806633680555548
+      ],
+      "recipe_ci_95": [
+       -21.88780132193267,
+       6.85388465526601
+      ],
+      "recipe_seed_t_ci_95": [
+       -21.88780132193267,
+       6.85388465526601
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -13.077541666666665,
+       "102": -7.942388888888885,
+       "103": -1.5309444444444409
+      },
+      "strata_means": {
+       "MULTI": -7.51695833333333
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.483624999999997,
+      "fixed_checkpoint_ci_95": [
+       -9.566907870370368,
+       -5.400349189814812
+      ],
+      "one_sided_upper_95_fixed": -5.71952060185185,
+      "one_sided_upper_95_recipe": 2.2434317049851016,
+      "recipe_boot_ci_95": [
+       -12.972685416666662,
+       -1.7500836805555529
+      ],
+      "recipe_ci_95": [
+       -21.8166228633189,
+       6.849372863318908
+      ],
+      "recipe_seed_t_ci_95": [
+       -21.8166228633189,
+       6.849372863318908
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -13.035874999999999,
+       "102": -7.896555555555552,
+       "103": -1.518444444444441
+      },
+      "strata_means": {
+       "MULTI": -7.483624999999996
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.394351851851845,
+      "fixed_checkpoint_ci_95": [
+       41.797883796296304,
+       45.02413136574073
+      ],
+      "one_sided_upper_95_fixed": 44.74165439814814,
+      "one_sided_upper_95_recipe": 52.87798448064457,
+      "recipe_boot_ci_95": [
+       38.09755416666666,
+       48.908129513888895
+      ],
+      "recipe_ci_95": [
+       29.42004386459355,
+       57.36865983911014
+      ],
+      "recipe_seed_t_ci_95": [
+       29.42004386459355,
+       57.36865983911014
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 37.9214861111111,
+       "102": 43.10074999999999,
+       "103": 49.16081944444444
+      },
+      "strata_means": {
+       "MULTI": 43.394351851851845
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.08758333333333,
+      "fixed_checkpoint_ci_95": [
+       41.53625277777777,
+       44.72562395833333
+      ],
+      "one_sided_upper_95_fixed": 44.43372824074074,
+      "one_sided_upper_95_recipe": 52.840323547317766,
+      "recipe_boot_ci_95": [
+       37.72665138888889,
+       48.71598819444444
+      ],
+      "recipe_ci_95": [
+       28.716740344733985,
+       57.45842632193267
+      ],
+      "recipe_seed_t_ci_95": [
+       28.716740344733985,
+       57.45842632193267
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 37.526999999999994,
+       "102": 42.66215277777778,
+       "103": 49.07359722222222
+      },
+      "strata_means": {
+       "MULTI": 43.08758333333333
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.116749999999996,
+      "fixed_checkpoint_ci_95": [
+       41.57427361111111,
+       44.69924675925925
+      ],
+      "one_sided_upper_95_fixed": 44.4405449074074,
+      "one_sided_upper_95_recipe": 52.8438067049851,
+      "recipe_boot_ci_95": [
+       37.63867372685184,
+       48.75189340277778
+      ],
+      "recipe_ci_95": [
+       28.783752136681084,
+       57.449747863318905
+      ],
+      "recipe_seed_t_ci_95": [
+       28.783752136681084,
+       57.449747863318905
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 37.56449999999999,
+       "102": 42.70381944444444,
+       "103": 49.08193055555555
+      },
+      "strata_means": {
+       "MULTI": 43.116749999999996
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-len": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -177.07928703703706,
+      "fixed_checkpoint_ci_95": [
+       -187.90630138888886,
+       -166.50437754629633
+      ],
+      "one_sided_upper_95_fixed": -168.13523773148145,
+      "one_sided_upper_95_recipe": -167.13891458333336,
+      "recipe_boot_ci_95": [
+       -188.85591238425923,
+       -165.45836736111113
+      ],
+      "recipe_ci_95": [
+       -191.05359502429536,
+       -163.10497904977876
+      ],
+      "recipe_seed_t_ci_95": [
+       -191.05359502429536,
+       -163.10497904977876
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -182.5521527777778,
+       "102": -177.37288888888892,
+       "103": -171.31281944444444
+      },
+      "strata_means": {
+       "MULTI": -177.07928703703703
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -149.70024999999998,
+      "fixed_checkpoint_ci_95": [
+       -157.75329305555553,
+       -141.82309212962963
+      ],
+      "one_sided_upper_95_fixed": -143.10117129629631,
+      "one_sided_upper_95_recipe": -139.94750978601553,
+      "recipe_boot_ci_95": [
+       -159.22406145833332,
+       -140.16753402777778
+      ],
+      "recipe_ci_95": [
+       -164.07109298859933,
+       -135.32940701140063
+      ],
+      "recipe_seed_t_ci_95": [
+       -164.07109298859933,
+       -135.32940701140063
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -155.26083333333332,
+       "102": -150.12568055555553,
+       "103": -143.7142361111111
+      },
+      "strata_means": {
+       "MULTI": -149.70024999999998
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -152.65024999999997,
+      "fixed_checkpoint_ci_95": [
+       -161.0743679398148,
+       -144.5529258101852
+      ],
+      "one_sided_upper_95_fixed": -145.78549282407405,
+      "one_sided_upper_95_recipe": -142.92319329501487,
+      "recipe_boot_ci_95": [
+       -162.51139108796295,
+       -142.6322833333333
+      ],
+      "recipe_ci_95": [
+       -166.9832478633189,
+       -138.31725213668105
+      ],
+      "recipe_seed_t_ci_95": [
+       -166.9832478633189,
+       -138.31725213668105
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -158.2025,
+       "102": -153.06318055555553,
+       "103": -146.68506944444442
+      },
+      "strata_means": {
+       "MULTI": -152.65025
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-time": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -71.57137037037036,
+      "fixed_checkpoint_ci_95": [
+       -76.78121354166666,
+       -66.82236296296296
+      ],
+      "one_sided_upper_95_fixed": -67.53321296296296,
+      "one_sided_upper_95_recipe": -62.08773774157763,
+      "recipe_boot_ci_95": [
+       -78.83701215277777,
+       -64.45438229166666
+      ],
+      "recipe_ci_95": [
+       -85.54567835762867,
+       -57.59706238311205
+      ],
+      "recipe_seed_t_ci_95": [
+       -85.54567835762867,
+       -57.59706238311205
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -77.04423611111112,
+       "102": -71.86497222222222,
+       "103": -65.80490277777777
+      },
+      "strata_means": {
+       "MULTI": -71.57137037037036
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -64.44487500000001,
+      "fixed_checkpoint_ci_95": [
+       -68.35314988425927,
+       -60.61889560185185
+      ],
+      "one_sided_upper_95_fixed": -61.18768518518518,
+      "one_sided_upper_95_recipe": -54.692134786015565,
+      "recipe_boot_ci_95": [
+       -71.05873518518517,
+       -57.879220833333335
+      ],
+      "recipe_ci_95": [
+       -78.81571798859936,
+       -50.07403201140066
+      ],
+      "recipe_seed_t_ci_95": [
+       -78.81571798859936,
+       -50.07403201140066
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -70.00545833333334,
+       "102": -64.87030555555556,
+       "103": -58.458861111111105
+      },
+      "strata_means": {
+       "MULTI": -64.444875
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -65.16154166666666,
+      "fixed_checkpoint_ci_95": [
+       -69.25909976851851,
+       -61.267345370370364
+      ],
+      "one_sided_upper_95_fixed": -61.816103009259265,
+      "one_sided_upper_95_recipe": -55.43448496168156,
+      "recipe_boot_ci_95": [
+       -71.68423425925926,
+       -58.48037650462962
+      ],
+      "recipe_ci_95": [
+       -79.49453952998557,
+       -50.828543803347756
+      ],
+      "recipe_seed_t_ci_95": [
+       -79.49453952998557,
+       -50.828543803347756
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -70.71379166666667,
+       "102": -65.57447222222223,
+       "103": -59.1963611111111
+      },
+      "strata_means": {
+       "MULTI": -65.16154166666666
+      },
+      "training_seeds": 3
+     }
+    }
+   },
+   "descriptive_only": true,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     22.58800075231481,
+     41.42116128472222
+    ],
+    "difference_of_gaps_s": 31.68803935185184,
+    "joint_ci_95": [
+     22.58800075231481,
+     41.42116128472222
+    ],
+    "new_map_gap_s": 43.394351851851845,
+    "nyc_home_gap_s": 11.706312500000001,
+    "nyc_matched_cell": "H1",
+    "nyc_reference_arm": "A3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     24.819962684266695,
+     38.55611601943699
+    ]
+   },
+   "guardrails_vs_b_star": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 22.005809999999997,
+      "fixed_checkpoint_ci_95": [
+       19.70418949074074,
+       24.399639259259256
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 24.75226398148148,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 15.0,
+      "one_sided_upper_95_fixed": 24.001721574074075,
+      "one_sided_upper_95_recipe": 24.11153574074074,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9988368927604513,
+      "recipe_boot_ci_95": [
+       19.571059203703697,
+       24.52196362037038
+      ],
+      "recipe_ci_95": [
+       19.571059203703697,
+       24.52196362037038
+      ],
+      "recipe_seed_t_ci_95": [
+       20.54941810305299,
+       23.462201896947004
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 21.99774222222222,
+       "102": 22.596078888888883,
+       "103": 21.423608888888893
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 22.00581
+      },
+      "training_seeds": 3
+     },
+     "p90": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 93.84638888888884,
+      "fixed_checkpoint_ci_95": [
+       90.17688281249995,
+       97.53268142361107
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 122.2928290010932,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.025,
+      "margin": 30.0,
+      "one_sided_upper_95_fixed": 96.95513194444439,
+      "one_sided_upper_95_recipe": 113.15150137582413,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9947232926745196,
+      "recipe_boot_ci_95": [
+       82.76242708333328,
+       105.58491579861105
+      ],
+      "recipe_ci_95": [
+       65.39994877668448,
+       122.2928290010932
+      ],
+      "recipe_seed_t_ci_95": [
+       65.39994877668448,
+       122.2928290010932
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 82.78374999999993,
+       "102": 93.1052083333333,
+       "103": 105.6502083333333
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 93.84638888888884
+      },
+      "training_seeds": 3
+     },
+     "stalled_veh_s": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 27014.125277777766,
+      "fixed_checkpoint_ci_95": [
+       25314.738986111104,
+       28798.30931249999
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 32536.285742453845,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.05,
+      "margin": 0.0,
+      "one_sided_upper_95_fixed": 28480.94726388888,
+      "one_sided_upper_95_recipe": 32536.285742453845,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9975674239464841,
+      "recipe_boot_ci_95": [
+       23599.150180555553,
+       30726.802124999987
+      ],
+      "recipe_ci_95": [
+       18877.119753738556,
+       35151.13080181698
+      ],
+      "recipe_seed_t_ci_95": [
+       18877.119753738556,
+       35151.13080181698
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 23984.83083333332,
+       "102": 26567.397499999985,
+       "103": 30490.147499999985
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 27014.12527777777
+      },
+      "training_seeds": 3
+     },
+     "teleports": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.11666666666666665,
+      "fixed_checkpoint_ci_95": [
+       0.05,
+       0.2
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 0.37694078376968465,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 2.6666666666666665,
+      "one_sided_upper_95_fixed": 0.18333333333333332,
+      "one_sided_upper_95_recipe": 0.2391411538058255,
+      "p_adjusted": 0.0005408829300896092,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 0.0001352207325224023,
+      "p_t": 0.0001352207325224023,
+      "recipe_boot_ci_95": [
+       0.016666666666666666,
+       0.24444444444444444
+      ],
+      "recipe_ci_95": [
+       -0.06380175412263435,
+       0.2971350874559677
+      ],
+      "recipe_seed_t_ci_95": [
+       -0.06380175412263435,
+       0.2971350874559677
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.15,
+       "102": 0.16666666666666666,
+       "103": 0.03333333333333333
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.11666666666666667
+      },
+      "training_seeds": 3
+     },
+     "unfinished": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.0,
+      "fixed_checkpoint_ci_95": [
+       0.0,
+       0.0
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 0.005,
+      "one_sided_upper_95_fixed": 0.0,
+      "one_sided_upper_95_recipe": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "p_t": 0.0,
+      "recipe_boot_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_seed_t_ci_95": [
+       0.0,
+       0.0
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.0,
+       "102": 0.0,
+       "103": 0.0
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.0
+      },
+      "training_seeds": 3
+     }
+    },
+    "overall_guardrail_status": "FAILED"
+   },
+   "inference_note": "Recipe-level inference uses the conservative envelope of the crossed bootstrap (training seeds x destination/scenario clusters) and the one-sided training-seed t-test (df = K - 1). With K = 5 training seeds (Q1) or K = 3 (Q2 descriptive), the t-interval assumes roughly normal seed effects; fixed-checkpoint scenario-cluster bootstrap intervals are always reported alongside.",
+   "load_cell": "I3",
+   "map": "map_a",
+   "nyc_matched_cell": "H1"
+  },
+  "map_a_S1": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_detail": {
+    "families": {
+     "collision": {
+      "denominator": 342000,
+      "events": 1,
+      "limit_per_1k": 0.020035,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.002924,
+      "zero_event_rule": false
+     },
+     "emergency_braking": {
+      "denominator": 342000,
+      "events": 6,
+      "limit_per_1k": 2.327129,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.017544,
+      "zero_event_rule": false
+     },
+     "emergency_stop": {
+      "denominator": 342000,
+      "events": 0,
+      "limit_per_1k": 0.066113,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "jam_teleport": {
+      "denominator": 288000,
+      "events": 1,
+      "limit_per_1k": 0.677083,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.003472,
+      "zero_event_rule": false
+     },
+     "wrong_lane_teleport": {
+      "denominator": 288000,
+      "events": 0,
+      "limit_per_1k": 0.137311,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "yielding_teleport": {
+      "denominator": 288000,
+      "events": 63,
+      "limit_per_1k": 1.344697,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.21875,
+      "zero_event_rule": false
+     }
+    },
+    "gridlock_free": true,
+    "inspections": [],
+    "inspections_clear": true,
+    "live_conflicting_greens": 0,
+    "map_clean": true,
+    "map_defects_count": 0,
+    "max_unfinished_rate": 0.005,
+    "mean_clean_arrival_rate": 0.999774,
+    "mean_unfinished_rate": 0.0,
+    "min_clean_arrival_rate": 0.9935719696969697,
+    "ok": true,
+    "unexplained_events_count": 0,
+    "unresolved_inspections": [],
+    "within_nyc_limits": true
+   },
+   "candidate_safety_ok": true,
+   "comparisons": {
+    "A0t": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -170.30427083333333,
+      "fixed_checkpoint_ci_95": [
+       -178.2995800347222,
+       -162.4625248263889
+      ],
+      "one_sided_upper_95_fixed": -163.63046788194447,
+      "one_sided_upper_95_recipe": -154.26113851319244,
+      "recipe_boot_ci_95": [
+       -181.69911145833333,
+       -158.03805147569443
+      ],
+      "recipe_ci_95": [
+       -193.94412287076156,
+       -146.6644187959051
+      ],
+      "recipe_seed_t_ci_95": [
+       -193.94412287076156,
+       -146.6644187959051
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -177.9135,
+       "102": -173.36515624999998,
+       "103": -159.63415625000002
+      },
+      "strata_means": {
+       "MULTI": -170.30427083333336
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -140.95700694444443,
+      "fixed_checkpoint_ci_95": [
+       -147.48322135416666,
+       -134.78877508680557
+      ],
+      "one_sided_upper_95_fixed": -135.74689583333333,
+      "one_sided_upper_95_recipe": -124.52805738249786,
+      "recipe_boot_ci_95": [
+       -151.26727612847222,
+       -129.53598506944442
+      ],
+      "recipe_ci_95": [
+       -165.16536781965894,
+       -116.74864606922992
+      ],
+      "recipe_seed_t_ci_95": [
+       -165.16536781965894,
+       -116.74864606922992
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -148.82348958333333,
+       "102": -143.99207291666664,
+       "103": -130.05545833333332
+      },
+      "strata_means": {
+       "MULTI": -140.95700694444443
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -144.2361736111111,
+      "fixed_checkpoint_ci_95": [
+       -150.57474149305557,
+       -138.04117092013888
+      ],
+      "one_sided_upper_95_fixed": -138.98437413194443,
+      "one_sided_upper_95_recipe": -127.8469818236985,
+      "recipe_boot_ci_95": [
+       -154.65362552083332,
+       -133.04639470486111
+      ],
+      "recipe_ci_95": [
+       -168.3859506706115,
+       -120.08639655161072
+      ],
+      "recipe_seed_t_ci_95": [
+       -168.3859506706115,
+       -120.08639655161072
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -152.0766145833333,
+       "102": -147.27332291666664,
+       "103": -133.3585833333333
+      },
+      "strata_means": {
+       "MULTI": -144.2361736111111
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -9.3253125,
+      "fixed_checkpoint_ci_95": [
+       -11.484988888888887,
+       -7.151740711805558
+      ],
+      "one_sided_upper_95_fixed": -7.501269444444445,
+      "one_sided_upper_95_recipe": 6.717819820140923,
+      "recipe_boot_ci_95": [
+       -17.192420833333333,
+       0.793061458333322
+      ],
+      "recipe_ci_95": [
+       -32.96516453742827,
+       14.314539537428269
+      ],
+      "recipe_seed_t_ci_95": [
+       -32.96516453742827,
+       14.314539537428269
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -16.93454166666667,
+       "102": -12.386197916666669,
+       "103": 1.3448020833333383
+      },
+      "strata_means": {
+       "MULTI": -9.325312499999997
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -9.819163194444448,
+      "fixed_checkpoint_ci_95": [
+       -11.879713715277777,
+       -7.751292968749997
+      ],
+      "one_sided_upper_95_fixed": -8.092190277777776,
+      "one_sided_upper_95_recipe": 6.609786367502123,
+      "recipe_boot_ci_95": [
+       -17.72769461805556,
+       0.5692609374999988
+      ],
+      "recipe_ci_95": [
+       -34.02752406965896,
+       14.389197680770062
+      ],
+      "recipe_seed_t_ci_95": [
+       -34.02752406965896,
+       14.389197680770062
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -17.685645833333343,
+       "102": -12.854229166666666,
+       "103": 1.0823854166666687
+      },
+      "strata_means": {
+       "MULTI": -9.819163194444444
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -9.770204861111113,
+      "fixed_checkpoint_ci_95": [
+       -11.858886892361113,
+       -7.680047916666668
+      ],
+      "one_sided_upper_95_fixed": -8.012379166666673,
+      "one_sided_upper_95_recipe": 6.618986926301501,
+      "recipe_boot_ci_95": [
+       -17.68737647569445,
+       0.7345390624999941
+      ],
+      "recipe_ci_95": [
+       -33.91998192061151,
+       14.379572198389289
+      ],
+      "recipe_seed_t_ci_95": [
+       -33.91998192061151,
+       14.379572198389289
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -17.610645833333344,
+       "102": -12.807354166666666,
+       "103": 1.1073854166666688
+      },
+      "strata_means": {
+       "MULTI": -9.770204861111111
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 50.419999999999995,
+      "fixed_checkpoint_ci_95": [
+       48.49642760416666,
+       52.39400633680555
+      ],
+      "one_sided_upper_95_fixed": 52.05602343749999,
+      "one_sided_upper_95_recipe": 66.46313232014091,
+      "recipe_boot_ci_95": [
+       42.63986197916667,
+       60.59329166666666
+      ],
+      "recipe_ci_95": [
+       26.78014796257174,
+       74.05985203742824
+      ],
+      "recipe_seed_t_ci_95": [
+       26.78014796257174,
+       74.05985203742824
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 42.81077083333332,
+       "102": 47.35911458333333,
+       "103": 61.090114583333325
+      },
+      "strata_means": {
+       "MULTI": 50.42
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 49.93009722222223,
+      "fixed_checkpoint_ci_95": [
+       48.090300694444444,
+       51.78590147569445
+      ],
+      "one_sided_upper_95_fixed": 51.46708107638889,
+      "one_sided_upper_95_recipe": 66.3590467841688,
+      "recipe_boot_ci_95": [
+       42.10019869791666,
+       60.227393750000005
+      ],
+      "recipe_ci_95": [
+       25.72173634700772,
+       74.13845809743674
+      ],
+      "recipe_seed_t_ci_95": [
+       25.72173634700772,
+       74.13845809743674
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 42.063614583333326,
+       "102": 46.89503125000001,
+       "103": 60.83164583333334
+      },
+      "strata_means": {
+       "MULTI": 49.93009722222222
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 49.97905555555556,
+      "fixed_checkpoint_ci_95": [
+       48.13654036458333,
+       51.83640052083333
+      ],
+      "one_sided_upper_95_fixed": 51.52407673611112,
+      "one_sided_upper_95_recipe": 66.36824734296817,
+      "recipe_boot_ci_95": [
+       42.09505703124999,
+       60.3295390625
+      ],
+      "recipe_ci_95": [
+       25.829278496055164,
+       74.12883261505596
+      ],
+      "recipe_seed_t_ci_95": [
+       25.829278496055164,
+       74.12883261505596
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 42.13861458333333,
+       "102": 46.94190625000001,
+       "103": 60.85664583333334
+      },
+      "strata_means": {
+       "MULTI": 49.979055555555554
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -8.908843749999999,
+      "fixed_checkpoint_ci_95": [
+       -11.159339236111107,
+       -6.73983324652778
+      ],
+      "one_sided_upper_95_fixed": -7.067376215277786,
+      "one_sided_upper_95_recipe": 7.134288570140917,
+      "recipe_boot_ci_95": [
+       -16.703650260416673,
+       0.9646106770833339
+      ],
+      "recipe_ci_95": [
+       -32.54869578742826,
+       14.731008287428264
+      ],
+      "recipe_seed_t_ci_95": [
+       -32.54869578742826,
+       14.731008287428264
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -16.518072916666668,
+       "102": -11.969729166666669,
+       "103": 1.7612708333333378
+      },
+      "strata_means": {
+       "MULTI": -8.908843749999997
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.940006944444446,
+      "fixed_checkpoint_ci_95": [
+       -9.952903038194448,
+       -6.022915711805559
+      ],
+      "one_sided_upper_95_fixed": -6.314759375000005,
+      "one_sided_upper_95_recipe": 8.488942617502119,
+      "recipe_boot_ci_95": [
+       -15.89494427083334,
+       2.4886591145833377
+      ],
+      "recipe_ci_95": [
+       -32.14836781965895,
+       16.268353930770058
+      ],
+      "recipe_seed_t_ci_95": [
+       -32.14836781965895,
+       16.268353930770058
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -15.806489583333336,
+       "102": -10.975072916666667,
+       "103": 2.9615416666666667
+      },
+      "strata_means": {
+       "MULTI": -7.940006944444447
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -8.037923611111113,
+      "fixed_checkpoint_ci_95": [
+       -9.970721874999999,
+       -6.072166232638892
+      ],
+      "one_sided_upper_95_fixed": -6.363726215277779,
+      "one_sided_upper_95_recipe": 8.35126817630149,
+      "recipe_boot_ci_95": [
+       -15.96549696180556,
+       2.378966406249996
+      ],
+      "recipe_ci_95": [
+       -32.187700670611505,
+       16.111853448389276
+      ],
+      "recipe_seed_t_ci_95": [
+       -32.187700670611505,
+       16.111853448389276
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -15.878364583333337,
+       "102": -11.075072916666667,
+       "103": 2.8396666666666666
+      },
+      "strata_means": {
+       "MULTI": -8.037923611111115
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 40.21204166666667,
+      "fixed_checkpoint_ci_95": [
+       37.725288541666664,
+       42.60728489583334
+      ],
+      "one_sided_upper_95_fixed": 42.21835156250001,
+      "one_sided_upper_95_recipe": 56.25517398680758,
+      "recipe_boot_ci_95": [
+       32.24272786458334,
+       50.32430755208333
+      ],
+      "recipe_ci_95": [
+       16.57218962923842,
+       63.85189370409492
+      ],
+      "recipe_seed_t_ci_95": [
+       16.57218962923842,
+       63.85189370409492
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 32.602812500000006,
+       "102": 37.15115625,
+       "103": 50.88215625
+      },
+      "strata_means": {
+       "MULTI": 40.21204166666667
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 41.03506597222222,
+      "fixed_checkpoint_ci_95": [
+       38.82301414930555,
+       43.14187543402777
+      ],
+      "one_sided_upper_95_fixed": 42.82152951388889,
+      "one_sided_upper_95_recipe": 57.46401553416878,
+      "recipe_boot_ci_95": [
+       33.08210677083333,
+       51.21368072916667
+      ],
+      "recipe_ci_95": [
+       16.82670509700772,
+       65.24342684743672
+      ],
+      "recipe_seed_t_ci_95": [
+       16.82670509700772,
+       65.24342684743672
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 33.16858333333333,
+       "102": 38.0,
+       "103": 51.93661458333333
+      },
+      "strata_means": {
+       "MULTI": 41.03506597222223
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 40.95277430555555,
+      "fixed_checkpoint_ci_95": [
+       38.80470434027778,
+       43.06719670138889
+      ],
+      "one_sided_upper_95_fixed": 42.73119427083333,
+      "one_sided_upper_95_recipe": 57.34196609296815,
+      "recipe_boot_ci_95": [
+       33.157260677083336,
+       51.28618489583333
+      ],
+      "recipe_ci_95": [
+       16.802997246055167,
+       65.10255136505593
+      ],
+      "recipe_seed_t_ci_95": [
+       16.802997246055167,
+       65.10255136505593
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 33.11233333333333,
+       "102": 37.915625,
+       "103": 51.83036458333333
+      },
+      "strata_means": {
+       "MULTI": 40.95277430555556
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -6.5933541666666615,
+      "fixed_checkpoint_ci_95": [
+       -8.717578732638888,
+       -4.437868055555555
+      ],
+      "one_sided_upper_95_fixed": -4.7679854166666615,
+      "one_sided_upper_95_recipe": 9.449778153474256,
+      "recipe_boot_ci_95": [
+       -14.414855468750002,
+       3.410712760416672
+      ],
+      "recipe_ci_95": [
+       -30.233206204094923,
+       17.046497870761602
+      ],
+      "recipe_seed_t_ci_95": [
+       -30.233206204094923,
+       17.046497870761602
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -14.202583333333333,
+       "102": -9.654239583333329,
+       "103": 4.076760416666675
+      },
+      "strata_means": {
+       "MULTI": -6.5933541666666615
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.243715277777773,
+      "fixed_checkpoint_ci_95": [
+       -9.336119618055553,
+       -5.203439409722217
+      ],
+      "one_sided_upper_95_fixed": -5.51126666666666,
+      "one_sided_upper_95_recipe": 9.18523428416879,
+      "recipe_boot_ci_95": [
+       -15.268838802083328,
+       3.14276276041667
+      ],
+      "recipe_ci_95": [
+       -31.452076152992277,
+       16.96464559743673
+      ],
+      "recipe_seed_t_ci_95": [
+       -31.452076152992277,
+       16.96464559743673
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -15.110197916666666,
+       "102": -10.278781249999993,
+       "103": 3.6578333333333393
+      },
+      "strata_means": {
+       "MULTI": -7.243715277777773
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -7.17913194444444,
+      "fixed_checkpoint_ci_95": [
+       -9.254658680555552,
+       -5.147516493055551
+      ],
+      "one_sided_upper_95_fixed": -5.502213541666661,
+      "one_sided_upper_95_recipe": 9.210059842968164,
+      "recipe_boot_ci_95": [
+       -15.124801302083329,
+       3.1636174479166628
+      ],
+      "recipe_ci_95": [
+       -31.32890900394483,
+       16.97064511505595
+      ],
+      "recipe_seed_t_ci_95": [
+       -31.32890900394483,
+       16.97064511505595
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -15.019572916666666,
+       "102": -10.216281249999993,
+       "103": 3.6984583333333396
+      },
+      "strata_means": {
+       "MULTI": -7.17913194444444
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 51.65404166666667,
+      "fixed_checkpoint_ci_95": [
+       49.65561614583335,
+       53.7182603298611
+      ],
+      "one_sided_upper_95_fixed": 53.39639357638889,
+      "one_sided_upper_95_recipe": 67.69717398680758,
+      "recipe_boot_ci_95": [
+       43.90289192708334,
+       61.736576822916646
+      ],
+      "recipe_ci_95": [
+       28.01418962923841,
+       75.29389370409493
+      ],
+      "recipe_seed_t_ci_95": [
+       28.01418962923841,
+       75.29389370409493
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 44.044812500000006,
+       "102": 48.59315624999999,
+       "103": 62.32415625000001
+      },
+      "strata_means": {
+       "MULTI": 51.654041666666664
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 51.20274305555555,
+      "fixed_checkpoint_ci_95": [
+       49.24900946180556,
+       53.09762248263888
+      ],
+      "one_sided_upper_95_fixed": 52.821852604166665,
+      "one_sided_upper_95_recipe": 67.63169261750213,
+      "recipe_boot_ci_95": [
+       43.3217609375,
+       61.635987239583336
+      ],
+      "recipe_ci_95": [
+       26.994382180341024,
+       75.41110393077008
+      ],
+      "recipe_seed_t_ci_95": [
+       26.994382180341024,
+       75.41110393077008
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 43.336260416666654,
+       "102": 48.16767708333334,
+       "103": 62.104291666666676
+      },
+      "strata_means": {
+       "MULTI": 51.20274305555555
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 51.24857638888889,
+      "fixed_checkpoint_ci_95": [
+       49.31632968750001,
+       53.185728038194455
+      ],
+      "one_sided_upper_95_fixed": 52.8560467013889,
+      "one_sided_upper_95_recipe": 67.6377681763015,
+      "recipe_boot_ci_95": [
+       43.33981614583334,
+       61.18396953124999
+      ],
+      "recipe_ci_95": [
+       27.098799329388484,
+       75.3983534483893
+      ],
+      "recipe_seed_t_ci_95": [
+       27.098799329388484,
+       75.3983534483893
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 43.40813541666666,
+       "102": 48.211427083333334,
+       "103": 62.12616666666668
+      },
+      "strata_means": {
+       "MULTI": 51.248576388888885
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-len": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -357.11921875,
+      "fixed_checkpoint_ci_95": [
+       -383.75719904513886,
+       -332.8909360243056
+      ],
+      "one_sided_upper_95_fixed": -336.541348263889,
+      "one_sided_upper_95_recipe": -334.8558258680556,
+      "recipe_boot_ci_95": [
+       -385.22245963541667,
+       -330.73335729166666
+      ],
+      "recipe_ci_95": [
+       -385.22245963541667,
+       -330.73335729166666
+      ],
+      "recipe_seed_t_ci_95": [
+       -380.75907078742824,
+       -333.4793667125718
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -364.72844791666665,
+       "102": -360.1801041666667,
+       "103": -346.4491041666667
+      },
+      "strata_means": {
+       "MULTI": -357.11921875
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -294.1707881944444,
+      "fixed_checkpoint_ci_95": [
+       -316.81630789930557,
+       -274.06400876736114
+      ],
+      "one_sided_upper_95_fixed": -277.05280295138886,
+      "one_sided_upper_95_recipe": -275.32120677083344,
+      "recipe_boot_ci_95": [
+       -318.5840911458333,
+       -272.0298355034722
+      ],
+      "recipe_ci_95": [
+       -318.5840911458333,
+       -269.96242731923
+      ],
+      "recipe_seed_t_ci_95": [
+       -318.3791490696588,
+       -269.96242731923
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -302.03727083333325,
+       "102": -297.20585416666665,
+       "103": -283.26923958333333
+      },
+      "strata_means": {
+       "MULTI": -294.1707881944444
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -302.4032777777777,
+      "fixed_checkpoint_ci_95": [
+       -326.7025747395833,
+       -281.3609512152778
+      ],
+      "one_sided_upper_95_fixed": -284.3320595486112,
+      "one_sided_upper_95_recipe": -282.6999289930555,
+      "recipe_boot_ci_95": [
+       -327.9546283854167,
+       -278.9888026041667
+      ],
+      "recipe_ci_95": [
+       -327.9546283854167,
+       -278.2535007182773
+      ],
+      "recipe_seed_t_ci_95": [
+       -326.5530548372781,
+       -278.2535007182773
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -310.24371874999997,
+       "102": -305.44042708333325,
+       "103": -291.52568749999995
+      },
+      "strata_means": {
+       "MULTI": -302.40327777777776
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-time": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -169.99463541666663,
+      "fixed_checkpoint_ci_95": [
+       -178.2565470486111,
+       -162.04747534722222
+      ],
+      "one_sided_upper_95_fixed": -163.39664340277778,
+      "one_sided_upper_95_recipe": -153.9515030965257,
+      "recipe_boot_ci_95": [
+       -181.4127109375,
+       -157.41034713541666
+      ],
+      "recipe_ci_95": [
+       -193.6344874540949,
+       -146.35478337923834
+      ],
+      "recipe_seed_t_ci_95": [
+       -193.6344874540949,
+       -146.35478337923834
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -177.60386458333332,
+       "102": -173.05552083333333,
+       "103": -159.3245208333333
+      },
+      "strata_means": {
+       "MULTI": -169.99463541666665
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -140.8302777777778,
+      "fixed_checkpoint_ci_95": [
+       -147.30590338541668,
+       -134.72789826388887
+      ],
+      "one_sided_upper_95_fixed": -135.69661336805558,
+      "one_sided_upper_95_recipe": -124.40132821583123,
+      "recipe_boot_ci_95": [
+       -151.1911265625,
+       -129.4847229166667
+      ],
+      "recipe_ci_95": [
+       -165.03863865299232,
+       -116.6219169025633
+      ],
+      "recipe_seed_t_ci_95": [
+       -165.03863865299232,
+       -116.6219169025633
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -148.69676041666668,
+       "102": -143.86534375000002,
+       "103": -129.92872916666667
+      },
+      "strata_means": {
+       "MULTI": -140.83027777777775
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -144.07819444444445,
+      "fixed_checkpoint_ci_95": [
+       -150.64758168402778,
+       -137.68489453125002
+      ],
+      "one_sided_upper_95_fixed": -138.68231788194444,
+      "one_sided_upper_95_recipe": -127.68900265703182,
+      "recipe_boot_ci_95": [
+       -154.4226013888889,
+       -132.61771067708332
+      ],
+      "recipe_ci_95": [
+       -168.22797150394487,
+       -119.92841738494403
+      ],
+      "recipe_seed_t_ci_95": [
+       -168.22797150394487,
+       -119.92841738494403
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -151.9186354166667,
+       "102": -147.11534375000002,
+       "103": -133.20060416666666
+      },
+      "strata_means": {
+       "MULTI": -144.07819444444442
+      },
+      "training_seeds": 3
+     }
+    }
+   },
+   "descriptive_only": true,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     15.809097135416662,
+     50.60890182291664
+    ],
+    "difference_of_gaps_s": 33.01428125000001,
+    "joint_ci_95": [
+     15.809097135416662,
+     50.60890182291664
+    ],
+    "new_map_gap_s": 51.65404166666667,
+    "nyc_home_gap_s": 18.639760416666665,
+    "nyc_matched_cell": "H2",
+    "nyc_reference_arm": "A4*-F1F2F3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     16.348346671314594,
+     49.68021582868541
+    ]
+   },
+   "guardrails_vs_b_star": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 22.29664055555556,
+      "fixed_checkpoint_ci_95": [
+       19.99647023148149,
+       24.620301986111112
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 24.88626508333333,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 15.0,
+      "one_sided_upper_95_fixed": 24.241983296296304,
+      "one_sided_upper_95_recipe": 24.314061231481485,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9999153672276064,
+      "recipe_boot_ci_95": [
+       19.899751657407418,
+       24.698718763888888
+      ],
+      "recipe_ci_95": [
+       19.899751657407418,
+       24.698718763888888
+      ],
+      "recipe_seed_t_ci_95": [
+       21.888134340390362,
+       22.705146770720756
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 22.286521666666673,
+       "102": 22.137487777777782,
+       "103": 22.46591222222223
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 22.296640555555562
+      },
+      "training_seeds": 3
+     },
+     "p90": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 106.16717013888888,
+      "fixed_checkpoint_ci_95": [
+       101.78740494791663,
+       110.5351206597222
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 158.28046341627453,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.025,
+      "margin": 30.0,
+      "one_sided_upper_95_fixed": 109.85186197916664,
+      "one_sided_upper_95_recipe": 141.53373920047602,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9878169479743731,
+      "recipe_boot_ci_95": [
+       88.82769053819445,
+       128.18632682291667
+      ],
+      "recipe_ci_95": [
+       54.05387686150321,
+       158.28046341627453
+      ],
+      "recipe_seed_t_ci_95": [
+       54.05387686150321,
+       158.28046341627453
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 88.82760416666665,
+       "102": 100.18776041666665,
+       "103": 129.48614583333332
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 106.16717013888888
+      },
+      "training_seeds": 3
+     },
+     "stalled_veh_s": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43072.423611111095,
+      "fixed_checkpoint_ci_95": [
+       40418.99248611111,
+       45659.260263888886
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 59329.63388369799,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.05,
+      "margin": 0.0,
+      "one_sided_upper_95_fixed": 45236.763861111096,
+      "one_sided_upper_95_recipe": 59329.63388369799,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.991849565055987,
+      "recipe_boot_ci_95": [
+       35341.829937499984,
+       53197.52329166665
+      ],
+      "recipe_ci_95": [
+       19117.123753437332,
+       67027.72346878485
+      ],
+      "recipe_seed_t_ci_95": [
+       19117.123753437332,
+       67027.72346878485
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 36296.24583333332,
+       "102": 38808.32916666665,
+       "103": 54112.69583333332
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 43072.4236111111
+      },
+      "training_seeds": 3
+     },
+     "teleports": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.24444444444444446,
+      "fixed_checkpoint_ci_95": [
+       0.09999999999999999,
+       0.38888888888888895
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 0.7233746282462178,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 3.5555555555555554,
+      "one_sided_upper_95_fixed": 0.36666666666666664,
+      "one_sided_upper_95_recipe": 0.46980964513925116,
+      "p_adjusted": 0.0010857779371880778,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 0.00027144448429701945,
+      "p_t": 0.00027144448429701945,
+      "recipe_boot_ci_95": [
+       0.05,
+       0.4666666666666667
+      ],
+      "recipe_ci_95": [
+       -0.0876353447449873,
+       0.5765242336338763
+      ],
+      "recipe_seed_t_ci_95": [
+       -0.0876353447449873,
+       0.5765242336338763
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.38333333333333336,
+       "102": 0.23333333333333334,
+       "103": 0.11666666666666667
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.24444444444444444
+      },
+      "training_seeds": 3
+     },
+     "unfinished": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.0,
+      "fixed_checkpoint_ci_95": [
+       0.0,
+       0.0
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 0.005,
+      "one_sided_upper_95_fixed": 0.0,
+      "one_sided_upper_95_recipe": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "p_t": 0.0,
+      "recipe_boot_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_seed_t_ci_95": [
+       0.0,
+       0.0
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.0,
+       "102": 0.0,
+       "103": 0.0
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.0
+      },
+      "training_seeds": 3
+     }
+    },
+    "overall_guardrail_status": "FAILED"
+   },
+   "inference_note": "Recipe-level inference uses the conservative envelope of the crossed bootstrap (training seeds x destination/scenario clusters) and the one-sided training-seed t-test (df = K - 1). With K = 5 training seeds (Q1) or K = 3 (Q2 descriptive), the t-interval assumes roughly normal seed effects; fixed-checkpoint scenario-cluster bootstrap intervals are always reported alongside.",
+   "load_cell": "S1",
+   "map": "map_a",
+   "nyc_matched_cell": "H2"
+  },
+  "map_b_I3": {
+   "b_star": "A4*-F1F2F3-sd",
+   "candidate_safety_detail": {
+    "families": {
+     "collision": {
+      "denominator": 243000,
+      "events": 0,
+      "limit_per_1k": 0.053512,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "emergency_braking": {
+      "denominator": 243000,
+      "events": 16,
+      "limit_per_1k": 2.323999,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.065844,
+      "zero_event_rule": false
+     },
+     "emergency_stop": {
+      "denominator": 243000,
+      "events": 0,
+      "limit_per_1k": 0.081696,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.0,
+      "zero_event_rule": false
+     },
+     "jam_teleport": {
+      "denominator": 216000,
+      "events": 3,
+      "limit_per_1k": 0.157828,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.013889,
+      "zero_event_rule": false
+     },
+     "wrong_lane_teleport": {
+      "denominator": 216000,
+      "events": 1,
+      "limit_per_1k": 0.107323,
+      "needs_inspection": false,
+      "ok": true,
+      "rate_per_1k": 0.00463,
+      "zero_event_rule": false
+     },
+     "yielding_teleport": {
+      "denominator": 216000,
+      "events": 104,
+      "limit_per_1k": 0.470328,
+      "needs_inspection": false,
+      "ok": false,
+      "rate_per_1k": 0.481481,
+      "zero_event_rule": false
+     }
+    },
+    "gridlock_free": true,
+    "inspections": [],
+    "inspections_clear": true,
+    "live_conflicting_greens": 0,
+    "map_clean": true,
+    "map_defects_count": 0,
+    "max_unfinished_rate": 0.005,
+    "mean_clean_arrival_rate": 0.9995,
+    "mean_unfinished_rate": 0.0,
+    "min_clean_arrival_rate": 0.9945404040404041,
+    "ok": false,
+    "unexplained_events_count": 0,
+    "unresolved_inspections": [],
+    "within_nyc_limits": false
+   },
+   "candidate_safety_ok": false,
+   "comparisons": {
+    "A0t": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -114.07402314814813,
+      "fixed_checkpoint_ci_95": [
+       -120.40653657407407,
+       -107.88462141203705
+      ],
+      "one_sided_upper_95_fixed": -108.8709486111111,
+      "one_sided_upper_95_recipe": -103.35232679846698,
+      "recipe_boot_ci_95": [
+       -122.32644212962963,
+       -105.2559184027778
+      ],
+      "recipe_ci_95": [
+       -129.87264091423728,
+       -98.27540538205899
+      ],
+      "recipe_seed_t_ci_95": [
+       -129.87264091423728,
+       -98.27540538205899
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -118.68815277777779,
+       "102": -116.71462499999998,
+       "103": -106.81929166666666
+      },
+      "strata_means": {
+       "MULTI": -114.07402314814814
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -94.75303240740742,
+      "fixed_checkpoint_ci_95": [
+       -99.74796979166666,
+       -89.77128738425924
+      ],
+      "one_sided_upper_95_fixed": -90.61151597222222,
+      "one_sided_upper_95_recipe": -84.03537076770219,
+      "recipe_boot_ci_95": [
+       -102.01052430555555,
+       -86.94847199074073
+      ],
+      "recipe_ci_95": [
+       -110.5457049537638,
+       -78.96035986105103
+      ],
+      "recipe_seed_t_ci_95": [
+       -110.5457049537638,
+       -78.96035986105103
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -99.79627777777779,
+       "102": -96.85102777777777,
+       "103": -87.61179166666668
+      },
+      "strata_means": {
+       "MULTI": -94.7530324074074
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -96.84053240740741,
+      "fixed_checkpoint_ci_95": [
+       -101.72754606481482,
+       -91.75334444444444
+      ],
+      "one_sided_upper_95_fixed": -92.60374097222221,
+      "one_sided_upper_95_recipe": -86.1235092204252,
+      "recipe_boot_ci_95": [
+       -104.26204421296295,
+       -89.01222291666666
+      ],
+      "recipe_ci_95": [
+       -112.63226418187436,
+       -81.04880063294046
+      ],
+      "recipe_seed_t_ci_95": [
+       -112.63226418187436,
+       -81.04880063294046
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -101.84211111111112,
+       "102": -98.99269444444444,
+       "103": -89.68679166666668
+      },
+      "strata_means": {
+       "MULTI": -96.84053240740742
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 1.122504629629627,
+      "fixed_checkpoint_ci_95": [
+       -1.726353819444442,
+       4.248960069444434
+      ],
+      "one_sided_upper_95_fixed": 3.724549074074075,
+      "one_sided_upper_95_recipe": 11.844200979310775,
+      "recipe_boot_ci_95": [
+       -4.7183739583333395,
+       8.118065625000005
+      ],
+      "recipe_ci_95": [
+       -14.676113136459504,
+       16.921122395718758
+      ],
+      "recipe_seed_t_ci_95": [
+       -14.676113136459504,
+       16.921122395718758
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -3.491625000000003,
+       "102": -1.5180972222222266,
+       "103": 8.377236111111111
+      },
+      "strata_means": {
+       "MULTI": 1.1225046296296273
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -0.2669212962962971,
+      "fixed_checkpoint_ci_95": [
+       -2.746290624999995,
+       2.469449421296291
+      ],
+      "one_sided_upper_95_fixed": 2.004003703703706,
+      "one_sided_upper_95_recipe": 10.450740343408937,
+      "recipe_boot_ci_95": [
+       -5.9984572916666705,
+       6.415576041666665
+      ],
+      "recipe_ci_95": [
+       -16.059593842652696,
+       15.525751250060102
+      ],
+      "recipe_seed_t_ci_95": [
+       -16.059593842652696,
+       15.525751250060102
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -5.310166666666669,
+       "102": -2.3649166666666703,
+       "103": 6.874319444444448
+      },
+      "strata_means": {
+       "MULTI": -0.266921296296297
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -0.1252546296296302,
+      "fixed_checkpoint_ci_95": [
+       -2.7079269675926017,
+       2.6516715277777774
+      ],
+      "one_sided_upper_95_fixed": 2.18697569444444,
+      "one_sided_upper_95_recipe": 10.59176855735258,
+      "recipe_boot_ci_95": [
+       -5.90833090277778,
+       6.7947350694444335
+      ],
+      "recipe_ci_95": [
+       -15.916986404096601,
+       15.66647714483734
+      ],
+      "recipe_seed_t_ci_95": [
+       -15.916986404096601,
+       15.66647714483734
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -5.126833333333336,
+       "102": -2.27741666666667,
+       "103": 7.028486111111115
+      },
+      "strata_means": {
+       "MULTI": -0.12525462962963035
+      },
+      "training_seeds": 3
+     }
+    },
+    "A3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.34785185185185,
+      "fixed_checkpoint_ci_95": [
+       40.6879244212963,
+       46.27543912037037
+      ],
+      "one_sided_upper_95_fixed": 45.781672685185185,
+      "one_sided_upper_95_recipe": 54.06954820153301,
+      "recipe_boot_ci_95": [
+       37.537874189814815,
+       50.19083298611109
+      ],
+      "recipe_ci_95": [
+       27.549234085762706,
+       59.146469617940994
+      ],
+      "recipe_seed_t_ci_95": [
+       27.549234085762706,
+       59.146469617940994
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 38.73372222222222,
+       "102": 40.707249999999995,
+       "103": 50.60258333333334
+      },
+      "strata_means": {
+       "MULTI": 43.34785185185185
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 41.91673148148147,
+      "fixed_checkpoint_ci_95": [
+       39.50731759259259,
+       44.436849652777774
+      ],
+      "one_sided_upper_95_fixed": 44.03083148148148,
+      "one_sided_upper_95_recipe": 52.634393121186704,
+      "recipe_boot_ci_95": [
+       36.23584965277779,
+       48.67340729166667
+      ],
+      "recipe_ci_95": [
+       26.12405893512507,
+       57.70940402783787
+      ],
+      "recipe_seed_t_ci_95": [
+       26.12405893512507,
+       57.70940402783787
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 36.87348611111111,
+       "102": 39.81873611111109,
+       "103": 49.057972222222226
+      },
+      "strata_means": {
+       "MULTI": 41.916731481481484
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 42.062564814814806,
+      "fixed_checkpoint_ci_95": [
+       39.68269108796297,
+       44.61180925925925
+      ],
+      "one_sided_upper_95_fixed": 44.16978240740741,
+      "one_sided_upper_95_recipe": 52.779588001797016,
+      "recipe_boot_ci_95": [
+       36.40195347222221,
+       48.93980138888888
+      ],
+      "recipe_ci_95": [
+       26.270833040347835,
+       57.85429658928177
+      ],
+      "recipe_seed_t_ci_95": [
+       26.270833040347835,
+       57.85429658928177
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 37.06098611111111,
+       "102": 39.91040277777776,
+       "103": 49.21630555555556
+      },
+      "strata_means": {
+       "MULTI": 42.06256481481482
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -20.620023148148146,
+      "fixed_checkpoint_ci_95": [
+       -24.934530324074068,
+       -16.648403124999998
+      ],
+      "one_sided_upper_95_fixed": -17.184566435185175,
+      "one_sided_upper_95_recipe": -9.898326798466998,
+      "recipe_boot_ci_95": [
+       -27.345729629629634,
+       -13.043074652777786
+      ],
+      "recipe_ci_95": [
+       -36.41864091423728,
+       -4.821405382059014
+      ],
+      "recipe_seed_t_ci_95": [
+       -36.41864091423728,
+       -4.821405382059014
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -25.234152777777776,
+       "102": -23.260624999999997,
+       "103": -13.36529166666666
+      },
+      "strata_means": {
+       "MULTI": -20.620023148148146
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -18.162032407407406,
+      "fixed_checkpoint_ci_95": [
+       -21.370676157407406,
+       -15.05906793981481
+      ],
+      "one_sided_upper_95_fixed": -15.51831944444444,
+      "one_sided_upper_95_recipe": -7.4443707677021695,
+      "recipe_boot_ci_95": [
+       -24.286321180555543,
+       -11.072022222222222
+      ],
+      "recipe_ci_95": [
+       -33.95470495376381,
+       -2.369359861051004
+      ],
+      "recipe_seed_t_ci_95": [
+       -33.95470495376381,
+       -2.369359861051004
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -23.205277777777777,
+       "102": -20.260027777777776,
+       "103": -11.020791666666657
+      },
+      "strata_means": {
+       "MULTI": -18.162032407407402
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -18.420365740740735,
+      "fixed_checkpoint_ci_95": [
+       -21.729918865740736,
+       -15.20993252314815
+      ],
+      "one_sided_upper_95_fixed": -15.71336111111111,
+      "one_sided_upper_95_recipe": -7.703342553758521,
+      "recipe_boot_ci_95": [
+       -24.470415856481477,
+       -11.441623495370363
+      ],
+      "recipe_ci_95": [
+       -34.21209751520771,
+       -2.6286339662737603
+      ],
+      "recipe_seed_t_ci_95": [
+       -34.21209751520771,
+       -2.6286339662737603
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -23.421944444444442,
+       "102": -20.572527777777776,
+       "103": -11.266624999999989
+      },
+      "strata_means": {
+       "MULTI": -18.420365740740735
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 1.8956435185185168,
+      "fixed_checkpoint_ci_95": [
+       -0.9678349537037146,
+       4.976183912037034
+      ],
+      "one_sided_upper_95_fixed": 4.490825694444446,
+      "one_sided_upper_95_recipe": 12.617339868199663,
+      "recipe_boot_ci_95": [
+       -4.007823958333341,
+       8.931831828703707
+      ],
+      "recipe_ci_95": [
+       -13.902974247570613,
+       17.69426128460765
+      ],
+      "recipe_seed_t_ci_95": [
+       -13.902974247570613,
+       17.69426128460765
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -2.718486111111113,
+       "102": -0.7449583333333369,
+       "103": 9.150375
+      },
+      "strata_means": {
+       "MULTI": 1.8956435185185168
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.4217870370370352,
+      "fixed_checkpoint_ci_95": [
+       -2.2017387731481506,
+       3.0506871527777757
+      ],
+      "one_sided_upper_95_fixed": 2.6188254629629624,
+      "one_sided_upper_95_recipe": 11.13944867674227,
+      "recipe_boot_ci_95": [
+       -5.426055671296305,
+       7.2706055555555595
+      ],
+      "recipe_ci_95": [
+       -15.370885509319365,
+       16.214459583393435
+      ],
+      "recipe_seed_t_ci_95": [
+       -15.370885509319365,
+       16.214459583393435
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -4.6214583333333366,
+       "102": -1.676208333333338,
+       "103": 7.56302777777778
+      },
+      "strata_means": {
+       "MULTI": 0.42178703703703524
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.5717870370370353,
+      "fixed_checkpoint_ci_95": [
+       -2.060415856481491,
+       3.334694212962966
+      ],
+      "one_sided_upper_95_fixed": 2.856533796296294,
+      "one_sided_upper_95_recipe": 11.288810224019246,
+      "recipe_boot_ci_95": [
+       -5.2035228009259225,
+       7.58845590277778
+      ],
+      "recipe_ci_95": [
+       -15.219944737429936,
+       16.363518811504008
+      ],
+      "recipe_seed_t_ci_95": [
+       -15.219944737429936,
+       16.363518811504008
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -4.42979166666667,
+       "102": -1.5803750000000045,
+       "103": 7.72552777777778
+      },
+      "strata_means": {
+       "MULTI": 0.5717870370370353
+      },
+      "training_seeds": 3
+     }
+    },
+    "A4*-F1F2F3-sd": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 44.631171296296294,
+      "fixed_checkpoint_ci_95": [
+       42.04229131944444,
+       47.47479571759259
+      ],
+      "one_sided_upper_95_fixed": 46.959480787037045,
+      "one_sided_upper_95_recipe": 55.352867645977454,
+      "recipe_boot_ci_95": [
+       38.88538749999999,
+       51.51219305555556
+      ],
+      "recipe_ci_95": [
+       28.832553530207143,
+       60.429789062385446
+      ],
+      "recipe_seed_t_ci_95": [
+       28.832553530207143,
+       60.429789062385446
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 40.017041666666664,
+       "102": 41.99056944444443,
+       "103": 51.88590277777779
+      },
+      "strata_means": {
+       "MULTI": 44.631171296296294
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.15731481481481,
+      "fixed_checkpoint_ci_95": [
+       40.77830393518518,
+       45.65596921296296
+      ],
+      "one_sided_upper_95_fixed": 45.25851944444444,
+      "one_sided_upper_95_recipe": 53.87497645452005,
+      "recipe_boot_ci_95": [
+       37.372480208333336,
+       49.920128125000005
+      ],
+      "recipe_ci_95": [
+       27.364642268458404,
+       58.94998736117122
+      ],
+      "recipe_seed_t_ci_95": [
+       27.364642268458404,
+       58.94998736117122
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 38.114069444444446,
+       "102": 41.059319444444434,
+       "103": 50.298555555555566
+      },
+      "strata_means": {
+       "MULTI": 43.15731481481481
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 43.307314814814816,
+      "fixed_checkpoint_ci_95": [
+       40.92673958333334,
+       45.83216180555556
+      ],
+      "one_sided_upper_95_fixed": 45.41408101851851,
+      "one_sided_upper_95_recipe": 54.02433800179704,
+      "recipe_boot_ci_95": [
+       37.661537615740734,
+       50.07465381944443
+      ],
+      "recipe_ci_95": [
+       27.515583040347828,
+       59.099046589281805
+      ],
+      "recipe_seed_t_ci_95": [
+       27.515583040347828,
+       59.099046589281805
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 38.30573611111111,
+       "102": 41.155152777777765,
+       "103": 50.46105555555557
+      },
+      "strata_means": {
+       "MULTI": 43.30731481481481
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-len": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -278.67412037037036,
+      "fixed_checkpoint_ci_95": [
+       -288.43397708333333,
+       -269.0707881944445
+      ],
+      "one_sided_upper_95_fixed": -270.45985138888886,
+      "one_sided_upper_95_recipe": -267.9524240206892,
+      "recipe_boot_ci_95": [
+       -289.92225,
+       -266.82222476851854
+      ],
+      "recipe_ci_95": [
+       -294.4727381364595,
+       -262.8755026042812
+      ],
+      "recipe_seed_t_ci_95": [
+       -294.4727381364595,
+       -262.8755026042812
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -283.28825,
+       "102": -281.3147222222222,
+       "103": -271.4193888888889
+      },
+      "strata_means": {
+       "MULTI": -278.67412037037036
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -223.6281851851852,
+      "fixed_checkpoint_ci_95": [
+       -230.93063171296296,
+       -216.30085787037038
+      ],
+      "one_sided_upper_95_fixed": -217.4368289351852,
+      "one_sided_upper_95_recipe": -212.91052354547995,
+      "recipe_boot_ci_95": [
+       -232.60325798611115,
+       -213.66011493055558
+      ],
+      "recipe_ci_95": [
+       -239.42085773154162,
+       -207.8355126388288
+      ],
+      "recipe_seed_t_ci_95": [
+       -239.42085773154162,
+       -207.8355126388288
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -228.6714305555556,
+       "102": -225.72618055555557,
+       "103": -216.48694444444445
+      },
+      "strata_means": {
+       "MULTI": -223.62818518518517
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -230.61985185185188,
+      "fixed_checkpoint_ci_95": [
+       -238.1372737268519,
+       -222.71641412037042
+      ],
+      "one_sided_upper_95_fixed": -224.06567222222222,
+      "one_sided_upper_95_recipe": -219.90282866486967,
+      "recipe_boot_ci_95": [
+       -240.00740300925932,
+       -220.8861590277778
+      ],
+      "recipe_ci_95": [
+       -246.41158362631884,
+       -214.8281200773849
+      ],
+      "recipe_seed_t_ci_95": [
+       -246.41158362631884,
+       -214.8281200773849
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -235.62143055555558,
+       "102": -232.77201388888892,
+       "103": -223.46611111111113
+      },
+      "strata_means": {
+       "MULTI": -230.61985185185185
+      },
+      "training_seeds": 3
+     }
+    },
+    "FR-time": {
+     "primary": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -113.45984259259258,
+      "fixed_checkpoint_ci_95": [
+       -119.73768414351852,
+       -107.39751550925926
+      ],
+      "one_sided_upper_95_fixed": -108.3643675925926,
+      "one_sided_upper_95_recipe": -102.73814624291143,
+      "recipe_boot_ci_95": [
+       -121.60620324074073,
+       -104.90792847222224
+      ],
+      "recipe_ci_95": [
+       -129.25846035868173,
+       -97.66122482650344
+      ],
+      "recipe_seed_t_ci_95": [
+       -129.25846035868173,
+       -97.66122482650344
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -118.07397222222222,
+       "102": -116.10044444444446,
+       "103": -106.20511111111111
+      },
+      "strata_means": {
+       "MULTI": -113.4598425925926
+      },
+      "training_seeds": 3
+     },
+     "ts1": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -94.40994907407408,
+      "fixed_checkpoint_ci_95": [
+       -98.92041747685182,
+       -89.71382777777777
+      ],
+      "one_sided_upper_95_fixed": -90.48723819444443,
+      "one_sided_upper_95_recipe": -83.69228743436884,
+      "recipe_boot_ci_95": [
+       -101.5005795138889,
+       -86.71009710648148
+      ],
+      "recipe_ci_95": [
+       -110.20262162043049,
+       -78.61727652771766
+      ],
+      "recipe_seed_t_ci_95": [
+       -110.20262162043049,
+       -78.61727652771766
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -99.45319444444445,
+       "102": -96.50794444444446,
+       "103": -87.26870833333332
+      },
+      "strata_means": {
+       "MULTI": -94.40994907407406
+      },
+      "training_seeds": 3
+     },
+     "ts2": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": -96.48494907407407,
+      "fixed_checkpoint_ci_95": [
+       -101.27112245370371,
+       -91.76128078703704
+      ],
+      "one_sided_upper_95_fixed": -92.4939247685185,
+      "one_sided_upper_95_recipe": -85.76792588709185,
+      "recipe_boot_ci_95": [
+       -103.66229699074074,
+       -88.77703472222221
+      ],
+      "recipe_ci_95": [
+       -112.27668084854105,
+       -80.69321729960708
+      ],
+      "recipe_seed_t_ci_95": [
+       -112.27668084854105,
+       -80.69321729960708
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": -101.48652777777778,
+       "102": -98.63711111111112,
+       "103": -89.33120833333332
+      },
+      "strata_means": {
+       "MULTI": -96.48494907407407
+      },
+      "training_seeds": 3
+     }
+    }
+   },
+   "descriptive_only": true,
+   "difference_of_gaps_vs_nyc": {
+    "bootstrap_ci_95": [
+     23.24786354166666,
+     43.67854461805555
+    ],
+    "difference_of_gaps_s": 32.92485879629629,
+    "joint_ci_95": [
+     22.20750867446438,
+     43.67854461805555
+    ],
+    "new_map_gap_s": 44.631171296296294,
+    "nyc_home_gap_s": 11.706312500000001,
+    "nyc_matched_cell": "H1",
+    "nyc_reference_arm": "A3",
+    "seed_df": 2.0,
+    "seed_t_ci_95": [
+     22.20750867446438,
+     43.642208918128205
+    ]
+   },
+   "guardrails_vs_b_star": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 17.725527407407405,
+      "fixed_checkpoint_ci_95": [
+       14.761932620370368,
+       20.905269175925927
+      ],
+      "fixed_checkpoint_p_boot": 0.9559044095590441,
+      "holm_adjusted_upper": 35.30047759930332,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 15.0,
+      "one_sided_upper_95_fixed": 20.346609148148147,
+      "one_sided_upper_95_recipe": 27.33695325660291,
+      "p_adjusted": 1.0,
+      "p_boot": 0.803919608039196,
+      "p_raw": 0.803919608039196,
+      "p_t": 0.7526333780738947,
+      "recipe_boot_ci_95": [
+       12.152131444444443,
+       24.277054222222226
+      ],
+      "recipe_ci_95": [
+       3.562913747576964,
+       31.888141067237846
+      ],
+      "recipe_seed_t_ci_95": [
+       3.562913747576964,
+       31.888141067237846
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 24.305668888888885,
+       "102": 14.26166333333333,
+       "103": 14.609250000000001
+      },
+      "status": "NOT_ESTABLISHED",
+      "strata_means": {
+       "MULTI": 17.72552740740741
+      },
+      "training_seeds": 3
+     },
+     "p90": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 91.62479166666664,
+      "fixed_checkpoint_ci_95": [
+       86.1251267361111,
+       97.41094097222218
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 124.27297114402771,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.025,
+      "margin": 30.0,
+      "one_sided_upper_95_fixed": 96.47339236111107,
+      "one_sided_upper_95_recipe": 113.78140510645167,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9925875387018421,
+      "recipe_boot_ci_95": [
+       79.82300954861111,
+       105.75525694444444
+      ],
+      "recipe_ci_95": [
+       58.97661218930557,
+       124.27297114402771
+      ],
+      "recipe_seed_t_ci_95": [
+       58.97661218930557,
+       124.27297114402771
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 82.42375000000001,
+       "102": 85.77374999999999,
+       "103": 106.67687499999995
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 91.62479166666665
+      },
+      "training_seeds": 3
+     },
+     "stalled_veh_s": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 22647.195277777762,
+      "fixed_checkpoint_ci_95": [
+       20090.102562499982,
+       25300.399243055537
+      ],
+      "fixed_checkpoint_p_boot": 1.0,
+      "holm_adjusted_upper": 28356.571284999747,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.05,
+      "margin": 0.0,
+      "one_sided_upper_95_fixed": 24898.99981944443,
+      "one_sided_upper_95_recipe": 28356.571284999747,
+      "p_adjusted": 1.0,
+      "p_boot": 1.0,
+      "p_raw": 1.0,
+      "p_t": 0.9963141803625216,
+      "recipe_boot_ci_95": [
+       18705.104645833322,
+       26940.20699305554
+      ],
+      "recipe_ci_95": [
+       14234.324191043175,
+       31060.06636451235
+      ],
+      "recipe_seed_t_ci_95": [
+       14234.324191043175,
+       31060.06636451235
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 21959.984166666654,
+       "102": 19656.86749999999,
+       "103": 26324.734166666654
+      },
+      "status": "FAILED",
+      "strata_means": {
+       "MULTI": 22647.195277777762
+      },
+      "training_seeds": 3
+     },
+     "teleports": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.6000000000000001,
+      "fixed_checkpoint_ci_95": [
+       0.39444444444444443,
+       0.8444444444444444
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 1.303982043307626,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 2.6666666666666665,
+      "one_sided_upper_95_fixed": 0.8,
+      "one_sided_upper_95_recipe": 0.9312655160219112,
+      "p_adjusted": 0.005999603473650366,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 0.0014999008684125916,
+      "p_t": 0.0014999008684125916,
+      "recipe_boot_ci_95": [
+       0.3333333333333333,
+       0.9444444444444444
+      ],
+      "recipe_ci_95": [
+       0.11187413856650696,
+       1.0881258614334932
+      ],
+      "recipe_seed_t_ci_95": [
+       0.11187413856650696,
+       1.0881258614334932
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.7666666666666667,
+       "102": 0.38333333333333336,
+       "103": 0.65
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.6
+      },
+      "training_seeds": 3
+     },
+     "unfinished": {
+      "clusters": {
+       "MULTI": 60
+      },
+      "estimate": 0.0,
+      "fixed_checkpoint_ci_95": [
+       0.0,
+       0.0
+      ],
+      "fixed_checkpoint_p_boot": 9.999000099990002e-05,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 0.005,
+      "one_sided_upper_95_fixed": 0.0,
+      "one_sided_upper_95_recipe": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_boot": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "p_t": 0.0,
+      "recipe_boot_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "recipe_seed_t_ci_95": [
+       0.0,
+       0.0
+      ],
+      "scenarios": 60,
+      "seed_means": {
+       "101": 0.0,
+       "102": 0.0,
+       "103": 0.0
+      },
+      "status": "PASSED",
+      "strata_means": {
+       "MULTI": 0.0
+      },
+      "training_seeds": 3
+     }
+    },
+    "overall_guardrail_status": "FAILED"
+   },
+   "inference_note": "Recipe-level inference uses the conservative envelope of the crossed bootstrap (training seeds x destination/scenario clusters) and the one-sided training-seed t-test (df = K - 1). With K = 5 training seeds (Q1) or K = 3 (Q2 descriptive), the t-interval assumes roughly normal seed effects; fixed-checkpoint scenario-cluster bootstrap intervals are always reported alongside.",
+   "load_cell": "I3",
+   "map": "map_b",
+   "nyc_matched_cell": "H1"
+  }
+ },
+ "schema_version": 1
+}

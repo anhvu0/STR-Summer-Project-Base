@@ -1,0 +1,750 @@
+{
+  "description": "Authoritative paper-ready summary of Multi-Map Phase 1 (MM-0 to MM-8) and Phase 2 Plan v3 (P2-0 to P2-4).",
+  "networks": {
+    "fixed_nyc": {
+      "sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+      "signals": "42 actuated (mean 12.69 s)"
+    },
+    "map_a_v1": {
+      "sha256": "1ba1e6df5073e556eb8cc64a6df50f8a57a3b1270b67d700167b7f276f1c5024",
+      "signals": "41 static 90 s (mean 26.2 s)"
+    },
+    "map_b_v1": {
+      "sha256": "ce05d1058fb7cb66c5b3f821e3e27a078c932b503981c85d72f5f6dbef348c6f",
+      "signals": "32 static 90 s (mean 26.7 s)"
+    }
+  },
+  "phase1_zeroshot_off": {
+    "diagnostics": {
+      "e1": {
+        "P2_F1F2": {
+          "max_ratio": 0.958787,
+          "mean_ratio": 0.942776,
+          "min_ratio": 0.918339
+        },
+        "T3_MIX_V1": {
+          "max_ratio": 0.981274,
+          "mean_ratio": 0.958724,
+          "min_ratio": 0.925293
+        }
+      },
+      "e2": {
+        "fixed_nyc": {
+          "summary_choice_flip_rate_mean": {
+            "hash_salts_64": 0.0423,
+            "nyc_balanced_64": 0.04045,
+            "zero": 0.029209
+          },
+          "summary_logit_l2_shift_mean": 0.526147
+        },
+        "map_a_v1": {
+          "summary_choice_flip_rate_mean": {
+            "hash_salts_64": 0.034281,
+            "nyc_balanced_64": 0.032438,
+            "zero": 0.023787
+          },
+          "summary_logit_l2_shift_mean": 0.54971
+        },
+        "map_b_v1": {
+          "summary_choice_flip_rate_mean": {
+            "hash_salts_64": 0.031841,
+            "nyc_balanced_64": 0.030965,
+            "zero": 0.023514
+          },
+          "summary_logit_l2_shift_mean": 0.563569
+        }
+      },
+      "e3": {
+        "map_a": {
+          "max_paired_improvement_s": 0.1221,
+          "noise_floor_spread_s": 1.2906,
+          "safety_totals": {
+            "collisions": 0,
+            "live_conflicting_greens": 0,
+            "runs_verified": 1500
+          },
+          "salt_spread_s": 0.7274,
+          "unperturbed_mean_cost_s": 508.8683,
+          "verdict": "UNKNOWN"
+        },
+        "map_b": {
+          "max_paired_improvement_s": 1.0504,
+          "noise_floor_spread_s": 0.9937,
+          "safety_totals": {
+            "collisions": 0,
+            "live_conflicting_greens": 0,
+            "runs_verified": 1500
+          },
+          "salt_spread_s": 0.2521,
+          "unperturbed_mean_cost_s": 532.0784,
+          "verdict": "UNKNOWN"
+        }
+      },
+      "shadow_equivalence_ok": true,
+      "shadow_severe_length_baseline_shift": {
+        "map_a_v1_p2_R0": false,
+        "map_a_v1_p3_I3": true,
+        "map_b_v1_p2_R0": false,
+        "map_b_v1_p3_I3": false
+      }
+    },
+    "freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+    "phase2_decision": {
+      "pair_reading": "SAFETY_OR_INVALID_HALT_ON_ONE_OR_BOTH_MAPS",
+      "per_map_actions": {
+        "map_a": {
+          "e3_verdict": "UNKNOWN",
+          "reason": "No code-dependence, cadence-only, or severe length-baseline shift trigger; probe native headroom before joint training (advance only if >=50% gap closure)",
+          "recommendation": "PHASE_2C_NATIVE_TRAINING_PROBE_FIRST"
+        },
+        "map_b": {
+          "reason": "Map map_b halted by Step 1 gate (regime_status=QUALIFIED, safety_outcome=FAILED, invalidated=False)",
+          "recommendation": "HALT_ROOT_CAUSE_INVESTIGATION"
+        }
+      },
+      "per_map_status": {
+        "map_a": "DEFICIT",
+        "map_b": "HALT_SAFETY_OR_INVALID"
+      },
+      "q2_descriptive_overlay": [
+        {
+          "ci_95": [
+            22.58800075231481,
+            41.42116128472222
+          ],
+          "difference_of_gaps_s": 31.68803935185184,
+          "load_cell": "I3",
+          "map": "map_a",
+          "nyc_matched_cell": "H1",
+          "q2_gap_exceeds_nyc_significantly": true,
+          "regime_context_candidate": false
+        },
+        {
+          "ci_95": [
+            15.809097135416662,
+            50.60890182291664
+          ],
+          "difference_of_gaps_s": 33.01428125000001,
+          "load_cell": "S1",
+          "map": "map_a",
+          "nyc_matched_cell": "H2",
+          "q2_gap_exceeds_nyc_significantly": true,
+          "regime_context_candidate": false
+        },
+        {
+          "ci_95": [
+            22.20750867446438,
+            43.67854461805555
+          ],
+          "difference_of_gaps_s": 32.92485879629629,
+          "load_cell": "I3",
+          "map": "map_b",
+          "nyc_matched_cell": "H1",
+          "q2_gap_exceeds_nyc_significantly": true,
+          "regime_context_candidate": false
+        }
+      ],
+      "schema_version": 1
+    },
+    "q1_confirmatory": {
+      "map_a": {
+        "b_star": "A3-sd",
+        "candidate_safety_ok": true,
+        "cost_outcome": "SLOWER_SIZE_UNCLEAR",
+        "gap_vs_a0t_s": -263.4235443306314,
+        "gap_vs_a3_s": -5.939706541790832,
+        "gap_vs_a4_f1f2_s": 1.4125019243968304,
+        "gap_vs_a4_f1f2f3_s": -7.765311532190569,
+        "gap_vs_b_star_fixed_ci_95": [
+          13.187258497760158,
+          23.710809736605036
+        ],
+        "gap_vs_b_star_recipe_ci_95": [
+          12.961908714069247,
+          24.209613210892293
+        ],
+        "gap_vs_b_star_s": 18.561952696617162,
+        "guardrails_vs_b_star_status": "NOT_ESTABLISHED",
+        "iut_noninferiority_p": 0.9777204639485858,
+        "margin_m_s": 15.0,
+        "r_worst": "A3-sd",
+        "safety_outcome": "NOT_ESTABLISHED",
+        "transfers": false
+      },
+      "map_b": {
+        "b_star": "A3-sd",
+        "candidate_safety_ok": true,
+        "cost_outcome": "MATERIAL_DEFICIT",
+        "gap_vs_a0t_s": -286.029246865472,
+        "gap_vs_a3_s": 2.785377476783204,
+        "gap_vs_a4_f1f2_s": 1.9357140624191582,
+        "gap_vs_a4_f1f2f3_s": 1.4791763532274775,
+        "gap_vs_b_star_fixed_ci_95": [
+          16.61642352342204,
+          33.755084618035184
+        ],
+        "gap_vs_b_star_recipe_ci_95": [
+          16.341093299697448,
+          34.00762944283471
+        ],
+        "gap_vs_b_star_s": 25.052183911676792,
+        "guardrails_vs_b_star_status": "FAILED",
+        "iut_noninferiority_p": 0.99907238271435,
+        "margin_m_s": 15.0,
+        "r_worst": "A3-sd",
+        "safety_outcome": "FAILED",
+        "transfers": false
+      }
+    },
+    "q2_descriptive": {
+      "map_a_I3": {
+        "b_star": "A4*-F1F2F3-sd",
+        "candidate_safety_ok": true,
+        "difference_of_gaps_vs_nyc": {
+          "bootstrap_ci_95": [
+            22.58800075231481,
+            41.42116128472222
+          ],
+          "difference_of_gaps_s": 31.68803935185184,
+          "joint_ci_95": [
+            22.58800075231481,
+            41.42116128472222
+          ],
+          "new_map_gap_s": 43.394351851851845,
+          "nyc_home_gap_s": 11.706312500000001,
+          "nyc_matched_cell": "H1",
+          "nyc_reference_arm": "A3",
+          "seed_df": 2.0,
+          "seed_t_ci_95": [
+            24.819962684266695,
+            38.55611601943699
+          ]
+        },
+        "gap_vs_a0t_s": -71.62670370370371,
+        "gap_vs_a3_s": -10.142842592592595,
+        "gap_vs_a4_f1f2_s": -12.924106481481486,
+        "gap_vs_b_star_s": 43.394351851851845,
+        "guardrails_status": "FAILED"
+      },
+      "map_a_S1": {
+        "b_star": "A4*-F1F2F3-sd",
+        "candidate_safety_ok": true,
+        "difference_of_gaps_vs_nyc": {
+          "bootstrap_ci_95": [
+            15.809097135416662,
+            50.60890182291664
+          ],
+          "difference_of_gaps_s": 33.01428125000001,
+          "joint_ci_95": [
+            15.809097135416662,
+            50.60890182291664
+          ],
+          "new_map_gap_s": 51.65404166666667,
+          "nyc_home_gap_s": 18.639760416666665,
+          "nyc_matched_cell": "H2",
+          "nyc_reference_arm": "A4*-F1F2F3",
+          "seed_df": 2.0,
+          "seed_t_ci_95": [
+            16.348346671314594,
+            49.68021582868541
+          ]
+        },
+        "gap_vs_a0t_s": -170.30427083333333,
+        "gap_vs_a3_s": -9.3253125,
+        "gap_vs_a4_f1f2_s": -8.908843749999999,
+        "gap_vs_b_star_s": 51.65404166666667,
+        "guardrails_status": "FAILED"
+      },
+      "map_b_I3": {
+        "b_star": "A4*-F1F2F3-sd",
+        "candidate_safety_ok": false,
+        "difference_of_gaps_vs_nyc": {
+          "bootstrap_ci_95": [
+            23.24786354166666,
+            43.67854461805555
+          ],
+          "difference_of_gaps_s": 32.92485879629629,
+          "joint_ci_95": [
+            22.20750867446438,
+            43.67854461805555
+          ],
+          "new_map_gap_s": 44.631171296296294,
+          "nyc_home_gap_s": 11.706312500000001,
+          "nyc_matched_cell": "H1",
+          "nyc_reference_arm": "A3",
+          "seed_df": 2.0,
+          "seed_t_ci_95": [
+            22.20750867446438,
+            43.642208918128205
+          ]
+        },
+        "gap_vs_a0t_s": -114.07402314814813,
+        "gap_vs_a3_s": 1.122504629629627,
+        "gap_vs_a4_f1f2_s": -20.620023148148146,
+        "gap_vs_b_star_s": 44.631171296296294,
+        "guardrails_status": "FAILED"
+      }
+    }
+  },
+  "phase2_signal_delay_v3": {
+    "arm_table": {
+      "fixed_nyc": {
+        "P2_F1F2_off": {
+          "mean_cost_s": 499.99404539554973,
+          "p90_s": 881.7443905553998,
+          "per_seed": {
+            "110001": {
+              "collisions": 6,
+              "mean_cost_s": 502.2130051189401,
+              "p90_s": 885.7728311995764,
+              "yielding_teleport_events": 330,
+              "yielding_teleport_per_1k": 1.965202282929598
+            },
+            "110002": {
+              "collisions": 10,
+              "mean_cost_s": 494.5346710760849,
+              "p90_s": 878.882115378625,
+              "yielding_teleport_events": 155,
+              "yielding_teleport_per_1k": 0.8400045686280617
+            },
+            "110003": {
+              "collisions": 23,
+              "mean_cost_s": 499.8799937354418,
+              "p90_s": 876.3563997134225,
+              "yielding_teleport_events": 357,
+              "yielding_teleport_per_1k": 2.0864093698408253
+            },
+            "110004": {
+              "collisions": 12,
+              "mean_cost_s": 505.94401890442913,
+              "p90_s": 889.9913559480423,
+              "yielding_teleport_events": 639,
+              "yielding_teleport_per_1k": 3.321046492712692
+            },
+            "110005": {
+              "collisions": 27,
+              "mean_cost_s": 497.39853814285266,
+              "p90_s": 877.719250537333,
+              "yielding_teleport_events": 306,
+              "yielding_teleport_per_1k": 1.6639497174026656
+            }
+          }
+        },
+        "P2_F1F2_sd": {
+          "mean_cost_s": 503.41068159777376,
+          "p90_s": 886.0334330124912,
+          "per_seed": {
+            "110001": {
+              "collisions": 10,
+              "mean_cost_s": 501.8378530563083,
+              "p90_s": 885.2281188673957,
+              "yielding_teleport_events": 416,
+              "yielding_teleport_per_1k": 2.2464497952770075
+            },
+            "110002": {
+              "collisions": 21,
+              "mean_cost_s": 498.17870863574535,
+              "p90_s": 878.0100426751394,
+              "yielding_teleport_events": 430,
+              "yielding_teleport_per_1k": 2.2514337531625634
+            },
+            "110003": {
+              "collisions": 22,
+              "mean_cost_s": 506.7990998764394,
+              "p90_s": 888.8381085879824,
+              "yielding_teleport_events": 566,
+              "yielding_teleport_per_1k": 2.7334240136781958
+            },
+            "110004": {
+              "collisions": 15,
+              "mean_cost_s": 500.1584430323231,
+              "p90_s": 880.2538890446376,
+              "yielding_teleport_events": 451,
+              "yielding_teleport_per_1k": 2.3741637160943765
+            },
+            "110005": {
+              "collisions": 17,
+              "mean_cost_s": 510.07930338805306,
+              "p90_s": 897.8370058873003,
+              "yielding_teleport_events": 446,
+              "yielding_teleport_per_1k": 2.149193394871369
+            }
+          }
+        }
+      },
+      "map_a_v1": {
+        "A0t": {
+          "collisions": 15,
+          "mean_cost_s": 787.295175541481,
+          "p90_s": 1557.2185576146164,
+          "yielding_teleport_events": 579,
+          "yielding_teleport_per_1k": 8.713043327164838
+        },
+        "A3-sd": {
+          "collisions": 0,
+          "mean_cost_s": 493.06632563284995,
+          "p90_s": 803.8856100294524,
+          "yielding_teleport_events": 165,
+          "yielding_teleport_per_1k": 2.239887866598321
+        },
+        "A4*-F1F2-sd": {
+          "collisions": 0,
+          "mean_cost_s": 519.641009548136,
+          "p90_s": 898.6999348398364,
+          "yielding_teleport_events": 269,
+          "yielding_teleport_per_1k": 3.5638265523322996
+        },
+        "P2_F1F2_off": {
+          "mean_cost_s": 517.2423756063515,
+          "p90_s": 868.5742632991893,
+          "per_seed": {
+            "110001": {
+              "collisions": 0,
+              "mean_cost_s": 519.8696746915028,
+              "p90_s": 875.008934761644,
+              "yielding_teleport_events": 47,
+              "yielding_teleport_per_1k": 0.8814287741490806
+            },
+            "110002": {
+              "collisions": 0,
+              "mean_cost_s": 517.7738126804575,
+              "p90_s": 868.1481689994005,
+              "yielding_teleport_events": 18,
+              "yielding_teleport_per_1k": 0.4781887212100677
+            },
+            "110003": {
+              "collisions": 0,
+              "mean_cost_s": 514.4728929664672,
+              "p90_s": 863.9364558083769,
+              "yielding_teleport_events": 72,
+              "yielding_teleport_per_1k": 1.287564834362864
+            },
+            "110004": {
+              "collisions": 1,
+              "mean_cost_s": 516.458235694448,
+              "p90_s": 866.7498006098991,
+              "yielding_teleport_events": 67,
+              "yielding_teleport_per_1k": 1.3135130595448055
+            },
+            "110005": {
+              "collisions": 0,
+              "mean_cost_s": 517.6372619988821,
+              "p90_s": 869.0279563166263,
+              "yielding_teleport_events": 42,
+              "yielding_teleport_per_1k": 0.8776060445463839
+            }
+          }
+        },
+        "P2_F1F2_sd": {
+          "mean_cost_s": 510.45573428554053,
+          "p90_s": 861.5540396695076,
+          "per_seed": {
+            "110001": {
+              "collisions": 0,
+              "mean_cost_s": 508.8802450022155,
+              "p90_s": 856.9317590637787,
+              "yielding_teleport_events": 104,
+              "yielding_teleport_per_1k": 1.7407320527189167
+            },
+            "110002": {
+              "collisions": 1,
+              "mean_cost_s": 510.1608840931009,
+              "p90_s": 860.8678812521176,
+              "yielding_teleport_events": 109,
+              "yielding_teleport_per_1k": 2.0422643301679972
+            },
+            "110003": {
+              "collisions": 0,
+              "mean_cost_s": 519.9941010648619,
+              "p90_s": 891.7936977089686,
+              "yielding_teleport_events": 153,
+              "yielding_teleport_per_1k": 2.397430662345824
+            },
+            "110004": {
+              "collisions": 0,
+              "mean_cost_s": 506.5506582914137,
+              "p90_s": 851.4825292569134,
+              "yielding_teleport_events": 98,
+              "yielding_teleport_per_1k": 1.611106767100199
+            },
+            "110005": {
+              "collisions": 0,
+              "mean_cost_s": 506.6927829761109,
+              "p90_s": 846.6943310657596,
+              "yielding_teleport_events": 68,
+              "yielding_teleport_per_1k": 1.2606898868529959
+            }
+          }
+        }
+      },
+      "map_b_v1": {
+        "A0t": {
+          "collisions": 3,
+          "mean_cost_s": 809.8792374017524,
+          "p90_s": 1610.9905979135522,
+          "yielding_teleport_events": 664,
+          "yielding_teleport_per_1k": 8.478933556991542
+        },
+        "A3-sd": {
+          "collisions": 1,
+          "mean_cost_s": 488.1424621283294,
+          "p90_s": 818.8885947928666,
+          "yielding_teleport_events": 66,
+          "yielding_teleport_per_1k": 1.090061460622449
+        },
+        "A4*-F1F2-sd": {
+          "collisions": 0,
+          "mean_cost_s": 513.5208760430651,
+          "p90_s": 899.2020676584239,
+          "yielding_teleport_events": 180,
+          "yielding_teleport_per_1k": 2.3949219420140677
+        },
+        "P2_F1F2_off": {
+          "mean_cost_s": 512.0520085832469,
+          "p90_s": 868.3847821647101,
+          "per_seed": {
+            "110001": {
+              "collisions": 0,
+              "mean_cost_s": 514.5014597873613,
+              "p90_s": 875.1441184880196,
+              "yielding_teleport_events": 32,
+              "yielding_teleport_per_1k": 0.691597658487348
+            },
+            "110002": {
+              "collisions": 0,
+              "mean_cost_s": 514.0769917244647,
+              "p90_s": 871.689133151974,
+              "yielding_teleport_events": 17,
+              "yielding_teleport_per_1k": 0.3291333879771005
+            },
+            "110003": {
+              "collisions": 1,
+              "mean_cost_s": 509.56449925159825,
+              "p90_s": 860.0766610298261,
+              "yielding_teleport_events": 49,
+              "yielding_teleport_per_1k": 1.1640574721720716
+            },
+            "110004": {
+              "collisions": 0,
+              "mean_cost_s": 510.3594008792019,
+              "p90_s": 865.4110065436365,
+              "yielding_teleport_events": 54,
+              "yielding_teleport_per_1k": 1.1930132225208567
+            },
+            "110005": {
+              "collisions": 0,
+              "mean_cost_s": 511.75769127360826,
+              "p90_s": 869.602991610094,
+              "yielding_teleport_events": 27,
+              "yielding_teleport_per_1k": 0.48861694083859125
+            }
+          }
+        },
+        "P2_F1F2_sd": {
+          "mean_cost_s": 501.85178235442015,
+          "p90_s": 849.1213203277537,
+          "per_seed": {
+            "110001": {
+              "collisions": 0,
+              "mean_cost_s": 499.68444680447425,
+              "p90_s": 842.5252563128528,
+              "yielding_teleport_events": 71,
+              "yielding_teleport_per_1k": 1.1835731032848893
+            },
+            "110002": {
+              "collisions": 0,
+              "mean_cost_s": 499.2789769270778,
+              "p90_s": 841.1134728655572,
+              "yielding_teleport_events": 75,
+              "yielding_teleport_per_1k": 1.034292140828425
+            },
+            "110003": {
+              "collisions": 1,
+              "mean_cost_s": 512.0486603653871,
+              "p90_s": 880.6564884934932,
+              "yielding_teleport_events": 121,
+              "yielding_teleport_per_1k": 2.166761521710913
+            },
+            "110004": {
+              "collisions": 1,
+              "mean_cost_s": 498.35319986457057,
+              "p90_s": 841.3898790121641,
+              "yielding_teleport_events": 62,
+              "yielding_teleport_per_1k": 1.0298807004931554
+            },
+            "110005": {
+              "collisions": 1,
+              "mean_cost_s": 499.8936278105913,
+              "p90_s": 839.921504954701,
+              "yielding_teleport_events": 49,
+              "yielding_teleport_per_1k": 0.891619261837138
+            }
+          }
+        }
+      }
+    },
+    "checkpoint_manifest_sha256": "c447d8010105a1022862e901b279de67785adf140ef9fe9f00af7e6ba4682638",
+    "nyc_retention_p2_1b": {
+      "classification": "INCONCLUSIVE_RETENTION",
+      "estimate_s": 3.4166362022240913,
+      "p_value": 0.05202819200035692,
+      "proceed_to_transfer": true,
+      "recipe_ci_95": [
+        -5.3016105272908645,
+        15.490969622678634
+      ],
+      "safety_off_ok": true,
+      "safety_sd_ok": true
+    },
+    "protocol_sha256": "ddce74cb4ca2b21bb98799833c3c61733bdf8d76821c9c6ea2b6dff61fb5b811",
+    "transfer_p2_2": {
+      "maps": {
+        "map_a_v1": {
+          "descriptive_recovery": {
+            "off_gap_vs_b_star_s": 24.176049973501538,
+            "recovery_fraction": 0.28071754187510284,
+            "sd_gap_vs_b_star_s": 17.38940865269054,
+            "seconds_recovered": 6.786641320810997
+          },
+          "h1_classification": "TREATMENT_UNRESOLVED",
+          "h1_estimate_s": -6.786641320810998,
+          "h1_fixed_ci_95": [
+            -10.330961143770958,
+            -3.516560998157662
+          ],
+          "h1_holm_p_adj": 0.09654366682230196,
+          "h1_p_two_sided": 0.09654366682230196,
+          "h1_recipe_ci_95": [
+            -15.497274777583424,
+            1.9239921359614298
+          ],
+          "h1_seed_means": {
+            "110001": -10.989429689287382,
+            "110002": -7.612928587356603,
+            "110003": 5.521208098394745,
+            "110004": -9.907577403034438,
+            "110005": -10.94447902277131
+          },
+          "h2_cost_outcome": "SLOWER_SIZE_UNCLEAR",
+          "h2_safety_outcome": "FAILED",
+          "h2_transfers": false,
+          "sd_vs_a0t_s": -276.8394412559404,
+          "sd_vs_a3_sd_ci_95": [
+            10.505197337400212,
+            24.27361996798087
+          ],
+          "sd_vs_a3_sd_s": 17.38940865269054,
+          "sd_vs_a4star_f1f2_sd_ci_95": [
+            -16.069486577885787,
+            -2.292470228995418
+          ],
+          "sd_vs_a4star_f1f2_sd_p": 0.00030941607655166715,
+          "sd_vs_a4star_f1f2_sd_s": -9.185275262595457,
+          "yielding_teleport_limit_per_1k": 1.111111,
+          "yielding_teleport_per_1k_off": 0.908642,
+          "yielding_teleport_per_1k_sd": 1.777778
+        },
+        "map_b_v1": {
+          "descriptive_recovery": {
+            "off_gap_vs_b_star_s": 23.909546454917532,
+            "recovery_fraction": 0.4266173031788635,
+            "sd_gap_vs_b_star_s": 13.709320226090858,
+            "seconds_recovered": 10.200226228826674
+          },
+          "h1_classification": "TREATMENT_UNRESOLVED",
+          "h1_estimate_s": -10.200226228826676,
+          "h1_fixed_ci_95": [
+            -14.42370118976622,
+            -6.174417938684991
+          ],
+          "h1_holm_p_adj": 0.06886033043355884,
+          "h1_p_two_sided": 0.03443016521677942,
+          "h1_recipe_ci_95": [
+            -19.18360221091381,
+            -1.2168502467395381
+          ],
+          "h1_seed_means": {
+            "110001": -14.81701298288706,
+            "110002": -14.7980147973869,
+            "110003": 2.4841611137888404,
+            "110004": -12.006201014631277,
+            "110005": -11.864063463016976
+          },
+          "h2_cost_outcome": "SLOWER_SIZE_UNCLEAR",
+          "h2_safety_outcome": "FAILED",
+          "h2_transfers": false,
+          "sd_vs_a0t_s": -308.0274550473322,
+          "sd_vs_a3_sd_ci_95": [
+            6.593614761193092,
+            20.825025690988625
+          ],
+          "sd_vs_a3_sd_s": 13.709320226090858,
+          "sd_vs_a4star_f1f2_sd_ci_95": [
+            -19.484874887932527,
+            -3.7301874671090673
+          ],
+          "sd_vs_a4star_f1f2_sd_p": 0.00024083940069572675,
+          "sd_vs_a4star_f1f2_sd_s": -11.669093688644896,
+          "yielding_teleport_limit_per_1k": 1.111111,
+          "yielding_teleport_per_1k_off": 0.685432,
+          "yielding_teleport_per_1k_sd": 1.232593
+        }
+      },
+      "open_conditional": {
+        "map_a_v1": false,
+        "map_b_v1": false
+      }
+    },
+    "val_select_gate": {
+      "expected_a0t_s": 755.4828003613369,
+      "flag_threshold_s": 530.0,
+      "flagged": false,
+      "halt": false,
+      "halt_threshold_s": 562.0,
+      "off_mean_val_select_s": 519.664766395664,
+      "ok": true,
+      "per_seed": {
+        "110001": {
+          "baseline_mean_cost": 755.4828003613369,
+          "best_mean_cost": 522.6658608852755,
+          "eval_count": 3,
+          "selected_episode": 149
+        },
+        "110002": {
+          "baseline_mean_cost": 755.4828003613369,
+          "best_mean_cost": 512.9073405600723,
+          "eval_count": 3,
+          "selected_episode": 149
+        },
+        "110003": {
+          "baseline_mean_cost": 755.4828003613369,
+          "best_mean_cost": 528.391837398374,
+          "eval_count": 3,
+          "selected_episode": 149
+        },
+        "110004": {
+          "baseline_mean_cost": 755.4828003613369,
+          "best_mean_cost": 519.9467317073172,
+          "eval_count": 3,
+          "selected_episode": 99
+        },
+        "110005": {
+          "baseline_mean_cost": 755.4828003613369,
+          "best_mean_cost": 514.4120614272808,
+          "eval_count": 3,
+          "selected_episode": 149
+        }
+      },
+      "problems": []
+    },
+    "verification": {
+      "archive_verified": 76,
+      "complete_for_claims": true,
+      "ext_inventory_entries": 449455,
+      "ext_inventory_violations": 0,
+      "ok": true,
+      "retention_rebuilt_matches_saved": true,
+      "transfer_rebuilt_matches_saved": true
+    }
+  }
+}
