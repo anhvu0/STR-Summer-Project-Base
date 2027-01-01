@@ -1,0 +1,6721 @@
+{
+ "audit_c": {
+  "audit_c_actor_sensitivity": {
+   "fixed_nyc": {
+    "P3_A_sd_s150011_25baf548377f": {
+     "action_flips": 14,
+     "choice_decisions": 284,
+     "flip_rate": 0.04929577464788732,
+     "mean_logit_l2_shift": 0.9333749994845457
+    },
+    "P3_A_sd_s150012_90d5479958d9": {
+     "action_flips": 0,
+     "choice_decisions": 284,
+     "flip_rate": 0.0,
+     "mean_logit_l2_shift": 1.1462673918462136
+    },
+    "P3_A_sd_s150013_d408375c7676": {
+     "action_flips": 42,
+     "choice_decisions": 284,
+     "flip_rate": 0.14788732394366197,
+     "mean_logit_l2_shift": 2.489216664727305
+    },
+    "P3_A_sd_s150014_b63bf45dbeae": {
+     "action_flips": 60,
+     "choice_decisions": 284,
+     "flip_rate": 0.2112676056338028,
+     "mean_logit_l2_shift": 3.8800703312309697
+    },
+    "P3_A_sd_s150015_69acf875396c": {
+     "action_flips": 8,
+     "choice_decisions": 284,
+     "flip_rate": 0.028169014084507043,
+     "mean_logit_l2_shift": 2.7336980809628124
+    },
+    "P3_A_sd_s150016_e6a446c12721": {
+     "action_flips": 0,
+     "choice_decisions": 284,
+     "flip_rate": 0.0,
+     "mean_logit_l2_shift": 1.1490661221700655
+    },
+    "P3_A_sd_s150017_5949896741aa": {
+     "action_flips": 0,
+     "choice_decisions": 284,
+     "flip_rate": 0.0,
+     "mean_logit_l2_shift": 1.2201119258370199
+    },
+    "P3_A_sd_s150018_5d9caa131c0b": {
+     "action_flips": 28,
+     "choice_decisions": 284,
+     "flip_rate": 0.09859154929577464,
+     "mean_logit_l2_shift": 2.7762222781147754
+    },
+    "P3_A_sd_s150019_b1f15c9b1d88": {
+     "action_flips": 49,
+     "choice_decisions": 284,
+     "flip_rate": 0.17253521126760563,
+     "mean_logit_l2_shift": 4.062480767847786
+    },
+    "P3_A_sd_s150020_707d0a43a071": {
+     "action_flips": 10,
+     "choice_decisions": 284,
+     "flip_rate": 0.035211267605633804,
+     "mean_logit_l2_shift": 3.60843662308975
+    },
+    "P3_N_sd_s150001_f7c96ee5d6cc": {
+     "action_flips": 19,
+     "choice_decisions": 284,
+     "flip_rate": 0.06690140845070422,
+     "mean_logit_l2_shift": 2.059801970569181
+    },
+    "P3_N_sd_s150002_bde1bd3ef7a2": {
+     "action_flips": 31,
+     "choice_decisions": 284,
+     "flip_rate": 0.10915492957746478,
+     "mean_logit_l2_shift": 1.2780795777347727
+    },
+    "P3_N_sd_s150003_92d62b8431f9": {
+     "action_flips": 13,
+     "choice_decisions": 284,
+     "flip_rate": 0.045774647887323945,
+     "mean_logit_l2_shift": 2.404885944766058
+    },
+    "P3_N_sd_s150004_dd5d04c48d4b": {
+     "action_flips": 28,
+     "choice_decisions": 284,
+     "flip_rate": 0.09859154929577464,
+     "mean_logit_l2_shift": 2.0646931142874165
+    },
+    "P3_N_sd_s150005_d44e6b80eda2": {
+     "action_flips": 5,
+     "choice_decisions": 284,
+     "flip_rate": 0.017605633802816902,
+     "mean_logit_l2_shift": 1.2892994200679617
+    },
+    "P3_N_sd_s150006_64dd5a6e243d": {
+     "action_flips": 80,
+     "choice_decisions": 284,
+     "flip_rate": 0.28169014084507044,
+     "mean_logit_l2_shift": 1.987184947015534
+    },
+    "P3_N_sd_s150007_9d13f7b4a44f": {
+     "action_flips": 4,
+     "choice_decisions": 284,
+     "flip_rate": 0.014084507042253521,
+     "mean_logit_l2_shift": 1.421374452365956
+    },
+    "P3_N_sd_s150008_7efb51cd2537": {
+     "action_flips": 16,
+     "choice_decisions": 284,
+     "flip_rate": 0.056338028169014086,
+     "mean_logit_l2_shift": 1.3476610559392983
+    },
+    "P3_N_sd_s150009_32094c200b68": {
+     "action_flips": 93,
+     "choice_decisions": 284,
+     "flip_rate": 0.3274647887323944,
+     "mean_logit_l2_shift": 2.2506845375181923
+    },
+    "P3_N_sd_s150010_0257737a5792": {
+     "action_flips": 50,
+     "choice_decisions": 284,
+     "flip_rate": 0.176056338028169,
+     "mean_logit_l2_shift": 2.0697002096075408
+    }
+   },
+   "map_a_v1": {
+    "P3_A_sd_s150011_25baf548377f": {
+     "action_flips": 21,
+     "choice_decisions": 292,
+     "flip_rate": 0.07191780821917808,
+     "mean_logit_l2_shift": 1.2437447750405088
+    },
+    "P3_A_sd_s150012_90d5479958d9": {
+     "action_flips": 10,
+     "choice_decisions": 292,
+     "flip_rate": 0.03424657534246575,
+     "mean_logit_l2_shift": 1.7644880616093335
+    },
+    "P3_A_sd_s150013_d408375c7676": {
+     "action_flips": 90,
+     "choice_decisions": 292,
+     "flip_rate": 0.3082191780821918,
+     "mean_logit_l2_shift": 3.431830455995586
+    },
+    "P3_A_sd_s150014_b63bf45dbeae": {
+     "action_flips": 118,
+     "choice_decisions": 292,
+     "flip_rate": 0.4041095890410959,
+     "mean_logit_l2_shift": 5.547902233796577
+    },
+    "P3_A_sd_s150015_69acf875396c": {
+     "action_flips": 64,
+     "choice_decisions": 292,
+     "flip_rate": 0.2191780821917808,
+     "mean_logit_l2_shift": 4.022311431904361
+    },
+    "P3_A_sd_s150016_e6a446c12721": {
+     "action_flips": 4,
+     "choice_decisions": 292,
+     "flip_rate": 0.0136986301369863,
+     "mean_logit_l2_shift": 1.850420816916309
+    },
+    "P3_A_sd_s150017_5949896741aa": {
+     "action_flips": 4,
+     "choice_decisions": 292,
+     "flip_rate": 0.0136986301369863,
+     "mean_logit_l2_shift": 1.8939552780700057
+    },
+    "P3_A_sd_s150018_5d9caa131c0b": {
+     "action_flips": 60,
+     "choice_decisions": 292,
+     "flip_rate": 0.2054794520547945,
+     "mean_logit_l2_shift": 4.276900394322121
+    },
+    "P3_A_sd_s150019_b1f15c9b1d88": {
+     "action_flips": 104,
+     "choice_decisions": 292,
+     "flip_rate": 0.3561643835616438,
+     "mean_logit_l2_shift": 5.773124527441312
+    },
+    "P3_A_sd_s150020_707d0a43a071": {
+     "action_flips": 28,
+     "choice_decisions": 292,
+     "flip_rate": 0.0958904109589041,
+     "mean_logit_l2_shift": 5.224818192116202
+    },
+    "P3_N_sd_s150001_f7c96ee5d6cc": {
+     "action_flips": 32,
+     "choice_decisions": 292,
+     "flip_rate": 0.1095890410958904,
+     "mean_logit_l2_shift": 3.0168558502033966
+    },
+    "P3_N_sd_s150002_bde1bd3ef7a2": {
+     "action_flips": 77,
+     "choice_decisions": 292,
+     "flip_rate": 0.2636986301369863,
+     "mean_logit_l2_shift": 1.9297720602113906
+    },
+    "P3_N_sd_s150003_92d62b8431f9": {
+     "action_flips": 25,
+     "choice_decisions": 292,
+     "flip_rate": 0.08561643835616438,
+     "mean_logit_l2_shift": 3.6144115055260593
+    },
+    "P3_N_sd_s150004_dd5d04c48d4b": {
+     "action_flips": 68,
+     "choice_decisions": 292,
+     "flip_rate": 0.2328767123287671,
+     "mean_logit_l2_shift": 2.9771102756670076
+    },
+    "P3_N_sd_s150005_d44e6b80eda2": {
+     "action_flips": 20,
+     "choice_decisions": 292,
+     "flip_rate": 0.0684931506849315,
+     "mean_logit_l2_shift": 2.0131174325942993
+    },
+    "P3_N_sd_s150006_64dd5a6e243d": {
+     "action_flips": 148,
+     "choice_decisions": 292,
+     "flip_rate": 0.5068493150684932,
+     "mean_logit_l2_shift": 2.9957354701545142
+    },
+    "P3_N_sd_s150007_9d13f7b4a44f": {
+     "action_flips": 7,
+     "choice_decisions": 292,
+     "flip_rate": 0.023972602739726026,
+     "mean_logit_l2_shift": 2.237914506294956
+    },
+    "P3_N_sd_s150008_7efb51cd2537": {
+     "action_flips": 39,
+     "choice_decisions": 292,
+     "flip_rate": 0.13356164383561644,
+     "mean_logit_l2_shift": 2.130460421516471
+    },
+    "P3_N_sd_s150009_32094c200b68": {
+     "action_flips": 125,
+     "choice_decisions": 292,
+     "flip_rate": 0.4280821917808219,
+     "mean_logit_l2_shift": 3.5445586014283847
+    },
+    "P3_N_sd_s150010_0257737a5792": {
+     "action_flips": 87,
+     "choice_decisions": 292,
+     "flip_rate": 0.2979452054794521,
+     "mean_logit_l2_shift": 3.059445285225568
+    }
+   },
+   "map_b_v1": {
+    "P3_A_sd_s150011_25baf548377f": {
+     "action_flips": 12,
+     "choice_decisions": 296,
+     "flip_rate": 0.04054054054054054,
+     "mean_logit_l2_shift": 1.1898449625115137
+    },
+    "P3_A_sd_s150012_90d5479958d9": {
+     "action_flips": 10,
+     "choice_decisions": 296,
+     "flip_rate": 0.033783783783783786,
+     "mean_logit_l2_shift": 1.6805157852736679
+    },
+    "P3_A_sd_s150013_d408375c7676": {
+     "action_flips": 82,
+     "choice_decisions": 296,
+     "flip_rate": 0.27702702702702703,
+     "mean_logit_l2_shift": 3.2540991314359613
+    },
+    "P3_A_sd_s150014_b63bf45dbeae": {
+     "action_flips": 112,
+     "choice_decisions": 296,
+     "flip_rate": 0.3783783783783784,
+     "mean_logit_l2_shift": 5.283881681190954
+    },
+    "P3_A_sd_s150015_69acf875396c": {
+     "action_flips": 42,
+     "choice_decisions": 296,
+     "flip_rate": 0.14189189189189189,
+     "mean_logit_l2_shift": 3.8265242363150054
+    },
+    "P3_A_sd_s150016_e6a446c12721": {
+     "action_flips": 2,
+     "choice_decisions": 296,
+     "flip_rate": 0.006756756756756757,
+     "mean_logit_l2_shift": 1.7567823247329608
+    },
+    "P3_A_sd_s150017_5949896741aa": {
+     "action_flips": 2,
+     "choice_decisions": 296,
+     "flip_rate": 0.006756756756756757,
+     "mean_logit_l2_shift": 1.8038484568934183
+    },
+    "P3_A_sd_s150018_5d9caa131c0b": {
+     "action_flips": 42,
+     "choice_decisions": 296,
+     "flip_rate": 0.14189189189189189,
+     "mean_logit_l2_shift": 4.046812307592985
+    },
+    "P3_A_sd_s150019_b1f15c9b1d88": {
+     "action_flips": 102,
+     "choice_decisions": 296,
+     "flip_rate": 0.34459459459459457,
+     "mean_logit_l2_shift": 5.478276275299691
+    },
+    "P3_A_sd_s150020_707d0a43a071": {
+     "action_flips": 23,
+     "choice_decisions": 296,
+     "flip_rate": 0.0777027027027027,
+     "mean_logit_l2_shift": 4.943369270981969
+    },
+    "P3_N_sd_s150001_f7c96ee5d6cc": {
+     "action_flips": 45,
+     "choice_decisions": 296,
+     "flip_rate": 0.15202702702702703,
+     "mean_logit_l2_shift": 2.852983557291933
+    },
+    "P3_N_sd_s150002_bde1bd3ef7a2": {
+     "action_flips": 78,
+     "choice_decisions": 296,
+     "flip_rate": 0.2635135135135135,
+     "mean_logit_l2_shift": 1.8289380214504294
+    },
+    "P3_N_sd_s150003_92d62b8431f9": {
+     "action_flips": 9,
+     "choice_decisions": 296,
+     "flip_rate": 0.030405405405405407,
+     "mean_logit_l2_shift": 3.4233050414839306
+    },
+    "P3_N_sd_s150004_dd5d04c48d4b": {
+     "action_flips": 75,
+     "choice_decisions": 296,
+     "flip_rate": 0.2533783783783784,
+     "mean_logit_l2_shift": 2.798537558397731
+    },
+    "P3_N_sd_s150005_d44e6b80eda2": {
+     "action_flips": 13,
+     "choice_decisions": 296,
+     "flip_rate": 0.04391891891891892,
+     "mean_logit_l2_shift": 1.9195966412489478
+    },
+    "P3_N_sd_s150006_64dd5a6e243d": {
+     "action_flips": 149,
+     "choice_decisions": 296,
+     "flip_rate": 0.5033783783783784,
+     "mean_logit_l2_shift": 2.8295399854714804
+    },
+    "P3_N_sd_s150007_9d13f7b4a44f": {
+     "action_flips": 5,
+     "choice_decisions": 296,
+     "flip_rate": 0.016891891891891893,
+     "mean_logit_l2_shift": 2.121078103378012
+    },
+    "P3_N_sd_s150008_7efb51cd2537": {
+     "action_flips": 29,
+     "choice_decisions": 296,
+     "flip_rate": 0.09797297297297297,
+     "mean_logit_l2_shift": 2.01759003263873
+    },
+    "P3_N_sd_s150009_32094c200b68": {
+     "action_flips": 134,
+     "choice_decisions": 296,
+     "flip_rate": 0.4527027027027027,
+     "mean_logit_l2_shift": 3.335081080729897
+    },
+    "P3_N_sd_s150010_0257737a5792": {
+     "action_flips": 90,
+     "choice_decisions": 296,
+     "flip_rate": 0.30405405405405406,
+     "mean_logit_l2_shift": 2.8928888983823158
+    }
+   }
+  },
+  "checkpoint_manifest_sha256": "cf2f0595b91af7d4400a368bb8c639b450a66b10411da0b93b8a63f762d3e694",
+  "ok": true,
+  "schema_version": 1,
+  "synthetic_zero_padded_audit": true
+ },
+ "confirmatory": {
+  "alpha": 0.05,
+  "holm": {
+   "map_a_v1": {
+    "p_adjusted": 0.00019998000199980003,
+    "p_raw": 9.999000099990002e-05,
+    "rank": 1,
+    "reject": true,
+    "threshold": 0.025
+   },
+   "map_b_v1": {
+    "p_adjusted": 0.02865438761051284,
+    "p_raw": 0.02865438761051284,
+    "rank": 2,
+    "reject": true,
+    "threshold": 0.05
+   }
+  },
+  "joint_classification": "BOTH_MAPS_BENEFIT",
+  "maps": {
+   "map_a_v1": {
+    "arm_a_mean": 502.23973595364066,
+    "arm_a_seed_means": {
+     "150011": 502.4429137887594,
+     "150012": 502.7002905274498,
+     "150013": 502.155376582306,
+     "150014": 501.7046950069939,
+     "150015": 503.6162048983067,
+     "150016": 502.5896195515243,
+     "150017": 502.2895265896907,
+     "150018": 499.73929766031574,
+     "150019": 501.18564721418585,
+     "150020": 503.9737877168749
+    },
+    "arm_a_seed_sd": 1.1989148662363995,
+    "arm_n_mean": 515.1898540064813,
+    "arm_n_seed_means": {
+     "150001": 521.4382808142414,
+     "150002": 518.2224229155264,
+     "150003": 516.8085099173769,
+     "150004": 511.640433532289,
+     "150005": 516.7563915170155,
+     "150006": 512.6380719541967,
+     "150007": 515.7621212674087,
+     "150008": 514.0010979921982,
+     "150009": 510.83551559065506,
+     "150010": 513.7956945639048
+    },
+    "arm_n_seed_sd": 3.2500931628543874,
+    "classification": "BENEFIT",
+    "clusters": {
+     "L_1f": 12,
+     "L_2f": 19,
+     "M": 45
+    },
+    "draws": 10000,
+    "estimate": -12.950118052840594,
+    "fixed_checkpoint_ci_95": [
+     -16.695344787367386,
+     -9.259318163906912
+    ],
+    "holm": {
+     "p_adjusted": 0.00019998000199980003,
+     "p_raw": 9.999000099990002e-05,
+     "rank": 1,
+     "reject": true,
+     "threshold": 0.025
+    },
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -12.972693367853708,
+     "150012": -13.001290783263755,
+     "150013": -12.94074478935886,
+     "150014": -12.890669058768651,
+     "150015": -13.103059046692351,
+     "150016": -12.988994008160944,
+     "150017": -12.955650345734966,
+     "150018": -12.67229157580448,
+     "150019": -12.832997081789983,
+     "150020": -13.142790470977673
+    },
+    "leave_one_seed_out_n": {
+     "150001": -12.255848407533904,
+     "150002": -12.61316595183564,
+     "150003": -12.770267396074473,
+     "150004": -13.3444981055286,
+     "150005": -12.776058329447892,
+     "150006": -13.233649391983477,
+     "150007": -12.886532801626345,
+     "150008": -13.082202054427512,
+     "150009": -13.433933432376762,
+     "150010": -13.10502465757122
+    },
+    "metric": "mean_cost",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -9.373311193420108,
+    "p_boot_benefit": 9.999000099990002e-05,
+    "p_boot_harm": 1.0,
+    "p_boot_two_sided": 9.999000099990002e-05,
+    "p_two_sided": 9.999000099990002e-05,
+    "p_welch_two_sided": 9.42289048295037e-05,
+    "recipe_boot_ci_95": [
+     -17.278543754770165,
+     -8.72522948730537
+    ],
+    "recipe_ci_95": [
+     -17.79090633250154,
+     -8.109329773179649
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 0.7622645502646037,
+     "L_2f": -0.5151428571429051,
+     "M": -18.094429118773917
+    },
+    "welch_ci_95": [
+     -17.79090633250154,
+     -8.109329773179649
+    ],
+    "welch_df": 11.404857251017773,
+    "welch_t_stat": -5.862692721890856
+   },
+   "map_b_v1": {
+    "arm_a_mean": 502.52661489487417,
+    "arm_a_seed_means": {
+     "150011": 502.58817017811873,
+     "150012": 503.1316130622203,
+     "150013": 502.828421221751,
+     "150014": 500.53120930650516,
+     "150015": 504.6485853981325,
+     "150016": 504.5431492782393,
+     "150017": 504.4990170929698,
+     "150018": 498.8764767841144,
+     "150019": 502.212194746029,
+     "150020": 501.4073118806623
+    },
+    "arm_a_seed_sd": 1.8731224679281098,
+    "arm_n_mean": 509.22840927818487,
+    "arm_n_seed_means": {
+     "150001": 516.139870543288,
+     "150002": 510.0210743491083,
+     "150003": 508.66221440689276,
+     "150004": 505.50984184169465,
+     "150005": 510.219369136801,
+     "150006": 506.2512389067253,
+     "150007": 509.8662438219412,
+     "150008": 510.7961085377709,
+     "150009": 505.3275186737359,
+     "150010": 509.490612563891
+    },
+    "arm_n_seed_sd": 3.1717624254663233,
+    "classification": "BENEFIT",
+    "clusters": {
+     "L_1f": 8,
+     "L_2f": 17,
+     "M": 48
+    },
+    "draws": 10000,
+    "estimate": -6.701794383310698,
+    "fixed_checkpoint_ci_95": [
+     -11.890238430367969,
+     -2.1262925107878043
+    ],
+    "holm": {
+     "p_adjusted": 0.02865438761051284,
+     "p_raw": 0.02865438761051284,
+     "rank": 2,
+     "reject": true,
+     "threshold": 0.05
+    },
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -6.708633859226666,
+     "150012": -6.769016401904651,
+     "150013": -6.73532841963015,
+     "150014": -6.4800826512695835,
+     "150015": -6.937568883672668,
+     "150016": -6.925853759240113,
+     "150017": -6.920950183098967,
+     "150018": -6.2962234821150105,
+     "150019": -6.666858811216684,
+     "150020": -6.577427381731525
+    },
+    "leave_one_seed_out_n": {
+     "150001": -5.933854242743735,
+     "150002": -6.613720486541467,
+     "150003": -6.764704924565422,
+     "150004": -7.114968542920735,
+     "150005": -6.591687732353478,
+     "150006": -7.032591091250708,
+     "150007": -6.630923878448925,
+     "150008": -6.527605576690121,
+     "150009": -7.135226672693989,
+     "150010": -6.672660684898915
+    },
+    "metric": "mean_cost",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -2.329598320616473,
+    "p_boot_benefit": 0.004299570042995701,
+    "p_boot_harm": 0.9958004199580042,
+    "p_boot_two_sided": 0.014198580141985802,
+    "p_two_sided": 0.02865438761051284,
+    "p_welch_two_sided": 0.02865438761051284,
+    "recipe_boot_ci_95": [
+     -12.379394935486426,
+     -1.606745575014519
+    ],
+    "recipe_ci_95": [
+     -12.60038898228093,
+     -0.8031997843404666
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 1.7514179894178596,
+     "L_2f": -2.707354497354345,
+     "M": -8.197019157087993
+    },
+    "welch_ci_95": [
+     -12.60038898228093,
+     -0.8031997843404666
+    ],
+    "welch_df": 14.596952430225079,
+    "welch_t_stat": -2.4275216939216815
+   }
+  }
+ },
+ "dose_summary": {
+  "dose_flag_outside_10pct": false,
+  "mean_updates_a": 150.0,
+  "mean_updates_n": 150.0,
+  "note": "Diagnostic only (Plan v3 \u00a73.2: never halts valid verified trainings).",
+  "updates_ratio_a_over_n": 1.0
+ },
+ "incidents": {
+  "all_classified": true,
+  "by_kind": {
+   "collision": 14
+  },
+  "records": [
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "347",
+    "kind": "collision",
+    "lane": ":V4H6_11_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160033_r1",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160033_r1_6ee0d3b9a9b783ea",
+    "scenario_seed": 160033,
+    "source_file": "collisions.xml",
+    "time": "481.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "294"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "370",
+    "kind": "collision",
+    "lane": ":V4H6_11_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160033_r1",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160033_r1_6ee0d3b9a9b783ea",
+    "scenario_seed": 160033,
+    "source_file": "collisions.xml",
+    "time": "483.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "294"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "199",
+    "kind": "collision",
+    "lane": ":V4H6_11_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160033_r1",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160033_r1_6ee0d3b9a9b783ea",
+    "scenario_seed": 160033,
+    "source_file": "collisions.xml",
+    "time": "490.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "294"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "294",
+    "kind": "collision",
+    "lane": ":V4H6_7_0",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160033_r1",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160033_r1_6ee0d3b9a9b783ea",
+    "scenario_seed": 160033,
+    "source_file": "collisions.xml",
+    "time": "493.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "317"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "293",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "556.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "198",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "568.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "309",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "572.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "353",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "575.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "342",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "582.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "284",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "587.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "223",
+    "kind": "collision",
+    "lane": ":V4H2_4_1",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "591.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "362"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "362",
+    "kind": "collision",
+    "lane": ":V4H2_0_0",
+    "run_dir": "eval/map_a_v1/A0t/attempt1/s160053_r0",
+    "run_id": "map-a-v1_p3-2-eval-a_R0_A0t_tp-on300_primary_s160053_r0_1681a2297f3d66dd",
+    "scenario_seed": 160053,
+    "source_file": "collisions.xml",
+    "time": "593.00",
+    "train_seed": null,
+    "type": "junction",
+    "victim": "344"
+   },
+   {
+    "arm": "A0t",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "231",
+    "kind": "collision",
+    "lane": ":W3H2_5_1",
+    "run_dir": "eval/map_b_v1/A0t/attempt1/s170140_r1",
+    "run_id": "map-b-v1_p3-3-eval-b_R0_A0t_tp-on300_primary_s170140_r1_d7a2a1a1089c9d65",
+    "scenario_seed": 170140,
+    "source_file": "collisions.xml",
+    "time": "751.00",
+    "train_seed": null,
+    "type": "side",
+    "victim": "140"
+   },
+   {
+    "arm": "A4*",
+    "classification": "SUMO_TRAFFIC_INCIDENT_VERIFIED",
+    "collider": "233",
+    "kind": "collision",
+    "lane": "A_H2_E1H2toE2H2_2",
+    "run_dir": "eval/map_b_v1/A4star-F1F2-sd/attempt1/s170128_r2",
+    "run_id": "map-b-v1_p3-3-eval-b_R0_A4star_F1F2_sd_tp-on300_primary_s170128_r2_61c8cb42e79628d7",
+    "scenario_seed": 170128,
+    "source_file": "collisions.xml",
+    "time": "459.00",
+    "train_seed": null,
+    "type": "collision",
+    "victim": "277"
+   }
+  ],
+  "total": 14,
+  "unexplained_count": 0
+ },
+ "manifest_sha256": "cf2f0595b91af7d4400a368bb8c639b450a66b10411da0b93b8a63f762d3e694",
+ "maps": {
+  "map_a_v1": {
+   "advancement": {
+    "advance": true,
+    "per_seed_safety_pass_count": 8,
+    "per_seed_safety_total": 10,
+    "pooled_safety_ok": true,
+    "reasons": []
+   },
+   "benchmarks_a_minus_ref": {
+    "A0t": {
+     "arm_a_mean": 502.23973595364066,
+     "arm_a_seed_means": {
+      "150011": 502.4429137887594,
+      "150012": 502.7002905274498,
+      "150013": 502.155376582306,
+      "150014": 501.7046950069939,
+      "150015": 503.6162048983067,
+      "150016": 502.5896195515243,
+      "150017": 502.2895265896907,
+      "150018": 499.73929766031574,
+      "150019": 501.18564721418585,
+      "150020": 503.9737877168749
+     },
+     "arm_a_seed_sd": 1.1989148662363995,
+     "arm_n_mean": 791.0294788055708,
+     "arm_n_seed_means": {
+      "0": 791.0294788055708
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 12,
+      "L_2f": 19,
+      "M": 45
+     },
+     "draws": 10000,
+     "estimate": -288.7897428519301,
+     "fixed_checkpoint_ci_95": [
+      -329.59908490672586,
+      -244.77926625293605
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": -288.8123181669432,
+      "150012": -288.84091558235326,
+      "150013": -288.78036958844837,
+      "150014": -288.73029385785816,
+      "150015": -288.94268384578186,
+      "150016": -288.82861880725045,
+      "150017": -288.7952751448245,
+      "150018": -288.511916374894,
+      "150019": -288.6726218808795,
+      "150020": -288.9824152700672
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": -251.7675326549612,
+     "p_boot_benefit": 9.999000099990002e-05,
+     "p_boot_harm": 1.0,
+     "p_boot_two_sided": 9.999000099990002e-05,
+     "p_two_sided": 9.999000099990002e-05,
+     "p_welch_two_sided": 3.62835017237327e-07,
+     "recipe_boot_ci_95": [
+      -329.7654064308852,
+      -244.98114110242759
+     ],
+     "recipe_ci_95": [
+      -338.64738182460576,
+      -238.93210387925447
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": -201.358857142857,
+      "L_2f": -210.0393650793652,
+      "M": -321.4472950191571
+     },
+     "welch_ci_95": [
+      -338.64738182460576,
+      -238.93210387925447
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": -13.103063016946676
+    },
+    "A3-sd": {
+     "arm_a_mean": 502.23973595364066,
+     "arm_a_seed_means": {
+      "150011": 502.4429137887594,
+      "150012": 502.7002905274498,
+      "150013": 502.155376582306,
+      "150014": 501.7046950069939,
+      "150015": 503.6162048983067,
+      "150016": 502.5896195515243,
+      "150017": 502.2895265896907,
+      "150018": 499.73929766031574,
+      "150019": 501.18564721418585,
+      "150020": 503.9737877168749
+     },
+     "arm_a_seed_sd": 1.1989148662363995,
+     "arm_n_mean": 500.1119072814311,
+     "arm_n_seed_means": {
+      "0": 500.1119072814311
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 12,
+      "L_2f": 19,
+      "M": 45
+     },
+     "draws": 10000,
+     "estimate": 2.127828672209546,
+     "fixed_checkpoint_ci_95": [
+      -2.365112398397412,
+      6.440147455527576
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": 2.105253357196432,
+      "150012": 2.0766559417863846,
+      "150013": 2.13720193569128,
+      "150014": 2.1872776662814886,
+      "150015": 1.9748876783577884,
+      "150016": 2.088952716889196,
+      "150017": 2.1222963793151735,
+      "150018": 2.4056551492456606,
+      "150019": 2.2449496432601563,
+      "150020": 1.9351562540724672
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": 5.841655399305393,
+     "p_boot_benefit": 0.8265173482651735,
+     "p_boot_harm": 0.1735826417358264,
+     "p_boot_two_sided": 0.35156484351564843,
+     "p_two_sided": 0.3825868126608586,
+     "p_welch_two_sided": 0.3825868126608586,
+     "recipe_boot_ci_95": [
+      -2.361133105778971,
+      6.586932990790838
+     ],
+     "recipe_ci_95": [
+      -3.1159113751140035,
+      7.371568719533095
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": -16.24012698412696,
+      "L_2f": 5.897830687830606,
+      "M": 3.5715555555555625
+     },
+     "welch_ci_95": [
+      -3.1159113751140035,
+      7.371568719533095
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": 0.917948416322251
+    },
+    "A4*-F1F2-sd": {
+     "arm_a_mean": 502.23973595364066,
+     "arm_a_seed_means": {
+      "150011": 502.4429137887594,
+      "150012": 502.7002905274498,
+      "150013": 502.155376582306,
+      "150014": 501.7046950069939,
+      "150015": 503.6162048983067,
+      "150016": 502.5896195515243,
+      "150017": 502.2895265896907,
+      "150018": 499.73929766031574,
+      "150019": 501.18564721418585,
+      "150020": 503.9737877168749
+     },
+     "arm_a_seed_sd": 1.1989148662363995,
+     "arm_n_mean": 524.5132627865961,
+     "arm_n_seed_means": {
+      "0": 524.5132627865961
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 12,
+      "L_2f": 19,
+      "M": 45
+     },
+     "draws": 10000,
+     "estimate": -22.27352683295544,
+     "fixed_checkpoint_ci_95": [
+      -30.487325848189844,
+      -14.62424058599987
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": -22.296102147968554,
+      "150012": -22.3246995633786,
+      "150013": -22.264153569473706,
+      "150014": -22.214077838883497,
+      "150015": -22.426467826807198,
+      "150016": -22.31240278827579,
+      "150017": -22.279059125849813,
+      "150018": -21.995700355919325,
+      "150019": -22.15640586190483,
+      "150020": -22.46619925109252
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": -15.785155702613169,
+     "p_boot_benefit": 9.999000099990002e-05,
+     "p_boot_harm": 1.0,
+     "p_boot_two_sided": 9.999000099990002e-05,
+     "p_two_sided": 0.00042145399907320174,
+     "p_welch_two_sided": 0.00042145399907320174,
+     "recipe_boot_ci_95": [
+      -30.524415965573475,
+      -14.494820799506412
+     ],
+     "recipe_ci_95": [
+      -31.56867885948048,
+      -12.978374806430399
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": -55.08986243386232,
+      "L_2f": -12.376084656084572,
+      "M": -20.537333333333322
+     },
+     "welch_ci_95": [
+      -31.56867885948048,
+      -12.978374806430399
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": -5.420698674122156
+    }
+   },
+   "cross_group_demand": {
+    "checked_keys": 184,
+    "groups": 23
+   },
+   "guardrails_vs_a3_sd": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "estimate": -8.128190188182515,
+      "holm_adjusted_upper": -4.767606219249874,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 15.0,
+      "one_sided_lower_95": -10.311591027905507,
+      "one_sided_upper_95": -5.944789348459522,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -10.822620935382545,
+       -5.4337594409824845
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "p90": {
+      "estimate": 5.6997732426303855,
+      "holm_adjusted_upper": 15.154015258308704,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.05,
+      "margin": 30.0,
+      "one_sided_lower_95": -3.7544687730479325,
+      "one_sided_upper_95": 15.154015258308704,
+      "p_adjusted": 0.0005509774527939689,
+      "p_raw": 0.0005509774527939689,
+      "recipe_ci_95": [
+       -5.967255511350446,
+       17.366801996611215
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "stalled_veh_s": {
+      "estimate": -6404.40951989992,
+      "holm_adjusted_upper": -4502.85590932711,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 0.0,
+      "one_sided_lower_95": -7702.639849141663,
+      "one_sided_upper_95": -5106.1791906581775,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -8006.493595538711,
+       -4802.32544426113
+      ],
+      "ref_factor": 1.05,
+      "status": "PASSED"
+     },
+     "teleports": {
+      "estimate": -0.3477754320118854,
+      "holm_adjusted_upper": -0.14581458964210167,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 1.0,
+      "one_sided_lower_95": -0.49529652754342757,
+      "one_sided_upper_95": -0.2002543364803432,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -0.5298241737863225,
+       -0.16572669023744827
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "unfinished": {
+      "estimate": 0.0,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.025,
+      "margin": 0.005,
+      "one_sided_lower_95": 0.0,
+      "one_sided_upper_95": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     }
+    },
+    "overall_guardrail_status": "PASSED"
+   },
+   "guardrails_vs_n": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "estimate": -12.103653521515895,
+      "holm_adjusted_upper": -9.030126825345498,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 15.0,
+      "one_sided_lower_95": -14.190109454160043,
+      "one_sided_upper_95": -10.017197588871747,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -14.632357759397319,
+       -9.57494928363447
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "p90": {
+      "estimate": -39.137441551333154,
+      "holm_adjusted_upper": -21.3928422627218,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 30.0,
+      "one_sided_lower_95": -51.33898394844622,
+      "one_sided_upper_95": -26.93589915422009,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -54.14304402479703,
+       -24.13183907786928
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "stalled_veh_s": {
+      "estimate": -8932.838349949168,
+      "holm_adjusted_upper": -7531.703583794324,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 0.0,
+      "one_sided_lower_95": -9985.398772029916,
+      "one_sided_upper_95": -7880.277927868421,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -10209.442289752496,
+       -7656.23441014584
+      ],
+      "ref_factor": 1.05,
+      "status": "PASSED"
+     },
+     "teleports": {
+      "estimate": -0.2430291656892643,
+      "holm_adjusted_upper": -0.103924442066639,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.025,
+      "margin": 1.0,
+      "one_sided_lower_95": -0.3575765429755424,
+      "one_sided_upper_95": -0.12848178840298619,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -0.38213388931188963,
+       -0.103924442066639
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "unfinished": {
+      "estimate": 0.0,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.05,
+      "margin": 0.005,
+      "one_sided_lower_95": 0.0,
+      "one_sided_upper_95": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     }
+    },
+    "overall_guardrail_status": "PASSED"
+   },
+   "primary_ts1": {
+    "arm_a_mean": 499.2981889297225,
+    "arm_a_seed_means": {
+     "150011": 498.57240944909256,
+     "150012": 500.25432845935313,
+     "150013": 499.1760843085638,
+     "150014": 499.67894232022314,
+     "150015": 499.31343081293824,
+     "150016": 499.7307215402126,
+     "150017": 499.09308815735744,
+     "150018": 496.1859389579586,
+     "150019": 499.7093969644052,
+     "150020": 501.2675483271215
+    },
+    "arm_a_seed_sd": 1.3150324376706248,
+    "arm_n_mean": 508.8951876873354,
+    "arm_n_seed_means": {
+     "150001": 515.6253558179338,
+     "150002": 511.3144332368963,
+     "150003": 510.3259248833633,
+     "150004": 505.15604034717336,
+     "150005": 508.9649466121059,
+     "150006": 508.80753911781824,
+     "150007": 508.0320862546807,
+     "150008": 506.82365435573973,
+     "150009": 505.6403183291196,
+     "150010": 508.26157791852376
+    },
+    "arm_n_seed_sd": 3.040842769423624,
+    "clusters": {
+     "L_1f": 12,
+     "L_2f": 19,
+     "M": 45
+    },
+    "draws": 10000,
+    "estimate": -9.59699875761288,
+    "fixed_checkpoint_ci_95": [
+     -13.238311592316094,
+     -6.057950502918506
+    ],
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -9.516356593098351,
+     "150012": -9.703236483127284,
+     "150013": -9.583431577484077,
+     "150014": -9.639304689890594,
+     "150015": -9.59869230019234,
+     "150016": -9.6450579365561,
+     "150017": -9.574209782905598,
+     "150018": -9.251193205194568,
+     "150019": -9.642688539244261,
+     "150020": -9.815816468435003
+    },
+    "leave_one_seed_out_n": {
+     "150001": -8.849202298657588,
+     "150002": -9.328193696550557,
+     "150003": -9.438027958054306,
+     "150004": -10.012459573186504,
+     "150005": -9.589247765971777,
+     "150006": -9.606737487559258,
+     "150007": -9.692898916796764,
+     "150008": -9.827169127790228,
+     "150009": -9.958650908525783,
+     "150010": -9.667399843036435
+    },
+    "metric": "mean_cost_ts1",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -6.249827922121809,
+    "p_boot_benefit": 9.999000099990002e-05,
+    "p_boot_harm": 1.0,
+    "p_boot_two_sided": 9.999000099990002e-05,
+    "p_two_sided": 0.000635073054869936,
+    "p_welch_two_sided": 0.000635073054869936,
+    "recipe_boot_ci_95": [
+     -13.841369328081319,
+     -5.607730312584461
+    ],
+    "recipe_ci_95": [
+     -14.184746124458034,
+     -5.0092513907677265
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 8.321703703703747,
+     "L_2f": 1.3167724867726065,
+     "M": -14.896498084291181
+    },
+    "welch_ci_95": [
+     -14.184746124458034,
+     -5.0092513907677265
+    ],
+    "welch_df": 12.252574343609457,
+    "welch_t_stat": -4.547407682014444
+   },
+   "primary_ts2": {
+    "arm_a_mean": 499.58664515512464,
+    "arm_a_seed_means": {
+     "150011": 498.9543522645328,
+     "150012": 500.49933067479867,
+     "150013": 499.463831591385,
+     "150014": 499.87468345192485,
+     "150015": 499.7368676206115,
+     "150016": 500.0115879097488,
+     "150017": 499.41023570603204,
+     "150018": 496.5302973909871,
+     "150019": 499.85457380908946,
+     "150020": 501.5306911321362
+    },
+    "arm_a_seed_sd": 1.28051482686762,
+    "arm_n_mean": 509.50768280032327,
+    "arm_n_seed_means": {
+     "150001": 516.1904768855179,
+     "150002": 511.9841233351579,
+     "150003": 510.96366043735503,
+     "150004": 505.7894492662966,
+     "150005": 509.7271120146654,
+     "150006": 509.1743647752843,
+     "150007": 508.77611106767097,
+     "150008": 507.533118217913,
+     "150009": 506.14497076480654,
+     "150010": 508.7934412385644
+    },
+    "arm_n_seed_sd": 3.039534902637832,
+    "clusters": {
+     "L_1f": 12,
+     "L_2f": 19,
+     "M": 45
+    },
+    "draws": 10000,
+    "estimate": -9.921037645198624,
+    "fixed_checkpoint_ci_95": [
+     -13.450839256005098,
+     -6.353656925881466
+    ],
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -9.850782879577366,
+     "150012": -10.022447147384696,
+     "150013": -9.907391693672025,
+     "150014": -9.95304190039866,
+     "150015": -9.93772903025274,
+     "150016": -9.9682535068236,
+     "150017": -9.901436595299458,
+     "150018": -9.581443449183382,
+     "150019": -9.950807495639197,
+     "150020": -10.137042753755452
+    },
+    "leave_one_seed_out_n": {
+     "150001": -9.178504969065841,
+     "150002": -9.645877585772496,
+     "150003": -9.759262352195037,
+     "150004": -10.33417470453486,
+     "150005": -9.89665662138276,
+     "150006": -9.95807298131399,
+     "150007": -10.00232339327107,
+     "150008": -10.140433709910837,
+     "150009": -10.29467231581151,
+     "150010": -10.000397818727322
+    },
+    "metric": "mean_cost_ts2",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -6.505649532975589,
+    "p_boot_benefit": 9.999000099990002e-05,
+    "p_boot_harm": 1.0,
+    "p_boot_two_sided": 0.00019998000199980003,
+    "p_two_sided": 0.0004904651606807978,
+    "p_welch_two_sided": 0.0004904651606807978,
+    "recipe_boot_ci_95": [
+     -14.091321236063896,
+     -5.859723395018876
+    ],
+    "recipe_ci_95": [
+     -14.501501672737902,
+     -5.340573617659344
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 7.582021164021171,
+     "L_2f": 1.1405820105819657,
+     "M": -15.204544061302727
+    },
+    "welch_ci_95": [
+     -14.501501672737902,
+     -5.340573617659344
+    ],
+    "welch_df": 12.097121521385903,
+    "welch_t_stat": -4.714992188687494
+   },
+   "safety_a": {
+    "limit_tolerance_per_1k": 5e-07,
+    "per_seed": {
+     "150011": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 50,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.214815,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998741,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150012": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 17,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.607407,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999304,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150013": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.059259,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 40,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.918519,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999022,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150014": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 14,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.474074,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999437,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150015": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 4,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.148148,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 43,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.17037,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998681,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150016": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 20,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.711111,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.9992,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150017": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 32,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.888889,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999022,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150018": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.014815,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 42,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 1.096296,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998889,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150019": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.02963,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 15,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.42963,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999541,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150020": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 3,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.103704,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 22,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.681481,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999215,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     }
+    },
+    "per_seed_pass_count": 8,
+    "per_seed_total": 10,
+    "pooled": {
+     "families": {
+      "collision": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 690000,
+       "events": 3,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.002667,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 414000,
+       "events": 21,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.075556,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 414000,
+       "events": 0,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 414000,
+       "events": 295,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.819259,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.999105,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": true,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": true
+    }
+   },
+   "safety_n": {
+    "limit_tolerance_per_1k": 5e-07,
+    "per_seed": {
+     "150001": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.059259,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.014815,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 82,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.866667,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998059,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150002": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.02963,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 90,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.162963,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997763,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150003": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 77,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.0,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997956,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150004": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 80,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.014815,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997941,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150005": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.059259,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 4,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 0.118519,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 91,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.296296,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997526,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150006": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.026667,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 45,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.140741,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998815,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150007": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 4,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.118519,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.059259,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 85,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.207407,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997615,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150008": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.035556,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 4,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.177778,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 3,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.103704,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 77,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.97037,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997748,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150009": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.017778,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 5,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.162963,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.014815,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 59,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.466667,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998356,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150010": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 72,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.688889,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998222,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     }
+    },
+    "per_seed_pass_count": 0,
+    "per_seed_total": 10,
+    "pooled": {
+     "families": {
+      "collision": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 690000,
+       "events": 8,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.010667,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 414000,
+       "events": 22,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.08,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 414000,
+       "events": 14,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.038519,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 414000,
+       "events": 758,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.881481,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.998,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    }
+   },
+   "safety_refs": {
+    "A0t": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 12,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 0.106667,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 5,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.044444,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 36,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 0.711111,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 58,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.214815,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 405,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 9.288889,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.988667,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    },
+    "A3-sd": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 13,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.311111,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 4,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.059259,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 121,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 2.414815,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.99723,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    },
+    "A4*-F1F2-sd": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 1,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.008889,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 16,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.325926,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 18,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 0.296296,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 186,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 3.762963,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.995615,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    }
+   },
+   "yielding_comparisons": {
+    "equal_scenario": {
+     "a_minus_a3_sd": {
+      "arm_a_mean": 0.8192592592592594,
+      "arm_a_seed_means": {
+       "150011": 1.214814814814815,
+       "150012": 0.6074074074074075,
+       "150013": 0.9185185185185185,
+       "150014": 0.4740740740740741,
+       "150015": 1.1703703703703703,
+       "150016": 0.7111111111111111,
+       "150017": 0.8888888888888888,
+       "150018": 1.0962962962962965,
+       "150019": 0.4296296296296296,
+       "150020": 0.6814814814814816
+      },
+      "arm_a_seed_sd": 0.2823940157386147,
+      "arm_n_mean": 2.4148148148148145,
+      "arm_n_seed_means": {
+       "0": 2.4148148148148145
+      },
+      "arm_n_seed_sd": 0.0,
+      "clusters": {
+       "L_1f": 12,
+       "L_2f": 19,
+       "M": 45
+      },
+      "draws": 10000,
+      "estimate": -1.5955555555555552,
+      "fixed_checkpoint_ci_95": [
+       -2.2207647036871174,
+       -0.9819264290705798
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -1.6395061728395057,
+       "150012": -1.5720164609053495,
+       "150013": -1.6065843621399174,
+       "150014": -1.5572016460905347,
+       "150015": -1.6345679012345675,
+       "150016": -1.5835390946502055,
+       "150017": -1.6032921810699585,
+       "150018": -1.6263374485596704,
+       "150019": -1.5522633744855963,
+       "150020": -1.5802469135802464
+      },
+      "leave_one_seed_out_n": {},
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 1,
+      "one_sided_upper_95_recipe": -1.057933837070069,
+      "p_boot_benefit": 9.999000099990002e-05,
+      "p_boot_harm": 1.0,
+      "p_boot_two_sided": 9.999000099990002e-05,
+      "p_two_sided": 0.0011124061294683024,
+      "p_welch_two_sided": 0.0011124061294683024,
+      "recipe_boot_ci_95": [
+       -2.2474491214211203,
+       -0.958668332498593
+      ],
+      "recipe_ci_95": [
+       -2.362706154756636,
+       -0.8284049563544741
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -5.534391534391534,
+       "L_2f": -1.6455026455026456,
+       "M": -0.620689655172414
+      },
+      "welch_ci_95": [
+       -2.362706154756636,
+       -0.8284049563544741
+      ],
+      "welch_df": 9.0,
+      "welch_t_stat": -4.704939854575273
+     },
+     "a_minus_n": {
+      "arm_a_mean": 0.8192592592592594,
+      "arm_a_seed_means": {
+       "150011": 1.214814814814815,
+       "150012": 0.6074074074074075,
+       "150013": 0.9185185185185185,
+       "150014": 0.4740740740740741,
+       "150015": 1.1703703703703703,
+       "150016": 0.7111111111111111,
+       "150017": 0.8888888888888888,
+       "150018": 1.0962962962962965,
+       "150019": 0.4296296296296296,
+       "150020": 0.6814814814814816
+      },
+      "arm_a_seed_sd": 0.2823940157386147,
+      "arm_n_mean": 1.8814814814814813,
+      "arm_n_seed_means": {
+       "150001": 1.866666666666667,
+       "150002": 2.162962962962963,
+       "150003": 1.9999999999999998,
+       "150004": 2.014814814814815,
+       "150005": 2.2962962962962963,
+       "150006": 1.1407407407407408,
+       "150007": 2.2074074074074073,
+       "150008": 1.9703703703703703,
+       "150009": 1.4666666666666666,
+       "150010": 1.688888888888889
+      },
+      "arm_n_seed_sd": 0.3582885362413245,
+      "clusters": {
+       "L_1f": 12,
+       "L_2f": 19,
+       "M": 45
+      },
+      "draws": 10000,
+      "estimate": -1.062222222222222,
+      "fixed_checkpoint_ci_95": [
+       -1.49961257559854,
+       -0.6507943862132668
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -1.1061728395061725,
+       "150012": -1.0386831275720163,
+       "150013": -1.0732510288065842,
+       "150014": -1.0238683127572015,
+       "150015": -1.1012345679012343,
+       "150016": -1.0502057613168723,
+       "150017": -1.0699588477366253,
+       "150018": -1.0930041152263372,
+       "150019": -1.018930041152263,
+       "150020": -1.0469135802469132
+      },
+      "leave_one_seed_out_n": {
+       "150001": -1.0638683127572017,
+       "150002": -1.0309465020576132,
+       "150003": -1.049053497942387,
+       "150004": -1.0474074074074073,
+       "150005": -1.0161316872427983,
+       "150006": -1.1445267489711932,
+       "150007": -1.0260082304526748,
+       "150008": -1.0523456790123455,
+       "150009": -1.108312757201646,
+       "150010": -1.0836213991769543
+      },
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 10,
+      "one_sided_upper_95_recipe": -0.631721889156977,
+      "p_boot_benefit": 9.999000099990002e-05,
+      "p_boot_harm": 1.0,
+      "p_boot_two_sided": 0.00019998000199980003,
+      "p_two_sided": 0.0008054581087422166,
+      "p_welch_two_sided": 0.0008054581087422166,
+      "recipe_boot_ci_95": [
+       -1.591402456968226,
+       -0.546105152505447
+      ],
+      "recipe_ci_95": [
+       -1.6138241700531393,
+       -0.5106202743913045
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -2.35978835978836,
+       "L_2f": -0.5978835978835978,
+       "M": -0.9731800766283526
+      },
+      "welch_ci_95": [
+       -1.6138241700531393,
+       -0.5106202743913045
+      ],
+      "welch_df": 17.06828888490732,
+      "welch_t_stat": -4.061642939710519
+     }
+    },
+    "target_weighted": {
+     "a_minus_a3_sd": {
+      "arm_a_mean": 0.8733720819106698,
+      "arm_a_seed_means": {
+       "150011": 1.2184081806413498,
+       "150012": 0.707204976498901,
+       "150013": 0.8943449665945561,
+       "150014": 0.5430013640194264,
+       "150015": 1.2371743077818613,
+       "150016": 0.826752156801418,
+       "150017": 0.9476894205958246,
+       "150018": 1.1377833381117455,
+       "150019": 0.4637666049817118,
+       "150020": 0.7575955030799038
+      },
+      "arm_a_seed_sd": 0.26820158434721547,
+      "arm_n_mean": 2.1572358189763774,
+      "arm_n_seed_means": {
+       "0": 2.1572358189763774
+      },
+      "arm_n_seed_sd": 0.0,
+      "clusters": {
+       "L_1f": 12,
+       "L_2f": 19,
+       "M": 45
+      },
+      "draws": 10000,
+      "estimate": -1.2838637370657076,
+      "fixed_checkpoint_ci_95": [
+       -1.8775451878646896,
+       -0.7149027123582662
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -1.3222010813691165,
+       "150012": -1.2654007253532888,
+       "150013": -1.2861940575861395,
+       "150014": -1.2471558795222362,
+       "150015": -1.324286206606951,
+       "150016": -1.278683745386902,
+       "150017": -1.2921212191418359,
+       "150018": -1.3132427655324936,
+       "150019": -1.2383520174069345,
+       "150020": -1.270999672751178
+      },
+      "leave_one_seed_out_n": {},
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 1,
+      "one_sided_upper_95_recipe": -0.7694352208316992,
+      "p_boot_benefit": 9.999000099990002e-05,
+      "p_boot_harm": 1.0,
+      "p_boot_two_sided": 0.00029997000299970003,
+      "p_two_sided": 0.002905094370039905,
+      "p_welch_two_sided": 0.002905094370039905,
+      "recipe_boot_ci_95": [
+       -1.9142707614446748,
+       -0.6823714350106986
+      ],
+      "recipe_ci_95": [
+       -2.001797323929755,
+       -0.5659301502016602
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -5.534391534391534,
+       "L_2f": -1.6455026455026456,
+       "M": -0.620689655172414
+      },
+      "welch_ci_95": [
+       -2.001797323929755,
+       -0.5659301502016602
+      ],
+      "welch_df": 9.0,
+      "welch_t_stat": -4.04536241513108
+     },
+     "a_minus_n": {
+      "arm_a_mean": 0.8733720819106698,
+      "arm_a_seed_means": {
+       "150011": 1.2184081806413498,
+       "150012": 0.707204976498901,
+       "150013": 0.8943449665945561,
+       "150014": 0.5430013640194264,
+       "150015": 1.2371743077818613,
+       "150016": 0.826752156801418,
+       "150017": 0.9476894205958246,
+       "150018": 1.1377833381117455,
+       "150019": 0.4637666049817118,
+       "150020": 0.7575955030799038
+      },
+      "arm_a_seed_sd": 0.26820158434721547,
+      "arm_n_mean": 1.9071250466981173,
+      "arm_n_seed_means": {
+       "150001": 1.8088461438215135,
+       "150002": 2.157409579412864,
+       "150003": 2.0710506424792134,
+       "150004": 2.056628526250858,
+       "150005": 2.346113413436895,
+       "150006": 1.1680176540603473,
+       "150007": 2.2856447815396916,
+       "150008": 2.0263942103022567,
+       "150009": 1.4877368571949856,
+       "150010": 1.6634086584825503
+      },
+      "arm_n_seed_sd": 0.3731697498506152,
+      "clusters": {
+       "L_1f": 12,
+       "L_2f": 19,
+       "M": 45
+      },
+      "draws": 10000,
+      "estimate": -1.0337529647874475,
+      "fixed_checkpoint_ci_95": [
+       -1.489572036544086,
+       -0.6267790188777842
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -1.0720903090908565,
+       "150012": -1.0152899530750288,
+       "150013": -1.0360832853078794,
+       "150014": -0.997045107243976,
+       "150015": -1.0741754343286911,
+       "150016": -1.0285729731086417,
+       "150017": -1.0420104468635758,
+       "150018": -1.0631319932542336,
+       "150019": -0.9882412451286744,
+       "150020": -1.0208889004729178
+      },
+      "leave_one_seed_out_n": {
+       "150001": -1.044672842884848,
+       "150002": -1.0059435722635872,
+       "150003": -1.0155390097006594,
+       "150004": -1.0171414670593655,
+       "150005": -0.9849764795942502,
+       "150006": -1.1158760084138664,
+       "150007": -0.991695216471717,
+       "150008": -1.0205008354980987,
+       "150009": -1.0803516525100176,
+       "150010": -1.0608325634780662
+      },
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 10,
+      "one_sided_upper_95_recipe": -0.5993112199880695,
+      "p_boot_benefit": 9.999000099990002e-05,
+      "p_boot_harm": 1.0,
+      "p_boot_two_sided": 0.0008999100089991,
+      "p_two_sided": 0.001307801309645053,
+      "p_welch_two_sided": 0.001307801309645053,
+      "recipe_boot_ci_95": [
+       -1.587446698986108,
+       -0.5038505805403308
+      ],
+      "recipe_ci_95": [
+       -1.598904210713766,
+       -0.4686017188611288
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -2.35978835978836,
+       "L_2f": -0.5978835978835978,
+       "M": -0.9731800766283526
+      },
+      "welch_ci_95": [
+       -1.598904210713766,
+       -0.4686017188611288
+      ],
+      "welch_df": 16.339511338147307,
+      "welch_t_stat": -3.8711113938727433
+     }
+    }
+   }
+  },
+  "map_b_v1": {
+   "advancement": {
+    "advance": false,
+    "per_seed_safety_pass_count": 5,
+    "per_seed_safety_total": 10,
+    "pooled_safety_ok": true,
+    "reasons": [
+     "guardrails_vs_a3_sd_NOT_ESTABLISHED",
+     "yielding_vs_a3_sd_not_established_or_worse"
+    ]
+   },
+   "benchmarks_a_minus_ref": {
+    "A0t": {
+     "arm_a_mean": 502.52661489487417,
+     "arm_a_seed_means": {
+      "150011": 502.58817017811873,
+      "150012": 503.1316130622203,
+      "150013": 502.828421221751,
+      "150014": 500.53120930650516,
+      "150015": 504.6485853981325,
+      "150016": 504.5431492782393,
+      "150017": 504.4990170929698,
+      "150018": 498.8764767841144,
+      "150019": 502.212194746029,
+      "150020": 501.4073118806623
+     },
+     "arm_a_seed_sd": 1.8731224679281098,
+     "arm_n_mean": 815.2303186584865,
+     "arm_n_seed_means": {
+      "0": 815.2303186584865
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 8,
+      "L_2f": 17,
+      "M": 48
+     },
+     "draws": 10000,
+     "estimate": -312.7037037636123,
+     "fixed_checkpoint_ci_95": [
+      -377.4168216220994,
+      -256.75115327570614
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": -312.71054323952825,
+      "150012": -312.77092578220623,
+      "150013": -312.73723779993173,
+      "150014": -312.48199203157117,
+      "150015": -312.93947826397425,
+      "150016": -312.9277631395417,
+      "150017": -312.92285956340055,
+      "150018": -312.2981328624166,
+      "150019": -312.66876819151827,
+      "150020": -312.5793367620331
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": -264.54223773345166,
+     "p_boot_benefit": 9.999000099990002e-05,
+     "p_boot_harm": 1.0,
+     "p_boot_two_sided": 9.999000099990002e-05,
+     "p_two_sided": 9.999000099990002e-05,
+     "p_welch_two_sided": 3.7208921249467813e-06,
+     "recipe_boot_ci_95": [
+      -378.424294439029,
+      -255.2356547867563
+     ],
+     "recipe_ci_95": [
+      -383.77532917570744,
+      -241.63207835151712
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": -391.9855555555555,
+      "L_2f": -376.69215873015867,
+      "M": -293.06908045977025
+     },
+     "welch_ci_95": [
+      -383.77532917570744,
+      -241.63207835151712
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": -9.953127133377741
+    },
+    "A3-sd": {
+     "arm_a_mean": 502.52661489487417,
+     "arm_a_seed_means": {
+      "150011": 502.58817017811873,
+      "150012": 503.1316130622203,
+      "150013": 502.828421221751,
+      "150014": 500.53120930650516,
+      "150015": 504.6485853981325,
+      "150016": 504.5431492782393,
+      "150017": 504.4990170929698,
+      "150018": 498.8764767841144,
+      "150019": 502.212194746029,
+      "150020": 501.4073118806623
+     },
+     "arm_a_seed_sd": 1.8731224679281098,
+     "arm_n_mean": 492.53321030316397,
+     "arm_n_seed_means": {
+      "0": 492.53321030316397
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 8,
+      "L_2f": 17,
+      "M": 48
+     },
+     "draws": 10000,
+     "estimate": 9.993404591710203,
+     "fixed_checkpoint_ci_95": [
+      3.5193412070599637,
+      16.841215873800163
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": 9.986565115794235,
+      "150012": 9.92618257311625,
+      "150013": 9.95987055539075,
+      "150014": 10.215116323751317,
+      "150015": 9.757630091348233,
+      "150016": 9.769345215780788,
+      "150017": 9.774248791921934,
+      "150018": 10.39897549290589,
+      "150019": 10.028340163804216,
+      "150020": 10.117771593289376
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": 15.897918982454339,
+     "p_boot_benefit": 0.9983001699830018,
+     "p_boot_harm": 0.0017998200179982,
+     "p_boot_two_sided": 0.005099490050994901,
+     "p_two_sided": 0.020023777044379118,
+     "p_welch_two_sided": 0.020023777044379118,
+     "recipe_boot_ci_95": [
+      3.336873815773535,
+      16.96039855433551
+     ],
+     "recipe_ci_95": [
+      1.9788797745015483,
+      18.007929408918855
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": 13.784603174603035,
+      "L_2f": 4.70778835978831,
+      "M": 10.819885057471254
+     },
+     "welch_ci_95": [
+      1.9788797745015483,
+      18.007929408918855
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": 2.8207101847556926
+    },
+    "A4*-F1F2-sd": {
+     "arm_a_mean": 502.52661489487417,
+     "arm_a_seed_means": {
+      "150011": 502.58817017811873,
+      "150012": 503.1316130622203,
+      "150013": 502.828421221751,
+      "150014": 500.53120930650516,
+      "150015": 504.6485853981325,
+      "150016": 504.5431492782393,
+      "150017": 504.4990170929698,
+      "150018": 498.8764767841144,
+      "150019": 502.212194746029,
+      "150020": 501.4073118806623
+     },
+     "arm_a_seed_sd": 1.8731224679281098,
+     "arm_n_mean": 528.6719618655491,
+     "arm_n_seed_means": {
+      "0": 528.6719618655491
+     },
+     "arm_n_seed_sd": 0.0,
+     "clusters": {
+      "L_1f": 8,
+      "L_2f": 17,
+      "M": 48
+     },
+     "draws": 10000,
+     "estimate": -26.145346970674893,
+     "fixed_checkpoint_ci_95": [
+      -35.431569789973096,
+      -16.655457253718442
+     ],
+     "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+     "leave_one_seed_out_a": {
+      "150011": -26.15218644659086,
+      "150012": -26.212568989268846,
+      "150013": -26.178881006994345,
+      "150014": -25.92363523863378,
+      "150015": -26.381121471036863,
+      "150016": -26.369406346604308,
+      "150017": -26.36450277046316,
+      "150018": -25.739776069479205,
+      "150019": -26.11041139858088,
+      "150020": -26.02097996909572
+     },
+     "leave_one_seed_out_n": {},
+     "metric": "mean_cost",
+     "n_seeds_a": 10,
+     "n_seeds_n": 1,
+     "one_sided_upper_95_recipe": -18.26585294184347,
+     "p_boot_benefit": 9.999000099990002e-05,
+     "p_boot_harm": 1.0,
+     "p_boot_two_sided": 9.999000099990002e-05,
+     "p_two_sided": 0.0004772633822660005,
+     "p_welch_two_sided": 0.0004772633822660005,
+     "recipe_boot_ci_95": [
+      -35.74904181829548,
+      -16.95774292137701
+     ],
+     "recipe_ci_95": [
+      -37.250512984086384,
+      -15.040180957263402
+     ],
+     "scenarios": 100,
+     "strata_means": {
+      "L_1f": -15.636772486772543,
+      "L_2f": -18.474222222222238,
+      "M": -28.576436781609118
+     },
+     "welch_ci_95": [
+      -37.250512984086384,
+      -15.040180957263402
+     ],
+     "welch_df": 9.0,
+     "welch_t_stat": -5.325889216975995
+    }
+   },
+   "cross_group_demand": {
+    "checked_keys": 184,
+    "groups": 23
+   },
+   "guardrails_vs_a3_sd": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "estimate": -7.432865391351896,
+      "holm_adjusted_upper": -3.9728592543313894,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 15.0,
+      "one_sided_lower_95": -9.680861684513022,
+      "one_sided_upper_95": -5.18486909819077,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -10.20701030404392,
+       -4.658720478659873
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "p90": {
+      "estimate": 16.78431304070773,
+      "holm_adjusted_upper": 37.31513370936668,
+      "holm_adjusted_upper_within_margin": false,
+      "holm_reject": false,
+      "holm_threshold": 0.05,
+      "margin": 30.0,
+      "one_sided_lower_95": -3.746507627951214,
+      "one_sided_upper_95": 37.31513370936668,
+      "p_adjusted": 0.13412899507152534,
+      "p_raw": 0.13412899507152534,
+      "recipe_ci_95": [
+       -8.551792665793158,
+       42.12041874720862
+      ],
+      "ref_factor": 1.0,
+      "status": "NOT_ESTABLISHED"
+     },
+     "stalled_veh_s": {
+      "estimate": -5075.237956461533,
+      "holm_adjusted_upper": -3089.367561348658,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.025,
+      "margin": 0.0,
+      "one_sided_lower_95": -6684.465097584484,
+      "one_sided_upper_95": -3466.010815338582,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 0.00013280992376589668,
+      "recipe_ci_95": [
+       -7061.1083515744085,
+       -3089.367561348658
+      ],
+      "ref_factor": 1.05,
+      "status": "PASSED"
+     },
+     "teleports": {
+      "estimate": -0.08435347891086442,
+      "holm_adjusted_upper": 0.16720376122008807,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 1.0,
+      "one_sided_lower_95": -0.25609685593822795,
+      "one_sided_upper_95": 0.08738989811649914,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -0.2962937819791754,
+       0.12758682415744654
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "unfinished": {
+      "estimate": 0.0,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 0.005,
+      "one_sided_lower_95": 0.0,
+      "one_sided_upper_95": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     }
+    },
+    "overall_guardrail_status": "NOT_ESTABLISHED"
+   },
+   "guardrails_vs_n": {
+    "alpha": 0.05,
+    "guardrails": {
+     "bg_delay": {
+      "estimate": -10.004352244320216,
+      "holm_adjusted_upper": -6.504878120211669,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.01,
+      "margin": 15.0,
+      "one_sided_lower_95": -12.378999999604229,
+      "one_sided_upper_95": -7.629704489036204,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -12.88281628123729,
+       -7.125888207403142
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "p90": {
+      "estimate": -26.254770727642722,
+      "holm_adjusted_upper": -3.9557770338760356,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.0125,
+      "margin": 30.0,
+      "one_sided_lower_95": -41.86998531584529,
+      "one_sided_upper_95": -10.739110018662902,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -45.22758690363529,
+       -7.281954551650152
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "stalled_veh_s": {
+      "estimate": -7238.501402807393,
+      "holm_adjusted_upper": -5450.6254702175365,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.016666666666666666,
+      "margin": 0.0,
+      "one_sided_lower_95": -8583.235852023146,
+      "one_sided_upper_95": -5893.766953591639,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -8868.233398914612,
+       -5608.769406700174
+      ],
+      "ref_factor": 1.05,
+      "status": "PASSED"
+     },
+     "teleports": {
+      "estimate": -0.1250453398034459,
+      "holm_adjusted_upper": 0.010491268207134086,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.025,
+      "margin": 1.0,
+      "one_sided_lower_95": -0.23668515681601682,
+      "one_sided_upper_95": -0.013405522790874966,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       -0.2605819478140259,
+       0.010491268207134086
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     },
+     "unfinished": {
+      "estimate": 0.0,
+      "holm_adjusted_upper": 0.0,
+      "holm_adjusted_upper_within_margin": true,
+      "holm_reject": true,
+      "holm_threshold": 0.05,
+      "margin": 0.005,
+      "one_sided_lower_95": 0.0,
+      "one_sided_upper_95": 0.0,
+      "p_adjusted": 0.0004999500049995,
+      "p_raw": 9.999000099990002e-05,
+      "recipe_ci_95": [
+       0.0,
+       0.0
+      ],
+      "ref_factor": 1.0,
+      "status": "PASSED"
+     }
+    },
+    "overall_guardrail_status": "PASSED"
+   },
+   "primary_ts1": {
+    "arm_a_mean": 498.3450038041864,
+    "arm_a_seed_means": {
+     "150011": 497.8724522978975,
+     "150012": 499.7887220166273,
+     "150013": 497.905066784305,
+     "150014": 497.80623393704707,
+     "150015": 499.58650352506766,
+     "150016": 500.3235379206866,
+     "150017": 499.5607175398323,
+     "150018": 494.20542650731016,
+     "150019": 499.03065131376513,
+     "150020": 497.37072619932627
+    },
+    "arm_a_seed_sd": 1.7726550395728449,
+    "arm_n_mean": 503.46244954210886,
+    "arm_n_seed_means": {
+     "150001": 509.84888937904896,
+     "150002": 504.572425475251,
+     "150003": 502.6322103494569,
+     "150004": 499.34971020649346,
+     "150005": 503.5914366863003,
+     "150006": 503.1489352907058,
+     "150007": 503.8011364905086,
+     "150008": 503.86805526282114,
+     "150009": 500.9670259812051,
+     "150010": 502.84467029929704
+    },
+    "arm_n_seed_sd": 2.7208153594668585,
+    "clusters": {
+     "L_1f": 8,
+     "L_2f": 17,
+     "M": 48
+    },
+    "draws": 10000,
+    "estimate": -5.1174457379224805,
+    "fixed_checkpoint_ci_95": [
+     -9.58784110999457,
+     -1.0243075754797593
+    ],
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -5.0649400150014685,
+     "150012": -5.277858872638035,
+     "150013": -5.0685638468245315,
+     "150014": -5.05758241935132,
+     "150015": -5.255390151353652,
+     "150016": -5.337282861977997,
+     "150017": -5.252525041883075,
+     "150018": -4.6574927049360895,
+     "150019": -5.193628794542292,
+     "150020": -5.00919267071572
+    },
+    "leave_one_seed_out_n": {
+     "150001": -4.407841311595803,
+     "150002": -4.994115078684445,
+     "150003": -5.209694537105975,
+     "150004": -5.574416775213081,
+     "150005": -5.103113833012287,
+     "150006": -5.15228065474497,
+     "150007": -5.07981385476694,
+     "150008": -5.072378435621033,
+     "150009": -5.394715022467324,
+     "150010": -5.186087876012721
+    },
+    "metric": "mean_cost_ts1",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -1.356166472653606,
+    "p_boot_benefit": 0.0115988401159884,
+    "p_boot_harm": 0.9885011498850115,
+    "p_boot_two_sided": 0.035096490350964904,
+    "p_two_sided": 0.05031696568353626,
+    "p_welch_two_sided": 0.05031696568353626,
+    "recipe_boot_ci_95": [
+     -10.175446550406425,
+     -0.682248225999864
+    ],
+    "recipe_ci_95": [
+     -10.242900820947845,
+     0.008009345102883536
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 2.853566137565849,
+     "L_2f": 0.2519259259258888,
+     "M": -6.866429118773965
+    },
+    "welch_ci_95": [
+     -10.242900820947845,
+     0.008009345102883536
+    ],
+    "welch_df": 15.47404152287249,
+    "welch_t_stat": -2.122454643188199
+   },
+   "primary_ts2": {
+    "arm_a_mean": 498.7608596644583,
+    "arm_a_seed_means": {
+     "150011": 498.3551455639155,
+     "150012": 500.1192777764162,
+     "150013": 498.3871963662802,
+     "150014": 498.07094486516513,
+     "150015": 500.0954775384163,
+     "150016": 500.7443239739997,
+     "150017": 500.04545313933886,
+     "150018": 494.67492629899215,
+     "150019": 499.3469924324737,
+     "150020": 497.76885868958436
+    },
+    "arm_a_seed_sd": 1.7642592195625708,
+    "arm_n_mean": 504.0450325221185,
+    "arm_n_seed_means": {
+     "150001": 510.4825355978727,
+     "150002": 505.11646226993116,
+     "150003": 503.2356953873218,
+     "150004": 499.9773601341949,
+     "150005": 504.27253856606404,
+     "150006": 503.46133879044845,
+     "150007": 504.41551941986836,
+     "150008": 504.5732321697479,
+     "150009": 501.4042487344341,
+     "150010": 503.5113941513014
+    },
+    "arm_n_seed_sd": 2.7458577796335684,
+    "clusters": {
+     "L_1f": 8,
+     "L_2f": 17,
+     "M": 48
+    },
+    "draws": 10000,
+    "estimate": -5.284172857660224,
+    "fixed_checkpoint_ci_95": [
+     -9.823728072355047,
+     -1.21905809315897
+    ],
+    "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+    "leave_one_seed_out_a": {
+     "150011": -5.239093513155467,
+     "150012": -5.435108203433344,
+     "150013": -5.24265471341829,
+     "150014": -5.207515657738782,
+     "150015": -5.432463732544477,
+     "150016": -5.504557780942605,
+     "150017": -5.426905465980326,
+     "150018": -4.830180261497389,
+     "150019": -5.349298720773049,
+     "150020": -5.173950527118734
+    },
+    "leave_one_seed_out_n": {
+     "150001": -4.568894738131917,
+     "150002": -5.165125107903123,
+     "150003": -5.374099205970936,
+     "150004": -5.736136456318434,
+     "150005": -5.2588944083328215,
+     "150006": -5.349027716734724,
+     "150007": -5.2430076467991285,
+     "150008": -5.225484007923569,
+     "150009": -5.577593278514087,
+     "150010": -5.343466009973213
+    },
+    "metric": "mean_cost_ts2",
+    "n_seeds_a": 10,
+    "n_seeds_n": 10,
+    "one_sided_upper_95_recipe": -1.4046320370073675,
+    "p_boot_benefit": 0.0103989601039896,
+    "p_boot_harm": 0.9897010298970103,
+    "p_boot_two_sided": 0.03189681031896811,
+    "p_two_sided": 0.04628909424434647,
+    "p_welch_two_sided": 0.04628909424434647,
+    "recipe_boot_ci_95": [
+     -10.405549542613212,
+     -0.7714106888618737
+    ],
+    "recipe_ci_95": [
+     -10.46967889333601,
+     -0.09866682198443755
+    ],
+    "scenarios": 100,
+    "strata_means": {
+     "L_1f": 2.7424550264549907,
+     "L_2f": -0.03855026455016741,
+     "M": -7.011256704980838
+    },
+    "welch_ci_95": [
+     -10.46967889333601,
+     -0.09866682198443755
+    ],
+    "welch_df": 15.34887867096144,
+    "welch_t_stat": -2.1677134981995
+   },
+   "safety_a": {
+    "limit_tolerance_per_1k": 5e-07,
+    "per_seed": {
+     "150011": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 45,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.348148,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998607,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150012": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 5,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.08,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 27,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.874074,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999081,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150013": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.053333,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 32,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.214815,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998741,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150014": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 19,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.666667,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999289,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150015": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 35,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.22963,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998637,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150016": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 3,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 26,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 1.037037,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998919,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150017": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 33,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.22963,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998726,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150018": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 33,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.2,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998756,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150019": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 20,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.740741,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.99917,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150020": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 5,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.097778,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 27,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.933333,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998933,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     }
+    },
+    "per_seed_pass_count": 5,
+    "per_seed_total": 10,
+    "pooled": {
+     "families": {
+      "collision": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 690000,
+       "events": 17,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.029333,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 414000,
+       "events": 7,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.031111,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 414000,
+       "events": 8,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.035556,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 414000,
+       "events": 297,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 1.047407,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.998886,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": true,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": true
+    }
+   },
+   "safety_n": {
+    "limit_tolerance_per_1k": 5e-07,
+    "per_seed": {
+     "150001": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 5,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.162963,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 57,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.644444,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998148,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150002": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.053333,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 51,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.525926,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.99843,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150003": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.017778,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 55,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.644444,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998267,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150004": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 2,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.035556,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 4,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 60,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.688889,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998133,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150005": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 74,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.955556,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997911,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150006": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 4,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.071111,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 33,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.933333,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.999067,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": true,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": true
+     },
+     "150007": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 1,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.008889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.059259,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 59,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.703704,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998193,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150008": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 72,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 2.014815,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.997896,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150009": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 1,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.044444,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 0,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 44,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.244444,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998711,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     },
+     "150010": {
+      "families": {
+       "collision": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.026005,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "emergency_braking": {
+        "denominator": 69000,
+        "events": 4,
+        "limit_per_1k": 2.753031,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "emergency_stop": {
+        "denominator": 69000,
+        "events": 0,
+        "limit_per_1k": 0.051989,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.0,
+        "zero_event_rule": false
+       },
+       "jam_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.555556,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "wrong_lane_teleport": {
+        "denominator": 41400,
+        "events": 2,
+        "limit_per_1k": 0.106838,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": true,
+        "rate_per_1k": 0.088889,
+        "zero_event_rule": false
+       },
+       "yielding_teleport": {
+        "denominator": 41400,
+        "events": 60,
+        "limit_per_1k": 1.111111,
+        "limit_tolerance_per_1k": 5e-07,
+        "needs_inspection": false,
+        "ok": false,
+        "rate_per_1k": 1.748148,
+        "zero_event_rule": false
+       }
+      },
+      "gridlock_free": true,
+      "inspections": [],
+      "inspections_clear": true,
+      "live_conflicting_greens": 0,
+      "map_clean": true,
+      "map_defects_count": 0,
+      "max_unfinished_rate": 0.005,
+      "mean_clean_arrival_rate": 0.998074,
+      "mean_unfinished_rate": 0.0,
+      "min_clean_arrival_rate": 0.983,
+      "ok": false,
+      "unexplained_events_count": 0,
+      "unresolved_inspections": [],
+      "within_nyc_limits": false
+     }
+    },
+    "per_seed_pass_count": 1,
+    "per_seed_total": 10,
+    "pooled": {
+     "families": {
+      "collision": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 690000,
+       "events": 16,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.028444,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 690000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 414000,
+       "events": 18,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.062222,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 414000,
+       "events": 10,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.044444,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 414000,
+       "events": 565,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.61037,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.998283,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    }
+   },
+   "safety_refs": {
+    "A0t": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 1,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.008889,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 4,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.071111,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 73,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.466667,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 48,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.007407,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 490,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 10.548148,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.987156,
+     "mean_unfinished_rate": 8.9e-05,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    },
+    "A3-sd": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 1,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.026667,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 2,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.059259,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 0,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 49,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 1.466667,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.998474,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    },
+    "A4*-F1F2-sd": {
+     "families": {
+      "collision": {
+       "denominator": 69000,
+       "events": 1,
+       "limit_per_1k": 0.026005,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.008889,
+       "zero_event_rule": false
+      },
+      "emergency_braking": {
+       "denominator": 69000,
+       "events": 1,
+       "limit_per_1k": 2.753031,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.008889,
+       "zero_event_rule": false
+      },
+      "emergency_stop": {
+       "denominator": 69000,
+       "events": 0,
+       "limit_per_1k": 0.051989,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.0,
+       "zero_event_rule": false
+      },
+      "jam_teleport": {
+       "denominator": 41400,
+       "events": 11,
+       "limit_per_1k": 0.555556,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": true,
+       "rate_per_1k": 0.192593,
+       "zero_event_rule": false
+      },
+      "wrong_lane_teleport": {
+       "denominator": 41400,
+       "events": 8,
+       "limit_per_1k": 0.106838,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 0.177778,
+       "zero_event_rule": false
+      },
+      "yielding_teleport": {
+       "denominator": 41400,
+       "events": 137,
+       "limit_per_1k": 1.111111,
+       "limit_tolerance_per_1k": 5e-07,
+       "needs_inspection": false,
+       "ok": false,
+       "rate_per_1k": 3.422222,
+       "zero_event_rule": false
+      }
+     },
+     "gridlock_free": true,
+     "inspections": [],
+     "inspections_clear": true,
+     "live_conflicting_greens": 0,
+     "map_clean": true,
+     "map_defects_count": 0,
+     "max_unfinished_rate": 0.005,
+     "mean_clean_arrival_rate": 0.996193,
+     "mean_unfinished_rate": 0.0,
+     "min_clean_arrival_rate": 0.983,
+     "ok": false,
+     "unexplained_events_count": 0,
+     "unresolved_inspections": [],
+     "within_nyc_limits": false
+    }
+   },
+   "yielding_comparisons": {
+    "equal_scenario": {
+     "a_minus_a3_sd": {
+      "arm_a_mean": 1.0474074074074076,
+      "arm_a_seed_means": {
+       "150011": 1.348148148148148,
+       "150012": 0.874074074074074,
+       "150013": 1.2148148148148148,
+       "150014": 0.6666666666666666,
+       "150015": 1.2296296296296296,
+       "150016": 1.0370370370370372,
+       "150017": 1.2296296296296296,
+       "150018": 1.2,
+       "150019": 0.7407407407407407,
+       "150020": 0.9333333333333333
+      },
+      "arm_a_seed_sd": 0.23341366440046374,
+      "arm_n_mean": 1.4666666666666668,
+      "arm_n_seed_means": {
+       "0": 1.4666666666666668
+      },
+      "arm_n_seed_sd": 0.0,
+      "clusters": {
+       "L_1f": 8,
+       "L_2f": 17,
+       "M": 48
+      },
+      "draws": 10000,
+      "estimate": -0.4192592592592592,
+      "fixed_checkpoint_ci_95": [
+       -1.0050548170108007,
+       0.14308571297280956
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -0.4526748971193415,
+       "150012": -0.40000000000000013,
+       "150013": -0.4378600823045269,
+       "150014": -0.3769547325102882,
+       "150015": -0.43950617283950644,
+       "150016": -0.41810699588477385,
+       "150017": -0.43950617283950644,
+       "150018": -0.43621399176954734,
+       "150019": -0.3851851851851853,
+       "150020": -0.40658436213991767
+      },
+      "leave_one_seed_out_n": {},
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 1,
+      "one_sided_upper_95_recipe": 0.07562949637375281,
+      "p_boot_benefit": 0.08649135086491351,
+      "p_boot_harm": 0.9136086391360864,
+      "p_boot_two_sided": 0.1633836616338366,
+      "p_two_sided": 0.2114153777072971,
+      "p_welch_two_sided": 0.2114153777072971,
+      "recipe_boot_ci_95": [
+       -1.0139970505253524,
+       0.16648891956138315
+      ],
+      "recipe_ci_95": [
+       -1.1242110420908018,
+       0.28569252357228336
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": 0.09523809523809525,
+       "L_2f": -0.8306878306878308,
+       "M": -0.3448275862068966
+      },
+      "welch_ci_95": [
+       -1.1242110420908018,
+       0.28569252357228336
+      ],
+      "welch_df": 9.0,
+      "welch_t_stat": -1.3453832723045154
+     },
+     "a_minus_n": {
+      "arm_a_mean": 1.0474074074074076,
+      "arm_a_seed_means": {
+       "150011": 1.348148148148148,
+       "150012": 0.874074074074074,
+       "150013": 1.2148148148148148,
+       "150014": 0.6666666666666666,
+       "150015": 1.2296296296296296,
+       "150016": 1.0370370370370372,
+       "150017": 1.2296296296296296,
+       "150018": 1.2,
+       "150019": 0.7407407407407407,
+       "150020": 0.9333333333333333
+      },
+      "arm_a_seed_sd": 0.23341366440046374,
+      "arm_n_mean": 1.6103703703703705,
+      "arm_n_seed_means": {
+       "150001": 1.6444444444444446,
+       "150002": 1.525925925925926,
+       "150003": 1.6444444444444446,
+       "150004": 1.688888888888889,
+       "150005": 1.9555555555555557,
+       "150006": 0.9333333333333333,
+       "150007": 1.7037037037037037,
+       "150008": 2.014814814814815,
+       "150009": 1.2444444444444445,
+       "150010": 1.7481481481481482
+      },
+      "arm_n_seed_sd": 0.31943021975843894,
+      "clusters": {
+       "L_1f": 8,
+       "L_2f": 17,
+       "M": 48
+      },
+      "draws": 10000,
+      "estimate": -0.5629629629629629,
+      "fixed_checkpoint_ci_95": [
+       -0.8898974740658949,
+       -0.19741922062488412
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -0.5963786008230452,
+       "150012": -0.5437037037037038,
+       "150013": -0.5815637860082306,
+       "150014": -0.5206584362139919,
+       "150015": -0.5832098765432101,
+       "150016": -0.5618106995884775,
+       "150017": -0.5832098765432101,
+       "150018": -0.579917695473251,
+       "150019": -0.528888888888889,
+       "150020": -0.5502880658436213
+      },
+      "leave_one_seed_out_n": {
+       "150001": -0.5591769547325103,
+       "150002": -0.5723456790123456,
+       "150003": -0.5591769547325103,
+       "150004": -0.5542386831275721,
+       "150005": -0.5246090534979424,
+       "150006": -0.6381893004115227,
+       "150007": -0.5525925925925927,
+       "150008": -0.5180246913580246,
+       "150009": -0.6036213991769548,
+       "150010": -0.5476543209876543
+      },
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 10,
+      "one_sided_upper_95_recipe": -0.19718216433772032,
+      "p_boot_benefit": 0.006399360063993601,
+      "p_boot_harm": 0.9937006299370063,
+      "p_boot_two_sided": 0.014498550144985502,
+      "p_two_sided": 0.020202572922609182,
+      "p_welch_two_sided": 0.020202572922609182,
+      "recipe_boot_ci_95": [
+       -0.9999365181127559,
+       -0.12539974754669242
+      ],
+      "recipe_ci_95": [
+       -1.0261735219956787,
+       -0.0997524039302472
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -0.3703703703703704,
+       "L_2f": -0.9365079365079366,
+       "M": -0.4291187739463602
+      },
+      "welch_ci_95": [
+       -1.0261735219956787,
+       -0.0997524039302472
+      ],
+      "welch_df": 16.47885773060583,
+      "welch_t_stat": -2.5703555846239277
+     }
+    },
+    "target_weighted": {
+     "a_minus_a3_sd": {
+      "arm_a_mean": 1.2969770741258135,
+      "arm_a_seed_means": {
+       "150011": 1.5495048022068096,
+       "150012": 1.0423797814430857,
+       "150013": 1.5476258553973428,
+       "150014": 0.8228970092068394,
+       "150015": 1.5181617909358516,
+       "150016": 1.343147426523649,
+       "150017": 1.5563125805019786,
+       "150018": 1.5055265544200183,
+       "150019": 0.9355248933221141,
+       "150020": 1.1486900473004438
+      },
+      "arm_a_seed_sd": 0.2849182429944316,
+      "arm_n_mean": 1.695300182176147,
+      "arm_n_seed_means": {
+       "0": 1.695300182176147
+      },
+      "arm_n_seed_sd": 0.0,
+      "clusters": {
+       "L_1f": 8,
+       "L_2f": 17,
+       "M": 48
+      },
+      "draws": 10000,
+      "estimate": -0.39832310805033355,
+      "fixed_checkpoint_ci_95": [
+       -1.0594467999357347,
+       0.23912777382926625
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -0.42638174450377786,
+       "150012": -0.37003451997447523,
+       "150013": -0.426172972636059,
+       "150014": -0.34564754528155883,
+       "150015": -0.42289918769589363,
+       "150016": -0.40345314720564884,
+       "150017": -0.42713816431435214,
+       "150018": -0.42149527252746766,
+       "150019": -0.3581617546277003,
+       "150020": -0.3818467717364038
+      },
+      "leave_one_seed_out_n": {},
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 1,
+      "one_sided_upper_95_recipe": 0.19224513581367692,
+      "p_boot_benefit": 0.13988601139886012,
+      "p_boot_harm": 0.8602139786021398,
+      "p_boot_two_sided": 0.26947305269473054,
+      "p_two_sided": 0.2955140432379522,
+      "p_welch_two_sided": 0.2955140432379522,
+      "recipe_boot_ci_95": [
+       -1.110525507303787,
+       0.2991742260444503
+      ],
+      "recipe_ci_95": [
+       -1.2096310531814418,
+       0.4129848370807746
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": 0.09523809523809525,
+       "L_2f": -0.8306878306878308,
+       "M": -0.3448275862068966
+      },
+      "welch_ci_95": [
+       -1.2096310531814418,
+       0.4129848370807746
+      ],
+      "welch_df": 9.0,
+      "welch_t_stat": -1.1106380473551156
+     },
+     "a_minus_n": {
+      "arm_a_mean": 1.2969770741258135,
+      "arm_a_seed_means": {
+       "150011": 1.5495048022068096,
+       "150012": 1.0423797814430857,
+       "150013": 1.5476258553973428,
+       "150014": 0.8228970092068394,
+       "150015": 1.5181617909358516,
+       "150016": 1.343147426523649,
+       "150017": 1.5563125805019786,
+       "150018": 1.5055265544200183,
+       "150019": 0.9355248933221141,
+       "150020": 1.1486900473004438
+      },
+      "arm_a_seed_sd": 0.2849182429944316,
+      "arm_n_mean": 1.8058911790255074,
+      "arm_n_seed_means": {
+       "150001": 1.856889607790277,
+       "150002": 1.7539832310805035,
+       "150003": 1.892671290509685,
+       "150004": 1.887687996797621,
+       "150005": 2.091921345652689,
+       "150006": 1.0413449991422201,
+       "150007": 1.920310870388071,
+       "150008": 2.231644187382736,
+       "150009": 1.3979364262431684,
+       "150010": 1.9845218352681042
+      },
+      "arm_n_seed_sd": 0.3461782426089169,
+      "clusters": {
+       "L_1f": 8,
+       "L_2f": 17,
+       "M": 48
+      },
+      "draws": 10000,
+      "estimate": -0.5089141048996939,
+      "fixed_checkpoint_ci_95": [
+       -0.9155779030079844,
+       -0.04014007597340945
+      ],
+      "inference_mode": "conservative_max_crossed_bootstrap_and_welch_t",
+      "leave_one_seed_out_a": {
+       "150011": -0.5369727413531382,
+       "150012": -0.4806255168238356,
+       "150013": -0.5367639694854194,
+       "150014": -0.4562385421309192,
+       "150015": -0.533490184545254,
+       "150016": -0.5140441440550092,
+       "150017": -0.5377291611637125,
+       "150018": -0.532086269376828,
+       "150019": -0.46875275147706064,
+       "150020": -0.49243776858576416
+      },
+      "leave_one_seed_out_n": {
+       "150001": -0.5032476128147196,
+       "150002": -0.5146816546713608,
+       "150003": -0.4992718702903407,
+       "150004": -0.49982556959168134,
+       "150005": -0.47713297527445153,
+       "150006": -0.5938636804422814,
+       "150007": -0.49620080585940896,
+       "150008": -0.46160821508222427,
+       "150009": -0.5542424107643984,
+       "150010": -0.48906625420607197
+      },
+      "metric": "yielding_teleport_per_1k",
+      "n_seeds_a": 10,
+      "n_seeds_n": 10,
+      "one_sided_upper_95_recipe": -0.05259262316171375,
+      "p_boot_benefit": 0.033396660333966606,
+      "p_boot_harm": 0.9667033296670333,
+      "p_boot_two_sided": 0.0627937206279372,
+      "p_two_sided": 0.07363712577255795,
+      "p_welch_two_sided": 0.07363712577255795,
+      "recipe_boot_ci_95": [
+       -1.0370241340760593,
+       0.04087816971948994
+      ],
+      "recipe_ci_95": [
+       -1.0719862216858833,
+       0.05415801188649538
+      ],
+      "scenarios": 100,
+      "strata_means": {
+       "L_1f": -0.3703703703703704,
+       "L_2f": -0.9365079365079366,
+       "M": -0.4291187739463602
+      },
+      "welch_ci_95": [
+       -1.0719862216858833,
+       0.05415801188649538
+      ],
+      "welch_df": 17.357941250567855,
+      "welch_t_stat": -1.9038959856047246
+     }
+    }
+   }
+  }
+ },
+ "protected_state": {
+  "archive_total": 76,
+  "archive_verified": 76,
+  "ext_inventory_entries": 449455,
+  "ext_inventory_violations": 0,
+  "frozen_file_pins_verified": 11,
+  "ok": true,
+  "orig_inventory_entries": 435647,
+  "orig_inventory_violations": 0,
+  "phase1_freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+  "phase2_manifest_sha256": "c447d8010105a1022862e901b279de67785adf140ef9fe9f00af7e6ba4682638",
+  "phase2_protocol_sha256": "ddce74cb4ca2b21bb98799833c3c61733bdf8d76821c9c6ea2b6dff61fb5b811",
+  "tracked_git_modifications": 0
+ },
+ "protocol_sha256": "cd5760bf43c899dd6ce8c4fecd9f92a7ea030e98b6962ae744985cc7948f10cf",
+ "schema_version": 1
+}

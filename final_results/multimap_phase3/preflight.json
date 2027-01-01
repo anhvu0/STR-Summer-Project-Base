@@ -1,0 +1,138 @@
+{
+ "alpha_family": 0.05,
+ "cases": {
+  "base_all_benefit_10s": {
+   "draws": 2000,
+   "eff_a": -10.0,
+   "eff_b": -10.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.6862,
+   "reject_any_rate": 0.7738,
+   "reject_b_rate": 0.6478,
+   "reject_both_rate": 0.5602,
+   "trials": 5000,
+   "true_null_fwer": null,
+   "true_null_fwer_ci_95": null
+  },
+  "base_all_benefit_5s": {
+   "draws": 2000,
+   "eff_a": -5.0,
+   "eff_b": -5.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.1652,
+   "reject_any_rate": 0.2266,
+   "reject_b_rate": 0.1494,
+   "reject_both_rate": 0.088,
+   "trials": 5000,
+   "true_null_fwer": null,
+   "true_null_fwer_ci_95": null
+  },
+  "base_global_null": {
+   "draws": 2000,
+   "eff_a": 0.0,
+   "eff_b": 0.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.0214,
+   "reject_any_rate": 0.0352,
+   "reject_b_rate": 0.02,
+   "reject_both_rate": 0.0062,
+   "trials": 5000,
+   "true_null_fwer": 0.0352,
+   "true_null_fwer_ci_95": [
+    0.030264940502128638,
+    0.040686829668803694
+   ]
+  },
+  "base_partial_null_a_only": {
+   "draws": 2000,
+   "eff_a": -10.0,
+   "eff_b": 0.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.623,
+   "reject_any_rate": 0.6288,
+   "reject_b_rate": 0.0276,
+   "reject_both_rate": 0.0218,
+   "trials": 5000,
+   "true_null_fwer": 0.0276,
+   "true_null_fwer_ci_95": [
+    0.023236641732906314,
+    0.032525878817397526
+   ]
+  },
+  "base_partial_null_b_only": {
+   "draws": 2000,
+   "eff_a": 0.0,
+   "eff_b": -10.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.0308,
+   "reject_any_rate": 0.5846,
+   "reject_b_rate": 0.5778,
+   "reject_both_rate": 0.024,
+   "trials": 5000,
+   "true_null_fwer": 0.0308,
+   "true_null_fwer_ci_95": [
+    0.02618658961368857,
+    0.035971320178363686
+   ]
+  },
+  "stress_asymmetric_var_null": {
+   "draws": 2000,
+   "eff_a": 0.0,
+   "eff_b": 0.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.0204,
+   "reject_any_rate": 0.0338,
+   "reject_b_rate": 0.02,
+   "reject_both_rate": 0.0066,
+   "trials": 5000,
+   "true_null_fwer": 0.0338,
+   "true_null_fwer_ci_95": [
+    0.028964753982169435,
+    0.03918894839631349
+   ]
+  },
+  "stress_dest_2x_null": {
+   "draws": 2000,
+   "eff_a": 0.0,
+   "eff_b": 0.0,
+   "fwer_gate_ok": true,
+   "reject_a_rate": 0.0202,
+   "reject_any_rate": 0.0368,
+   "reject_b_rate": 0.0192,
+   "reject_both_rate": 0.0026,
+   "trials": 5000,
+   "true_null_fwer": 0.0368,
+   "true_null_fwer_ci_95": [
+    0.031753522116161594,
+    0.04239606086306205
+   ]
+  }
+ },
+ "draws": 2000,
+ "max_empirical_fwer": 0.0368,
+ "max_fwer_upper_95": 0.04239606086306205,
+ "n_seeds_per_arm": 10,
+ "passed": true,
+ "power_report_only": {
+  "all_benefit_10s_a": 0.6862,
+  "all_benefit_10s_b": 0.6478,
+  "all_benefit_10s_both": 0.5602,
+  "single_target_10s_a": 0.623,
+  "single_target_10s_b": 0.5778
+ },
+ "rng_seed": 200005,
+ "schema_version": 1,
+ "trials": 5000,
+ "variance_params": {
+  "corr_ab": 0.95,
+  "dest_sd_a": 10.068472400115265,
+  "dest_sd_b": 12.419964293647615,
+  "resid_sd_a": 10.460212738509965,
+  "resid_sd_b": 12.151838882500343,
+  "scen_sd_a": 11.676364734970411,
+  "scen_sd_b": 8.990060450959318,
+  "seed_sd_a": 5.544343175971311,
+  "seed_sd_b": 5.730781817940804
+ },
+ "wall_seconds": 12.08
+}

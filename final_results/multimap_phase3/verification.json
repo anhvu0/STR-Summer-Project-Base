@@ -1,0 +1,27 @@
+{
+ "audit_c_ok": true,
+ "complete_for_claims": true,
+ "incidents_all_classified": true,
+ "incidents_total": 14,
+ "manifest_sha256": "cf2f0595b91af7d4400a368bb8c639b450a66b10411da0b93b8a63f762d3e694",
+ "ok": true,
+ "protected_state": {
+  "archive_total": 76,
+  "archive_verified": 76,
+  "ext_inventory_entries": 449455,
+  "ext_inventory_violations": 0,
+  "frozen_file_pins_verified": 11,
+  "ok": true,
+  "orig_inventory_entries": 435647,
+  "orig_inventory_violations": 0,
+  "phase1_freeze_sha256": "1513984d261e5d53e30aae544ec5c46b5f23db11ddcdeea4c601931a5484454d",
+  "phase2_manifest_sha256": "c447d8010105a1022862e901b279de67785adf140ef9fe9f00af7e6ba4682638",
+  "phase2_protocol_sha256": "ddce74cb4ca2b21bb98799833c3c61733bdf8d76821c9c6ea2b6dff61fb5b811",
+  "tracked_git_modifications": 0
+ },
+ "protocol_sha256": "cd5760bf43c899dd6ce8c4fecd9f92a7ea030e98b6962ae744985cc7948f10cf",
+ "rebuilt_matches_saved": null,
+ "report_canonical_sha256": "a7ce2053f1e4a6089e2d3b6113abe5d6100415ce7660f35bbb10bcd91f9b2078",
+ "schema_version": 1,
+ "verified_utc": "2027-01-01T13:46:56.632332+00:00"
+}

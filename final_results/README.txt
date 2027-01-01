@@ -3,7 +3,7 @@ FINAL DELIVERABLE RESULTS FOR PAPER WRITING (NO MODEL CHECKPOINTS)
 
 This folder contains ONLY lightweight, commit-friendly paper deliverables
 (figures, consolidated summary tables, official statistical gate reports,
-and compact per-run CSVs) totaling ~13 MB across 101 files.
+and compact per-run CSVs) totaling ~15.6 MB across 114 files.
 
 - Zero `.pt` model checkpoints are stored here.
 - Zero raw SUMO XML/trajectory logs or multi-tens-of-MB raw JSON dumps are stored here.
@@ -24,6 +24,10 @@ DIRECTORY GUIDE
    - `multimap_phase1_and_phase2_summary.json`
      Consolidated Multi-Map Phase 1 (`MM-0`–`MM-8`) and Phase 2 Plan v3 (`P2-0`–`P2-4`)
      summary tables across Fixed NYC, Map A (`arterial_grid`), and Map B (`river_bridges`).
+   - `multimap_phase3_summary.json`
+     Consolidated Phase 3 Plan v3 (`P3-0a`–`P3-4`) summary tables covering native Map A
+     static-signal training (`P3_A_sd`), Fixed NYC `R2` baseline (`P3_N_sd`), static-to-static
+     zero-shot transfer to Map B, safety/guardrails, Audit C, and Phase 1→2→3 progression.
 
 2. `figures/`
    - `fig1_locked_test_arms.png`            — Locked TEST arm comparison (`P2_F1F2` vs baselines)
@@ -33,6 +37,8 @@ DIRECTORY GUIDE
    - `fig5_multimap_phase1_zeroshot.png`    — Phase 1 zero-shot transfer (`P2_F1F2` vs non-sd & -sd replanners)
    - `fig6_multimap_phase2_signal_delay.png` — Phase 2 signal-delay alignment (`sd` vs `off`, `A4*-F1F2-sd`, `A3-sd` & per-seed Audit C)
    - `fig7_multimap_safety_and_domain_shift.png` — Phase 2 `yielding_teleport` safety tradeoff & actuated-vs-static signal shift
+   - `fig8_multimap_phase3_native_and_transfer.png` — Phase 3 native & static-to-static transfer travel times + Phase 1→2→3 gap closure
+   - `fig9_multimap_phase3_safety_and_guardrails.png` — Phase 3 pooled `yielding_teleport` safety pass & Holm-adjusted relative guardrails
 
 3. `part_a_fixed_nyc/`  (Part A — Map Audit, Ablations & One-Time Locked TEST Claim)
    - `compare_orig_vs_fixed_dm.json`        — Original NYC vs Fixed NYC attribution comparison
@@ -81,6 +87,13 @@ DIRECTORY GUIDE
    - `nyc_retention.json`                   — Stage `P2-1B` Fixed NYC `R2` paired retention (`2,760` runs, `INCONCLUSIVE_RETENTION`)
    - `transfer.json`, `phase2.json`         — Stage `P2-2` zero-shot transfer (`7,176` runs) & consolidated Phase 2 summary
    - `verification.json`                    — Stage `P2-4` independent rebuild & protected-inventory receipt (`ok=true`)
+
+10. `multimap_phase3/`  (Phase 3 Plan v3 — Native Static-Signal Training & Static-to-Static Transfer `P3-0a` to `P3-4`)
+   - `phase3_protocol.json`, `checkpoints.json`, `active_clock.json` — Frozen protocol (`cd5760bf...`), 20-seed manifest (`cf2f0595...`), and active compute log (`10.11 h <= 18.0 h`)
+   - `preflight.json`, `canary_report.json`, `smoke_report.json` — `5,000 x 2,000` honest `sd`-only preflight (`<= 4.24%` FWER upper), 4-worker canary (`0.96 GiB` peak RSS), and bit-exact smoke receipt
+   - `audit_c.json`                         — Offline zero-padded signal-delay flip audit across all 20 actors × 3 networks
+   - `phase3.json`, `phase3.md`             — Unmasked confirmatory (`BOTH_MAPS_BENEFIT`), benchmark, safety, and guardrail reports
+   - `verification.json`                    — Stage `P3-4` independent rebuild & protected-inventory receipt (`ok=true`, `complete_for_claims=true`)
 
 NOTE ON CHECKPOINTS
 -------------------

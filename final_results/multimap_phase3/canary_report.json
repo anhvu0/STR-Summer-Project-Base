@@ -1,0 +1,51 @@
+{
+ "active_cap_hours": 18.0,
+ "forecast_ok": true,
+ "forecast_total_active_hours": 12.77,
+ "jobs": [
+  {
+   "actor_steps": 2408,
+   "recipe": "P3_N_sd",
+   "rss_gib": 0.9629,
+   "seed": 150001,
+   "updates": 150,
+   "val_select": 510.02865040650414,
+   "wall_s": 3702.76
+  },
+  {
+   "actor_steps": 2384,
+   "recipe": "P3_N_sd",
+   "rss_gib": 0.955,
+   "seed": 150002,
+   "updates": 150,
+   "val_select": 515.0937073170733,
+   "wall_s": 3662.19
+  },
+  {
+   "actor_steps": 2778,
+   "recipe": "P3_A_sd",
+   "rss_gib": 0.8896,
+   "seed": 150011,
+   "updates": 150,
+   "val_select": 497.6935862691961,
+   "wall_s": 2879.22
+  },
+  {
+   "actor_steps": 2796,
+   "recipe": "P3_A_sd",
+   "rss_gib": 0.8825,
+   "seed": 150012,
+   "updates": 150,
+   "val_select": 500.7305703101475,
+   "wall_s": 2876.01
+  }
+ ],
+ "max_worker_peak_rss_gib": 0.9629,
+ "ram_check": {
+  "headroom_gib": 17.95,
+  "mem_available_gib": 25.95,
+  "needed_gib": 8.0
+ },
+ "stage": "P3-0b",
+ "wave_wall_seconds": 3702.85
+}

@@ -1,0 +1,138 @@
+{
+ "eval": {
+  "fixed_nyc": {
+   "A0t": {
+    "count": 3,
+    "mean_cost": 822.632962962963,
+    "stalled_veh_s_mean": 215082.5
+   },
+   "A3-sd": {
+    "count": 3,
+    "mean_cost": 541.3507407407407,
+    "stalled_veh_s_mean": 121174.5
+   },
+   "P3_N_sd": {
+    "count": 3,
+    "mean_cost": 1177.3159259259257,
+    "stalled_veh_s_mean": 352344.8333333333
+   }
+  },
+  "map_a_v1": {
+   "A0t": {
+    "count": 3,
+    "mean_cost": 730.7229629629629,
+    "stalled_veh_s_mean": 113990.66666666667
+   },
+   "A3-sd": {
+    "count": 3,
+    "mean_cost": 511.6918518518519,
+    "stalled_veh_s_mean": 67249.0
+   },
+   "A4*-F1F2-sd": {
+    "count": 3,
+    "mean_cost": 533.7199999999999,
+    "stalled_veh_s_mean": 73771.33333333333
+   },
+   "P3_A_sd": {
+    "count": 3,
+    "mean_cost": 684.5955555555556,
+    "stalled_veh_s_mean": 104374.33333333333
+   },
+   "P3_N_sd": {
+    "count": 3,
+    "mean_cost": 701.1807407407408,
+    "stalled_veh_s_mean": 107674.33333333333
+   }
+  },
+  "map_b_v1": {
+   "A0t": {
+    "count": 3,
+    "mean_cost": 1104.3155555555556,
+    "stalled_veh_s_mean": 183475.66666666666
+   },
+   "A3-sd": {
+    "count": 3,
+    "mean_cost": 574.3540740740741,
+    "stalled_veh_s_mean": 74719.33333333333
+   },
+   "A4*-F1F2-sd": {
+    "count": 3,
+    "mean_cost": 604.834074074074,
+    "stalled_veh_s_mean": 83911.33333333333
+   },
+   "P3_A_sd": {
+    "count": 3,
+    "mean_cost": 1013.2459259259259,
+    "stalled_veh_s_mean": 166645.33333333334
+   },
+   "P3_N_sd": {
+    "count": 3,
+    "mean_cost": 1006.8088888888889,
+    "stalled_veh_s_mean": 168388.0
+   }
+  }
+ },
+ "ok": true,
+ "train": {
+  "P3_A_sd": {
+   "actor_samples_total": 1264,
+   "actor_steps_accepted": 24,
+   "best_val_select_mean_cost": 1112.4570189701897,
+   "checkpoint_path": "runs_multimap/phase3/v1/smoke/train_r1/1ba1e6df/P3_A_sd/seed150000/policy.best.pt",
+   "checkpoint_sha256": "7eedb30e1088e6271b54a3f007b83c939a7ab2525a827b2465c376417301c275",
+   "episodes": 2,
+   "genuine_decisions_total": 1264,
+   "include_signal_delay": true,
+   "peak_rss_gib": 0.8385,
+   "recipe": "P3_A_sd",
+   "runtime_by_map": {
+    "map_a_v1": {
+     "expected_edge_embeddings_sha256": "ac73db9a1f2cdfb05c7ca564b1e2e8472e50821a9604513a06285eedd61e5e7d",
+     "expected_runtime_interface_hash": "037f04e531c4087dd9a5b59ca0b46f41f41881d8a0f2db14fe850bbf6f074e69"
+    },
+    "map_b_v1": {
+     "expected_edge_embeddings_sha256": "626f203f7c194b5c67ada02f35321a622d0a8f298c80f8c45c45922dac5cd6dc",
+     "expected_runtime_interface_hash": "c3d5f775494d9368cd473952a429a63465fc61e6695cde9e2128e6e55a94acbb"
+    }
+   },
+   "saved_interface_hash": "037f04e531c4087dd9a5b59ca0b46f41f41881d8a0f2db14fe850bbf6f074e69",
+   "selected_episode": 1,
+   "source_map": "map_a_v1",
+   "train_seed": 150000,
+   "training_net_sha256": "1ba1e6df2cec7a3bb925bafa5aa00d7165776a2ccf17f521e847dcafb5ab4704",
+   "updates_cumulative": 1,
+   "val_select_baseline_cost": 897.7169647696477,
+   "wall_seconds": 43.63
+  },
+  "P3_N_sd": {
+   "actor_samples_total": 3917,
+   "actor_steps_accepted": 36,
+   "best_val_select_mean_cost": 1015.2221228545619,
+   "checkpoint_path": "runs_multimap/phase3/v1/smoke/train_r1/93ed94a7/P3_N_sd/seed150000/policy.best.pt",
+   "checkpoint_sha256": "5d45e75231b03d7c8c2b480cdd62a53054775f23c1bf251e8f3c2dc9a1c81639",
+   "episodes": 2,
+   "genuine_decisions_total": 3917,
+   "include_signal_delay": true,
+   "peak_rss_gib": 0.866,
+   "recipe": "P3_N_sd",
+   "runtime_by_map": {
+    "map_a_v1": {
+     "expected_edge_embeddings_sha256": "af5884dff0c5d2ce44cb9a9f0d90e434dc068e7265bd8e01d17e5d7a415cbe12",
+     "expected_runtime_interface_hash": "a3cff7a9893d815586d956cf740cb5033d02af3c9dec319137afa162b559438e"
+    },
+    "map_b_v1": {
+     "expected_edge_embeddings_sha256": "b88c9a21865e0bcd1fc9f97c34ff842ad6eb3de5e422ca2ca58fece0b952103b",
+     "expected_runtime_interface_hash": "518d5e3b6a21d4b868b8617243b3628a1ffabce2a4560d69ff883c4c09960443"
+    }
+   },
+   "saved_interface_hash": "fe8073dbf31f302e116a3e6033c1319269500a00c82aa981d134b53284945f10",
+   "selected_episode": 1,
+   "source_map": "fixed_nyc",
+   "train_seed": 150000,
+   "training_net_sha256": "93ed94a7030f55b2c8204ff95ca6338aa9018388cbe8ad09c6413328d721f2ab",
+   "updates_cumulative": 2,
+   "val_select_baseline_cost": 966.8766305329721,
+   "wall_seconds": 74.99
+  }
+ }
+}

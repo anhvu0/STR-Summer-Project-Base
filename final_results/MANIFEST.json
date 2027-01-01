@@ -1,8 +1,8 @@
 {
-  "version": 2,
+  "version": 3,
   "purpose": "paper_deliverable_results_no_checkpoints",
-  "total_files": 101,
-  "total_bytes": 15010889,
+  "total_files": 114,
+  "total_bytes": 16362506,
   "contains_model_checkpoints": false,
   "files": [
     {
@@ -46,6 +46,18 @@
       "source": "generated from runs_multimap/phase2/v3/reports/{phase2,mechanism_audit_prod}.json",
       "bytes": 340804,
       "sha256": "c25a82dd699a826b4157153864a10b7ca02318fe81cda7ed8df4877fbf5148dc"
+    },
+    {
+      "path": "final_results/figures/fig8_multimap_phase3_native_and_transfer.png",
+      "source": "generated from final_results/paper_tables/multimap_phase3_summary.json",
+      "bytes": 511495,
+      "sha256": "f9ec142d7ee4c187bf0bfcc4c9c5ccf96018d0a18f1d139b213c7a166dda4371"
+    },
+    {
+      "path": "final_results/figures/fig9_multimap_phase3_safety_and_guardrails.png",
+      "source": "generated from final_results/paper_tables/multimap_phase3_summary.json",
+      "bytes": 540925,
+      "sha256": "7c3f74d92359b0ca8468f357e8546cb44eafe4bc2bc13af2893918b6c57bcbc9"
     },
     {
       "path": "final_results/multimap_phase1/mm4_e1_weights.json",
@@ -150,10 +162,76 @@
       "sha256": "addb0f0e5fc6d78c83efe78e2b068adf059bd326feb6956958db162f10b1f058"
     },
     {
+      "path": "final_results/multimap_phase3/active_clock.json",
+      "source": "runs_multimap/phase3/v1/protocol/active_clock.json",
+      "bytes": 7631,
+      "sha256": "a5a598811a3d5a394f109d5c7eb9f2bbfafad1297463681ed9f2b398e7cf1a9a"
+    },
+    {
+      "path": "final_results/multimap_phase3/audit_c.json",
+      "source": "runs_multimap/phase3/v1/reports/audit_c.json",
+      "bytes": 10976,
+      "sha256": "c72173b78401b9bc8190e7bb0f9074fa8bdbd00abb033a05957ec74618014f5c"
+    },
+    {
+      "path": "final_results/multimap_phase3/canary_report.json",
+      "source": "runs_multimap/phase3/v1/reports/canary_report.json",
+      "bytes": 981,
+      "sha256": "72e25316a34e8e0f93e1a2ad19407272f92bd2fef9b07644f37f3af5472e9d56"
+    },
+    {
+      "path": "final_results/multimap_phase3/checkpoints.json",
+      "source": "runs_multimap/phase3/v1/protocol/checkpoints.json",
+      "bytes": 28101,
+      "sha256": "e049e892e8bd53b859246b936289835e41c94ff29c499e3a3ec449af44e35d9a"
+    },
+    {
+      "path": "final_results/multimap_phase3/phase3.json",
+      "source": "runs_multimap/phase3/v1/reports/phase3.json",
+      "bytes": 192910,
+      "sha256": "9aae564cfd5d2b8a3bfc15d5a58bed75baaf7c75dad5e73746486221c89029b5"
+    },
+    {
+      "path": "final_results/multimap_phase3/phase3.md",
+      "source": "runs_multimap/phase3/v1/reports/phase3.md",
+      "bytes": 874,
+      "sha256": "fca7c4d5a1fd57ce30f9a650cd07eecb74b8aa6e7850a8cacf179bf6657f8d06"
+    },
+    {
+      "path": "final_results/multimap_phase3/phase3_protocol.json",
+      "source": "runs_multimap/phase3/v1/protocol/phase3_protocol.json",
+      "bytes": 25785,
+      "sha256": "9645e1d0b23c4c7e6c2de039d599e1507e4e62f2d7d63d9a8c80355ee4bab67d"
+    },
+    {
+      "path": "final_results/multimap_phase3/preflight.json",
+      "source": "runs_multimap/phase3/v1/reports/preflight.json",
+      "bytes": 3184,
+      "sha256": "e753c1c80f91c707805960af45f08a342120feba44fda359f18bb7cf3d8f8c8d"
+    },
+    {
+      "path": "final_results/multimap_phase3/smoke_report.json",
+      "source": "runs_multimap/phase3/v1/smoke/smoke_report.json",
+      "bytes": 4303,
+      "sha256": "f06db322035ba23ed643b0a00584685186a0ce20ede2c01d7efdc9ebdc5ffbe4"
+    },
+    {
+      "path": "final_results/multimap_phase3/verification.json",
+      "source": "runs_multimap/phase3/v1/reports/verification.json",
+      "bytes": 1085,
+      "sha256": "2869d2b02a0413a4f03c2644bedd0a52a740978237d5d75211b6710882fc5568"
+    },
+    {
       "path": "final_results/paper_tables/multimap_phase1_and_phase2_summary.json",
       "source": "generated from runs_multimap/mm8_phase1_final_report.json and runs_multimap/phase2/v3/reports/phase2.json",
       "bytes": 25285,
       "sha256": "5897b3a6d3b76ef2a2b4e85de8bc1640c12d6f4018b80b5a6a7741078d9c950c"
+    },
+    {
+      "path": "final_results/paper_tables/multimap_phase3_summary.json",
+      "source": "generated from runs_multimap/phase3/v1/{protocol,reports} and final_results/multimap_phase{1,2}",
+      "bytes": 23367,
+      "sha256": "97321d197b6d9bece70c75ce8ce7f8d683b1ce21a3e25de3379fd19eedcd0d33"
     },
     {
       "path": "final_results/paper_tables/part_b_and_s4_summary.json",
